@@ -279,7 +279,7 @@ final class Stream implements Runnable {
                 while((n=file.read(buffer))!=-1)bytes.write(buffer,0,n);
             }finally{file.close();}
             String script=bytes.toString("UTF-8").replace("__PAN_SESSION__",code);
-            byte[] page=("<!doctype html><meta charset=utf-8><title>N Drive</title><script>"+script+"</script>").getBytes("UTF-8");
+            byte[] page=("<!doctype html><meta charset=utf-8><title>REVIA</title><script>"+script+"</script>").getBytes("UTF-8");
             boolean zip=acceptsGzip(fields.get("accept-encoding"));
             out.write(("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n"+
                 "Connection: close\r\nCache-Control: private, no-store\r\nReferrer-Policy: no-referrer\r\n"+

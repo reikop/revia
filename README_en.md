@@ -1,5 +1,9 @@
-<p align="center"><img src="docs/images/revia.png" alt="REVIA" width="108"></p>
-<h1 align="center">REVIA</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/revia-dark.svg">
+    <img src="docs/images/revia-light.svg" alt="REVIA" width="336">
+  </picture>
+</h1>
 <p align="center"><strong>An app for Hyundai and Kia factory Gen5 navigation systems</strong><br>
 <a href="https://reikop.github.io/revia/?lang=en">Browse 21 screens</a> · <a href="INSTALL.md#english">Compatibility</a> · <a href="README.md">한국어</a></p>
 

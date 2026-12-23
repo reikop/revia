@@ -3,6 +3,7 @@
 package io.reikop.revia.carplayhub;
 
 import android.graphics.Canvas;
+import io.reikop.revia.vehicle.ReviaBrand;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -64,13 +65,7 @@ final class HubIcon extends Drawable {
                 }
                 break;
             case BRAND:
-                paint.setStyle(Paint.Style.FILL);
-                for (int i=0; i<3; i++) {
-                    paint.setColor(i==0 ? Look.RED : i==1 ? Look.ICE : Look.TXT);
-                    path.rewind();
-                    path.moveTo(0, 26); path.lineTo(9, 6); path.lineTo(15, 6); path.lineTo(6, 26);
-                    path.close(); c.drawPath(path, paint); c.translate(8, 0);
-                }
+                ReviaBrand.icon(c,16,16,31,255);
                 break;
             case BACK: case NEXT:
                 if (kind==Kind.BACK) c.rotate(180, 16, 16);

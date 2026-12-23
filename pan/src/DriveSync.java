@@ -75,7 +75,7 @@ final class DriveSync {
         try{
             boolean shared=shared();
             DriveBoard.Board cached=racing?drag.board():board.board(id);
-            // N Drive already fetches its own public board. Do not open a dashboard panel from the phone.
+            // REVIA already fetches its own public board. Do not open a dashboard panel from the phone.
             if(!racing&&shared&&board.requested()==null)board.request(id);
             String problem=racing?dragError:error;
             JSONObject info=new JSONObject().put("nick",prefs.getString("nick","")).put("shared",shared)

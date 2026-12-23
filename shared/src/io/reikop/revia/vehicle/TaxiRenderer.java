@@ -173,7 +173,10 @@ public final class TaxiRenderer {
             }
         }
         if (jp) japan(c,m,hour);
-        else korea(c,m,speed,hour,now);
+        else {
+            korea(c,m,speed,hour,now);
+            ReviaBrand.draw(c,552,342,152,255);
+        }
         illumination=1;
         if (receipt && m.state() == TaxiMeter.PAID) receipt(c,m,hour,jp);
     }

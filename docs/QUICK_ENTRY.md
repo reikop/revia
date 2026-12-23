@@ -48,9 +48,7 @@ Open **Settings → Floating → Presets → Music only**, or drag and release t
 
 Drag and release the player to select **Small / Normal / Large / Extra large** or use **− / +** to step through the sizes. The player remembers its size separately. If you switched to the player from another layout in the floating menu, tap **My layout** to return to it.
 
-| Music only · 150% | Drive · 100% |
-| --- | --- |
-| ![Music window with artwork, playback details and four sizes](images/float-player-en.png) | ![REVIA style driving gauges with the readings menu](images/float-drive-en.png) |
+![Music window with artwork, playback details and four sizes](images/float-player-en.png)
 
 Captured on an 800×480 emulator using a sample track and simulated readings. The top row shows the selected scale and actual window dimensions. Tap **×** to close just the controls. You can also resize the window with **− / +** under the preview in Settings.
 

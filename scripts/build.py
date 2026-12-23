@@ -105,7 +105,7 @@ def main():
     else:
         sources.append(shared / "io/reikop/revia/LegalNotices.java")
         sources.append(shared / "io/reikop/revia/vehicle/UsbDebugControl.java")
-        sources += [shared / "io/reikop/revia/vehicle" / name for name in ("DayPhase.java", "VehicleEq.java", "MicomTone.java", "EqCurve.java")]
+        sources += [shared / "io/reikop/revia/vehicle" / name for name in ("ReviaBrand.java", "DayPhase.java", "VehicleEq.java", "MicomTone.java", "EqCurve.java")]
         sources += sorted((shared / "io/reikop/revia/i18n").rglob("*.java"))
         sources += sorted((shared / "io/reikop/revia/diagnostics").rglob("*.java"))
     tracked = list(sources) + stubs + libs + [app / 'AndroidManifest.xml', Path(__file__).resolve()]

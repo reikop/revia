@@ -125,9 +125,7 @@ public final class BakeTaxiFace {
             image.setRGB(x,y,out);
         }
 
-        g.setFont(new Font("SansSerif",Font.BOLD,24));
-        g.setColor(new Color(222,238,246));
-        g.drawString("R E V I A",628-g.getFontMetrics().stringWidth("R E V I A")/2,350);
+        // The app draws the shared REVIA mark on this blank nameplate.
         g.dispose();
     }
     public static void main(String[] args)throws Exception {

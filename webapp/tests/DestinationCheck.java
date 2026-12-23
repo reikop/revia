@@ -49,6 +49,6 @@ final class DestinationCheck {
         assert r.requestState().equals("READY");
         r.data.rearView(3);assert r.requestState().equals("CAMERA");
         r.data.rearView(0);assert r.requestState().equals("READY");
-        System.out.println("OK: N Drive requests without speed, at rest, moving and stale, rear camera and duplicates");
+        System.out.println("OK: REVIA requests without speed, at rest, moving and stale, rear camera and duplicates");
     }
 }

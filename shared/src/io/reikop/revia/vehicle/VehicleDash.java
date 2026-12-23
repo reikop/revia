@@ -120,7 +120,7 @@ public final class VehicleDash extends View implements Runnable {
     private void loadFormulaFields(){
         android.content.SharedPreferences prefs=ui();
         for(FormulaSkin skin:FormulaSkin.ALL){
-            if(skin.standard())continue;  // N Carbon retains the original tile_f1_0 and tile_f1_1.
+            if(skin.standard())continue;  // REVIA Carbon retains the original tile_f1_0 and tile_f1_1.
             for(int i=0;i<skin.layout.fields.length;i++){
                 try{renderer.formula().pick(skin,i,prefs.getInt(skin.key(i),-1));}
                 catch(ClassCastException ignored){renderer.formula().pick(skin,i,-1);}

@@ -2,6 +2,7 @@ package io.reikop.revia.carplayhub;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import io.reikop.revia.vehicle.ReviaBrand;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RadialGradient;
@@ -32,7 +33,7 @@ final class ClusterTile extends View {
 
     @Override protected void onSizeChanged(int w,int h,int oldW,int oldH) {
         base=new LinearGradient(0,0,w,h,0xff204668,0xff0b2038,Shader.TileMode.CLAMP);
-        shade=new LinearGradient(w*.48f,0,w*.75f,0,0xff132d48,0x00132d48,Shader.TileMode.CLAMP);
+        shade=new LinearGradient(w*.55f,0,w*.78f,0,0xff132d48,0x00132d48,Shader.TileMode.CLAMP);
         lens=new RadialGradient(w*.86f,h*.75f,h*.72f,
             new int[]{0xff142f4b,0xff091729,0xff173a57,0x001b537d},
             new float[]{0,.7f,.91f,1},Shader.TileMode.CLAMP);
@@ -88,12 +89,7 @@ final class ClusterTile extends View {
         rect.set(1,1,w-1,h-1);
         ink.setShader(shade);c.drawRoundRect(rect,15,15,ink);ink.setShader(null);
         ink.setTextAlign(Paint.Align.LEFT);
-        ink.setTextSize(13);ink.setColor(Look.ICE);
-        c.drawText("V E L O S T E R",22,h*.21f,ink);
-        ink.setTextSize(33);
-        ink.setTextSize(Math.min(33,33*w*.45f/ink.measureText(title)));
-        ink.setColor(Look.TXT);
-        c.drawText(title,21,h*.5f,ink);
+        ReviaBrand.draw(c,21,h*.34f,Math.min(180,w*.46f),255);
         float y=h*.77f;
         rect.set(22,y-20,133,y+20);ink.setColor(Look.ICE);c.drawRoundRect(rect,10,10,ink);
         ink.setTextSize(18);ink.setColor(Look.BG);c.drawText(action,38,y+6,ink);

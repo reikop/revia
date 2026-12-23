@@ -22,7 +22,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     for item in json.loads((ROOT / "menu-entry/tool-sources.json").read_text()):
         print("Fetching " + item["file"], flush=True)
-        request = urllib.request.Request(item["url"], headers={"User-Agent": "Veloster-N-menu-builder/1"})
+        request = urllib.request.Request(item["url"], headers={"User-Agent": "REVIA-menu-builder/1"})
         with urllib.request.urlopen(request, timeout=90) as response:
             data = response.read(64 * 1024 * 1024 + 1)
         if len(data) > 64 * 1024 * 1024:

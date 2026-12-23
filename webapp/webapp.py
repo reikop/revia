@@ -118,7 +118,9 @@ def drives(app):
 
 def bundle(app, embed_art=True, installable=False):
     html = (ASSETS / 'index.html').read_text()
-    html = html.replace('<!-- N_DRIVE_WORDMARK -->', (ASSETS / 'n-drive.svg').read_text())
+    wordmark = (ASSETS / 'n-drive.svg').read_text()
+    html = html.replace('<!-- N_DRIVE_WORDMARK -->', wordmark)
+    html = html.replace('<!-- REVIA_HEADER -->', wordmark.replace('class="ignitionTitle"', 'class="brand"', 1))
     html = html.replace('/* LOCAL_TRANSPORT */', (ASSETS / 'transport.js').read_text())
     css = (ASSETS / 'phone.css').read_text()
     html = html.replace('<link rel="stylesheet" href="phone.css">', f'<style>{css}</style>')

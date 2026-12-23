@@ -134,14 +134,9 @@ final class NAmpCluster extends RetroAudioFace {
         well(c,501,90,778,414);
         well(c,780,90,793,414);fill(c,781,92,792,413,0xff35344b);
     }
-    // The same chrome N used at startup, drawn once into the cached face at 36 x 16.
+    // Compact navigation symbol inside the transport strip.
     private void badge(Canvas c){
-        c.save();
-        c.translate(446,228);
-        c.scale(.108f,.108f);
-        c.translate(-400,-194);
-        new StartupBadge().emblem(c);
-        c.restore();
+        ReviaBrand.icon(c,446,228,19,255);
     }
     private void transport(Canvas c,int i,boolean down){
         int l=i==5?241:29+i*40;

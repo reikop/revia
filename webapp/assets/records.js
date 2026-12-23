@@ -133,7 +133,7 @@ const Records=(()=>{
  }
  async function exportFile(){
   const data=await snapshot();
-  download('N-Web-'+RecordCsv.dateTime(data.created).slice(0,10)+'.json',JSON.stringify(data),'application/json');
+  download('REVIA-'+RecordCsv.dateTime(data.created).slice(0,10)+'.json',JSON.stringify(data),'application/json');
  }
  function csvView(data,back,checkAccess){
   checkAccess?.();
@@ -153,7 +153,7 @@ const Records=(()=>{
   actions(['csvBack','뒤로',back],['saveCsv','CSV 받기',()=>{
    checkAccess?.();
    if(!selected.rows.length)return;
-   download('N-Web-'+source.replace(' ','')+'-'+selected.label+'-'+date.slice(0,10)+'.csv',RecordCsv.encode(selected),'text/csv;charset=utf-8');
+   download('REVIA-'+source.replace(' ','')+'-'+selected.label+'-'+date.slice(0,10)+'.csv',RecordCsv.encode(selected),'text/csv;charset=utf-8');
   },'yes']);
   function draw(){
    const {rows}=selected,pages=Math.ceil(rows.length/count);

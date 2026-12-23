@@ -90,7 +90,7 @@ header("Content-Security-Policy: default-src 'none'; script-src 'nonce-$nonce'; 
 ?><!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>N Drive 블루투스 진단</title>
+<title>REVIA 블루투스 진단</title>
 <style nonce="<?= $nonce ?>">
 body{margin:0;font:16px/1.5 -apple-system,system-ui,sans-serif;background:#080f18;color:#f2f7ff}
 main{max-width:30rem;margin:0 auto;padding:1.6rem 1.2rem}
@@ -104,7 +104,7 @@ p{color:#b7c7d8}
 button{font:inherit;padding:.6rem 1rem;border-radius:.5rem;border:0;background:#9adaff;color:#080f18;font-weight:700}
 </style></head>
 <body><main>
-<h1>N Drive 블루투스 진단</h1>
+<h1>REVIA 블루투스 진단</h1>
 <div id="state">QR을 확인하는 중…</div>
 <div class="dots" id="dots"></div>
 <p id="note"></p>

@@ -4,8 +4,8 @@ body{margin:0;color:#f5f9ff;background:radial-gradient(ellipse 60% 610px at 75% 
 .wrap{width:min(1220px,91%);margin:auto}
 header,footer,nav,.brand,.control,.intro{display:flex;align-items:center}
 header{height:90px;border-bottom:1px solid var(--line);gap:28px}
-.brand{font:bold italic 24px Arial;letter-spacing:.12em;gap:9px;margin-right:auto}
-.brand img{border-radius:13px}
+.brand{margin-right:auto}
+.brand img{width:166px;height:auto}
 nav{gap:30px;margin-right:26px}
 nav,#language,.github{font-weight:600;font-size:14px}
 a{color:inherit;text-decoration:none}
@@ -55,7 +55,7 @@ footer small{margin-right:auto}
  .tools article{display:grid;grid-template-columns:43% 1fr;column-gap:25px;align-content:start}.tools img{grid-row:1/3}h3{margin:0}
 }
 @media(max-width:680px){
- header{height:68px;gap:15px}.brand{font-size:19px;gap:5px}.brand img{width:36px;height:36px}nav{display:none}.github{padding:5px 9px}
+ header{height:68px;gap:15px}.brand img{width:clamp(105px,34vw,144px)}nav{display:none}.github{padding:5px 9px}
  .hero{padding:40px 0;gap:27px}.display{border-radius:15px}.control{gap:9px;padding-top:12px}.control strong{font-size:15px}
  #tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}.tile{font-size:14px}.tile i{margin-right:7px}
  main>section+section{padding:40px 0}.intro p{font-size:14px}.intro{gap:7px}

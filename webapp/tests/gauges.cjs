@@ -53,7 +53,7 @@ function open(){
 const {$,text,ink,send,face,tap}=open()
 const expected=[
  ['전체 조망','브레이크','12.5 bar','TPMS · psi','33','ESC','작동','14.20','162','261'],
- ['F1','GEAR','BRK','12.5 bar','오일 온도','냉각수 온도','REVIA    /    6000 rpm'],
+ ['F1','GEAR','BRK','12.5 bar','오일 온도','냉각수 온도','REVIA CARBON    /    6000 rpm'],
  ['게이지','엔진 회전수','차량 속도','스로틀','오일 온도','냉각수 온도','브레이크 압력'],
  ['그래프','오일 온도','냉각수 온도','조향각','-34.7','−1분'],
  ['타코','0.82 bar','흡기 온도','배터리 SOC','조향 속도','12.5 bar'],
@@ -103,7 +103,7 @@ tap(240,493);assert(text.includes('TPMS · psi'))
 tap(240,493);send(readings);assert(text.includes('TPMS · psi'))
 send(readings);assert(!text.includes('28°C'))
 face(1);hot[30]=1;hot[31]=6400;send(hot)
-assert(text.includes('SHIFT ↑')&&text.includes('REVIA    /    6400 rpm'))
+assert(text.includes('SHIFT ↑')&&text.includes('REVIA CARBON    /    6400 rpm'))
 send(readings)
 function pick(index,style){
  assert($('fieldPicker').open)

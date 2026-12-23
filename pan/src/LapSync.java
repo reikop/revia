@@ -87,7 +87,7 @@ final class LapSync {
             }finally{in.close();}
         }catch(java.io.IOException e){return "";}
     }
-    /** The newest laps (whole lines, at most about 60 KB) with the header, for N Drive's 기록 view. */
+    /** The newest laps (whole lines, at most about 60 KB) with the header, for REVIA's 기록 view. */
     static String recent(){
         java.io.File f=file();
         if(!f.isFile())return io.reikop.revia.vehicle.LapLog.HEADER+"\n";

@@ -7,7 +7,7 @@ import android.graphics.Shader;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 
-/** N floating instruments. The service caches the frame, labels, logo and unlit ticks.
+/** REVIA floating instruments. The service caches the frame, labels, logo and unlit ticks.
  * Only the readings, warnings and lit portions move with the samples. */
 final class FloatN {
     private static final int ICE=0xffa5e2ff,WHITE=0xfff7fcff,MUTE=0xffaac0d1,

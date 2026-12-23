@@ -480,7 +480,7 @@ const Instruments=(()=>{
    bars(x+6,210,170,12,25,fraction(6+k),k?red:mint);
    formulaField(choices[1][k],x,239,187,92);
   });
-  label('REVIA    /    '+target()+' rpm',400,384,18,white);
+  label('REVIA CARBON    /    '+target()+' rpm',400,384,18,white);
  }
  function vfdStatus(){
   return [['TCS ACT',values[22]],['ESC ACT',values[23]],['BRAKE',values[7]>3],
@@ -532,7 +532,7 @@ const Instruments=(()=>{
    label(labels[i],x+61,389,12,muted,'center',106);label(fmt(i)+' '+units[i],x+61,425,27,white,'center',110);
    fill(x,452,121*fraction(i),3,ice);
   });
-  label('REVIA    /    '+target()+' rpm',172,480,13,white);
+  label('REVIA CARBON    /    '+target()+' rpm',172,480,13,white);
  }
  // VfdCluster, teal panel: seven-segment figures, unlit cells, and 80 slashes.
  function digits(str,x,y,h,col){

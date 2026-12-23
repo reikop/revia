@@ -1,5 +1,9 @@
-<p align="center"><img src="docs/images/revia.png" alt="REVIA" width="108"></p>
-<h1 align="center">REVIA</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/revia-dark.svg">
+    <img src="docs/images/revia-light.svg" alt="REVIA" width="336">
+  </picture>
+</h1>
 <p align="center"><strong>현대·기아 순정 5세대 내비게이션용 앱</strong><br>
 <a href="https://reikop.github.io/revia/">21개 화면 둘러보기</a> · <a href="INSTALL.md">호환성</a> · <a href="README_en.md">English</a></p>
 

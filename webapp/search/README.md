@@ -1,6 +1,6 @@
 > **REVIA 개발 자료** · 배포 전입니다. 아래 경로와 절차는 개발용입니다. 원본 프로젝트의 설치기, OTA, 서버에 적용하지 마세요.
 
-# N Drive 카카오맵 검색 서버
+# REVIA 카카오맵 검색 서버
 
 `search.php`는 PHP 8.1 이상과 cURL을 사용한다. [카카오맵 REST API](https://developers.kakao.com/docs/ko/kakaomap/rest-api)의 키워드 장소 검색과 주소 검색에만 연결한다. 클라이언트에서 제공하는 외부 URL은 받지 않는다.
 

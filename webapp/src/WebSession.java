@@ -49,7 +49,7 @@ public final class WebSession extends Service implements Stream.Source,Runnable 
         super.onCreate();
         DriveSync.attach(this);
         Notification notice=new Notification.Builder(this).setSmallIcon(android.R.drawable.stat_notify_sync)
-            .setContentTitle("N Drive").setContentText("휴대폰 연결")
+            .setContentTitle("REVIA").setContentText("휴대폰 연결")
             .setContentIntent(PendingIntent.getActivity(this,0,new Intent(this,DashboardActivity.class),0))
             .setOngoing(true).setPriority(Notification.PRIORITY_MIN).build();
         startForeground(8797,notice);
@@ -195,7 +195,7 @@ public final class WebSession extends Service implements Stream.Source,Runnable 
                 next.putBoolean("online",true);
                 next.putInt("web",viewer?3:2);
                 next.putBoolean("signal",readings.fresh(SystemClock.elapsedRealtime()));
-                // The QR opens the installed N Drive with this navi's address, which it then reaches over WebRTC.
+                // The QR opens the installed REVIA with this navi's address, which it then reaches over WebRTC.
                 next.putByteArray("qr",qr);
             }else{
                 next.putString("stage",PanAddress.iface==null?"WAIT":"PAN_DHCP");

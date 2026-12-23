@@ -50,7 +50,8 @@ async function check(){
  const wordmark=fs.readFileSync(path.resolve(__dirname,'../assets/n-drive.svg'),'utf8').trim();
  assert.ok(page.includes(wordmark)&&wordmark.includes('aria-label="REVIA"'));
  assert.doesNotMatch(wordmark,/<(?:image|text|use|filter|mask)\b|data:/i);
- assert.equal((wordmark.match(/<path /g)||[]).length,4);
+ assert.equal((wordmark.match(/<path /g)||[]).length,5);
+ assert.ok(page.includes(wordmark.replace('class="ignitionTitle"', 'class="brand"').trim()));
  assert.doesNotMatch(page,/N WEB|N Web/);
  assert.ok(page.includes('<title>REVIA</title>'));
  assert.ok(page.includes('name="apple-mobile-web-app-title" content="REVIA"'));

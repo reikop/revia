@@ -18,7 +18,7 @@ final class Readings {
     Readings(Telemetry data){this.data=data;}
 
     // The speed callback can go silent while stopped. Speed is display
-    // data, never a prerequisite for N Drive requests.
+    // data, never a prerequisite for REVIA requests.
     String requestState(){return data.rearCamera()?"CAMERA":"READY";}
 
     // Native APK installation still requires a fresh stationary reading.

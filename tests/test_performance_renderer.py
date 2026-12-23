@@ -347,7 +347,13 @@ public class PerformancePreview {
    intro.drawIntro(c,800,height,0);
    check(c.pixel(x,y)==0xff020310,"start dark");
    intro.drawIntro(c,800,height,.67f);
-   check(c.texts.contains("REVIA"),"REVIA wordmark");
+   int blueInk=0,whiteInk=0;
+   for(int py=height/2-38;py<height/2+38;py++)for(int px=226;px<574;px++){
+    int rgb=c.pixel(px,py)&0xffffff;
+    if(rgb==0x26c4ff)blueInk++;
+    if(rgb==0xf3f9ff)whiteInk++;
+   }
+   check(c.texts.isEmpty()&&blueInk>80&&whiteInk>1100,"vector wordmark and cyan E");
    check(c.save()==1,"balanced startup canvas");c.restore();
    c.write(args[0]+"/startup-"+height+".png");
    Canvas live=new Canvas(800,height);
@@ -1305,6 +1311,7 @@ public class EntryChecks {
    if(x>577&&(rgb&255)>210)white++;
   }
   check(white>150,"REVIA taxi lettering");
+  check((ready.pixel(565,340)&255)>190,"REVIA navigation symbol on the taxi nameplate");
   int[] step=new int[5];
   for(int i=0;i<step.length;i++){
    int t=1100+i*100;
@@ -1915,7 +1922,7 @@ public class LruCache<K,V> extends java.util.LinkedHashMap<K,V> {
         p.write_text(harness)
         sources.append(p)
         if harness is HARNESS: sources.append(ROOT / 'tests/AmpPreview.java')
-        sources += [ROOT / 'shared/src/io/reikop/revia/vehicle' / (name + '.java') for name in ('Telemetry','EcoReadings','EcoCluster','EcoGraphs','PitRenderer','RacerCluster','GuideLayout','RacerGauges','RacerDial','DialArt','TpmsCar','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','DragBoard','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','NAmpCluster','AmpEq','EqCurve','RetroAudioFace','RetroScenes','AmpQueue','AmpSpectrum','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','DriveRoad','DriveBoard','RankingRefresh','DriveData','LapBoard','LapLog','CourseRecorder','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
+        sources += [ROOT / 'shared/src/io/reikop/revia/vehicle' / (name + '.java') for name in ('Telemetry','EcoReadings','EcoCluster','EcoGraphs','PitRenderer','RacerCluster','GuideLayout','RacerGauges','RacerDial','DialArt','TpmsCar','ReviaBrand','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','DragBoard','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','NAmpCluster','AmpEq','EqCurve','RetroAudioFace','RetroScenes','AmpQueue','AmpSpectrum','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','DriveRoad','DriveBoard','RankingRefresh','DriveData','LapBoard','LapLog','CourseRecorder','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
         sources.append(ROOT / 'shared/src/io/reikop/revia/i18n/UiText.java')
         result = subprocess.run([javac,'-encoding','UTF-8','-d',str(root),*map(str,sources)],capture_output=True,text=True)
         if result.returncode: raise AssertionError(result.stderr)

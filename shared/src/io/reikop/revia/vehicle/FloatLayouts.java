@@ -217,7 +217,7 @@ final class FloatLayouts extends ClusterKit {
             for(int i=0;i<Math.min(4,n);i++){boolean left=i%2==0;float x=(left?10:238)*k,y=(n<=2?36:i<2?10:62)*k;Paint.Align al=left?Paint.Align.LEFT:Paint.Align.RIGHT;
                 if(st)fit(c,nm(d[i]),x,y+11*k,8*k,76*k,mut,al,Typeface.DEFAULT);if(dy){vu(c,d[i],x,y+34*k,20*k,78*k,k,al);peakTag(c,d[i],left?x:x-76*k,left?x+76*k:x,y+11*k,8*k,left,k,Typeface.DEFAULT);}}
             break;}
-        case DIAG:{   // the N logo's slant splits each band: a big reading left, the next one right
+        case DIAG:{   // a diagonal cut splits each band: a big reading left, the next one right
             if(st)body(c,W,H,k,-1);
             for(int b=0;b*2<n&&b<2;b++){float y=b*72*k;FloatSkin.Cell a=d[b*2];
                 if(st){if(b>0)fill(c,8*k,y,W-8*k,y+1,div);fit(c,nm(a),12*k,y+18*k,9*k,60*k,mut,Paint.Align.LEFT,Typeface.DEFAULT_BOLD);}

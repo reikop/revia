@@ -5,7 +5,7 @@ package io.reikop.revia.dashboard;
 final class LocalQr {
     static final int SIZE=25;
     static final String FIXED="http://revia.local:8797";
-    /** The installed N Drive; it finds the head unit over WebRTC. */
+    /** The installed REVIA; it finds the head unit over WebRTC. */
     static final String APP="https://reikop.io/revia/";
     // version 2-L (25 x 25, 34 data + 10 parity codewords) or 4-L (33 x 33, 80 + 20), byte mode, mask 0
     private final int size,data,ecc,align;
@@ -24,7 +24,7 @@ final class LocalQr {
         return new LocalQr(url.length()<=32?2:4).make(url);
     }
     private static final String B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-    /** N Drive with this navi's tethering IPv4 in the fragment (#n + 6 base64url characters, exactly 32 in all): the
+    /** REVIA with this navi's tethering IPv4 in the fragment (#n + 6 base64url characters, exactly 32 in all): the
      *  phone that scans it keeps the address and tries it first, whatever range its tethering uses. Not an IPv4
      *  address: the plain app link. */
     static String app(java.net.InetAddress local){return app(local,null);}
