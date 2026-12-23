@@ -64,17 +64,22 @@ def run():
             assert page.decode().count(f'nonce="{nonce}"') == 2
             for origin in [None, 'null', 'https://bad.example', SITE + '.example', 'http://reikop.io']:
                 call(good, 403, origin)
-            assert not (private / 'diag').exists()
+            assert not (private / 'revia' / 'diag').exists()
             for body in ['', 'v1 abcd2345\n', 'v2 abcd2345\n' + deflate(report), 'v1 abcd234i\n' + deflate(report),
                          'v1 abcd2345\n' + deflate('hello'), 'v1 abcd2345\n' + 'A' * 20000, 'v1 abcd2345\n%%%%',
                          'v1 abcd2345\n' + deflate(report) + '\n']:
                 call(body, 400)
             assert json.loads(call(good, 200)[1]) == {'ok': True, 'id': 'abcd2345'}
-            stored = list((private / 'diag').iterdir())
+            stored = list((private / 'revia' / 'diag').iterdir())
             assert len(stored) == 1 and stored[0].name.endswith('-abcd2345.txt.gz')
             assert gzip.decompress(stored[0].read_bytes()).decode() == report
             assert stored[0].stat().st_mode & 0o077 == 0
             assert json.loads(call(good, 200)[1])['again'] is True
+            call('v1 abcd2345\n' + deflate(report + 'changed'), 409)
+            call('v1 qrst2345\n' + deflate('VNDIAG1 HSCAN2\nid abcd2345\nproduct test\n'), 400)
+            os.utime(stored[0], (1, 1))
+            assert 'again' not in json.loads(call(good, 200)[1])
+            assert len(list((private / 'revia' / 'diag').iterdir())) == 1
             # the navi itself: raw deflate, no Origin
             big = 'VNDIAG1 bluetooth\nid navupd23\n' + ''.join(f'line {i} {i * 7919 % 1000003}\n' for i in range(300000))
             c = zlib.compressobj(9, zlib.DEFLATED, -15)
@@ -86,9 +91,9 @@ def run():
             call(b'x' * (2097152 + 1), 413, None, navi='v1 navupd23', media=octet)
             call(zlib.compress(big.encode()), 400, None, navi='v1 navupd23', media=octet)
             assert json.loads(call(raw, 200, None, navi='v1 navupd23', media=octet)[1]) == {'ok': True, 'id': 'navupd23'}
-            got = [p for p in (private / 'diag').iterdir() if 'navupd23' in p.name]
+            got = [p for p in (private / 'revia' / 'diag').iterdir() if 'navupd23' in p.name]
             assert len(got) == 1 and gzip.decompress(got[0].read_bytes()).decode() == big
-            counts = private / 'diag-counts.json'
+            counts = private / 'revia' / 'diag-counts.json'
             minute, _ = json.loads(counts.read_text())
             counts.write_text(json.dumps([minute, 20]))
             call('v1 zzzz2345\n' + deflate(report), 429)

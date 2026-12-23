@@ -33,9 +33,22 @@ python3 webapp/build.py
 
 ## 배포 경계 · Release boundaries
 
-- [Ubuntu 워크플로](../.github/workflows/release.yml)는 REVIA 전용 `REVIA_OTA_KEY`가 설정된 경우에만 서명할 수 있습니다. 버전 태그는 정식 배포용이고 수동 실행은 시험 산출물만 만듭니다. 첫 설치용 설치기 배포와 웹 서비스는 별도 준비가 필요합니다.
+- [Ubuntu 워크플로](../.github/workflows/release.yml)는 REVIA 전용 `REVIA_OTA_KEY`가 설정된 경우에만 서명할 수 있습니다. 버전 태그는 정식 배포용이고 수동 실행은 시험 산출물만 만듭니다. 첫 설치판 v1.0.0은 아래 macOS 빌드를 사용하며 태그 자동 배포에서 제외합니다.
 - The OTA workflow requires REVIA's own update signing key. It produces `revia-usb-update.zip`, `revia-release-notes.bin` and `SHA256SUMS.txt`. It never deploys the original project's website. Tag publication is separate from a source push.
 - A signed local build via `scripts/build_release.sh` creates `build/release/release.json`. `scripts/verify_release.py` and the legacy command-line installer read that local inventory. This project does not ship historical installation APKs in the current tree.
+
+## 설치기 4종과 OTA 전체 빌드
+
+macOS에서 JDK 17, Build Tools 34.0.0, platforms/android-34, osacompile, codesign을 준비합니다. 저장소 밖의 REVIA 전용 업데이트 키와 휴대폰 서명용 PKCS12를 사용합니다. 키스토어의 별칭은 `installer`입니다. 비밀값은 출력하거나 소스에 저장하지 마세요.
+
+```sh
+export UPDATE_KEY="$HOME/.config/revia/ota-signing.pem"
+export KS="$HOME/.config/revia/phone-installer.p12"
+export KS_PASS_FILE="$HOME/.config/revia/phone-installer.pass"
+bash scripts/build_full_release.sh
+```
+
+The last line prints the verified folder. The script verifies both embedded APKs in every installer against the signed USB bundle, verifies the phone signature and writes one checksum list for all six downloads. Publishing is separate. This first release is locally signed and has no GitHub Actions build attestation.
 
 ## 대응 소스 · Corresponding Source
 
@@ -48,4 +61,4 @@ Use the source ZIP linked with the binary for the exact revision. The APK build 
 - [failureaccess 1.0.1](https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1-sources.jar)
 - [Native HTTPS helper source versions, URLs and notices](../third_party/vnnet/THIRD_PARTY_NOTICES.txt)
 
-For redistribution, keep equivalent source access available for as long as required by [GPLv3 section 6](../LICENSE). Check the rights and source materials for each dependency and each asset before shipping an APK. The 3D model has noncommercial terms. A source-only publication does not verify the suitability of the combined binary for distribution.
+For redistribution, keep equivalent source access available for as long as required by [GPLv3 section 6](../LICENSE). Check the rights and source materials for each dependency and each asset before shipping an APK. A source-only publication does not verify the suitability of the combined binary for distribution.

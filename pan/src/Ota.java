@@ -117,7 +117,7 @@ final class Ota {
             if(s==State.OFFER||s==State.READY){
                 PendingIntent show=PendingIntent.getActivity(context,0,new Intent(context,OtaScreen.class),0);
                 notifications().notify(ID,new Notification.Builder(context).setSmallIcon(android.R.drawable.stat_sys_download_done)
-                    .setContentTitle("N  ·  앱 업데이트   v"+file.bundle.release)
+                    .setContentTitle("REVIA  ·  앱 업데이트   v"+file.bundle.release)
                     .setContentText(text).setContentIntent(show).setAutoCancel(true).build());
             }else notifications().cancel(ID);
         }catch(RuntimeException ignored){}

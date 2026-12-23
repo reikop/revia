@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
-// 블루투스 진단 (DiagReport.java). With the phone's internet the navi posts the whole deflated report
+// REVIA © 2026 reikop — https://github.com/reikop/revia
+// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+// Vehicle data (AnalysisLog.java) and Bluetooth diagnostics (DiagReport.java). With the phone's internet the navi posts the whole deflated report
 // itself (X-N-Diag: v1 <id>, no Origin). Without it the navi shows QR pages whose fragment holds
 // "<id>.<page>.<pages>.<base64url deflate>": GET is the page the phone's camera opens; it keeps the
 // pages in this browser and posts them once all were scanned, from this origin only. The fragment
@@ -58,27 +60,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $raw = base64_decode(strtr($m[2], '-_', '+/'), true);
         $id = $m[1];
     }
-    $dir = realpath(getenv('REVIA_SEARCH_DIR') ?: '__REVIA_SEARCH_DIRECTORY__');
-    $root = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
-    if (!$dir || !$root || str_starts_with($dir . '/', $root . '/')) reply(503, ['error' => 'setup']);
-    $store = $dir . '/diag';
-    if (!is_dir($store) && !@mkdir($store, 0700)) reply(503, ['error' => 'setup']);
     $text = $raw === false || $raw === '' ? false : @gzinflate($raw, MAX_TEXT);
     if ($text === false || !str_starts_with($text, 'VNDIAG1 ') || !preg_match('//u', $text))
         reply(400, ['error' => 'report']);
-    if (glob($store . '/*-' . $id . '.txt.gz')) reply(200, ['ok' => true, 'id' => $id, 'again' => true]);
+    if (!str_starts_with($text, "VNDIAG1 bluetooth\n") &&
+        !str_starts_with($text, "VNDIAG1 HSCAN2\nid $id\nproduct ")) reply(400, ['error' => 'report']);
+    $base = realpath(getenv('REVIA_SEARCH_DIR') ?: '__REVIA_SEARCH_DIRECTORY__');
+    $root = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+    if (!$base || !$root || str_starts_with($base . '/', $root . '/')) reply(503, ['error' => 'setup']);
+    // A separate namespace even if the hosting provider only supplies one private volume.
+    umask(0077);
+    $dir = $base . '/revia';
+    $store = $dir . '/diag';
+    foreach ([$dir, $store] as $folder) {
+        if (is_link($folder) || (!is_dir($folder) && !@mkdir($folder, 0700) && !is_dir($folder))
+            || realpath($folder) !== $folder) reply(503, ['error' => 'setup']);
+    }
+    $lock = @fopen($dir . '/diag.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX)) reply(503, ['error' => 'store']);
+    $files = glob($store . '/*.txt.gz');
+    if ($files === false) reply(503, ['error' => 'store']);
+    $kept = [];
+    foreach ($files as $file) {
+        if (filemtime($file) < time() - KEEP_DAYS * 86400) {
+            if (!@unlink($file)) reply(503, ['error' => 'store']);
+        } else {
+            $kept[] = $file;
+        }
+    }
+    foreach ($kept as $file) {
+        if (!str_ends_with($file, '-' . $id . '.txt.gz')) continue;
+        if (@gzdecode((string)file_get_contents($file), MAX_TEXT) !== $text) reply(409, ['error' => 'conflict']);
+        reply(200, ['ok' => true, 'id' => $id, 'again' => true]);
+    }
     if (!budget($dir)) reply(429, ['error' => 'busy']);
-    $files = glob($store . '/*.txt.gz') ?: [];
-    if (count($files) >= MAX_FILES) {
-        sort($files);
-        foreach (array_slice($files, 0, count($files) - MAX_FILES + 1) as $f) @unlink($f);
-    }
     $path = $store . '/' . gmdate('Ymd-His') . '-' . $id . '.txt.gz';
-    if (file_put_contents($path, gzencode($text, 6), LOCK_EX) === false) reply(503, ['error' => 'store']);
-    @chmod($path, 0600);
-    if (random_int(0, 19) === 0) {
-        foreach ($files as $f) if (@filemtime($f) < time() - KEEP_DAYS * 86400) @unlink($f);
+    $compressed = gzencode($text, 6);
+    $temp = $store . '/.incoming';
+    if (!$compressed || @file_put_contents($temp, $compressed, LOCK_EX) !== strlen($compressed)
+        || @file_get_contents($temp) !== $compressed || !@rename($temp, $path)) {
+        @unlink($temp);
+        reply(503, ['error' => 'store']);
     }
+    foreach (array_slice($kept, 0, max(0, count($kept) - MAX_FILES + 1)) as $file) @unlink($file);
     reply(200, ['ok' => true, 'id' => $id]);
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'GET' && $_SERVER['REQUEST_METHOD'] !== 'HEAD') reply(405, ['error' => 'method']);
@@ -90,7 +114,7 @@ header("Content-Security-Policy: default-src 'none'; script-src 'nonce-$nonce'; 
 ?><!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>REVIA 블루투스 진단</title>
+<title>REVIA 차량 데이터·블루투스 진단</title>
 <style nonce="<?= $nonce ?>">
 body{margin:0;font:16px/1.5 -apple-system,system-ui,sans-serif;background:#080f18;color:#f2f7ff}
 main{max-width:30rem;margin:0 auto;padding:1.6rem 1.2rem}
@@ -104,7 +128,7 @@ p{color:#b7c7d8}
 button{font:inherit;padding:.6rem 1rem;border-radius:.5rem;border:0;background:#9adaff;color:#080f18;font-weight:700}
 </style></head>
 <body><main>
-<h1>REVIA 블루투스 진단</h1>
+<h1>REVIA 차량 데이터·블루투스 진단</h1>
 <div id="state">QR을 확인하는 중…</div>
 <div class="dots" id="dots"></div>
 <p id="note"></p>

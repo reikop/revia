@@ -9,7 +9,11 @@
 
 REVIA displays driving data and music on the factory navigation screen. Open the screen list to choose a view, then use **Settings → Screens** to arrange your favourites. **REVIA My Apps** provides shortcuts, EQ and brightness controls.
 
-**Development build 1.0.0.** Public installers and OTA updates are pending. In-car validation of REVIA is still outstanding. The previews use sample data.
+**[REVIA 1.0.0 release](https://github.com/reikop/revia/releases/tag/v1.0.0)** · [Install or remove](INSTALL.md#english) · [USB and OTA](docs/USB_UPDATE.md#english) · [Source ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.0.0.zip)
+
+**First installation**　[Windows](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-android.apk)
+
+Choose one installer for your PC or phone. Both apps are bundled. In-car validation is pending. Screens use sample data. Compatible non-JSN units collect raw signals locally from first launch. Upload requires confirmation. [Pause or delete samples](docs/VEHICLE_DATA.md#english)
 
 | Dashboard menu | REVIA My Apps |
 | --- | --- |
@@ -28,7 +32,7 @@ REVIA requires Hyundai or Kia factory Gen5 navigation (Android 4.2.2, API 17) an
 | Hyundai i30 (PD) | `pd_kr` | Samples needed |
 <!-- vehicles:end -->
 
-Signals vary by model year and head unit. Signed development updates currently target `jsn_kr`. [Compatibility](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
+Signals vary by model year and head unit. Signed USB and OTA updates currently target `jsn_kr`. [Compatibility](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
 
 ### Don’t see your car?
 
@@ -36,7 +40,7 @@ To support a new model, we need samples to identify signals such as speed and RP
 
 1. On compatible units other than `jsn_kr`, local collection starts when **My Apps or REVIA first opens after installation**. It continues in the background. While parked, open **Vehicle data** to check remaining samples, pause or delete. Model and year are optional.
 2. Drive normally. REVIA collects usable intervals covering stops (20 s), low speeds (20 s), cruising (40 s), acceleration (10 s) and deceleration (10 s). No special maneuvers are needed. Progress requires both the factory speed signal and raw vehicle data.
-3. At **100%**, capture stops and **Send report** becomes available. While parked, connect your phone’s internet, review the contents and confirm a single upload. **The upload service is pending.** [Collection and deletion](docs/VEHICLE_DATA.md#english)
+3. At **100%**, capture stops and **Send report** becomes available. While parked, connect your phone’s internet, review the contents and confirm a single upload. Successful uploads return a receipt ID. [Collection and deletion](docs/VEHICLE_DATA.md#english)
 
 100% means the report is ready for analysis. **Fully compatible** requires in-car verification of readings and features on the specified model, year and configuration.
 

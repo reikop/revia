@@ -9,7 +9,11 @@
 
 REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계기판의 **전체 목록**에서 화면을 고르고 **설정 → 화면**에서 즐겨찾기를 정하세요. **REVIA 내 앱**에서 음장과 밝기를 조절하고 자주 쓰는 앱을 열 수 있습니다.
 
-**1.0.0 개발판**입니다. 정식 설치기와 OTA는 준비 중이며, REVIA로 실차 검증을 마치지 않았습니다. 아래 화면은 예시 데이터를 사용합니다.
+**[REVIA 1.0.0 정식 릴리즈](https://github.com/reikop/revia/releases/tag/v1.0.0)** · [설치 방법과 삭제](INSTALL.md) · [USB·OTA 업데이트](docs/USB_UPDATE.md) · [소스 ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.0.0.zip)
+
+**첫 설치**　[Windows](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-android.apk)
+
+설치할 PC나 휴대폰에 맞는 파일 하나만 받으세요. 계기판과 내 앱이 함께 설치됩니다. **실차 검증 전**이며 아래 화면은 예시 데이터입니다. 미확인 차량은 첫 실행부터 원본 신호를 내비에 저장하며 사용자가 확인해야 전송됩니다. [수집 중지와 삭제 방법](docs/VEHICLE_DATA.md)
 
 | 계기판 전체 목록 | REVIA 내 앱 |
 | --- | --- |
@@ -28,7 +32,7 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 | 현대 i30 (PD) | `pd_kr` | 데이터 수집 필요 |
 <!-- vehicles:end -->
 
-같은 차종도 연식과 내비 사양에 따라 수신 신호가 다릅니다. 개발용 서명 업데이트 대상은 현재 `jsn_kr`입니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
+같은 차종도 연식과 내비 사양에 따라 수신 신호가 다릅니다. 서명된 USB·OTA 업데이트 대상은 현재 `jsn_kr`입니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
 
 ### 내 차가 목록에 없나요?
 
@@ -36,7 +40,7 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 1. `jsn_kr` 이외의 호환 내비에서 설치 후 **내 앱 또는 REVIA가 처음 열리면 자동 수집**이 시작됩니다. 화면을 닫아도 이어지며 자료는 내비에만 저장됩니다. 정차 후 **전체 목록 → 차량 데이터 수집**에서 남은 구간을 보거나 일시 정지·삭제할 수 있습니다. 차종과 연식은 선택 사항입니다.
 2. 평소처럼 운전하세요. 정차 20초, 저속 20초, 일반 주행 40초, 가속과 감속 각 10초의 유효 표본을 확인합니다. 조건을 채우려고 별도로 운전할 필요는 없습니다. 순정 속도 또는 원본 신호를 받지 못하면 진행이 멈춥니다.
-3. **100%**가 되면 자동 수집이 멈추고 **분석 자료 전송**이 활성화됩니다. 정차 후 휴대폰 인터넷을 연결하고 내용을 확인해 한 번에 보내세요. **현재 전송 서버는 준비 중입니다.** [수집 항목과 삭제 방법](docs/VEHICLE_DATA.md)
+3. **100%**가 되면 자동 수집이 멈추고 **분석 자료 전송**이 활성화됩니다. 정차 후 휴대폰 인터넷을 연결하고 내용을 확인해 한 번에 보내세요. 성공하면 접수번호가 표시됩니다. [수집 항목과 삭제 방법](docs/VEHICLE_DATA.md)
 
 100%는 분석 자료가 준비되었다는 뜻입니다. **완벽 호환**은 해당 차종·연식·사양에서 표시값과 기능을 실차로 검증한 뒤 표시합니다.
 
@@ -123,7 +127,7 @@ Winamp와 제트오디오는 **EQ**를 누르면 차량 게이지와 10밴드 �
 
 ## 개발과 문서
 
-[빌드·검사](docs/BUILD.md) · [설치 상태](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [개발판 변경 내역](docs/releases/v1.0.0.md) · [외부 자료와 라이선스](NOTICE.md)
+[빌드·검사](docs/BUILD.md) · [설치 가이드](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [1.0.0 변경 내역](docs/releases/v1.0.0.md) · [외부 자료와 라이선스](NOTICE.md)
 
 ## 라이선스와 출처
 

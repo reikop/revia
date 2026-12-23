@@ -13,6 +13,9 @@ permissions:
   attestations: write
 jobs:
   release:
+    # v1.0.0 is the full, locally signed release including the native Mac app.
+    # Do not race its publication or overwrite the six-entry checksum file.
+    if: github.event_name == 'workflow_dispatch' || github.ref != 'refs/tags/v1.0.0'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

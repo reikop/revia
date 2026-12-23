@@ -1,5 +1,23 @@
-# REVIA USB·OTA
+# REVIA USB·OTA 업데이트
 
-현재 개발 중이며 설치 패키지는 배포 전입니다. [설치 상태](../INSTALL.md)와 [빌드 안내](BUILD.md)를 먼저 확인하세요.
+[처음 설치](../INSTALL.md) · [1.0.0 파일과 해시](https://github.com/reikop/revia/releases/tag/v1.0.0)
 
-REVIA uses a separate `revia-update/` folder, application IDs, signing key and release repository. The development USB archive contains two API 17 APKs and a signed manifest for `jsn_kr`. Cross-project updates are rejected. The empty folder for opening REVIA My Apps is `revia-myapps/`. These are development details, pending in-car testing.
+계기판과 내 앱이 이미 설치된 국내 벨로스터 N 순정 내비(`jsn_kr`, API 17)가 대상입니다. 일반 D-Audio Plus는 새 버전의 설치기로 갱신합니다. 다른 프로젝트의 파일을 섞지 마세요. 실차 업데이트는 검증 전입니다.
+
+## 휴대폰 인터넷으로 업데이트
+
+1. 정차 후 휴대폰의 블루투스 인터넷 공유를 켜고 계기판에서 **휴대폰 연결**을 엽니다.
+2. 인터넷 연결 상태를 확인한 뒤 **앱 업데이트**에서 현재 버전과 정식 버전을 비교합니다. 1.0.0을 처음 설치한 직후에는 같은 버전이므로 새로 받을 내용이 없습니다.
+3. 새 버전이 있으면 변경 내역을 확인한 뒤 다운로드하고 설치합니다. 완료 메시지와 설치된 앱 버전을 확인할 때까지 내비 전원을 유지하세요.
+
+## USB 메모리로 업데이트
+
+1. [revia-usb-update.zip](https://github.com/reikop/revia/releases/download/v1.0.0/revia-usb-update.zip)을 받고 같은 배포 페이지의 SHA256SUMS.txt와 대조합니다.
+2. 압축을 풀고 USB 메모리 최상위에 `revia-update/` 폴더를 그대로 복사합니다. 파일명이나 내부 구조를 바꾸지 마세요.
+3. 내비에서 **내 앱 → USB 업데이트**를 열어 대상과 버전을 확인합니다. 서명·제품·API·버전 검사에 실패하면 설치하지 말고 파일을 다시 확인하세요. 완료 전에는 USB를 분리하지 마세요.
+
+`revia-release-notes.bin`은 차량에서 읽는 서명된 변경 내역입니다. 직접 실행할 필요가 없습니다. APK 서명과 업데이트 묶음의 서명은 서로 다릅니다. [보안과 데이터 사용](../SECURITY_ko.md)
+
+## English
+
+Install both apps first. Signed OTA and USB updates currently target `jsn_kr` on API 17. Park and keep power on. With Bluetooth tethering, open Phone connection → App update. For USB, extract the complete `revia-update/` folder to the drive root and open My Apps → USB update. Other compatible units need a newer installer. In-car updates remain unverified.

@@ -4,11 +4,13 @@
 
 ## 1. Distribution
 
-REVIA is in development for Hyundai and Kia Gen5 navigation systems. The endpoints below describe intended behaviour. No production services or installer have been published for REVIA. Compatible non-jsn_kr units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
+REVIA 1.0.0 includes four installers, signed updates for jsn_kr and optional report delivery. Other online services are described for development. In-car use is unverified. Compatible non-jsn_kr units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
 
 ## 2. Verification
 
 [Build instructions](docs/BUILD.md) cover both APKs. A dedicated key signs REVIA update bundles and release notes. The separate public AOSP platform test certificate used on the APKs for head unit compatibility cannot establish publisher identity.
+
+Android phone installer signing certificate, SHA-256　`68c4c0228cc8498831e39fab669292f62de4107f9c6d4f8a4c04dbffb84c5e8f`
 
 ## 3. What the apps do
 

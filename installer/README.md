@@ -1,4 +1,4 @@
-> **REVIA 개발 자료** · 배포 전입니다. 아래 경로와 절차는 개발용입니다. 원본 프로젝트의 설치기, OTA, 서버에 적용하지 마세요.
+> **REVIA 1.0.0** · [설치와 삭제 안내](https://github.com/reikop/revia/blob/v1.0.0/INSTALL.md) · 실차 검증 전입니다. 다른 프로젝트의 설치기나 업데이트 파일을 섞지 마세요.
 
 # REVIA 설치기 (Windows · macOS · 리눅스 · 안드로이드)
 
@@ -8,7 +8,7 @@
 
 ## 받기
 
-[Releases](https://github.com/reikop/revia)에서 내 기기에 맞는 것 **하나만** 받습니다. 릴리스에는 설치기만 올라가고 앱 APK는 따로 올라가지 않습니다.
+[Releases](https://github.com/reikop/revia/releases/tag/v1.0.0)에서 내 기기에 맞는 것 **하나만** 받습니다. 최초 설치에는 설치기 하나로 충분합니다. USB·OTA 묶음은 이미 설치한 차량의 업데이트용입니다.
 
 | 파일 | 기기 | 여는 것 |
 | --- | --- | --- |
@@ -16,16 +16,15 @@
 | `revia-installer-mac.zip` | 맥 | `REVIA 설치.app` (창 설치기), 콘솔은 `설치.command` |
 | `revia-installer-linux.zip` | 리눅스·라즈베리파이 | `bash install.sh` (콘솔) |
 | `revia-installer-android.apk` | 안드로이드 폰 8.0+ | 앱 **REVIA 설치** |
-| `revia-usb-tool-windows.zip` / `revia-usb-tool-mac.zip` | Windows / 맥 | [USB 도구](usb-tool/README.md): USB 업데이트용 메모리 준비 |
 | `SHA256SUMS.txt` | | 위 파일들의 SHA-256 |
 
-테스트 버전(실차 검증 전)은 `test` 사전 배포에 있는 다른 설치기입니다. 설치기는 안에 든 버전만 설치합니다.
+설치기는 안에 든 버전만 설치합니다.
 
 ## 쓰는 법 (창 설치기: Windows · 맥)
 
 1. ZIP을 풉니다(ZIP 안에서 바로 실행하지 마세요).
-2. Windows는 `REVIA설치.cmd`(노란 보안 경고가 뜨면 [실행]), 맥은 `REVIA 설치.app`을 엽니다. 맥은 처음 한 번 “Apple에서 확인할 수 없습니다” 창이 뜹니다(임시 서명). 시스템 설정 → 개인정보 보호 및 보안 → [그래도 열기].
-3. 창 위쪽에 `이 설치기에 든 버전: REVIA … · '내 앱' …`이 나옵니다. 창의 안내대로 차에서 엔지니어링 모드 → Diagnosis → Factory Test에서 `0A 01` → `65 01` → `0A 02`를 한 줄씩 보내고([ADB 연결 안내](../docs/ADB.md); 세 줄은 [복사]로 옮길 수 있음) USB를 연결합니다. ‘내 앱’이 이미 있으면 ‘내 앱’ → USB 디버깅 → ON으로 대신할 수 있습니다.
+2. Windows는 `REVIA설치.cmd`, 맥은 `REVIA 설치.app`을 엽니다. 맥은 처음 한 번 “Apple에서 확인할 수 없습니다” 창이 뜹니다(임시 서명). 시스템 설정 → 개인정보 보호 및 보안 → [그래도 열기].
+3. 창 위쪽에 `이 설치기에 든 버전: REVIA … · '내 앱' …`이 나옵니다. 창의 안내대로 차에서 엔지니어링 모드 → Diagnosis → Factory Test에서 `0A 01` → `65 01` → `0A 02`를 한 줄씩 보내고([ADB 연결 안내](https://github.com/reikop/revia/blob/v1.0.0/docs/ADB.md); 세 줄은 [복사]로 옮길 수 있음) USB를 연결합니다. ‘내 앱’이 이미 있으면 ‘내 앱’ → USB 디버깅 → ON으로 대신할 수 있습니다.
 4. [설치] / [삭제] / [진단 기록] 중 하나를 누릅니다. 차를 5분까지 기다리며 경과 초를 보여 주고, 기록 칸에 진행이 나옵니다. 설치기가 지원 내비(상태 `device`)만 골라 두 앱을 설치하고 ‘내 앱’을 엽니다. 다른 기기(휴대폰 등)는 건드리지 않습니다.
 5. 끝나면 초록(완료)·빨강(중단) 띠에 결과와 USB 디버깅 끄는 법이 나옵니다. [취소]로 언제든 멈출 수 있습니다.
 

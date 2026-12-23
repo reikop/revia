@@ -2,7 +2,7 @@
 
 새 차종을 등록하려면 속도·RPM 등 차량 신호가 어떤 값으로 전달되는지 확인할 데이터가 필요합니다. 보내주신 데이터를 분석해 해당 차량에서 계기판이 정상 작동하도록 최대한 빠르게 지원하겠습니다.
 
-REVIA 전용 수신 서버는 아직 배포하지 않았습니다. 현재 수집과 로컬 삭제를 시험할 수 있습니다.
+REVIA 전용 수신 서버가 운영 중입니다. 모의 보고서의 저장과 중복 접수를 확인했습니다. 실차에서 전송하는 과정은 검증 전입니다.
 
 미수집·미지원 내비는 수집 화면에서 **계기판 켜기**를 선택할 수 있습니다. 받지 못한 값은 0 또는 —로 표시됩니다. 전체 목록에서 차량 데이터 수집을 열어 다시 끌 수 있습니다. 선택은 제품별로 저장합니다. 자료가 준비돼도 자동으로 켜지지 않습니다.
 
@@ -25,13 +25,13 @@ REVIA 전용 수신 서버는 아직 배포하지 않았습니다. 현재 수집
 
 속도 단위를 미리 가정하지 않습니다. 가감속을 먼저 분류하며 한 구간은 한 번만 집계합니다. 한 종류가 가득 차면 그 종류는 더 저장하지 않습니다. 각 1초에 700ms 이상에 걸친 유효 표본 4~32개가 필요합니다. 표본 사이 간격은 최대 400ms이며 신호 슬롯 3개 이상 중 2개 이상이 변해야 합니다. 각 표본에는 5초 이내에 받은 유효한 순정 속도값이 필요합니다. 단순히 100초가 지났거나 정차 중 카운터만 바뀌어서는 완료되지 않습니다.
 
-완료 전에는 전송 버튼이 비활성화됩니다. 100개 구간의 형식, 체크섬, 신호 변화, 구간 분류와 압축 크기를 다시 확인한 뒤 수집을 멈추고 **분석 자료 전송**을 켭니다. 휴대폰이 연결되지 않았다면 버튼으로 연결 화면을 엽니다. 서버가 열린 뒤 정차 상태에서 **분석 자료 전송 → 전송**을 선택하면 1개 보고서를 보냅니다. 자동 전송하지 않습니다. 실패 시 자료를 보관하며 같은 입력값으로 재시도하면 같은 접수번호를 사용합니다. 성공 후에는 접수번호를 표시하고 재전송을 막습니다.
+완료 전에는 전송 버튼이 비활성화됩니다. 100개 구간의 형식, 체크섬, 신호 변화, 구간 분류와 압축 크기를 다시 확인한 뒤 수집을 멈추고 **분석 자료 전송**을 켭니다. 휴대폰이 연결되지 않았다면 버튼으로 연결 화면을 엽니다. 정차 상태에서 **분석 자료 전송 → 전송**을 선택하면 1개 보고서를 보냅니다. 자동 전송하지 않습니다. 실패 시 자료를 보관하며 같은 입력값으로 재시도하면 같은 접수번호를 사용합니다. 성공 후에는 접수번호를 표시하고 재전송을 막습니다.
 
 ![모의 신호를 이용한 전송 준비 완료 화면](images/vehicle-data-ko.png)
 
 ## 전송 항목과 한계
 
-내비 제품명, 직접 확인한 입력값, 무작위 접수번호, 구간 분류, 각 표본의 상대 시각, 순정 속도 원시값과 수신 후 경과 시간, 원본 HSCAN 표본을 HTTPS로 `reikop.io/revia/diag.php`에 보냅니다. 별도로 VIN, GPS 좌표나 휴대폰 정보를 조회해 넣지 않습니다. 해석되지 않은 원본 신호에 차량 식별 정보 등이 들어 있을 수 있습니다. REVIA 진단 자료와 같은 저장 공간을 사용하며 서버 코드는 총 500건까지 저장하고 60일을 넘긴 파일을 주기적으로 정리합니다. 전송은 선택 사항입니다.
+내비 제품명, 직접 확인한 입력값, 무작위 접수번호, 구간 분류, 각 표본의 상대 시각, 순정 속도 원시값과 수신 후 경과 시간, 원본 HSCAN 표본을 HTTPS로 `reikop.io/revia/diag.php`에 보냅니다. 별도로 VIN, GPS 좌표나 휴대폰 정보를 조회해 넣지 않습니다. 해석되지 않은 원본 신호에 차량 식별 정보 등이 들어 있을 수 있습니다. REVIA 진단 자료와 같은 저장 공간을 사용하며 서버 코드는 총 500건까지 저장하고 60일을 넘긴 파일은 다음 유효 보고서 접수 시 정리합니다. 전송은 선택 사항입니다.
 
 순정 서비스가 제공하는 264바이트 C7 형식만 수신합니다. 신호를 받을 수 없거나 형식이 다르면 진행률이 오르지 않습니다. 수집 화면은 ECU에 진단 요청이나 제어 명령을 보내지 않습니다. OBD 고장 코드 조회와 차종별 신호 해석은 포함하지 않습니다.
 
@@ -39,7 +39,7 @@ REVIA 전용 수신 서버는 아직 배포하지 않았습니다. 현재 수집
 
 To support a new model, we need samples to identify signals such as speed and RPM. We’ll analyze the data you send and work to get the dashboard running properly in your vehicle as soon as possible.
 
-The REVIA server is pending deployment. Local capture and deletion are available for testing.
+The endpoint is live. Synthetic upload and duplicate handling have been tested. In-car delivery is unverified.
 
 On supported non-JSN units, choose **Vehicle data** in the main screen list or the settings sidebar. Park before operating the screen. The product code can suggest a model, for example i30 PD for `pd_kr`. Both model and year are optional. Do not enter personal identifiers.
 
@@ -47,7 +47,7 @@ Local capture starts when My Apps or the dashboard first opens after installatio
 
 Drive normally. Coverage requires 20 stationary seconds, 20 at low speed, 40 cruising, 10 accelerating and 10 decelerating. Each interval must contain changing, valid C7 samples and recent factory speed readings. Completion requires rechecking every interval and the compressed report size. There are no active ECU queries. Completion indicates readiness for analysis. Full compatibility requires in-car testing.
 
-At 100%, capture stops and **Send report** is enabled. Once uploads open, park, connect a phone and confirm one upload. The report includes the product, optional model and year, receipt ID, interval type and relative timing, raw factory speed, sample age and raw vehicle frames, which may contain identifiers. Sending uses mobile data and HTTPS to `reikop.io/revia/diag.php`. The shared diagnostic store retains up to 500 reports and periodically removes files older than 60 days. Failed uploads can be retried. Successful uploads show the receipt and disable repeat sending.
+At 100%, capture stops and **Send report** is enabled. Park, connect a phone and confirm one upload. The report includes the product, optional model and year, receipt ID, interval type and relative timing, raw factory speed, sample age and raw vehicle frames, which may contain identifiers. Sending uses mobile data and HTTPS to `reikop.io/revia/diag.php`. The shared diagnostic store retains up to 500 reports and removes files older than 60 days at the next valid submission. Failed uploads can be retried. Successful uploads show the receipt and disable repeat sending.
 
 ![Ready to send, simulated signals](images/vehicle-data-en.png)
 
