@@ -409,7 +409,7 @@ if($Product -cne 'jsn_kr'){
       ((Adb '-s' $serial 'shell' 'pm' 'list' 'libraries') -cnotmatch '(?m)^library:automotive\r?$')){
     Die "지원하는 순정 내비를 확인하지 못했습니다($Product)." 1
   }
-  Note '일반 차량에서는 메뉴 → 차량 데이터 수집을 사용할 수 있습니다. 차종별 표시 항목은 다를 수 있습니다.' Gray
+  Note '첫 실행부터 차량 신호와 속도를 내비에 자동 저장합니다. 메뉴 → 차량 데이터 수집에서 정지·삭제할 수 있으며 전송은 직접 확인해야 합니다.' Gray
 }
 Note "내비: $Product ($device) / API $sdk / 빌드 $build / USB $($pv['sys.usb.state'])" DarkGray
 $cur = Versions

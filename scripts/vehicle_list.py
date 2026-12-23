@@ -15,6 +15,7 @@ STATUS = {
     'development': ('개발 중', 'In development'),
     'testing': ('실차 검증 중', 'In-car testing'),
     'verified': ('실차 확인', 'Verified in vehicle'),
+    'full': ('완벽 호환', 'Fully compatible'),
 }
 
 
@@ -28,6 +29,11 @@ def rows(vehicles):
         names = (car['ko'], car['en'])
         if any(not n.strip() or any(c in n for c in '|\r\n<>') for n in names):
             raise ValueError(f'Invalid model name for {code}')
+        if car['status'] == 'full':
+            evidence = car.get('evidence', '')
+            if not re.fullmatch(r'[A-Za-z0-9_-]+[.]md', evidence) or not (
+                    ROOT / 'docs/compatibility' / evidence).is_file():
+                raise ValueError('Full compatibility requires a vehicle test report: ' + code)
         key = code, names[0]
         if key in seen:
             raise ValueError(f'Duplicate vehicle: {key}')
@@ -36,7 +42,7 @@ def rows(vehicles):
 
 
 def render(table, target):
-    verified = sum(row[-1] == STATUS['verified'] for row in table[1:])
+    verified = sum(row[-1] in (STATUS['verified'], STATUS['full']) for row in table[1:])
     counts = (f'REVIA 실차 확인 완료 · {verified}개 차종', f'REVIA in-car verifications · {verified}')
     lines = [START]
     if target == 'html':

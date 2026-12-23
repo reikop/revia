@@ -50,7 +50,8 @@ public final class DiagReport {
         }
     }
 
-    private static final Pattern MAC = Pattern.compile("(?i)(?<![0-9a-f:])(?:[0-9a-f]{2}[:-]){5}([0-9a-f]{2})(?![0-9a-f:])");
+    // A class starting with a colon is parsed as a POSIX property by Android ICU.
+    private static final Pattern MAC = Pattern.compile("(?i)(?<![0-9a-f:])(?:[0-9a-f]{2}[-:]){5}([0-9a-f]{2})(?![0-9a-f:])");
     private static final Pattern HEX = Pattern.compile("(?i)\\b[0-9a-f]{32,}\\b");
     private static final Pattern NUMBER = Pattern.compile("(?<![\\w:.+-])\\+?\\d(?:-?\\d){7,11}(?![\\w:-])");
     private static final Pattern MAIL = Pattern.compile("[\\w.+-]+@[\\w-]+\\.[\\w.-]+");

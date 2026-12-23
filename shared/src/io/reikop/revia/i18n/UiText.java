@@ -11,7 +11,7 @@ import java.util.Map;
 public final class UiText {
     /** Korean startup needs only the small override table. English-only labels may still request en(). */
     private static final class English {
-        static final Map<String,String> EN=new HashMap<String,String>(1527);
+        static final Map<String,String> EN=new HashMap<String,String>(1538);
         static {
             EN.put("\n\nAP 켜짐·IP 할당은 상태와 실제 iPhone에서 따로 확인하세요.","\n\nCheck AP state and IP assignment separately in status and on the iPhone.");
             EN.put("\n\n바로가기 버튼이 꺼져 있습니다. ☆를 길게 눌러 순정 설정을 열면 ☆ 연결이 풀리는데, 그때 내 앱을 다시 열 방법이 없습니다. 바로가기 버튼도 켜 두세요.","\n\nThe shortcut button is off. Opening the stock settings with a long press of ☆ unlinks ☆, and then there is no way back to My Apps. Turn the shortcut button on too.");
@@ -139,6 +139,7 @@ public final class UiText {
             EN.put("가장자리 버튼 + 알림","Floating + notification");
             EN.put("가장자리 버튼 + 알림 / Floating + notification","Floating + notification");
             EN.put("가장자리 버튼을 표시할 수 없어 알림 바로가기를 유지합니다. 시스템의 다른 앱 위 표시 권한을 확인하세요.","The floating button could not be shown. The notification remains. Check permission to display over other apps.");
+            EN.put("감속","Decel");
             EN.put("값 변화","Changing");
             EN.put("강 (+9 dB)","High (+9 dB)");
             EN.put("강원","Gangwon");
@@ -260,6 +261,7 @@ public final class UiText {
             EN.put("나중에","Later");
             EN.put("날짜","Date");
             EN.put("남은 거리","Remaining");
+            EN.put("남은 구간(초)","Left (s)");
             EN.put("낮","Day");
             EN.put("낮/밤","Day/night");
             EN.put("낮·밤 색감","Day & night looks");
@@ -280,7 +282,7 @@ public final class UiText {
             EN.put("내비 시스템 공간이 부족합니다","Not enough system space on the head unit");
             EN.put("내비 알림","Navigation alerts");
             EN.put("내비 알림과 회전 안내에 함께 적용됩니다","Applies to the navigation alerts and the turn guidance");
-            EN.put("내비 제품명, 입력한 차종·연식과 차량 원본 신호 60초를 reikop.io로 보냅니다. 미해석 신호에 차량 식별 정보가 포함될 수 있습니다. 휴대폰 데이터를 사용합니다.","Send the head unit product, model and year if entered, and 60 seconds of raw vehicle data to reikop.io? Unknown signals may contain vehicle identifiers. Uses mobile data.");
+            EN.put("내비 제품명, 입력한 차종·연식, 구간별 순정 속도와 차량 원본 신호 100초를 reikop.io로 한 번에 보냅니다. 미해석 신호에 차량 식별 정보가 포함될 수 있습니다. 휴대폰 데이터를 사용합니다.","Send one report to reikop.io with the head unit product, optional model and year, factory speed and 100 seconds of raw vehicle signals? Raw signals may contain vehicle identifiers. Uses mobile data.");
             EN.put("내비 패치","Navigation patch");
             EN.put("내비 패치 설치","Install navigation patch");
             EN.put("내비 패치 작업이 진행 중입니다","The navigation patch is in progress");
@@ -290,7 +292,6 @@ public final class UiText {
             EN.put("내비를 재부팅할까요? 화면·음악·PC 연결이 잠시 끊깁니다.","Reboot the head unit? The screen, music and PC connection stop for a while.");
             EN.put("내비에 맡기기","Leave to navigation");
             EN.put("내비에 설치됨","Installed");
-            EN.put("내비에 저장된 수집 기록을 지울까요?","Delete the recorded samples from this head unit?");
             EN.put("냉각수","Coolant");
             EN.put("냉각수 과열","Coolant overheat");
             EN.put("냉각수 온도","Coolant temperature");
@@ -482,6 +483,7 @@ public final class UiText {
             EN.put("블루투스가 꺼져 있습니다.","Bluetooth is off.");
             EN.put("비상","Hazard");
             EN.put("비작동","Inactive");
+            EN.put("빈 구간을 자동 수집합니다 · 평소처럼 운전하세요","Collecting missing samples · Drive normally");
             EN.put("빈차","Vacant");
             EN.put("빠른 상승 4음","Quick rising 4 tones");
             EN.put("삐빅","Double beep");
@@ -578,6 +580,7 @@ public final class UiText {
             EN.put("수신 항목","Slots");
             EN.put("수온","Water temp");
             EN.put("수정한 순정 내비가 설치된 차에서만 동작합니다","Works only with the patched factory navigation installed");
+            EN.put("수집 서비스를 시작할 수 없습니다","Could not start collection");
             EN.put("수집 시작","Start");
             EN.put("수집 완료","Complete");
             EN.put("수집 완료 · 전송할 수 있습니다","Ready to send");
@@ -599,6 +602,7 @@ public final class UiText {
             EN.put("순정 내비로 되돌릴까요? 패치만 지우고 내비 데이터는 그대로 둡니다.","Go back to the factory navigation? Only the patch is removed; the navigation's data stays.");
             EN.put("순정 내비를 찾지 못했습니다","Factory navigation not found");
             EN.put("순정 서비스가 제공하는 주행 모드를 표시합니다","Displays modes reported by the factory service");
+            EN.put("순정 속도 신호 대기 중","Waiting for the factory speed signal");
             EN.put("순정 알림","Factory alerts");
             EN.put("순정 알림: 카메라는 계기판이 다시 그림 · 그 밖의 알림은 순정 그림","Factory alerts: cameras redrawn by the dashboard · other alerts as the factory image");
             EN.put("숫자","Number");
@@ -806,7 +810,6 @@ public final class UiText {
             EN.put("이 차의 순정 내비를 고쳐 설치합니다. 내비 데이터를 먼저 백업하고, 설치하는 동안 내비가 잠시 다시 시작됩니다. 원래대로로 되돌릴 수 있습니다.","Patches and installs this car's factory navigation. Its data is backed up first, and the navigation restarts briefly. Restore factory undoes it.");
             EN.put("이 헤드유닛과 호환되는 REVIA 업데이트를 선택하세요.","Choose a REVIA update compatible with this head unit.");
             EN.put("이 화면에서 시작한 검색을 종료했습니다.","Stopped discovery started from this screen.");
-            EN.put("이 화면에서만 수집하며, 전송 전까지 내비에만 저장합니다.","Records only on this screen. Data stays on the head unit until you send it.");
             EN.put("이동식 단속","Mobile speed camera");
             EN.put("이름 없는 기기","Unnamed device");
             EN.put("이미 기기를 검색 중입니다.","Discovery is already running.");
@@ -834,6 +837,7 @@ public final class UiText {
             EN.put("일시 정지","Pause");
             EN.put("자동","Auto");
             EN.put("자동 · 가장 가까운 서킷","Auto · nearest circuit");
+            EN.put("자동 수집을 멈추고 내비에 저장된 수집 기록을 지울까요?","Stop automatic collection and delete the samples on this head unit?");
             EN.put("작게","Small");
             EN.put("작동","Active");
             EN.put("작업 중…","Working…");
@@ -846,6 +850,7 @@ public final class UiText {
             EN.put("재시작","Restart");
             EN.put("재시작 요청 실패: ","Restart request failed: ");
             EN.put("재시작 요청이 취소되었습니다.","Restart request cancelled.");
+            EN.put("저속","Low");
             EN.put("저속 시간","Slow time");
             EN.put("저장","Save");
             EN.put("저장 / Save","Save");
@@ -867,6 +872,7 @@ public final class UiText {
             EN.put("전송","Send");
             EN.put("전송 실패 · 기록을 보관했습니다","Send failed · Your recording is saved");
             EN.put("전송 완료","Sent");
+            EN.put("전송 자료 확인 중","Checking the report");
             EN.put("전송 중","Sending");
             EN.put("전압","Volts");
             EN.put("전에 쓰던 화면 배치 · 테마 · 플로팅 창 설정입니다. %s 저장","Earlier screens, theme, floating window. Saved %s");
@@ -886,6 +892,7 @@ public final class UiText {
             EN.put("정보","About");
             EN.put("정상","Normal");
             EN.put("정지 유지 · 곧 트리 시작","Hold still · tree starting");
+            EN.put("정차","Idle");
             EN.put("정차 상태에서 확인하세요. 이 화면을 여는 것만으로 무선 설정은 바뀌지 않습니다.","Check while parked. Opening this screen alone does not change wireless settings.");
             EN.put("정차 중","Stopped");
             EN.put("정차 중 수집을 시작하세요","Start while parked");
@@ -1127,6 +1134,7 @@ public final class UiText {
             EN.put("화면 배치 · 테마 · 플로팅 창 · 게이지 · 기록을 내비 저장소의 파일 하나로 보관합니다.","Keeps screen layout, theme, floating window, gauges and records in one file on the head unit's storage.");
             EN.put("화면 잠금 상태를 추적할 수 없어 알림만 표시합니다.","Screen lock state cannot be tracked. Only the notification is shown.");
             EN.put("화면을 누르면 닫힙니다","Tap to close");
+            EN.put("화면을 닫아도 자동 수집합니다. 전송 전까지 내비에만 저장합니다.","Collects in the background. Data stays here until you choose to send it.");
             EN.put("화면을 하나 이상 남겨야 합니다","At least one screen must stay shown");
             EN.put("화이트","White");
             EN.put("화이트 · 그린","White / Green");

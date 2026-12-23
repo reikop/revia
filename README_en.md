@@ -34,9 +34,11 @@ Signals vary by model year and head unit. Signed development updates currently t
 
 To support a new model, we need samples to identify signals such as speed and RPM. We’ll analyze the data you send and work to get the dashboard running properly in your vehicle as soon as possible.
 
-1. While parked, open **Vehicle data** from the screen list on a compatible head unit other than `jsn_kr`. Model and year help us interpret the signals. Both are optional.
-2. Tap **Start**. Keep the screen open until 100% (60 usable intervals). Leaving pauses collection and you can resume later.
-3. **The upload service is pending.** Once available, park, connect your phone’s internet and select **Send report → Send**. Data stays on the head unit until you confirm. [Data and deletion details](docs/VEHICLE_DATA.md#english)
+1. On compatible units other than `jsn_kr`, local collection starts when **My Apps or REVIA first opens after installation**. It continues in the background. While parked, open **Vehicle data** to check remaining samples, pause or delete. Model and year are optional.
+2. Drive normally. REVIA collects usable intervals covering stops (20 s), low speeds (20 s), cruising (40 s), acceleration (10 s) and deceleration (10 s). No special maneuvers are needed. Progress requires both the factory speed signal and raw vehicle data.
+3. At **100%**, capture stops and **Send report** becomes available. While parked, connect your phone’s internet, review the contents and confirm a single upload. **The upload service is pending.** [Collection and deletion](docs/VEHICLE_DATA.md#english)
+
+100% means the report is ready for analysis. **Fully compatible** requires in-car verification of readings and features on the specified model, year and configuration.
 
 ## 21 dashboard screens
 

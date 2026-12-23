@@ -37,6 +37,7 @@ public final class DashboardActivity extends Activity {
         naviTurn.follow(naviOsd);   // Neon Drive: the turn right under the alert
         // One car data client for the app: the floating window keeps it running while the dashboard is away.
         client=VehicleDataClient.shared(this);
+        AnalysisService.ensure(this);
         WebSession.ensure(this);
         Ota.verifyRestart(this);
     }

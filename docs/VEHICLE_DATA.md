@@ -4,16 +4,30 @@
 
 REVIA 전용 수신 서버는 아직 배포하지 않았습니다. 현재 수집과 로컬 삭제를 시험할 수 있습니다.
 
-개발판에서 `jsn_kr` 이외의 지원 내비에 표시됩니다. 기존 계기판의 상단 전체 목록이나 설정 왼쪽에서 **차량 데이터 수집**을 누릅니다. 주행 기록과 즐겨찾기는 그대로 유지됩니다. 설치기에서 별도 모드를 고를 필요가 없습니다.
+### 언제 어떻게 모으나요?
 
-1. 정차한 상태에서 내비 제품명을 확인합니다. `pd_kr`이면 i30 PD를 제안합니다. 제품명으로 연식이나 차량 한 대를 특정할 수 없습니다. 차종과 연식 모두 선택 사항이며 잘못 표시되면 수정할 수 있습니다. 차대번호와 연락처는 입력하지 마세요.
-2. **수집 시작**을 누릅니다. 이 화면을 벗어나면 수집이 멈추며 저장된 구간은 이어서 모을 수 있습니다. 블루투스 연결 없이도 수집됩니다.
-3. 진행률은 내비에서 수신한 신호 중 분석할 수 있는 구간을 기준으로 합니다. 1초에 유효한 표본 4개 이상이 600ms 이상에 걸쳐 있고, 신호 슬롯이 3개 이상이며 그중 2개 이상의 값이 변해야 합니다. 60개 구간이 모이면 수집을 멈춥니다. 100%는 첫 분석용 분량을 채웠다는 뜻입니다. 특정 신호 해독이나 주행 여부를 보증하지 않습니다.
-4. 서버가 열리면 정차 후 휴대폰 블루투스 인터넷을 연결하고 **분석 자료 전송**을 누릅니다. 안내를 확인하고 **전송**을 선택하면 휴대폰 데이터를 사용해 전송합니다. 실패하면 내비에 남겨 다시 보낼 수 있습니다. **기록 삭제**는 내비에 있는 표본을 삭제합니다. 서버에 이미 보낸 자료에는 영향을 주지 않습니다.
+1. `jsn_kr` 이외의 호환 내비에서는 **설치 후 첫 실행부터** 자동으로 모읍니다. 통합 설치기가 여는 **내 앱**이나 계기판에서 시작합니다. 별도 설치 시 처음 앱을 실행해야 합니다. 화면 이동, 재부팅과 재실행 후에도 저장한 구간을 이어서 수집합니다. 수집에 휴대폰 연결은 필요 없습니다.
+2. 정차 후 **전체 목록 → 차량 데이터 수집**에서 남은 구간을 확인합니다. **일시 정지**는 다시 시작할 때까지 유지됩니다. **기록 삭제**는 자동 수집을 멈추고 내비의 원본 표본과 접수 기록을 지웁니다. 서버에 보낸 자료는 지워지지 않습니다. 이전 개발판의 60초 표본은 새 보고서에 섞지 않으며 기록 삭제 시 함께 제거됩니다.
+3. 제품명이 `pd_kr`이면 i30 PD를 제안합니다. 차종과 연식은 선택 사항입니다. 제품명만으로 연식·사양을 알 수 없으므로 가능하면 확인해 주세요. 차대번호와 연락처는 입력하지 마세요.
+4. 평소 주행 중 다음 구간을 채웁니다. 표본을 얻기 위해 운전 습관을 바꾸거나 주행 중 화면을 조작할 필요는 없습니다.
+
+| 구간 | 필요한 표본 | 순정 속도 원시값에 따른 분류 |
+| --- | --- | --- |
+| 정차 | 20초 | 모두 0 |
+| 저속 | 20초 | 1~14 범위 |
+| 일반 주행 | 40초 | 15 이상 |
+| 가속 | 10초 | 마지막 값이 처음보다 2 이상 큼 |
+| 감속 | 10초 | 마지막 값이 처음보다 2 이상 작음 |
+
+속도 단위를 미리 가정하지 않습니다. 가감속을 먼저 분류하며 한 구간은 한 번만 집계합니다. 한 종류가 가득 차면 그 종류는 더 저장하지 않습니다. 각 1초에 700ms 이상에 걸친 유효 표본 4~32개가 필요합니다. 표본 사이 간격은 최대 400ms이며 신호 슬롯 3개 이상 중 2개 이상이 변해야 합니다. 각 표본에는 5초 이내에 받은 유효한 순정 속도값이 필요합니다. 단순히 100초가 지났거나 정차 중 카운터만 바뀌어서는 완료되지 않습니다.
+
+완료 전에는 전송 버튼이 비활성화됩니다. 100개 구간의 형식, 체크섬, 신호 변화, 구간 분류와 압축 크기를 다시 확인한 뒤 수집을 멈추고 **분석 자료 전송**을 켭니다. 휴대폰이 연결되지 않았다면 버튼으로 연결 화면을 엽니다. 서버가 열린 뒤 정차 상태에서 **분석 자료 전송 → 전송**을 선택하면 1개 보고서를 보냅니다. 자동 전송하지 않습니다. 실패 시 자료를 보관하며 같은 입력값으로 재시도하면 같은 접수번호를 사용합니다. 성공 후에는 접수번호를 표시하고 재전송을 막습니다.
+
+![모의 신호를 이용한 전송 준비 완료 화면](images/vehicle-data-ko.png)
 
 ## 전송 항목과 한계
 
-내비 제품명, 직접 확인한 입력값, 무작위 접수번호, 각 구간의 상대 시각과 원본 HSCAN 표본을 HTTPS로 `reikop.io/revia/diag.php`에 보냅니다. 별도로 VIN, GPS 좌표나 휴대폰 정보를 조회해 넣지 않습니다. 해석되지 않은 원본 신호에 차량 식별 정보 등이 들어 있을 수 있습니다. REVIA 진단 자료와 같은 저장 공간을 사용하며 서버 코드는 총 500건까지 저장하고 60일을 넘긴 파일을 주기적으로 정리합니다. 전송은 선택 사항입니다.
+내비 제품명, 직접 확인한 입력값, 무작위 접수번호, 구간 분류, 각 표본의 상대 시각, 순정 속도 원시값과 수신 후 경과 시간, 원본 HSCAN 표본을 HTTPS로 `reikop.io/revia/diag.php`에 보냅니다. 별도로 VIN, GPS 좌표나 휴대폰 정보를 조회해 넣지 않습니다. 해석되지 않은 원본 신호에 차량 식별 정보 등이 들어 있을 수 있습니다. REVIA 진단 자료와 같은 저장 공간을 사용하며 서버 코드는 총 500건까지 저장하고 60일을 넘긴 파일을 주기적으로 정리합니다. 전송은 선택 사항입니다.
 
 순정 서비스가 제공하는 264바이트 C7 형식만 수신합니다. 신호를 받을 수 없거나 형식이 다르면 진행률이 오르지 않습니다. 수집 화면은 ECU에 진단 요청이나 제어 명령을 보내지 않습니다. OBD 고장 코드 조회와 차종별 신호 해석은 포함하지 않습니다.
 
@@ -25,9 +39,13 @@ The REVIA server is pending deployment. Local capture and deletion are available
 
 On supported non-JSN units, choose **Vehicle data** in the main screen list or the settings sidebar. Park before operating the screen. The product code can suggest a model, for example i30 PD for `pd_kr`. Both model and year are optional. Do not enter personal identifiers.
 
-Tap **Start** to record while this screen is open. Progress counts 60 valid one-second samples with multiple changing signal slots. Completion indicates enough data for an initial review. It does not establish signal meanings or prove the car moved. The collector only listens for supported passive C7 frames. It does not query the ECU or read fault codes.
+Local capture starts when My Apps or the dashboard first opens after installation. It runs in the background and resumes after reboot. Pause persists until you resume. Delete stops capture and removes local samples and receipt details. No phone is needed to collect.
 
-Once uploads open, connect a phone, tap **Send report** and confirm. The upload uses mobile data. It includes the product code, optional fields, a random report ID, relative timing and raw vehicle frames, which may contain identifiers. The destination is `reikop.io/revia/diag.php` over HTTPS. The shared diagnostic store retains up to 500 reports and periodically removes files older than 60 days. **Delete** removes local samples only.
+Drive normally. Coverage requires 20 stationary seconds, 20 at low speed, 40 cruising, 10 accelerating and 10 decelerating. Each interval must contain changing, valid C7 samples and recent factory speed readings. Completion requires rechecking every interval and the compressed report size. There are no active ECU queries. Completion indicates readiness for analysis. Full compatibility requires in-car testing.
+
+At 100%, capture stops and **Send report** is enabled. Once uploads open, park, connect a phone and confirm one upload. The report includes the product, optional model and year, receipt ID, interval type and relative timing, raw factory speed, sample age and raw vehicle frames, which may contain identifiers. Sending uses mobile data and HTTPS to `reikop.io/revia/diag.php`. The shared diagnostic store retains up to 500 reports and periodically removes files older than 60 days. Failed uploads can be retried. Successful uploads show the receipt and disable repeat sending.
+
+![Ready to send, simulated signals](images/vehicle-data-en.png)
 
 <a id="vehicle-list"></a>
 
@@ -39,6 +57,10 @@ Once uploads open, connect a phone, tap **Send report** and confirm. The upload 
 - `development` · 신호 분석 또는 구현 중
 - `testing` · 실차 검증 중
 - `verified` · REVIA로 실차에서 동작을 확인한 범위만 표시합니다. 확인한 차종·연식·사양과 검증 근거를 변경 내역에 남깁니다.
+
+- `full` · 완벽 호환. 실차에서 아래 항목을 확인한 차종·연식·사양만 등록합니다. `docs/compatibility/` 아래에 개인 정보가 없는 검증 기록을 만들고 `evidence`에 파일명을 입력해야 목록을 생성할 수 있습니다.
+
+**완벽 호환 확인 항목** — 실제 사양과 REVIA 버전, 시동·재시작 후 자동 연결과 복구, 주요 표시값과 단위의 순정 계기 비교, 주행 상태 전환, 지원 센서·경고·문 상태, 후방 화면 복귀와 내 앱·오디오 등 제공하는 기능을 확인합니다. 미확인 또는 오표시 항목이 있으면 검증 중으로 유지합니다. 표본만으로 해석할 수 없는 신호에는 추가 확인이 필요할 수 있습니다.
 
 저장소 루트에서 `python3 scripts/vehicle_list.py`를 실행하고 한영 README와 `docs/index.html`을 함께 커밋합니다. CI가 원본과 표시 목록이 일치하는지 확인합니다. 전송된 원본 데이터와 접수번호는 공개 목록에 넣지 않습니다.
 

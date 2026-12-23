@@ -4,7 +4,7 @@
 
 ## 1. Distribution
 
-REVIA is in development for Hyundai and Kia Gen5 navigation systems. The endpoints below describe intended behaviour. No production services or installer have been published for REVIA. Collecting and sending raw vehicle data require separate actions. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
+REVIA is in development for Hyundai and Kia Gen5 navigation systems. The endpoints below describe intended behaviour. No production services or installer have been published for REVIA. Compatible non-jsn_kr units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
 
 ## 2. Verification
 

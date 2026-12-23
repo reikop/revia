@@ -39,6 +39,7 @@
             </intent-filter>
         </receiver>
         <service android:name="io.reikop.revia.dashboard.WebSession" android:exported="false" />
+        <service android:name="io.reikop.revia.dashboard.AnalysisService" android:exported="false" />
         <service android:name="io.reikop.revia.dashboard.FloatService" android:exported="false" />
         <!-- 설정 → 내비 → 내비 패치: rewrites the head unit's own navigation in its own process (framework odex files read whole) -->
         <service android:name="io.reikop.revia.navipatch.NaviPatchService" android:exported="false" android:process=":navipatch" />

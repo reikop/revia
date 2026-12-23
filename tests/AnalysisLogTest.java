@@ -20,6 +20,14 @@ public final class AnalysisLogTest {
         log.decoder.accept(data,0,23,ms);
         log.decoder.accept(data,23,data.length-23,ms);
     }
+    private static void collect(AnalysisLog a,int speed,int delta,int duration){
+        a.disconnect();
+        for(int i=0;i<=duration*100;i++){
+            long now=i*10L;
+            a.speed(speed+(i%100)*delta/90,now);
+            feed(a,packet(i),now);
+        }
+    }
     public static void main(String[] args)throws Exception{
         assert !VehicleProduct.analysis("jsn_kr");
         assert VehicleProduct.analysis("pd_kr")&&VehicleProduct.analysis(null);
@@ -40,19 +48,40 @@ public final class AnalysisLogTest {
             for(int i=0;i<40;i++)feed(a,packet(i),10000+i*1000);
             assert a.seconds==0;
             for(int i=0;i<=200;i++)feed(a,packet(i),60000+i*100);
+            assert a.seconds==0; // No independent speed reference.
+            a.speed(511,80000);assert a.reference(80000)<0;
+            a.speed(0,80000);assert a.reference(86000)<0;
+            collect(a,0,0,120);
+            assert a.remaining(AnalysisLog.STOP)==0;
             assert a.seconds==20&&a.slots==3&&a.changes==2&&!a.ready();
             try{a.report("pd_kr","","","abcd2345");throw new AssertionError();}catch(IOException expected){}
             a=new AnalysisLog(dir);a.restore();
             assert a.seconds==20&&a.changes==2;
-            for(int i=0;i<=2500;i++)feed(a,packet(i),i*18);
-            assert a.seconds==60&&a.ready();
+            collect(a,3,0,24);
+            collect(a,30,0,60);
+            assert a.seconds==80&&!a.ready();
+            collect(a,15,5,10);
+            collect(a,30,-4,9);
+            assert a.remaining(AnalysisLog.FALL)==1&&a.seconds==99&&!a.ready();
+            a=new AnalysisLog(dir);a.restore();
+            assert a.remaining(AnalysisLog.FALL)==1;
+            collect(a,10,-5,2);
+            assert a.seconds==100&&a.ready();
+            assert a.frames==2500;
+            a=new AnalysisLog(dir);a.restore();
+            assert a.ready()&&a.frames==2500;
             byte[] z=a.report("pd_kr","i30 PD","2019","abcd2345");
             assert z.length<2*1024*1024;
             Inflater inflater=new Inflater(true);
             String text=new String(new InflaterInputStream(new ByteArrayInputStream(z),inflater).readAllBytes(),"UTF-8");
             inflater.end();
-            assert text.startsWith("VNDIAG1 HSCAN1\nid abcd2345\nproduct pd_kr\nmodel i30 PD\nyear 2019\n0 0 ff0b");
-            assert text.contains("59 990 ")&&!text.contains("60 0 ");
+            assert text.startsWith("VNDIAG1 HSCAN2\nid abcd2345\nproduct pd_kr\nmodel i30 PD\nyear 2019\n");
+            assert text.contains("coverage 100 2500 3 2\n0 0 0 0 0 ff0b");
+            assert text.contains("\n99 4 960 5 ")&&!text.contains("\n100 ");
+            try(RandomAccessFile file=new RandomAccessFile(new File(dir,"7.bin"),"rw")){
+                file.seek(4);file.writeByte(3);
+            }
+            try{new AnalysisLog(dir).restore();throw new AssertionError();}catch(IOException expected){}
             try(RandomAccessFile file=new RandomAccessFile(new File(dir,"7.bin"),"rw")){file.setLength(21);}
             try{a.report("pd_kr","","","abcd2345");throw new AssertionError();}catch(IOException expected){}
             try{new AnalysisLog(dir).restore();throw new AssertionError();}catch(IOException expected){}

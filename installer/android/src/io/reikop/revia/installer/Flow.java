@@ -184,7 +184,7 @@ final class Flow {
                         && !prop(adb, "ro.product.device").startsWith("daudioplus_"))
                         || !Arrays.asList(adb.shell("pm list libraries", 30_000).split("\\r?\\n")).contains("library:automotive"))
                     throw new Stop("지원하는 순정 내비를 확인하지 못했습니다: " + product);
-                ui.say("일반 차량에서는 메뉴 → 차량 데이터 수집을 사용할 수 있습니다. 차종별 표시 항목은 다를 수 있습니다.");
+                ui.say("첫 실행부터 차량 신호와 속도를 내비에 자동 저장합니다. 메뉴 → 차량 데이터 수집에서 정지·삭제할 수 있으며 전송은 직접 확인해야 합니다.");
             }
             serial = prop(adb, "ro.serialno");
             ui.say("차 연결됨: " + product + " (" + prop(adb, "ro.product.device") + ") / API " + prop(adb, "ro.build.version.sdk")

@@ -13,7 +13,12 @@ public final class BootReceiver extends BroadcastReceiver {
     public void onReceive(Context context,Intent intent){
         if(intent==null)return;
         String action=intent.getAction();
+        if("io.reikop.revia.dashboard.COLLECT".equals(action)){
+            AnalysisService.ensure(context);
+            return;
+        }
         if(Intent.ACTION_BOOT_COMPLETED.equals(action)||Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)){
+            AnalysisService.ensure(context);
             WebSession.ensure(context);
             Ota.verifyRestart(context);
             // Avoid initializing VehicleDash and its themes on boot when the overlay is off.

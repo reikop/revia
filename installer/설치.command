@@ -289,7 +289,7 @@ if [ "$PRODUCT" != jsn_kr ]; then
   [ -n "$PRODUCT" ] && { [ "$(prop ro.product.model)" = daudioplus ] || [[ "$device" == daudioplus_* ]]; } &&
     adb_ -s "$SERIAL" shell pm list libraries | tr -d '\r' | grep -qx 'library:automotive' ||
     die "지원하는 순정 내비를 확인하지 못했습니다($PRODUCT)." 1
-  note '일반 차량에서는 메뉴 → 차량 데이터 수집을 사용할 수 있습니다. 차종별 표시 항목은 다를 수 있습니다.'
+  note '첫 실행부터 차량 신호와 속도를 내비에 자동 저장합니다. 메뉴 → 차량 데이터 수집에서 정지·삭제할 수 있으며 전송은 직접 확인해야 합니다.'
 fi
 note "내비: $PRODUCT ($device) / API $sdk / 빌드 $build / USB $usbst"
 # 차에 깔린 두 앱의 버전 한 줄. 1.5-i18n = 릴리스 이름을 넣기 전(v1.16.0까지)의 대시보드.

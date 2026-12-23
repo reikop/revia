@@ -71,6 +71,12 @@ public final class HubActivity extends Activity {
 
     public void onCreate(Bundle state) {
         super.onCreate(state);
+        // Installers open My Apps first. Wake the local sampler even on a fresh install.
+        try{
+            sendBroadcast(new android.content.Intent("io.reikop.revia.dashboard.COLLECT")
+                .setClassName("io.reikop.revia.dashboard","io.reikop.revia.dashboard.BootReceiver")
+                .addFlags(android.content.Intent.FLAG_INCLUDE_STOPPED_PACKAGES));
+        }catch(RuntimeException unavailable){/* Dashboard launch also starts sampling. */}
         LanguageSettings.init(this);
         prefs = getSharedPreferences("radio_trial", MODE_PRIVATE);
         wifi = (WifiManager)getApplicationContext().getSystemService(Context.WIFI_SERVICE);

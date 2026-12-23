@@ -43,7 +43,7 @@ final class Ota {
     static boolean verified(){return recentlyVerified(SystemClock.elapsedRealtime());}
     static String netError="";
     static final InternetRecovery recovery=new InternetRecovery();
-    static boolean keepLink(){return busy()||state==State.FETCH||current!=null||probing||readingRanks||EnginePackService.running||DiagScreen.sending||AnalysisScreen.sending;}
+    static boolean keepLink(){return busy()||state==State.FETCH||current!=null||probing||readingRanks||EnginePackService.running||DiagScreen.sending||AnalysisService.sending;}
     private static volatile int pathEpoch;
     private static boolean probing;
     private static long probeAfter;

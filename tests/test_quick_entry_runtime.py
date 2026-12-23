@@ -192,6 +192,7 @@ public class FloatPanel {public static final int OFF=0,LAST_SHAPE=19,MAX_CELLS=7
 import android.content.*;
 import io.reikop.revia.vehicle.FloatPanel;
 class FloatService {static int loads;static void startIfOn(Context c){loads++;}}
+class AnalysisService {static int starts;static void ensure(Context c){starts++;}}
 class WebSession {static int starts;static void ensure(Context c){starts++;}}
 class Ota {static int checks;static void verifyRestart(Context c){checks++;}}
 public class BootHarness {
@@ -207,13 +208,16 @@ public class BootHarness {
     receiver.onReceive(c,new Intent(action));
     calls++;
     if(Integer.valueOf(1).equals(shape)||Integer.valueOf(FloatPanel.LAST_SHAPE).equals(shape))loads++;
-    assert WebSession.starts==calls && Ota.checks==calls;
+    assert WebSession.starts==calls && Ota.checks==calls && AnalysisService.starts==calls;
     assert FloatService.loads==loads : action+" shape="+shape;
     assert prefs.values.get("float_shape")==shape;
    }
   }
   receiver.onReceive(c,null);
   receiver.onReceive(c,new Intent("unknown"));
+  assert AnalysisService.starts==calls;
+  receiver.onReceive(c,new Intent("io.reikop.revia.dashboard.COLLECT"));
+  assert AnalysisService.starts==calls+1;
   assert FloatService.loads==loads;
   Intent reset=new Intent(BootReceiver.FLOAT_START);
   reset.resetCells=true;
