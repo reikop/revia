@@ -15,6 +15,12 @@ REVIA displays driving data and music on the factory navigation screen. Open the
 
 Choose one installer for your PC or phone. Both apps are bundled. In-car validation is pending. Screens use sample data. Compatible non-JSN units collect raw signals locally from first launch. Upload requires confirmation. [Pause or delete samples](docs/VEHICLE_DATA.md#english)
 
+### First time installing?
+
+Before connecting the USB cable, enable USB debugging on the head unit. For the Korean Veloster N menu layout, open **Settings → SW Info/Update → Engineering Mode → Diagnosis → Factory Test**. If My Apps is already installed, use **My Apps → USB debugging → ON**.
+
+[Tap diagram and SEND sequence](https://reikop.github.io/revia/?lang=en#engineering) · [Connection checks and removal](INSTALL.md#english)
+
 | Dashboard menu | REVIA My Apps |
 | --- | --- |
 | ![Dashboard menu and vehicle data](docs/images/screens-en.png) | ![My Apps](docs/images/my-apps-en.png) |

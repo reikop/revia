@@ -15,6 +15,12 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 설치할 PC나 휴대폰에 맞는 파일 하나만 받으세요. 계기판과 내 앱이 함께 설치됩니다. **실차 검증 전**이며 아래 화면은 예시 데이터입니다. 미확인 차량은 첫 실행부터 원본 신호를 내비에 저장하며 사용자가 확인해야 전송됩니다. [수집 중지와 삭제 방법](docs/VEHICLE_DATA.md)
 
+### 내비에 처음 설치하시나요?
+
+케이블을 연결하기 전에 내비에서 USB 디버깅을 켜세요. 국내 벨로스터 N 예시는 **설정 → SW 정보/업데이트 → 엔지니어링 모드 → Diagnosis → Factory Test** 순서입니다. 이미 내 앱이 있으면 **내 앱 → USB 디버깅 → ON**을 사용하세요.
+
+[터치 위치 그림과 SEND 입력 순서](https://reikop.github.io/revia/#engineering) · [연결 확인과 문제 해결](INSTALL.md#connect)
+
 | 계기판 전체 목록 | REVIA 내 앱 |
 | --- | --- |
 | ![기본 20개 화면과 차량 데이터 수집](docs/images/screens-ko.png) | ![REVIA 내 앱](docs/images/my-apps-ko.png) |

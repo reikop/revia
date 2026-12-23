@@ -85,3 +85,25 @@ footer small{margin-right:auto}
 .manuals{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
 @media(max-width:860px){.downloads{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.downloads{gap:8px}.downloads a{align-items:start;flex-direction:column;padding:12px}}
+
+#engineering{margin:36px 0 24px;padding-top:24px;scroll-margin-top:10px;border-top:1px solid var(--line)}
+#engineering h3{font-size:clamp(22px,3vw,32px);margin:0 0 12px}
+#engineering .repeat{color:#d5efff;border-left:3px solid var(--a);padding-left:14px;margin:16px 0}
+.installSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 44px;margin:24px 0}
+.installSteps h4{font-size:19px;margin:0 0 10px}
+.installSteps p{margin:8px 0}
+.touchGuide,.sendSteps{margin:16px 0;padding:16px;background:#0b1a30;border:1px solid #355474;border-radius:10px}
+.touchGuide figcaption{font-size:14px;color:var(--muted);margin-bottom:12px}
+.touchGuide div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.touchGuide div>*{display:grid;place-items:center;padding:16px 1px;border-radius:5px;font-size:clamp(14px,2.2vw,16px)}
+.touchGuide strong{border:1px dashed var(--a);background:#103456;color:#b8edff}
+.touchGuide span{background:#202e41;color:var(--muted)}
+.sendSteps{list-style:none;padding-block:6px}
+.sendSteps li{display:flex;align-items:center;gap:16px;padding:9px 0;font-size:14px}
+.sendSteps li+li{border-top:1px solid var(--line)}
+.sendSteps code,#engineering details code{font:700 17px/1.5 ui-monospace,monospace;color:var(--a);white-space:nowrap}
+.sendSteps b{margin-left:auto;font-size:12px;color:#c2dbee}
+#engineering details{padding:14px 0;border-block:1px solid var(--line)}
+#engineering summary{cursor:pointer;color:var(--a);font-weight:600}
+#engineering details p{margin:10px 0}
+@media(max-width:830px){.installSteps{grid-template-columns:1fr}.touchGuide,.sendSteps{padding-inline:10px}}

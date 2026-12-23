@@ -1,6 +1,6 @@
 # REVIA 1.0.0 설치 가이드
 
-[English](#english) · [지원 차종](README.md#지원-차량-목록) · [변경 내역](docs/releases/v1.0.0.md) · [소스에서 빌드](docs/BUILD.md)
+[내비에서 엔지니어링 모드 열기](#first-install) · [USB 연결 확인](#connect) · [English](#english) · [지원 차종](README.md#지원-차량-목록) · [변경 내역](docs/releases/v1.0.0.md) · [소스에서 빌드](docs/BUILD.md)
 
 현대·기아 순정 5세대 내비용 비공식 앱입니다. **REVIA 실차 검증은 아직 끝나지 않았습니다.** Android 4.2.2(API 17)와 지원 서비스가 필요합니다. 설치기는 국내 벨로스터 N(`jsn_kr`) 외에 D-Audio Plus 제품 정보와 `automotive` 라이브러리가 모두 확인되는 내비를 대상으로 합니다. 펌웨어 빌드 번호 차이는 경고만 표시합니다. 차종에 따라 수신 가능한 값이 다릅니다.
 
@@ -17,26 +17,76 @@
 
 [SHA256SUMS.txt](https://github.com/reikop/revia/releases/download/v1.0.0/SHA256SUMS.txt)와 파일 해시를 대조하세요. Windows는 PowerShell에서 `Get-FileHash 파일명`, Mac은 `shasum -a 256 파일명`, Linux는 `sha256sum 파일명`을 실행합니다. 값이 다르면 실행하지 마세요. Mac 앱은 임시 서명이며 Apple 공증은 받지 않았습니다. PC에 ADB가 없으면 처음에 인터넷이 필요할 수 있습니다.
 
-## 2. 차에서 연결하고 설치하기
+<a id="first-install"></a>
 
-1. 안전한 곳에 주차하고 내비 전원이 유지되는 상태에서 진행하세요. 기존 앱 설정과 기록은 먼저 백업하세요. 기존 벨로스터 N 계기판과 설정을 공유하지 않으며 두 앱을 함께 사용하는 환경은 검증 전입니다.
-2. 내비에서 USB 디버깅을 켭니다. 이미 내 앱이 있으면 **내 앱 → USB 디버깅 → ON**을 사용하세요. 처음이라면 해당 제품에서 지원하는 [USB 연결 안내](docs/ADB.md)를 확인하세요. 이 자료는 기존 국내 벨로스터 N 사례입니다. 다른 내비의 메뉴가 다르거나 연결 방법이 불확실하면 진행을 멈추세요.
-3. 내비의 데이터 USB 포트와 설치할 기기를 연결합니다. 휴대폰은 OTG와 USB 접근 허용이 필요합니다. USB 디버깅 허용 창이 뜨면 연결한 기기가 맞는지 확인하세요.
-4. 설치기에서 **설치**를 선택합니다. Linux는 터미널 안내를 따릅니다. 대상 내비가 하나만 표시되는지 확인하고, 두 앱의 설치가 끝나 **REVIA 내 앱**이 열릴 때까지 연결을 유지하세요.
-5. 내 앱에서 **REVIA**를 열어 전체 목록을 확인합니다. 설치가 끝나면 USB 디버깅을 끄고 케이블을 분리하세요. 휴대폰에서 설치를 위해 허용한 외부 앱 설치 권한도 되돌리세요.
+## 2. 처음 설치할 때 내비에서 할 일
 
-## 3. 처음 열리는 화면
+**아직 ‘내 앱’이 없으면 여기서 시작하세요.** PC와 안드로이드폰 모두 내비에서 먼저 USB 디버깅을 켜야 합니다. 아래는 국내 벨로스터 N 순정 5세대 내비의 메뉴 구성 예시입니다. REVIA를 모든 차종에서 확인한 절차는 아닙니다.
+
+- 차를 안전한 곳에 세우고 내비 전원을 유지하세요. 설치용 USB 케이블은 아직 연결하지 마세요.
+- 이미 **내 앱**이 있다면 **내 앱 → USB 디버깅 → ON**을 선택한 뒤 [3단계 연결](#connect)로 이동하세요.
+- 기존 벨로스터 N 계기판 이용자는 필요한 기록과 설정을 먼저 백업하세요. 두 앱을 동시에 사용하는 환경은 검증 전입니다.
+
+### 2-1. 엔지니어링 모드 열기
+
+1. 내비에서 **설정 → SW 정보/업데이트**를 엽니다. 화면 아래쪽에서 **업데이트** 버튼이 있는 줄을 찾으세요.
+2. 그 줄에서 버튼 **왼쪽 빈 영역을 짧게 5번**, 이어서 **오른쪽 빈 영역을 1번** 누르세요. 첫 터치부터 마지막 터치까지 **10초 이내**입니다. 가운데 업데이트 버튼을 누르거나 길게 누르지 마세요.
+
+   | 왼쪽 빈 영역 | 가운데 | 오른쪽 빈 영역 |
+   | :---: | :---: | :---: |
+   | **① 5번 터치** | 업데이트 버튼은 그대로 | **② 1번 터치** |
+
+   [위치 안내 그림 크게 보기](https://reikop.github.io/revia/#engineering) · 화면 전체 모서리가 아니라 **버튼과 같은 줄**을 기준으로 보세요. 실제 여백 크기는 달라질 수 있습니다.
+
+3. **암호 입력창**이 뜨면 해당 내비에 맞는 정비용 인증 절차를 따르세요. 내비에 설정된 달력 연도에 따라 인증 정보가 다를 수 있습니다. 인증을 마치고 **Engineering Mode** 메뉴가 보이면 다음으로 넘어갑니다.
+4. 입력창이 뜨지 않으면 손을 떼고 10초 이상 기다렸다가 화면 이름과 위치를 확인하세요. 터치 횟수를 늘리거나 암호를 추측하지 마세요. 메뉴가 다르거나 인증 정보를 모르면 해당 내비의 정비 안내를 먼저 확인하세요.
+
+### 2-2. USB 디버깅 켜기
+
+**Engineering Mode → Diagnosis → Factory Test**로 들어갑니다. 입력칸과 **SEND** 버튼이 있는 화면을 찾으세요. **DTC for Developer**는 다른 메뉴입니다. Variant Coding, 초기화, 펌웨어 업데이트는 사용하지 않습니다.
+
+내비의 입력칸에 아래 값을 **한 줄씩** 입력합니다. 두 묶음 사이에는 **공백 한 칸**을 넣으세요. 매번 **SEND**를 한 번 누르고, 이전 입력값을 지운 뒤 다음 줄을 입력합니다.
+
+| 순서 | 내비에 입력 | 누를 버튼 | 동작 |
+| --- | --- | --- | --- |
+| 1 | `0A 01` | SEND | 공장 모드 진입 |
+| 2 | `65 01` | SEND | USB 디버깅 켜기 |
+| 3 | `0A 02` | SEND | 공장 모드 종료 |
+
+첫 글자는 숫자 **0**입니다. 세 번째 줄까지 보내야 공장 모드에서 나옵니다. USB 디버깅은 켜진 상태로 유지됩니다. 화면이 다르거나 오류가 표시되면 다른 명령을 시험하지 마세요.
+
+<a id="connect"></a>
+
+## 3. USB 연결과 설치 완료 확인
+
+1. **내비의 데이터 USB 포트**에 연결하세요. 충전 전용 포트나 케이블은 사용할 수 없습니다. 해당 내비의 서비스 연결용으로 확인된 케이블과 어댑터를 사용하세요. 안드로이드폰은 휴대폰 쪽에 OTG 어댑터를 연결하고 USB 접근 요청을 허용합니다.
+2. PC 또는 휴대폰의 **REVIA 설치**에서 **설치**를 누릅니다. Linux는 압축을 푼 폴더에서 `bash install.sh`를 실행합니다. 내비에 USB 디버깅 허용 창이 뜨면 본인이 연결한 기기인지 확인하고 허용하세요.
+3. 설치 기록에서 **차 연결됨**과 내비 제품 정보를 확인하세요. PC에서 직접 확인할 때는 [Android 플랫폼 도구](https://developer.android.com/tools/adb?hl=ko)의 `adb devices -l` 결과에서 내비가 **device**로 표시되면 연결된 상태입니다. 설치기를 쓰는 경우 명령어를 따로 입력할 필요는 없습니다.
+4. **전송 → 설치**가 끝나고 내비에 **REVIA 내 앱**이 열릴 때까지 전원과 연결을 유지하세요. 내 앱에서 **REVIA**를 눌러 계기판 또는 **차량 데이터 수집** 화면이 열리면 설치가 끝난 것입니다.
+5. 설치가 끝나면 **내 앱 → USB 디버깅 → OFF**를 선택하고 케이블을 분리하세요. 휴대폰에서 허용한 외부 앱 설치 권한도 되돌리세요. 설치를 중단해 내 앱이 없다면 위와 같은 Factory Test 화면에서 `0A 01` → `65 00` → `0A 02`를 각각 SEND해 끕니다. 끌 때만 가운데 값이 `65 00`입니다.
+
+### 어느 단계에서 멈췄나요?
+
+| 증상 | 먼저 확인할 내용 |
+| --- | --- |
+| Diagnosis 또는 Factory Test가 없음 | 차종·연식·내비 사양에 따라 메뉴가 다릅니다. 유사한 이름의 메뉴에 명령을 입력하지 마세요. |
+| 충전은 되는데 설치기가 계속 대기함 | 케이블을 분리하고 USB 디버깅 상태, 데이터 포트와 케이블, 휴대폰 OTG 연결 방향을 확인한 뒤 다시 연결하세요. |
+| `unauthorized` | 내비 화면에 디버깅 허용 요청이 있는지 확인하세요. |
+| `offline` | 케이블을 다시 연결하고 설치기를 다시 여세요. |
+| 연결된 장치가 여러 대임 | 설치 대상 내비 외에 PC에 연결한 휴대폰이나 다른 ADB 장치를 분리하세요. |
+| 지원하지 않는 제품 또는 API | 설치를 멈추고 제품명과 Android API를 확인하세요. 펌웨어 빌드 번호 차이만으로는 설치가 중단되지 않습니다. |
+| 기존 앱과 서명이 다름 | 삭제 후 재설치하면 설정과 기록이 지워질 수 있습니다. 백업 전에는 취소하세요. |
+
+## 4. 처음 열리는 화면
 
 - `jsn_kr` 이외의 호환 내비에서는 내 앱 또는 REVIA를 처음 실행하면 순정 속도와 원본 신호가 내비에 자동 저장됩니다. 원본 신호에 차량 식별 정보가 들어 있을 수 있습니다. **전체 목록 → 차량 데이터 수집**에서 일시 정지하거나 삭제할 수 있습니다.
 - 지원 확인 전에는 계기판 표시가 기본으로 꺼질 수 있습니다. **차량 데이터 수집 → 계기판 켜기**로 직접 켤 수 있으며 수신되지 않는 값은 0 또는 –로 표시됩니다. 표시가 되더라도 정확성이 검증된 것은 아닙니다.
 - 정차·저속·일반 주행·가속·감속 구간이 모두 채워지면 수집이 멈춥니다. 100%는 수집 완료 표시입니다. [수집 항목, 보관 기간과 전송 방법](docs/VEHICLE_DATA.md)을 확인하세요. 전송은 직접 동의할 때만 진행합니다. 정차 후 휴대폰 인터넷을 연결하고 **분석 자료 전송 → 전송**을 누릅니다. 접수번호가 표시되면 완료입니다. 실패하면 같은 입력값으로 재시도하세요.
 
-## 4. 업데이트와 삭제
+## 5. 업데이트와 삭제
 
 [USB·OTA 안내](docs/USB_UPDATE.md)를 확인하세요. 현재 서명된 업데이트는 `jsn_kr` API 17 전용입니다. 다른 호환 제품은 새 설치기가 나오면 그 버전의 설치기를 다시 실행하세요.
 
-- **차가 안 보일 때**는 내비의 디버깅 상태, 데이터 케이블과 포트, USB 허용 창을 확인하세요. 휴대폰이나 다른 ADB 장치는 분리합니다.
-- **지원하지 않는 제품·API**가 표시되면 설치를 중단하세요. **서명 충돌** 시 삭제 후 재설치하면 기존 앱 데이터가 지워질 수 있습니다. 중요한 기록을 확인하기 전에는 취소하세요.
 - **삭제** 전 내 앱에서 별 버튼 연결과 밝기를 순정으로 되돌리고 필요한 기록을 백업하세요. 설치기의 **삭제** 또는 Linux의 `bash uninstall.sh`를 사용합니다. 내비에서 지운 자료와 이미 전송된 자료는 별개입니다.
 - 해결되지 않으면 **진단 기록**을 만들고 기록을 직접 검토하세요. 공개 게시물에 원본 로그, 차대번호나 연락처를 올리지 마세요.
 
@@ -44,7 +94,30 @@
 
 This unofficial Gen5 build has not yet been validated in a car. It requires Android API 17 and either `jsn_kr` or a compatible D-Audio Plus head unit with the automotive library. A different firmware build only triggers a warning.
 
-1. Download one [v1.0.0 installer](https://github.com/reikop/revia/releases/tag/v1.0.0) for your computer or Android 8+ OTG phone. Verify SHA256SUMS.txt. Both car apps are included. Extract desktop ZIPs fully. The Mac app is ad-hoc signed and not notarized.
-2. Park, maintain power, back up your records and enable USB debugging using the procedure for your head unit. Connect its data port and authorize only your device. Run the file in the table above and select **설치** (Install). Wait for My Apps, open REVIA, then disable debugging and disconnect.
-3. On compatible non-JSN units the first launch of either app starts local collection of factory speed and raw frames, which may contain identifiers. Pause or delete in **Vehicle data**. Upload is optional. [Data and retention](docs/VEHICLE_DATA.md). Unsupported gauges may show zero or a dash.
-4. Signed USB and OTA bundles target `jsn_kr` only. Use newer installers for other supported products. Restore stock shortcuts and brightness before **삭제** (Uninstall). Back up first, as removal can erase data.
+Download one [v1.0.0 installer](https://github.com/reikop/revia/releases/tag/v1.0.0) for your computer or Android 8+ OTG phone. Verify SHA256SUMS.txt. Both car apps are included. Extract desktop ZIPs fully. The Mac app is ad-hoc signed and not notarized.
+
+### First installation on the head unit
+
+Park, maintain power and leave the USB cable disconnected. Back up existing records. If My Apps is already installed, select **My Apps → USB debugging → ON** and skip to the connection instructions. The following menu layout is based on the Korean Veloster N Gen5 unit. Other models can differ.
+
+1. Open **Settings → SW Info/Update**. Find the row with the Update button. Tap the blank area to its left **five times**, then the blank area to its right **once**, all within **10 seconds**. Leave Update untouched. [View the diagram](https://reikop.github.io/revia/?lang=en#engineering).
+2. If no prompt appears, wait at least 10 seconds and check the screen and tap positions. Complete the authorized service sign-in for your unit. The calendar year on the unit can affect authentication. Stop if you lack the correct credentials or the menus differ.
+3. Open **Engineering Mode → Diagnosis → Factory Test**. Look for the input field and **SEND**. Avoid DTC for Developer, variant coding and factory reset.
+4. Enter the following on the head unit. Use one space between the two groups. Press **SEND** after each entry and clear the field before the next one.
+
+| Step | Input | Action |
+| --- | --- | --- |
+| 1 | `0A 01` | Enter factory mode |
+| 2 | `65 01` | Enable USB debugging |
+| 3 | `0A 02` | Exit factory mode with debugging enabled |
+
+### Connect and install
+
+Connect the data port using a service cable suitable for your unit. On an Android phone use USB host mode (OTG) and allow USB access. Select **설치** (Install) or run `bash install.sh` on Linux. Authorize only the device you connected. Look for **차 연결됨** in the installer. With [ADB](https://developer.android.com/tools/adb), `adb devices -l` should show **device**. For **unauthorized**, check the prompt on the head unit. For **offline**, reconnect and restart the installer.
+
+Wait until both apps finish installing. Open REVIA from My Apps. A dashboard or Vehicle data screen confirms that it launched. Turn **USB debugging → OFF** and disconnect. If installation stopped before My Apps was available, use the same Factory Test screen and send `0A 01`, `65 00`, `0A 02` individually to turn debugging off.
+
+### After installation
+
+- On compatible non-JSN units the first launch of either app starts local collection of factory speed and raw frames, which may contain identifiers. Pause or delete in **Vehicle data**. Upload is optional. [Data and retention](docs/VEHICLE_DATA.md). Unsupported gauges may show zero or a dash.
+- Signed USB and OTA bundles target `jsn_kr` only. Use newer installers for other supported products. Restore stock shortcuts and brightness before **삭제** (Uninstall). Back up first, as removal can erase data.

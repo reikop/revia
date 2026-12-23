@@ -1,5 +1,5 @@
 > **분리 전 벨로스터 N 자료 · Historical Veloster N documentation**
-> [REVIA 설치 상태와 지원 범위 · REVIA compatibility](../INSTALL.md)
+> [REVIA 처음 설치하기 · First installation](../INSTALL.md#english)
 
 # ADB access and USB connection
 
