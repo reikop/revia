@@ -1,0 +1,86 @@
+// REVIA © 2026 reikop — https://github.com/reikop/revia
+// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+package io.reikop.revia.vehicle;
+
+import java.util.Arrays;
+import java.util.HashMap;
+
+public final class AmpTest {
+    public static final class Node {
+        final int id;
+        final Node[] items;
+        final long key;
+        final String title;
+        public Node(int id,Node... items){this.id=id;this.items=items;key=0;title=null;}
+        Node(long key,String title){this.key=key;this.title=title;id=title==null?0:1;items=null;}
+        public Node getItemGroup(){return this;}
+        public int getItemCnt(){return items.length;}
+        public Node getObjItem(int i){return items[i];}
+        public int getItemId(){return id;}
+        public Node[] getItemGroupArray(){return items;}
+        public long[] getItemLongArray(){return new long[]{key};}
+        public String[] getItemStringArray(){return new String[]{title};}
+    }
+    public static Node row(long id,String name){
+        return new Node(9,new Node(0L,name),new Node(id,null));
+    }
+    public static void main(String[] args)throws Exception{
+        HashMap<Long,String> names=new HashMap<Long,String>();
+        AmpQueue.collect(new Node(8,new Node(3,row(1," A "),row(2,"B"),row(3,"C"))),names);
+        long[] order={3,1,2};
+        String[] tracks=new String[order.length];
+        assert AmpQueue.append(order,tracks,0,3,names)==3;
+        assert Arrays.equals(tracks,new String[]{"C","A","B"});
+        assert new AmpQueue(order,tracks,"A").current==1;
+        assert new AmpQueue(order,tracks,"D").current==-1;
+        assert new AmpQueue(null,new String[]{"A","B","A"},"A").current==-1;
+        assert new AmpQueue(null,new String[]{"A",null},"A").current==-1;
+        assert AmpSpectrum.session("USB")==11&&AmpSpectrum.session("iPod")==15;
+        assert AmpSpectrum.session("Bluetooth")==13&&AmpSpectrum.session("Radio")==0;
+        AmpSpectrum s=new AmpSpectrum(13);
+        float[] levels=new float[32],caps=new float[32],wave=new float[AmpSpectrum.SAMPLES];
+        byte[] fft=new byte[1024],pcm=new byte[1024];
+        Arrays.fill(pcm,(byte)128);
+        pcm[0]=(byte)255;
+        fft[0]=fft[1]=127;
+        s.accept(fft,pcm,44100,100);
+        assert s.copy(levels,caps,wave,100)==44100&&wave[0]>.99f&&wave[1]==0;
+        for(float v:levels)assert v==0;
+        float[] meters=new float[2];
+        String[] scale=s.copyDeck(levels,caps,meters,100);
+        assert scale.length==7&&scale[0].equals("43");
+        assert Math.abs(meters[0]+30.17)<.02&&Math.abs(meters[1]+.068)<.01;
+        fft[2]=-96;fft[3]=96;
+        s.accept(fft,null,44100,150);
+        assert s.copy(levels,caps,wave,150)==44100&&levels[0]>.95f&&levels[1]==0&&wave[0]==0;
+        assert s.copyDeck(levels,caps,meters,150)!=null&&Float.isNaN(meters[0])&&Float.isNaN(meters[1]);
+        fft[2]=fft[3]=0;
+        s.accept(fft,null,44100,250);
+        assert s.copy(levels,caps,wave,250)==44100&&caps[0]>levels[0]&&levels[0]>0;
+        assert s.copy(levels,caps,wave,551)==0;
+        s.accept(new byte[128],null,96000,600);
+        assert s.copy(levels,caps,wave,600)==96000&&caps[0]==0;
+        assert s.copyDeck(levels,caps,meters,600)[0].equals("750")&&scale[0].equals("43");
+        byte[] shortBuffer=new byte[128];
+        shortBuffer[127]=(byte)255;
+        s.accept(new byte[128],shortBuffer,44100,625);
+        assert s.copy(levels,caps,wave,625)==44100&&wave[0]==-1&&wave[wave.length-1]>.99f;
+        s.accept(null,null,0,650);
+        assert s.copy(levels,caps,wave,650)==0;
+        assert s.copyDeck(levels,caps,meters,650)==null;
+        Arrays.fill(pcm,(byte)128);
+        s.accept(fft,pcm,44100,700);
+        assert s.copyDeck(levels,caps,meters,700)!=null&&meters[0]==Float.NEGATIVE_INFINITY&&meters[1]==Float.NEGATIVE_INFINITY;
+        for(int i=0;i<pcm.length;i++)pcm[i]=(byte)((i&1)==0?64:192);
+        s.accept(fft,pcm,44100,750);
+        assert s.copyDeck(levels,caps,meters,750)!=null&&Math.abs(meters[0]+6.02)<.01&&meters[0]==meters[1];
+        Arrays.fill(pcm,(byte)128);
+        s.accept(fft,pcm,44100,800);
+        assert s.copyDeck(levels,caps,meters,849)!=null&&meters[0]==Float.NEGATIVE_INFINITY&&meters[1]>-7;
+        // Expire even if the next capture is late.
+        assert s.copyDeck(levels,caps,meters,850)!=null&&meters[1]==Float.NEGATIVE_INFINITY;
+        s.accept(fft,pcm,44100,950);
+        assert s.copyDeck(levels,caps,meters,950)!=null&&meters[1]==Float.NEGATIVE_INFINITY;
+        assert s.copyDeck(levels,caps,meters,1251)==null;
+    }
+}

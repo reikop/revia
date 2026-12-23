@@ -1,0 +1,108 @@
+# REVIA © 2026 reikop — https://github.com/reikop/revia
+# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Version tags publish the signed car update and its checksums. Manual runs build a test update.
+# REVIA has its own signing key. No deployment to the original project or web service.
+name: Release
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write       # artifact attestations (Sigstore), SECURITY.md section 1
+  attestations: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'build-tools;34.0.0' }
+      - name: Test the car update
+        run: |
+          python3 scripts/check_versions.py ${{ github.ref_type == 'tag' && format('--tag {0}', github.ref_name) || '' }}
+          python3 scripts/test.py
+          # WebDAV checks require OCR assets and run in CI.
+          tests=()
+          for file in tests/test_*.py; do
+            if [ "$file" != tests/test_n_web_deploy.py ]; then tests+=("$(basename "$file" .py)"); fi
+          done
+          PYTHONPATH=tests python3 -m unittest "${tests[@]}"
+      - name: Build and verify the signed OTA
+        env:
+          USB_KEY: ${{ secrets.REVIA_OTA_KEY }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          : "${USB_KEY:?REVIA_OTA_KEY is required to sign the update}"
+          export UPDATE_KEY="$RUNNER_TEMP/usb-update.pem"
+          trap 'rm -f "$UPDATE_KEY"' EXIT
+          (umask 077; printf '%s' "$USB_KEY" > "$UPDATE_KEY")
+          unset USB_KEY
+          bash scripts/build_release.sh
+      - name: Attest build provenance
+        # gh attestation verify <file> -R reikop/revia: which commit and workflow built each file
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            build/release/assets/*
+            build/release/apks/*.apk
+      - name: Downloadable OTA test build
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ota-test
+          path: build/release/assets/
+          if-no-files-found: error
+      - name: Publish
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="$(python3 scripts/check_versions.py)"; A=build/release/assets
+          FILES=("$A/revia-usb-update.zip" "$A/revia-release-notes.bin" "$A/SHA256SUMS.txt")
+          NOTES="$RUNNER_TEMP/revia-release.md"
+          cp "docs/releases/v$V.md" "$NOTES"
+          BASE="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          {
+            echo
+            echo "## 소스와 라이선스 / Source and licenses"
+            echo
+            echo "[이 빌드의 소스 / Source for this build]($BASE/archive/$GITHUB_SHA.zip) · [빌드와 의존성 / Build and dependencies]($BASE/blob/$GITHUB_SHA/docs/BUILD.md)"
+            echo
+            echo "[GPLv3]($BASE/blob/$GITHUB_SHA/LICENSE) · [저작자 표시 / Attribution]($BASE/blob/$GITHUB_SHA/ATTRIBUTION.md) · [외부 자료 / Third-party notices]($BASE/blob/$GITHUB_SHA/NOTICE.md)"
+          } >> "$NOTES"
+          gh release create "$GITHUB_REF_NAME" --verify-tag "${FILES[@]}" --title "v$V" --notes-file "$NOTES" --latest
+  reproduce:
+    # Rebuild the car APKs from the tag on a fresh runner and compare them with the published OTA;
+    # the result goes into the release notes (SECURITY.md section 2).
+    needs: release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'build-tools;34.0.0' }
+      - name: Rebuild and compare
+        id: repro
+        run: |
+          set -o pipefail
+          python3 scripts/reproduce.py --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release "$GITHUB_REF_NAME" | tee repro.txt
+      - name: Add the result to the release notes
+        if: always() && steps.repro.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.repro.outcome }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" --json body -q .body > notes.md
+          if [ "$OUTCOME" = success ]; then H="✅ 재현 빌드 확인 / Reproducible build verified"; else H="❌ 재현 빌드 불일치 / Reproducible build mismatch"; fi
+          {
+            printf '\n---\n**%s**\n\n' "$H"
+            echo "Linux 러너가 태그 소스로 차량용 APK를 다시 빌드해 OTA 묶음 안의 APK와 비교했습니다. / The car APKs rebuilt from the tag on a Linux runner, compared with the ones in the OTA archive."
+            echo '```'; cat repro.txt 2>/dev/null || echo "(no output)"; echo '```'
+            echo "출처 확인 / Provenance: \`gh attestation verify <file> -R $GITHUB_REPOSITORY\` · [검증 방법 / How to verify]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/main/SECURITY_ko.md) · [실행 기록 / Run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+          } >> notes.md
+          gh release edit "$GITHUB_REF_NAME" --notes-file notes.md

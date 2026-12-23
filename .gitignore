@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.pyc
+build/
+private-backups/
+logs/
+.env
+.env.*
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+*.pk8
+*.odex
+.menu-venv/
+!updates/update-public.pem

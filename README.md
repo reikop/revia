@@ -1,0 +1,99 @@
+<p align="center"><img src="docs/images/revia.png" alt="REVIA" width="108"></p>
+<h1 align="center">REVIA</h1>
+<p align="center"><strong>현대·기아 순정 5세대 내비게이션용 앱</strong><br>
+<a href="https://reikop.github.io/revia/">21개 화면 둘러보기</a> · <a href="INSTALL.md">호환성</a> · <a href="README_en.md">English</a></p>
+
+REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계기판의 **전체 목록**에서 화면을 고르고 **설정 → 화면**에서 즐겨찾기를 정하세요. **REVIA 내 앱**에서 음장과 밝기를 조절하고 자주 쓰는 앱을 열 수 있습니다.
+
+**1.0.0 개발판**입니다. 정식 설치기와 OTA는 준비 중이며, REVIA로 실차 검증을 마치지 않았습니다. 아래 화면은 예시 데이터를 사용합니다.
+
+| 계기판 전체 목록 | REVIA 내 앱 |
+| --- | --- |
+| ![21개 화면과 차량 데이터 수집](docs/images/screens-ko.png) | ![REVIA 내 앱](docs/images/my-apps-ko.png) |
+
+## 내비 호환성과 차량 데이터
+
+현대·기아 순정 5세대 내비 중 Android 4.2.2(API 17)와 필요한 차량 서비스를 갖춘 제품을 대상으로 합니다. 5세대 전 차종에서 모든 값이 표시되는 것은 아닙니다. 차종마다 신호 해석과 사용할 수 있는 기능이 다릅니다.
+
+- 개발용 서명 업데이트의 현재 대상 제품은 `jsn_kr`입니다. 펌웨어 빌드 번호로 기능을 제한하지 않습니다.
+- 다른 지원 대상 내비에서는 **전체 목록 → 차량 데이터 수집**으로 수신 상태를 확인합니다. 차종·연식 입력은 선택 사항입니다. 화면을 벗어나면 수집이 멈추고 다음에 이어서 모을 수 있습니다.
+- **100%**는 분석용 표본 60개 구간을 확보했다는 뜻입니다. 고장 코드나 차량 상태를 판정하지 않습니다. 전용 수신 서버는 준비 중입니다. [수집 항목과 삭제 방법](docs/VEHICLE_DATA.md)을 확인하세요.
+
+## 계기판 21개
+
+[화면을 하나씩 넘겨 보기](https://reikop.github.io/revia/#screens) · 계기판에서 표시할 값은 정차 후 설정하세요.
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/screens/ko/01-overview.png" alt="전체 조망" width="100%"><br><b>01　전체 조망</b></td>
+<td width="33%"><img src="docs/images/screens/ko/02-f1.png" alt="F1" width="100%"><br><b>02　F1</b></td>
+<td width="33%"><img src="docs/images/screens/ko/03-gauges.png" alt="게이지" width="100%"><br><b>03　게이지</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/ko/04-graphs.png" alt="그래프" width="100%"><br><b>04　그래프</b></td>
+<td width="33%"><img src="docs/images/screens/ko/06-taxi.png" alt="택시" width="100%"><br><b>05　택시</b></td>
+<td width="33%"><img src="docs/images/screens/ko/07-records.png" alt="기록" width="100%"><br><b>06　기록</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/ko/08-race.png" alt="레이스" width="100%"><br><b>07　레이스</b></td>
+<td width="33%"><img src="docs/images/screens/ko/09-lambda.png" alt="람다" width="100%"><br><b>08　람다</b></td>
+<td width="33%"><img src="docs/images/screens/ko/10-tacho.png" alt="타코" width="100%"><br><b>09　타코</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/ko/12-night.png" alt="나이트" width="100%"><br><b>10　나이트</b></td>
+<td width="33%"><img src="docs/images/screens/ko/14-hud.png" alt="HUD" width="100%"><br><b>11　HUD</b></td>
+<td width="33%"><img src="docs/images/screens/ko/15-gcircle.png" alt="G 원" width="100%"><br><b>12　G 원</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/ko/16-warp.png" alt="워프" width="100%"><br><b>13　워프</b></td>
+<td width="33%"><img src="docs/images/screens/ko/17-drag.png" alt="드래그" width="100%"><br><b>14　드래그</b></td>
+<td width="33%"><img src="docs/images/screens/ko/18-cassette.png" alt="카세트" width="100%"><br><b>15　카세트</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/ko/19-show.png" alt="쇼" width="100%"><br><b>16　쇼</b></td>
+<td width="33%"><img src="docs/images/screens/ko/20-circuit.png" alt="서킷" width="100%"><br><b>17　서킷</b></td>
+<td width="33%"><img src="docs/images/screens/ko/22-retro-6.png" alt="레트로" width="100%"><br><b>18　레트로</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/ko/24-racer.png" alt="DF게이지" width="100%"><br><b>19　DF게이지</b></td>
+<td width="33%"><img src="docs/images/screens/ko/25-eco.png" alt="ECO" width="100%"><br><b>20　ECO</b></td>
+<td width="33%"><img src="docs/images/screens/ko/26-namp.png" alt="레트로오디오" width="100%"><br><b>21　레트로오디오</b></td>
+</tr>
+</table>
+
+## 레트로오디오와 카세트
+
+**레트로오디오**에서 버튼과 조절기를 피해 왼쪽으로 밀면 다음 스킨, 오른쪽으로 밀면 이전 스킨으로 바뀝니다. 곡 목록에서도 좌우로 전환하고 위아래로 스크롤할 수 있습니다. 로고나 제목줄을 눌러도 됩니다. Winamp는 왼쪽 제목줄을 누르세요. 마지막 선택은 저장됩니다.
+
+Winamp와 제트오디오는 **EQ**를 누르면 차량 게이지와 10밴드 조절기를 전환합니다. **ON**을 켠 상태에서 조절기나 프리셋을 바꾸면 바로 적용됩니다. 아래 제트오디오는 10밴드 응답을 가정한 예시입니다.
+
+<table>
+<tr><td width="50%"><img src="docs/images/screens/ko/26-audio-1.png" alt="거원 제트오디오 · EQ" width="100%"><br>거원 제트오디오 · EQ</td><td width="50%"><img src="docs/images/screens/ko/26-audio-2.png" alt="RealPlayer 8" width="100%"><br>RealPlayer 8</td></tr>
+<tr><td width="50%"><img src="docs/images/screens/ko/26-audio-3.png" alt="Windows Media Player" width="100%"><br>Windows Media Player</td><td width="50%"><img src="docs/images/screens/ko/26-audio-4.png" alt="곰플레이어" width="100%"><br>곰플레이어</td></tr>
+</table>
+
+**카세트**는 같은 앨범에서 곡만 바꾸면 테이프를 유지합니다. 앨범이 바뀌면 테이프를 들어 올리고 새 표지가 준비되면 다시 넣습니다. 장착 후에도 데크와 조명이 보입니다. 표지가 없으면 기본 테이프를 씁니다. USB·Bluetooth·iPod에서 재생 파형을 받을 때 RMS와 피크를 표시합니다. 램프 기준은 RMS −6 dB, 피크 −1 dB이며 피크를 0.1초 유지합니다. 값은 내비가 제공하는 파형 기준이며 신호가 없으면 — dB로 표시합니다.
+
+## REVIA 내 앱
+
+| 음장 설정 | 화면 밝기 |
+| --- | --- |
+| ![10밴드 편집](docs/images/my-apps-eq-ko.png) | ![순정 설정과 상황별 밝기](docs/images/my-apps-brightness-ko.png) |
+
+- **EQ → 안드로이드 출력**에서 Winamp·제트오디오와 공유하는 31 Hz~16 kHz 곡선을 편집하고 저장합니다. 처음에는 꺼져 있습니다. **출력 적용**을 누르면 내비가 지원하는 대역에 맞춰 적용합니다. **출력 해제**로 끄며 재부팅 후 자동 적용되지 않습니다. 지원하지 않아도 편집과 저장은 가능합니다.
+- **EQ → 차량 공통**은 순정 AV의 저음·중음·고음을 바로 조절합니다. **처음 값 복원**으로 되돌립니다. AUX 또는 순정 값을 확인할 수 없는 상태에서는 변경하지 않습니다.
+- **화면 밝기**는 순정 설정이 기본입니다. 주차 후 대낮·낮에 미등 켬·야간 밝기를 맞추고 **상황별 밝기 → 적용**을 누르면 순정 지도와 다른 앱에도 적용됩니다. 서울 기준 낮 시간과 순정 조명 신호를 사용합니다. 재부팅 뒤에도 유지됩니다. 해제하거나 앱을 삭제하기 전에는 **순정 설정**으로 돌리세요.
+
+내 앱 화면은 에뮬레이터 예시입니다. 실제 음원별 효과와 밝기 제어는 차종별로 확인이 필요합니다.
+
+## 개발과 문서
+
+[빌드·검사](docs/BUILD.md) · [설치 상태](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [개발판 변경 내역](docs/releases/v1.0.0.md) · [외부 자료와 라이선스](NOTICE.md)
+
+## 라이선스와 출처
+
+**REVIA © 2026 reikop — https://github.com/reikop/revia**
+
+[GNU GPL 제3판 전용](LICENSE)과 [제7조 b항 저작자 표시 조건](ATTRIBUTION.md)을 따릅니다. REVIA 코드를 포함한 수정판을 배포할 때 위 출처를 보존하고 변경 사항과 날짜를 밝히세요. 실행 파일을 배포하면 받는 사람에게 해당 버전의 전체 대응 소스와 빌드·설치 스크립트를 GPL 제6조에 따라 제공해야 합니다.
+
+계기판의 **설정 → 정보 → 라이선스**와 **내 앱 → 사용 안내 → 라이선스**에서 오프라인으로 확인할 수 있습니다. 기존 MIT 공개본의 허가는 유지됩니다. 지도, 글꼴, 로고에는 [별도 이용 조건](NOTICE.md)이 적용됩니다. 현대자동차·기아의 공식 제품이 아닙니다.

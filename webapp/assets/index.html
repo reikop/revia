@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a1019">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="REVIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>REVIA</title>
+<link rel="manifest" href="./n-web.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./n-web-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./n-web-192.png">
+<script>
+if(navigator.standalone===true||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches){
+ document.documentElement.classList.add('homeApp');
+}
+// The navi's QR: #n + its tethering IPv4 (6 base64url characters) and, from v1.19.9, its where.php key (22 more).
+// A fragment never leaves the phone: both are kept for CarLink (the address to try first, the key to ask the site
+// with), then the page goes on as a plain visit. Samsung Internet hands the page to Chrome once (REVIA needs
+// Chrome's local network access); that hand-over carries the same value in ?n=, removed again here.
+(()=>{
+ const from=/^#n([A-Za-z0-9_-]{6}(?:[A-Za-z0-9_-]{22})?)$/.exec(location.hash)?.[1]||
+  /^\?n=([A-Za-z0-9_-]{6}(?:[A-Za-z0-9_-]{22})?)(?:&stay=1)?$/.exec(location.search)?.[1]||'';
+ const bytes=t=>[...atob(t.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-t.length%4)%4))].map(c=>c.charCodeAt(0));
+ if(from){
+  try{
+   const ip=bytes(from.slice(0,6)),[a,b]=ip;
+   if(ip.length===4&&(a===10||a===172&&b>=16&&b<=31||a===192&&b===168)){
+    localStorage.setItem('revia-navi-ip',ip.join('.'));
+    if(from.length===28)localStorage.setItem('revia-navi-key',bytes(from.slice(6)).map(x=>x.toString(16).padStart(2,'0')).join(''));
+   }
+  }catch{}
+  history.replaceState(null,'',location.pathname);
+ }
+ const samsung=/SamsungBrowser/.test(navigator.userAgent)&&location.origin==='https://reikop.io'&&!/[?&]stay=1/.test(location.search)&&
+  !matchMedia('(display-mode: standalone)').matches;
+ let tried=true;
+ try{tried=sessionStorage.getItem('revia.chrome')==='1';sessionStorage.setItem('revia.chrome','1')}catch{}
+ if(samsung&&!tried){
+  const q=from?'?n='+from:'',page='https://reikop.io'+location.pathname;
+  location.replace('intent://reikop.io'+location.pathname+q+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+
+   encodeURIComponent(page+(q?q+'&':'?')+'stay=1')+';end');
+ }else if(/[?&]stay=1/.test(location.search))history.replaceState(null,'',location.pathname);
+})();
+</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none}
+:root{color-scheme:dark;background:#0a1019;color:#f5f9ff;font:16px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--blue:#9addff;--muted:#9dacbf;--line:#253243;--pad:clamp(16px,5.1vw,34px)}
+html,body{margin:0;height:100%;width:100%;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;display:flex;flex-direction:column;height:var(--vh,100dvh);--bottom-inset:max(14px,env(safe-area-inset-bottom));background:linear-gradient(177deg,#0d1929,#0a1019 55%)}
+[hidden]{display:none!important}
+button,input{appearance:none;-webkit-appearance:none;font:inherit;border:0;color:inherit;background:transparent;border-radius:0;min-width:0;padding:0}
+input{user-select:text;-webkit-user-select:text;touch-action:manipulation;font-size:17px;flex:1;outline:none;caret-color:var(--blue);height:100%;width:100%;letter-spacing:-.02em}
+input::placeholder{color:#97a9bf}
+button,a{cursor:pointer;text-decoration:none;transition:background .15s,opacity .15s,transform .15s;outline-offset:3px}
+button:active:not(:disabled){transform:scale(.97);opacity:.82}
+button:disabled{opacity:.46;cursor:default}
+a{color:var(--blue)}
+svg{flex:none}
+.i{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+main{flex:1;min-height:0;width:100%;margin:0 auto;max-width:680px;position:relative;display:flex;flex-direction:column;overflow:hidden;padding:max(env(safe-area-inset-top),12px) max(env(safe-area-inset-right),var(--pad)) 0 max(env(safe-area-inset-left),var(--pad))}
+header,#meta,.row,.choice,#queryBar,.pill,.action,.tools,.mark,.listHead,.icon,.pages,.state,.cardHead{display:flex;align-items:center}
+header,#meta,.listHead,.row,.pages,.cardHead{justify-content:space-between}
+header{height:45px;flex:none;gap:10px;z-index:2}
+#fullView{display:none;margin-left:auto;flex:none;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center;background:#0c1a29cc;border:1px solid #2f4862;color:#bfe3ff;transition:opacity .4s}
+body:is([data-tab=gauges],[data-tab=circuit]) #fullView{display:flex}
+body:is([data-tab=gauges],[data-tab=circuit]) .brand{flex:0 1 auto;min-width:0;width:clamp(104px,33vw,176px)}body:is([data-tab=gauges],[data-tab=circuit]) #state{white-space:nowrap}
+body.immersive header{position:absolute;height:0}body.immersive header>:not(#fullView),body.immersive footer{display:none}
+body.immersive #fullView{position:fixed;z-index:6;right:max(env(safe-area-inset-right),10px);bottom:max(env(safe-area-inset-bottom),10px)}
+body.immersive main{max-width:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.immersive.calm #fullView{opacity:0;pointer-events:none}
+body.immersive.racerFace,body.immersive.racerFace main{background:#000}body.immersive.racerFace :is(#instrument .meterBar,#signal){display:none}
+body.immersive.racerFace #instrument,body.immersive.racerFace #cluster{position:absolute;inset:0;margin:0;padding:0;max-width:none;width:auto;height:auto}
+.brand{display:block;width:clamp(128px,41vw,176px);height:auto;max-width:calc(100% - 130px);flex:none}
+.pill{min-height:34px;gap:8px;color:#c5d2e0;background:#0d1828eb;font-size:12px;font-weight:600;border:1px solid #344459;padding:0 12px;border-radius:20px}
+.pill:before{content:"";width:7px;height:7px;background:#ffbd75;border-radius:50%}
+.pill[data-state="READY"]:before{background:#55e4b3;box-shadow:0 0 9px #41de9a88}
+.pill[data-state="OFFLINE"]:before,.pill[data-state="UNAVAILABLE"]:before{background:#ff6574}
+#hero{position:relative;flex:none;display:flex;flex-direction:column;justify-content:flex-end;height:clamp(118px,22vh,220px);padding:0 0 clamp(18px,3.4vh,36px)}
+#map{position:absolute;height:calc(100% + 100px);width:calc(100% + 2 * var(--pad));right:calc(-1 * var(--pad));bottom:-40px;pointer-events:none}
+#starPin,#linkPin{display:none}
+body[data-mode="saved"]:not(.detail) #mapPin,body[data-tab="connection"] #mapPin{display:none}
+body[data-mode="saved"]:not(.detail) #starPin,body[data-tab="connection"] #linkPin{display:block}
+h1,h2,p{margin:0;word-break:keep-all}
+h1{position:relative;font-size:clamp(27px,8vw,39px);letter-spacing:-.06em;line-height:1.22}
+.kicker{color:var(--blue);letter-spacing:.17em;font:bold 11px Arial,sans-serif;position:relative;margin-bottom:9px;display:flex;gap:8px;align-items:center}
+.kicker:before{content:"";height:10px;width:4px;background:#ff485e;transform:skewX(-26deg)}
+#search{position:relative;flex:none;min-width:0}
+#queryBar{position:relative;background:#182737;border:1px solid #435976;border-radius:17px;height:62px;box-shadow:0 9px 24px #0002;padding:6px 6px 6px 16px;gap:6px}
+#queryBar:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #82d3ff17}
+.icon{justify-content:center;flex:none;min-width:40px;min-height:42px;border-radius:12px;color:var(--muted)}
+#go{background:var(--blue);color:#071727;height:100%;aspect-ratio:1;justify-content:center;display:flex;align-items:center;border-radius:12px;flex:none}
+#go .i{width:24px;height:24px;stroke-width:2.3}
+#clear{min-width:30px}
+.tools{gap:9px;margin:12px 0 0}
+.action{gap:7px;flex:1;justify-content:center;border:1px solid #304055;color:#e0eafa;background:#132031;border-radius:13px;min-height:48px;font-weight:600;font-size:14px;white-space:nowrap;letter-spacing:-.03em}
+.action .i{color:var(--blue);width:19px}
+#voice.active{border-color:#ff526b;color:#ff899a;background:#361f2a}
+#voice.active .i{color:inherit;animation:pulse .85s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.2)}}
+#hint{font-size:12px;color:#a9bdd1;min-height:39px;padding:10px 1px 0;line-height:1.4;word-break:keep-all}
+#hint.attention{color:var(--blue)}
+#content{display:flex;flex:1;min-height:0;flex-direction:column;padding-top:clamp(4px,1vh,14px);position:relative}
+.listHead{height:48px;gap:14px;border-bottom:1px solid var(--line);flex:none}
+.listHead h2{font-size:16px;letter-spacing:-.04em}
+#count{font-size:13px;color:var(--blue);margin-left:6px}
+#edit,#toggleList{min-height:40px;font-size:13px;color:var(--muted)}
+#toggleList{margin-left:auto;color:var(--blue)}
+#rows{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.choice{border-bottom:1px solid #1e2b3b;flex:1;min-height:0;max-height:79px;gap:8px}
+.pick{display:flex;align-items:center;gap:12px;text-align:left;flex:1;height:100%}
+.mark{width:36px;height:36px;background:#162435;border-radius:12px;justify-content:center;color:#9cc9e8;flex:none}
+.mark .i{width:18px;height:18px}
+.copy{display:flex;flex-direction:column;min-width:0;gap:5px}
+.copy span,.copy strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.copy strong{font-weight:650;font-size:16px;letter-spacing:-.03em}
+.copy span,.subtitle{color:var(--muted);font-size:13px;letter-spacing:-.02em}
+.saved{color:#ffd284}
+.saved .i{fill:#ffd284;stroke:#ffd284}
+.state{margin:auto;flex-direction:column;justify-content:center;text-align:center;gap:9px;max-width:100%;padding:1px 3px}
+.state .mark{background:#182c41;color:var(--blue);border-radius:50%;width:48px;height:48px;margin-bottom:4px}
+.state .i{width:23px;height:23px}
+.state .action{flex:none;padding:0 20px;margin-top:9px;color:var(--blue)}
+.state strong{font-size:16px;letter-spacing:-.03em}
+.state p{color:var(--muted);font-size:13px;line-height:1.6;white-space:pre-line}
+.pages{height:42px;flex:none;font-size:12px;font-weight:650;color:var(--muted);border-bottom:1px solid var(--line)}
+.pages button{display:flex;align-items:center;gap:3px;color:var(--blue);height:40px;padding:0 5px}
+.pages .i{height:16px;width:16px}
+#selected{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.cardHead{border-top:1px solid #35455b;padding-top:6px;flex:none}
+#back{display:flex;align-items:center;gap:4px;min-height:40px;color:#b8c9da;font-size:14px}
+#placeCard{display:flex;flex-direction:column;gap:10px;padding:22px 20px;background:linear-gradient(115deg,#1b3046,#112032);border:1px solid #364c65;border-radius:18px}
+#kind{margin:0;letter-spacing:.06em;font:600 13px -apple-system,sans-serif}
+#selected h2{font-size:clamp(20px,6.3vw,29px);letter-spacing:-.04em;line-height:1.3}
+#selected h2,#address{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#address{font-size:14px;line-height:1.45;color:#bbcde0}
+#coordinates{font:12px ui-monospace,monospace;color:var(--blue);border-top:1px solid #344961;padding-top:13px;margin-top:5px}
+#explain{margin-top:auto;font-size:14px;color:#b8c9de;line-height:1.55;white-space:pre-line}
+#explain.ok{color:#76f1c7}
+#explain.warn{color:#ffbd80}
+#send{background:var(--blue);color:#061724;flex:none;min-height:52px;font-size:16px;border:0}
+#send .i{color:inherit}
+#meta{flex:none;min-height:31px;color:var(--muted);font-size:11px}
+#credit{color:#98adc3;font-size:10px;line-height:26px}
+/* One viewport-wide tab bar, independent of the active panel's width. */
+:root{--tab-surface:#101b2a}
+footer{flex:none;margin-top:3px;padding:0 env(safe-area-inset-right) var(--bottom-inset) env(safe-area-inset-left);background:var(--tab-surface);border-top:1px solid #2a3a50}
+/* iOS can start with a shorter visible area than 100vh (WebKit 313800).
+   Let the root fill the screen. Only the tab background may extend below
+   the visible area, even before WebKit finishes resizing on launch. */
+html.homeApp{height:100vh;background:var(--tab-surface)}
+.homeApp body{height:100vh;position:relative}
+.homeApp body:is(.keyboard,.bookKeyboard){height:var(--vh,100vh)}
+.homeApp footer{padding-bottom:max(var(--bottom-inset),100vh - var(--vh,100vh))}
+/* iOS 26 blurs the top of black-translucent home-screen apps unless a full-width
+   opaque element is fixed to the top edge. It matches the body gradient start. */
+#topEdge{display:none}
+.homeApp #topEdge{display:block;position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),11px);background:#0d1929;z-index:3;pointer-events:none}
+nav{display:flex;max-width:610px;margin:auto}
+nav button{position:relative;flex:1;height:69px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;font-size:12px;font-weight:600;letter-spacing:-.02em;color:#9caec3}
+nav button:active:not(:disabled){transform:none}
+nav .i{width:23px;height:23px}
+nav button[aria-current]{color:var(--blue);background:linear-gradient(180deg,#84cdff12,transparent)}
+nav button[aria-current]:before{content:"";position:absolute;top:-1px;width:42px;height:3px;background:var(--blue);border-radius:0 0 3px 3px;box-shadow:0 2px 12px #70cbff55}
+nav button[aria-current] .i{stroke-width:2;fill:#85d6ff28}
+#linkInfo{display:flex;flex-direction:column;gap:18px}
+/* 설정 grows with the connection steps and buttons: it scrolls instead of running under the tab bar. */
+body[data-tab=connection] #content{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body[data-tab=connection] #content,body[data-tab=connection] #content *{touch-action:pan-y}
+#linkCard{padding:22px 18px;background:linear-gradient(125deg,#1a3047,#112032);border:1px solid #344b63;border-radius:18px}
+#linkCard .row{justify-content:flex-start;gap:12px}
+#linkCard .mark{background:#9addff18;color:var(--blue)}
+#linkTitle{font-size:20px;letter-spacing:-.04em}
+#linkNote{font-size:14px;line-height:1.55;margin-top:12px;color:#c1d0e0}
+#linkSteps{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5;color:#c1d0e0}#linkSteps li+li{margin-top:4px}
+#linkSteps a{color:var(--blue);font-weight:700;margin-left:4px}
+#linkHost{display:block;font:14px ui-monospace,monospace;color:var(--blue);overflow-wrap:anywhere}
+#linkHostLabel{display:block;border-top:1px solid #354b61;padding:16px 0 6px;margin-top:18px;font-size:12px;color:var(--muted)}
+#fixed{display:flex;align-items:center;min-height:42px;gap:4px;font-size:14px}
+#fixed .i{width:16px}
+#recheck{flex:none}
+body:is([data-mode="saved"],[data-tab="connection"]) #form,body:is([data-mode="saved"],[data-tab="connection"]) .tools,
+body:is([data-mode="saved"],[data-tab="connection"]) #hint:not(.attention),body.detail #meta{display:none}
+body.detail #hint{min-height:16px}
+body.detail #hint:not(.attention){display:none}
+body.detail .tools,body.detail #form{display:none}
+@media(max-aspect-ratio:6/5) and (min-height:681px){
+ body.hasResults:not(.detail) #hero{height:clamp(96px,13vh,140px);padding-bottom:15px}
+ body.hasResults:not(.detail) #heading{font-size:26px}
+}
+@media(max-height:760px){
+ #selected{gap:8px}#placeCard{padding:14px;gap:7px}#selected h2{font-size:20px}
+ #explain{font-size:13px}#coordinates{padding-top:8px;margin-top:0}
+}
+@media(max-height:680px){
+ header{height:36px}#hero{height:96px;padding-bottom:14px}#queryBar{height:53px}.tools{margin-top:8px}.action{min-height:42px}
+ #hint{min-height:28px;padding-top:6px;font-size:11px}.listHead{height:40px}
+ .state{gap:6px}.state .mark{display:none}#selected{gap:6px}#send{min-height:45px}
+ nav button{height:57px;gap:3px}nav .i{width:21px;height:21px}#meta{min-height:26px}
+ #linkInfo{gap:10px}#linkCard{padding:14px}#linkHostLabel{padding-top:10px;margin-top:10px}
+ #selected h2,#address{-webkit-line-clamp:2}
+}
+@media(max-width:360px){
+ :root{--pad:13px}.tools{gap:6px}.action{font-size:13px}.listHead{gap:10px}.listHead h2{font-size:14px}
+ .pill{font-size:11px;padding:0 9px}.copy strong{font-size:14px}.choice .mark{width:29px;height:29px}
+}
+@media(min-aspect-ratio:6/5) and (min-width:550px){
+ :root{--pad:22px}
+ main{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto minmax(0,1fr);gap:0 28px}
+ header{grid-row:1;grid-column:1/3}
+ #search{grid-row:2;grid-column:1;align-self:center}
+ #content{grid-row:2;grid-column:2;padding:0;min-width:0}
+ nav button{height:48px;flex-direction:row;gap:8px;font-size:13px}
+ #hero,body.detail #hero{height:clamp(78px,29vh,165px);padding-bottom:15px}
+ .state p{font-size:12px}
+ #selected{gap:6px}#send{min-height:42px}#explain,#address{font-size:12px}
+ #placeCard{padding:10px 14px;gap:5px}#coordinates{padding-top:4px;margin-top:0}
+ .cardHead{padding-top:0;border:0}
+ #selected h2{font-size:18px}
+ .action{font-size:13px}h1{font-size:26px}
+ #linkCard{padding:12px 14px}#linkInfo{gap:8px;margin:auto 0}
+ #linkNote{margin-top:6px;font-size:12px}#linkTitle{font-size:16px}#linkSteps{margin-top:4px;font-size:12px}
+ #linkHostLabel{display:none}#linkHost{margin-top:8px;font-size:12px}#fixed{min-height:32px;font-size:12px}
+ #linkCard .mark{height:26px;width:26px}
+}
+@media(min-width:600px) and (min-height:500px){
+ nav{max-width:960px}
+ nav button{height:clamp(45px,6.5vh,64px);flex-direction:row;gap:9px;font-size:14px}
+}
+@media(max-height:395px){
+ body{--bottom-inset:max(4px,env(safe-area-inset-bottom))}
+ main{padding-top:max(5px,env(safe-area-inset-top))}
+ #hero,body.detail #hero{height:74px;padding-bottom:10px}nav button{height:44px}
+ #placeCard{gap:2px;padding:0;border:0;background:none}#kind{display:none}
+ #selected{gap:3px}#selected h2,#address{-webkit-line-clamp:1}
+ #coordinates{border:0;padding:0}#explain{font-size:11px}
+ #linkCard{border:0;background:none;padding:0}#linkInfo{gap:4px}
+}
+@media(max-height:310px) and (min-width:550px){
+ body[data-tab="destination"]:not(.detail) #hero{display:none}
+ #selected .cardHead{height:32px}#linkInfo{gap:2px}
+ #meta{min-height:18px}#credit{line-height:18px}
+}
+body.keyboard #hero,body.keyboard #content,body.keyboard footer{display:none}
+body:is(.keyboard,.bookKeyboard) main{padding-bottom:var(--bottom-inset)}
+body.keyboard main{display:flex;justify-content:flex-start}
+body.keyboard header{margin-bottom:8px}
+body.keyboard #search{width:100%}
+body.keyboard #hint{font-size:13px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="phone.css">
+</head>
+<body data-tab="destination" data-mode="recent">
+<div id="topEdge" aria-hidden="true"></div>
+<div id="ignition" hidden aria-hidden="true"><!-- N_DRIVE_WORDMARK --></div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="s-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.6"/><path d="m16 16 5 5"/></symbol>
+<symbol id="s-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></symbol>
+<symbol id="s-share" viewBox="0 0 24 24"><path d="M7 9H4v12h16V9h-3m-5 5V2m-4 4 4-4 4 4"/></symbol>
+<symbol id="s-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="s-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="s-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>
+<symbol id="s-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="s-link" viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="18" rx="3"/><path d="M8 18h2m8-10a6 6 0 0 1 0 8m2.8-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="s-refresh" viewBox="0 0 24 24"><path d="M21 5v6h-6M3 19v-6h6m12-2a9 9 0 0 0-16-4m-2 6a9 9 0 0 0 16 4"/></symbol>
+<symbol id="s-send" viewBox="0 0 24 24"><path d="M21 3 3 11l7 3 3 7Z M10 14 21 3"/></symbol>
+<symbol id="s-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="s-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.5.9-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.5-.9Z"/></symbol>
+<symbol id="s-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M2.5 10.3 12 2.8l9.5 7.5M5 9v11.5h5v-7h4v7h5V9"/></symbol>
+<symbol id="s-office" viewBox="0 0 24 24"><path d="M2 21h20M5 21V3h10v18m0-12h4v12M8.5 7h3m-3 4h3m-3 4h3"/></symbol>
+<symbol id="s-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="s-pen" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4"/></symbol>
+<symbol id="s-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="m3 12 2-6h14l2 6v7h-3v-2H6v2H3Zm0 0h18M6 14.5h2m8 0h2"/></symbol>
+<symbol id="s-circuit" viewBox="0 0 24 24"><path d="M4 21V4m0 1c5-5 11 4 16-1v11c-5 5-11-4-16 1"/><path fill="currentColor" stroke="none" d="M4 5q2-2 5.3-.7V10Q6 8.7 4 10.5zM9.3 10l5.4 1.8v5.5l-5.4-1.8zm5.4-3.7Q18 7 20 4v5.5q-2 3-5.3 2.3z"/></symbol>
+<symbol id="s-gauges" viewBox="0 0 24 24"><path d="M3.3 18a10 10 0 1 1 17.4 0ZM12 5v2M5 9l1 1m13-1-1 1m-6 4 4-6"/><circle cx="12" cy="14" r="1.3"/></symbol>
+<symbol id="s-book" viewBox="0 0 24 24"><path d="M5 2h14v20l-3.5-2-3.5 2-3.5-2L5 22zM9 7h6m-6 4h6m-6 4h3"/></symbol>
+<symbol id="s-gear" viewBox="0 0 24 24"><path d="m10 2-.7 2.6-2 .9-2.6-.9-2 3.6 2 2.1v3.4l-2 2.1 2 3.6 2.6-.9 2 .9L10 22h4l.7-2.6 2-.9 2.6.9 2-3.6-2-2.1v-3.4l2-2.1-2-3.6-2.6.9-2-.9L14 2Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="s-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="s-tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></symbol>
+<symbol id="s-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="s-camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+</defs></svg>
+<main>
+<header>
+<svg class="brand" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 100" role="img" aria-label="REVIA"><path fill="#03beff" d="M50 4 0 93 34 77 50 37Z"/><path fill="#185aff" d="M50 4 100 93 66 77 50 37Z"/><path fill="#fff" d="M50 47 48 60H52ZM49 67H51L54 84H46ZM49 9 33 40 42 25Z"/><path fill="#f5faff" fill-rule="evenodd" d="M137 86V14H177Q201 14 201 37Q201 53 186 58L205 86H184L167 60H155V86ZM155 29V46H176Q184 46 184 37Q184 29 176 29ZM222 86V14H280V29H240V42H275V57H240V71H280V86ZM294 14H313L332 66L351 14H370L342 86H322ZM385 14H403V86H385ZM418 86L447 14H469L499 86H479L474 72H442L437 86ZM448 57H468L458 30Z"/></svg>
+ <button id="fullView" aria-pressed="false" aria-label="전체 화면"><svg class="i" aria-hidden="true"><use href="#s-expand"/></svg></button>
+ <button id="state" class="pill" aria-label="내비 연결 상태 확인">연결 확인 중</button>
+</header>
+<script src="ignition.js"></script>
+<div id="search">
+<div id="tripCard" hidden>
+ <div class="tripLine"><span class="kicker" id="tripBadge">전송 예약</span><button id="tripCancel">예약 취소</button></div>
+ <strong id="tripTitle"></strong>
+ <p id="tripNote" role="status"></p>
+ <button id="tripLaunch" class="action"><svg class="i"><use href="#s-car"/></svg>차량 화면 열기<svg class="i"><use href="#s-next"/></svg></button>
+</div>
+<div id="hero">
+<svg id="map" viewBox="0 0 410 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs>
+ <pattern id="blocks" width="82" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)">
+ <path stroke="#27405b" stroke-width="1.5" d="M0 5h82M0 37h82M0 72h82M9 5v67m35-67v83M62 5v32m6 35v16"/>
+ <path fill="#152b40" d="M13 10h27v23H13zM48 41h32v26H48z"/></pattern>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white" stop-opacity=".3"/><stop offset="1" stop-color="white"/></linearGradient>
+ <linearGradient id="edges" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".3" stop-color="white"/><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="a"><rect width="410" height="260" fill="url(#fade)"/></mask><mask id="b"><rect width="410" height="260" fill="url(#edges)"/></mask>
+ <radialGradient id="halo"><stop stop-color="#93d8ff" stop-opacity=".28"/><stop offset="1" stop-color="#93d8ff" stop-opacity="0"/></radialGradient>
+</defs>
+<g mask="url(#b)"><g mask="url(#a)"><rect width="410" height="260" fill="url(#blocks)"/>
+<g fill="none" stroke="#34526d" stroke-width="5"><path d="m115 204 320-137M108 26l202 27 89 215M175 10l23 110 27 76 160 53"/><path d="M92 223Q293 251 332 202T438 155"/></g>
+<path stroke="#195073" fill="none" stroke-width="16" d="M214 254Q262 179 350 189T437 156"/>
+<path stroke="#22364f" fill="none" stroke-width="10" d="m415 228-41-94-40 17-19-45-33 14"/>
+<path stroke="#87d5ff" fill="none" stroke-width="4.5" stroke-linejoin="round" d="m415 228-41-94-40 17-19-45-33 14"/>
+</g>
+<circle cx="282" cy="120" r="43" fill="url(#halo)"/>
+<ellipse cx="282" cy="120" rx="12" ry="5" fill="#0d233c" stroke="#9cddff" stroke-width="2"/>
+<g id="mapPin"><path d="M282 120q-19-20-19-33a19 19 0 0 1 38 0q0 13-19 33" fill="#ff4259"/>
+<circle cx="282" cy="87" r="7" fill="#fff"/></g>
+<g id="starPin"><use href="#s-star" x="256" y="61" width="52" height="52" fill="#ffd284" stroke="#ffe6af" stroke-width=".7" stroke-linejoin="round"/></g>
+<g id="linkPin"><circle cx="282" cy="87" r="22" fill="#9addff"/><use href="#s-link" x="269" y="74" width="26" height="26" fill="none" stroke="#102437" stroke-width="1.9" stroke-linecap="round"/></g>
+</g></svg>
+<div class="kicker" id="eyebrow">DESTINATION</div>
+<h1 id="heading">어디로 갈까요?</h1>
+<button id="openGuide" aria-haspopup="dialog" aria-controls="homeGuide"><img src="./n-web-48.png" alt="" width="35" height="35"><span id="guideLabel">홈 화면에 추가</span><svg class="i" aria-hidden="true"><use href="#s-next"/></svg></button>
+</div>
+<form id="form" autocomplete="off" novalidate>
+<div id="queryBar">
+<input id="query" type="text" maxlength="160" placeholder="장소명, 도로명 또는 지번" enterkeyhint="search" aria-label="목적지 검색어" autocorrect="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="false">
+<button type="button" class="icon" id="clear" aria-label="입력 지우기" hidden><svg class="i"><use href="#s-close"/></svg></button>
+<button id="go" aria-label="장소 검색"><svg class="i"><use href="#s-search"/></svg></button>
+</div></form>
+<div class="tools">
+<button class="action" id="voice"><svg class="i"><use href="#s-mic"/></svg><span>음성 검색</span></button>
+<button class="action" id="direct"><svg class="i"><use href="#s-car"/></svg>내비에서 검색</button>
+</div>
+<div id="searchHelp">
+ <div id="placeOrder" role="group" aria-label="장소 검색 순서">
+  <button id="byMatch" type="button" aria-pressed="true">정확도순</button>
+  <button id="byDistance" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>거리순</button>
+ </div>
+ <button id="liveSuggest" type="button" role="switch" aria-checked="false" aria-label="카카오맵 실시간 추천">실시간 추천<span></span></button>
+ <p id="hint" aria-live="polite">카카오맵으로 장소를 검색해요.</p>
+</div>
+</div>
+<section id="suggestions" hidden>
+ <div class="listHead"><h2 id="suggestTitle">자동완성</h2><button id="closeSuggest">닫기</button></div>
+ <div id="matches" role="listbox" aria-label="추천 장소"></div>
+ <p id="suggestNote" role="status"></p>
+</section>
+<section id="content">
+<div id="quickPlaces" hidden></div>
+<div id="list" class="listHead">
+ <h2><span id="listTitle">최근 검색</span><span id="count"></span></h2>
+ <button id="toggleList" hidden></button>
+ <button id="edit" hidden>지우기</button>
+ <button id="saved"><svg class="i"><use href="#s-star"/></svg>즐겨찾기</button>
+</div>
+<div id="rows" aria-live="polite"></div>
+<div id="pages" class="pages" hidden><button id="prev"><svg class="i"><use href="#s-prev"/></svg>이전</button><span id="page"></span><button id="next">다음<svg class="i"><use href="#s-next"/></svg></button></div>
+<div id="selected" hidden>
+ <div class="cardHead"><button id="back"><svg class="i"><use href="#s-prev"/></svg>목록</button><button id="save" class="icon" aria-label="즐겨찾기"></button></div>
+ <div id="placeCard"><div class="kicker" id="kind"></div><h2 id="name"></h2><p id="address"></p><span id="coordinates"></span></div>
+ <p id="explain" role="status"></p>
+ <div id="sendRow"><button id="send" class="action"><svg class="i"><use href="#s-send"/></svg><span>내비로 전송</span></button>
+ <button class="action" id="reserve" hidden><svg class="i"><use href="#s-car"/></svg><span>전송 예약</span></button></div>
+</div>
+<div id="linkInfo" hidden>
+ <div id="linkCard">
+  <div class="row"><span class="mark"><svg class="i"><use href="#s-link"/></svg></span><h2 id="linkTitle" role="status">연결 확인 중</h2></div>
+  <p id="linkNote"></p>
+  <ol id="linkSteps" hidden></ol>
+  <span id="linkHostLabel">접속 주소</span><span id="linkHost"></span>
+  <a id="fixed" hidden>고정 주소로 열기<svg class="i"><use href="#s-next"/></svg></a>
+ </div>
+ <div id="storage"><button id="snapshots" aria-label="계기판 설정 백업 및 복구">계기판 백업 <span>›</span></button><button id="openDragRank" aria-haspopup="dialog">드래그 랭킹 <span>›</span></button><button id="myData" aria-haspopup="dialog">내 데이터 <span>›</span></button></div>
+ <a class="action" id="openVehicle" hidden href="http://revia.local:8797/#drive" target="_blank" rel="noopener noreferrer">차량 화면 열기 <svg class="i"><use href="#s-next"/></svg></a>
+ <button id="recheck" class="action"><svg class="i"><use href="#s-refresh"/></svg><span>연결 다시 확인</span></button>
+</div>
+<div id="meta"><a id="credit" href="https://map.kakao.com/" rel="noreferrer noopener" target="_blank">장소 검색 · 카카오맵 오픈 API</a><span>주행 중엔 동승자만 조작</span></div>
+</section>
+<section id="race" hidden aria-label="서킷">
+ <div id="trackBoard">
+  <section id="trackBox">
+   <div id="trackHeading">
+    <button id="selectTrack" aria-controls="trackChoices" aria-expanded="false">
+     <span class="kicker">CIRCUIT</span><strong id="trackName"></strong> <span class="caret">▾</span>
+    </button>
+    <button id="openLapRank" class="roadSwitch" aria-haspopup="dialog">순위</button>
+    <button id="toDrives" class="roadSwitch" aria-controls="driveMap">와인딩</button>
+    <button id="followTrack" hidden>현재 코스로</button>
+    <div class="trackLength"><span id="lapPosition" hidden></span><strong id="trackLength"></strong> km</div>
+   </div>
+   <button id="cornerStrip" aria-controls="cornerSheet" aria-expanded="false" hidden>
+    <b id="cornerNumber"></b><span>최대 횡G <strong id="cornerPeak"></strong></span>
+    <span class="refG">직전 <b id="cornerRef"></b></span>
+    <strong id="cornerDiff"></strong><span aria-hidden="true">›</span>
+   </button>
+   <button id="trackPlot" aria-label="전방 코스 보기" aria-pressed="false">
+    <svg id="course" role="img"></svg>
+    <canvas id="ahead" hidden aria-hidden="true"></canvas>
+    <span id="viewHint">전방 보기</span>
+   </button>
+   <div class="trackNotes"><span id="trackMarks"></span><b id="lapTop" title="최고 속도 · 이번 랩 / 지난 랩"></b><a href="https://www.openstreetmap.org/copyright" rel="noreferrer noopener" target="_blank">© OpenStreetMap · ODbL</a></div>
+   <div id="trackChoices" hidden></div>
+   <section id="cornerSheet" aria-label="코너별 최대 횡G" hidden>
+    <div class="gTitle"><strong>최대 횡G</strong><button id="olderG">지난 랩</button><button id="closeG">지도</button></div>
+    <div class="gRow gLabels"><span>코너</span><span id="gLap"></span><span id="gRef"></span><span>차이</span></div>
+    <div id="gList"></div>
+    <div class="gPages"><span>코스 형상 기준 · G</span><button id="prevG" aria-label="앞 코너 목록">‹</button><b id="gPage"></b><button id="nextG" aria-label="다음 코너 목록">›</button></div>
+   </section>
+  </section>
+  <section id="driveMap" aria-label="와인딩 지도" hidden>
+   <div class="driveHeading">
+    <div><strong id="driveName"></strong><small id="driveArea"></small></div>
+    <span id="roadNorth" aria-label="북쪽"><b>↑</b> N</span>
+    <b id="driveLength"></b>
+    <button id="openDriveRank" class="roadSwitch" aria-haspopup="dialog">순위</button>
+    <button id="toTrack" class="roadSwitch" aria-controls="trackBox">서킷</button>
+   </div>
+   <button id="drivePlot" aria-pressed="false" aria-label="전방 200 m 보기">
+     <svg id="driveLine" role="img"></svg>
+     <canvas id="roadAhead" hidden aria-hidden="true"></canvas>
+     <span id="roadRange" hidden></span><span id="roadHint">전방 200 m</span>
+    </button>
+   <div id="roadStats">
+    <div>현재 섹터<strong id="roadSector">—</strong></div>
+    <div>섹터 끝까지<strong id="sectorLeft">—</strong></div>
+    <div>코스 끝까지<strong id="courseLeft">—</strong></div>
+    <button id="roadDirection" aria-label="주행 방향 바꾸기">A → B</button>
+   </div>
+   <div class="driveFooter">
+    <button id="driveLocate" aria-pressed="false">내 위치</button>
+    <span id="roadGpsStatus" role="status"></span>
+    <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">© OpenStreetMap · ODbL</a>
+   </div>
+  </section>
+  <section id="drivePanel" aria-label="국내 와인딩 코스" hidden>
+   <div id="driveChoices"></div>
+   <div id="driveEnds"><button id="driveA"><b>A</b><span></span> ›</button><button id="driveB"><b>B</b><span></span> ›</button></div>
+   <small>내비에는 선택한 지점만 전송되며 경로는 달라질 수 있어요.</small>
+  </section>
+  <section id="timing" aria-label="랩 계측">
+   <div class="lapHeading"><div><strong id="lapStatus">GPS 수신 대기</strong><small id="sectorSource"></small></div><b id="lapTime">—</b></div>
+   <div class="lapMeta"><span>LAST <b id="lapLast">—</b></span><span>Δ s <b id="lapDelta">—</b></span><span>예상 <b id="lapPrediction">—</b></span><span>Δ km/h <b id="lapSpeedGap">—</b></span></div>
+   <div id="lapTable" role="table" aria-label="현재 구간, 베스트랩, 최근 완료 5랩과 구간별 최고 기록">
+    <div class="lapRow labels" role="row"><span role="columnheader">LAP</span><span role="columnheader">S1</span><span role="columnheader">S2</span><span role="columnheader">S3</span><span role="columnheader">TIME</span></div>
+   </div>
+  </section>
+ </div>
+ <section id="raceStrip" aria-label="실시간 주행 정보">
+  <div class="raceSpeed"><b id="raceSpeed">—</b><small>km/h</small><b id="raceGear" aria-label="기어">—</b></div>
+  <div class="raceRev"><div><span><b id="raceRpm">—</b> RPM</span><span class="shiftLabel">직전 변속 <b id="shiftRpm">—</b></span></div>
+   <div class="revLine" aria-label="0에서 8000 rpm"><i id="rpmFill"></i><i id="shiftMark" hidden></i></div>
+  </div>
+  <div class="pedals"><div>THR<i><em id="thrFill"></em></i><b id="raceThrottle">—</b>%</div><div>BRK<i><em id="brakeFill"></em></i><b id="raceBrake">—</b>bar</div></div>
+  <div class="raceG"><div class="gCross"><i id="gPoint" hidden></i></div><div><div>횡 <b id="raceLat">—</b> G</div><div>종 <b id="raceLong">—</b> G</div></div></div>
+  <div class="raceTemp"><div>OIL <b id="raceOil">—</b> °C</div><div>수온 <b id="raceWater">—</b> °C</div></div>
+ </section>
+</section>
+<section id="instrument" hidden aria-label="계기판">
+ <div class="meterBar">
+  <button id="previousFace" aria-label="이전 계기판"><svg class="i"><use href="#s-prev"/></svg></button>
+  <button id="face" aria-haspopup="dialog" aria-controls="fieldPicker" aria-expanded="false">
+   <svg class="i"><use href="#s-grid"/></svg><b id="faceTitle"></b><span id="faceNumber"></span>
+  </button>
+  <button id="nextFace" aria-label="다음 계기판"><svg class="i"><use href="#s-next"/></svg></button>
+  <button id="tuneFace" aria-label="게이지 편집" aria-haspopup="dialog" hidden><svg class="i"><use href="#s-tune"/></svg></button>
+ </div>
+ <div id="cluster">
+  <canvas id="meters" role="img"></canvas>
+  <button id="dialPower" aria-label="게이지 끄기" aria-pressed="true" hidden><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v10M6.5 5a9 9 0 1 0 11 0"/></svg></button>
+  <div id="windowSize" class="meterMode" hidden><button>1분</button><button>5분</button></div>
+  <div id="gaugeCount" class="meterMode" hidden><button>6칸</button><button>12칸</button></div>
+ </div>
+ <div id="signal"></div>
+ <!-- RACER_BEZELS -->
+ <img id="wheel" hidden alt="" src="data:image/jpeg;base64,__WHEEL__">
+ <img id="vfd" hidden alt="" src="data:image/jpeg;base64,__VFD__">
+</section>
+  <dialog id="roadBoard" aria-labelledby="roadBoardTitle">
+   <div class="rbTitle"><strong id="roadBoardTitle">와인딩 순위</strong><button id="rbClose">닫기</button></div>
+   <div class="rbTools"><button id="rbDirection"></button><span id="rbSort">횟수 순 · 상위 20명</span><button id="rbRefresh">새로고침</button></div>
+   <div id="rbTabs" aria-label="순위 기준"></div>
+   <div id="rbMe"></div>
+   <ol id="rbRows" aria-live="polite"></ol>
+   <div class="rbAccount">
+    <div id="rbRules" hidden>정상 출발 후 60 km/h 이상 도달한 측정에서 각 종목의 최고 기록을 집계합니다.</div>
+    <div id="rbNote" role="status"></div>
+    <button id="rbEdit" hidden>랭킹 참여</button><button id="rbOff" hidden>공유 중지</button>
+    <form id="rbForm" hidden>
+     <p>등록하거나 닉네임을 변경할 때 차량이 reikop.io에 차대번호를 보내며, 서버는 이를 해시로 보관합니다. 서킷·와인딩·드래그의 닉네임은 공통입니다.</p>
+     <p id="rbConsent"></p>
+     <input id="rbNick" placeholder="닉네임 2~16자" maxlength="16" required aria-label="닉네임">
+     <button id="rbSave" type="submit">동의하고 참여</button>
+    </form>
+   </div>
+  </dialog>
+<dialog id="dragReport" aria-labelledby="drName">
+ <div class="rbTitle"><strong id="drName"></strong><button id="drClose">닫기</button></div>
+ <div class="drPlots">
+  <section aria-label="변속 전후 RPM"><h3>변속 RPM</h3><div id="drShifts"></div></section>
+  <section aria-label="구간 시간"><h3>구간 시간</h3><div id="drSplits"></div><div id="drMetrics"></div></section>
+ </div>
+ <p>시간은 가속 페달을 밟은 시점부터 측정합니다. 변속 전후 RPM은 각 기어에서 수신한 값입니다. 신호가 없으면 —로 표시합니다.</p>
+</dialog>
+<section id="options" hidden>
+ <div class="optHead"><button id="closeOptions">‹ 설정</button><strong id="optTitle"></strong></div>
+ <div id="vault" hidden>
+  <div class="vaultTop"><span>화면 · 게이지 · 그래프 · 플로팅 · 언어</span><button id="newBackup">현재 설정 백업</button></div>
+  <div id="savedList"></div>
+  <div id="pagesBackup"><button id="newer">‹</button><span id="countBackup"></span><button id="older">›</button></div>
+  <div id="backupNote" role="status"></div>
+ </div>
+</section>
+<section id="book" hidden aria-label="차계부"></section>
+</main>
+<footer>
+ <nav aria-label="주요 메뉴">
+  <button id="destination" aria-current="page"><svg class="i" aria-hidden="true"><use href="#s-pin"/></svg>네비</button>
+  <button id="gauges"><svg class="i" aria-hidden="true"><use href="#s-gauges"/></svg>게이지</button>
+  <button id="circuit" aria-controls="race"><svg class="i" aria-hidden="true"><use href="#s-circuit"/></svg>서킷</button>
+  <button id="ledger"><svg class="i" aria-hidden="true"><use href="#s-book"/></svg>차계부</button>
+  <button id="connection"><svg class="i" aria-hidden="true"><use href="#s-gear"/></svg>설정</button>
+ </nav>
+</footer>
+<dialog id="fieldPicker" aria-labelledby="pickerHeading">
+ <div class="meterSheet">
+  <div class="meterHead">
+   <button id="meterCancel" aria-label="취소"><svg class="i"><use href="#s-close"/></svg></button>
+   <h2 id="pickerHeading"></h2><span class="sampleNote">미리보기</span>
+   <button id="meterApply">적용<svg class="i"><use href="#s-check"/></svg></button>
+  </div>
+  <div class="meterStage">
+   <div class="meterArt">
+    <canvas id="meterPreview" aria-hidden="true"></canvas>
+    <button id="endSweep" aria-label="엔딩 미리보기" title="엔딩 미리보기" hidden><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v10M6.5 5a9 9 0 1 0 11 0"/></svg></button>
+    <button id="playSweep" aria-label="오프닝 미리보기" title="오프닝 미리보기" hidden><svg class="i"><use href="#s-refresh"/></svg></button>
+   </div>
+   <div class="meterCaption">
+    <button id="previewPrev" aria-label="이전 미리보기"><svg class="i"><use href="#s-prev"/></svg></button>
+    <div aria-live="polite"><span id="previewIndex"></span><b id="previewName"></b></div>
+    <button id="previewNext" aria-label="다음 미리보기"><svg class="i"><use href="#s-next"/></svg></button>
+   </div>
+  </div>
+  <div class="meterTools">
+   <div id="faces" class="meterScroll" aria-label="계기판 종류"></div>
+   <div id="meterTabs" hidden><button>스타일</button><button>표시 항목</button></div>
+   <div id="stylePane" class="meterScroll" hidden>
+    <div class="meterLegend lightingRow">
+     <span>모든 게이지에 적용</span>
+     <div id="dialLighting" role="group" aria-label="게이지 조명">
+      <button><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>주간</button>
+      <button><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.1A9.2 9.2 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>야간</button>
+     </div>
+    </div>
+    <div id="products"></div><div id="scaleChange" hidden></div>
+    <div class="meterLegend">조명 색상<span id="variantName"></span></div>
+    <div id="variants"></div>
+    <div class="sweepSettings">
+     <button id="autoSweep" role="switch"><span>세레모니<small id="sweepHint"></small></span><i></i></button>
+     <div id="sweepModes" role="group" aria-label="세레모니 종류">
+      <button>A · SIMPLE</button><button>B · HANABI</button>
+     </div>
+    </div>
+   </div>
+   <div id="fieldPane" class="meterScroll" hidden>
+    <div id="gaugeStyles" hidden></div>
+    <div id="signalGroups" aria-label="항목 분류"></div>
+    <div id="signalChoices"></div><p id="catalogNote" hidden></p>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="tripStatus" aria-labelledby="tripStatusTitle">
+ <div class="kicker">REVIA</div>
+ <h2 id="tripStatusTitle">차량 연결 확인 중</h2>
+ <p id="tripMessage" role="status"></p>
+ <button class="action" id="tripClose">취소</button>
+</dialog>
+<dialog id="placeEditor" aria-labelledby="editorTitle">
+ <div class="editorHead"><h2 id="editorTitle"></h2><button class="icon" id="closeEditor" aria-label="닫기"><svg class="i"><use href="#s-close"/></svg></button></div>
+ <div id="editorBody"></div>
+</dialog>
+<dialog id="homeGuide" aria-labelledby="homeTitle">
+ <div class="homeHead">
+  <img width="54" height="54" alt="" src="./n-web-192.png">
+  <div><b>REVIA</b><h2 id="homeTitle">홈 화면에 추가</h2></div>
+  <button id="closeGuide" aria-label="안내 닫기"><svg class="i"><use href="#s-close"/></svg></button>
+ </div>
+ <div class="homeAddress">
+  <p id="homeNote"></p>
+  <a id="homeFixed" hidden>고정 주소로 열기 <svg class="i"><use href="#s-next"/></svg></a>
+  <button id="installNow" hidden>앱 설치</button>
+ </div>
+ <div class="homeBrowsers">
+  <div class="homeSwitch" role="group" aria-label="휴대폰 선택">
+   <button id="showIos" aria-controls="iosSteps">iPhone · Safari</button>
+   <button id="showAndroid" aria-controls="androidSteps">Android · Chrome</button>
+  </div>
+  <div id="iosSteps">
+   <ol>
+    <li>Safari에서 <strong>주소 막대를 길게 눌러</strong> <strong><svg class="i" aria-hidden="true"><use href="#s-share"/></svg> 공유</strong>를 찾으세요. 안 보이면 <strong>⋯</strong> 또는 <strong>페이지 메뉴</strong>에서 공유를 누르세요.</li>
+    <li>아래로 내려 <strong>홈 화면에 추가</strong>를 누르세요. 없으면 맨 아래 <strong>동작 편집</strong>에서 추가하세요.</li>
+    <li><strong>웹 앱으로 열기</strong>가 보이면 켜고 <strong>추가</strong>를 누르세요.</li>
+   </ol>
+   <p id="iosNote">공유 버튼이 이미 보이면 바로 누르세요.</p>
+  </div>
+  <div id="androidSteps">
+   <ol>
+    <li>Chrome에서 이 페이지를 열고 <strong>⋮ 더보기</strong>를 누르세요.</li>
+    <li><strong>설치 및 바로가기 만들기</strong> 또는 <strong>홈 화면에 추가</strong>를 선택하세요.</li>
+    <li id="chromeAction"><strong>바로가기 만들기</strong>를 선택한 뒤 이름을 확인하고 <strong>추가</strong>를 누르세요.</li>
+   </ol>
+   <p id="chromeNote">Chrome 표시가 붙은 아이콘은 브라우저에서 열려요.</p>
+  </div>
+  <button id="continueBrowser" type="button" hidden>설치 없이 계속</button>
+ </div>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), field=$('query');
+const portable=document.documentElement.hasAttribute('data-installable');
+const token='__PAN_SESSION__',fixed='__LOCAL_URL__',preview=false;
+const normalHint=$('hint').textContent;
+const labels={READY:'내비 연결됨',WAIT:'차량 신호 대기',CAMERA:'후방 카메라 사용 중',MOVING:'전송 대기',UNAVAILABLE:'내비 확인 필요',OFFLINE:'연결 다시 확인',EXPIRED:'공유 다시 열기',DEMO:'미리보기'};
+const messages={WAIT:'내비 연결을 확인하고 다시 시도하세요.',CAMERA:'후방 카메라 화면이 닫히면 다시 보내세요.',MOVING:'차량에서 전송을 보류했어요.',UNAVAILABLE:'순정 내비를 찾지 못했습니다.',EXPIRED:'웹 공유를 켜고 상단의 공유 다시 열기를 누르세요.',OFFLINE:'연결이 끊겼습니다. 웹 공유와 내비 화면을 확인하세요.',SLOW:'잠시 후에 다시 전송하세요.',FAILED:'전송하지 못했습니다. 순정 내비를 확인하세요.',INVALID:'주소와 좌표를 확인하세요.',UNKNOWN:'전송 결과를 확인할 수 없습니다. 내비 화면을 먼저 확인하세요.'};
+let status='',mode='recent',page=0,size=1,selection=null,sending=false,sent=false,editing=false;
+const navigation=document.querySelectorAll('nav button');
+const lastPage={recent:0,results:0,saved:0,connection:0,gauges:0,circuit:0,ledger:0};
+let homeMode='recent';
+let results=[],recents=[],stars=[],pending=false,reason='',lookup,attempt=0,recognizer,ime=false,dictating=false,deliveryId='';
+
+const key='revia.places.v1';
+const text=(s,n)=>String(s||'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/gu,' ').replace(/\s+/g,' ').trim().slice(0,n).trim();
+const inKorea=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=33&&lat<=39&&lon>=124&&lon<=132;
+function valid(p){
+ return p&&typeof p.name==='string'&&p.name&&text(p.name,100)===p.name&&typeof p.addr==='string'&&text(p.addr,160)===p.addr&&
+ (p.type==='search'&&p.addr===''||p.type==='route'&&inKorea(p.lat,p.lon));
+}
+try{const a=JSON.parse(localStorage.getItem(key));if(Array.isArray(a))stars=a.filter(valid).slice(0,30)}catch(e){}
+const identity=p=>p.type==='route'?p.lat.toFixed(6)+','+p.lon.toFixed(6):p.name;
+const match=(a,b)=>identity(a)===identity(b),starred=p=>stars.some(x=>match(p,x));
+const icon=name=>'<svg class="i" aria-hidden="true"><use href="#s-'+name+'"/></svg>';
+const node=(tag,style,label)=>{const e=document.createElement(tag);e.className=style;if(label)e.textContent=label;return e};
+function hint(msg){$('hint').textContent=msg||normalHint;$('hint').classList.toggle('attention',!!msg)}
+// Only the driver's original words can enter recents, favorites, CSV or cloud backup.
+function bookmark(place){
+ return place.kakaoQuery?{type:'search',name:place.kakaoQuery,addr:''}:place;
+}
+function star(btn,place){
+ const p=bookmark(place);
+ btn.innerHTML=icon('star');btn.classList.toggle('saved',starred(p));
+ btn.setAttribute('aria-pressed',String(starred(p)));btn.setAttribute('aria-label',starred(p)?'즐겨찾기 해제':place.kakaoQuery?'검색어를 즐겨찾기에 저장':'즐겨찾기에 저장');
+ const update=()=>{
+   if(!starred(p)&&stars.length>=30){hint('즐겨찾기는 30개까지 저장할 수 있습니다.');return}
+   const next=starred(p)?stars.filter(x=>!match(x,p)):[Quick.plain(p),...stars];
+   if(!Quick.storePlaces(next)){hint('저장 공간을 확인해 주세요.');return}
+   if(selection)star(btn,place);else draw();
+   if(place.kakaoQuery&&!selection)hint(starred(p)?'입력한 검색어를 즐겨찾기에 저장했어요.':'검색어를 즐겨찾기에서 지웠어요.');
+ };
+ btn.onclick=()=>{
+  const stored=stars.find(x=>match(p,x));
+  if(stored?.pins?.length)Quick.removePinned(stored,update);else update();
+ };
+}
+function statusInfo(){
+ if(!selection||sending||sent)return;
+ if(portable&&!CarLink.connected()){
+  $('send').disabled=false;
+  Trip.detail(selection);
+  return;
+ }
+ if(portable){
+  $('reserve').hidden=true;
+  $('send').lastElementChild.textContent=selection.type==='route'?'내비로 전송':'검색어 전송';
+ }
+ const active=status==='READY'||status==='DEMO';
+ $('send').disabled=!active;
+ $('explain').className=active?'':'warn';
+ $('explain').textContent=active?(preview?'미리보기에서는 실제 차량으로 전송하지 않습니다.':
+ selection.type==='search'?'순정 내비에 검색어를 보냅니다. 내비에서 결과를 선택하세요.':
+ '이 지점으로 경로 탐색을 요청합니다. 기존 경로가 바뀔 수 있습니다.'):(messages[status]||'내비 연결 확인 중');
+}
+function updateStatus(value){
+ if(status===value)return;
+ if(portable&&CarLink.enabled()){status=value;statusInfo();return}
+ status=value;$('state').dataset.state=status;$('state').textContent=labels[status]||'연결 확인 중';
+ $('linkTitle').textContent=$('state').textContent;
+ $('linkNote').textContent=preview?'미리보기에서는 검색과 화면 이동을 체험할 수 있어요. 차량에는 전송되지 않습니다.':
+   status==='READY'?'순정 내비 로딩이 끝나면 목적지를 보낼 수 있습니다.':messages[status];
+ $('recheck').lastElementChild.textContent=status==='EXPIRED'?'공유 다시 열기':'연결 다시 확인';
+ statusInfo();
+}
+/* LOCAL_TRANSPORT */
+function dashboardAction(cmd){return local('/settings',cmd)}
+function readCircuit(controller){return local('/circuit',null,controller)}
+function vehicleKm(){return local('/odometer')}
+function gaugeSample(controller){return local('/sample',null,controller)}
+</script>
+<script src="trip-receive.js"></script>
+<script>
+if(!preview&&(location.hash==='#meter-link'||tripVisit)&&window.opener){
+ const site='https://reikop.io',sender=window.opener;
+ let asked=false;
+ window.addEventListener('message',async e=>{
+  const m=e.data;
+  if(asked||e.origin!==site||e.source!==sender||m?.channel!=='nweb-km-1'||
+     !/^[a-f0-9]{32}$/.test(m.nonce)||!/^[a-f0-9]{64}$/.test(m.proof))return;
+  asked=true;
+  try{
+   const reply=await dashboardAction('mileage '+m.nonce+' '+m.proof);
+   sender.postMessage({channel:'nweb-km-1',reply},site);
+  }catch{}finally{if(!tripVisit)window.opener=null}
+ });
+ window.addEventListener('load',()=>sender.postMessage({channel:'nweb-km-1',ready:true},site),{once:true});
+}
+// The paired phone opens this local window from the installed site. Only the
+// public RSA modulus and an encrypted one-device reply cross the HTTP link.
+if(!preview&&location.hash==='#vehicle-link'&&window.opener){
+ const site='https://reikop.io',parentWindow=window.opener;
+ let started=false;
+ const send=data=>parentWindow.postMessage({channel:'nweb-pair-2',...data},site);
+ window.addEventListener('message',async event=>{
+  const m=event.data;
+  if(started||event.source!==parentWindow||event.origin!==site||m?.channel!=='nweb-pair-2'||
+     typeof m.modulus!=='string'||!/^[89a-f][0-9a-f]{510}[13579bdf]$/.test(m.modulus))return;
+  started=true;
+  const {panel,start,note}=Records;
+  if(!panel.open)panel.showModal();
+  start('자동 백업 연결');
+  note('블루투스로 연결된 휴대폰에서 백업을 준비하고 있어요.');
+  try{
+   const reply=await dashboardAction('pair '+m.modulus);
+   send({reply:panel.open?reply:'CANCEL'});
+  }catch{send({reply:'OFFLINE'})}
+  finally{window.opener=null}
+ });
+ window.addEventListener('load',()=>send({ready:true}),{once:true});
+}
+let checking=false;
+async function check(){
+ if(portable)return;
+ if(preview){updateStatus('DEMO');return}
+ if(checking||sending||(document.hidden&&status))return;
+ checking=true;
+ try{const value=await local('/status');if(!sending)updateStatus(labels[value]?value:'OFFLINE')}
+ catch(e){if(!sending)updateStatus('OFFLINE')}
+ finally{checking=false}
+}
+async function recheck(){
+ if(status==='EXPIRED'){location.reload();return}
+ if(sending||$('recheck').disabled)return;
+ $('recheck').disabled=true;
+ $('recheck').lastElementChild.textContent='확인 중…';
+ await Promise.all([check(),new Promise(resolve=>setTimeout(resolve,450))]);
+ $('recheck').lastElementChild.textContent=status==='EXPIRED'?'공유 다시 열기':'연결 다시 확인';
+ $('recheck').disabled=false;
+}
+$('recheck').onclick=recheck;
+$('state').onclick=()=>{
+ if(mode==='connection'||status==='EXPIRED'){recheck();return}
+ if(selection){check();return}
+ show('connection',true);
+};
+function resetList(){
+ $('quickPlaces').hidden=true;
+ if(!$("options").hidden)Preferences.close();
+ selection=null;sent=false;
+ $('name').textContent=$('address').textContent=$('coordinates').textContent='';
+ $('save').onclick=null;
+ const link=mode==='connection',saved=mode==='saved';
+ const driving=mode==='gauges'||mode==='circuit';
+ const tab=link||driving||mode==='ledger'?mode:'destination';
+ document.body.dataset.mode=mode;
+ $('saved').innerHTML=saved?icon('prev')+'검색으로':icon('star')+'즐겨찾기';
+ $('search').hidden=$('content').hidden=driving||tab==='ledger';
+ $('instrument').hidden=tab!=='gauges';
+ $('race').hidden=tab!=='circuit';
+ $('book').hidden=tab!=='ledger';
+ Instruments.activate(driving);
+ if(tab==='ledger')Ledger.open();else Ledger.pause();
+ document.body.dataset.tab=tab;
+ document.body.classList.toggle('hasResults',mode==='results');
+ for(const btn of navigation){
+  if(btn.id===tab)btn.setAttribute('aria-current','page');
+  else btn.removeAttribute('aria-current');
+ }
+ $('heading').textContent=link?'설정':saved?'즐겨찾기':'어디로 갈까요?';
+ $('eyebrow').textContent=link?'SETTINGS':saved?'FAVORITES':'DESTINATION';
+ document.body.classList.remove('detail');$('selected').hidden=true;
+ if(portable)Trip.render();
+ $('rows').hidden=$('list').hidden=$('meta').hidden=link;
+ $('linkInfo').hidden=!link;
+ $('pages').hidden=true;
+ hint('');
+}
+function select(p){
+ if(sending||!valid(p))return;
+ Quick.close();$('quickPlaces').hidden=true;
+ stopVoice();field.blur();selection=p;sent=false;deliveryId='';
+ $('selected').hidden=false;$('list').hidden=$('rows').hidden=$('pages').hidden=true;
+ document.body.classList.add('detail');hint('');
+ $('name').textContent=p.name;$('address').textContent=p.addr;$('address').hidden=!p.addr;
+ $('heading').textContent=p.type==='route'?'목적지 확인':'검색어 확인';
+ $('kind').textContent=p.navi?'순정 내비 검색 · 목적지':p.kakaoQuery?'카카오맵 오픈 API · 목적지':p.type==='route'?'경로 탐색':'순정 내비 검색';
+ if(Number.isFinite(p.distanceM))$('kind').textContent+=(p.navi?' · 차에서 ':' · 직선 ')+PlaceOrder.label(p.distanceM);
+ if(Number.isFinite(p.fuel))$('kind').textContent+=' · 유가 '+p.fuel.toLocaleString('ko-KR')+'원';
+ $('coordinates').hidden=p.type!=='route';
+ if(p.type==='route')$('coordinates').textContent=p.lat.toFixed(6)+'  /  '+p.lon.toFixed(6);
+ $('send').lastElementChild.textContent=p.type==='route'?'내비로 전송':'검색어 전송';
+ star($('save'),p);statusInfo();check();
+}
+function remember(place){
+ const p=Quick.plain(bookmark(place));
+ recents=[p,...recents.filter(x=>!match(x,p))].slice(0,20);Quick.saveHistory();
+}
+function lock(on){
+ sending=on;
+ for(const name of ['back','query','clear','go','save','send','state'])$(name).disabled=on;
+ for(const btn of navigation)btn.disabled=on;
+}
+function destinationBody(id,p){
+ return [id,p.type,p.name,p.addr,p.type==='route'?p.lat.toFixed(7):'',p.type==='route'?p.lon.toFixed(7):''].join('\n');
+}
+function requestId(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
+}
+$('send').onclick=async()=>{
+ if(sending||!selection)return;
+ if(sent){field.value='';$('clear').hidden=true;cancelSearch();results=[];show('recent');return}
+ if(portable&&!CarLink.connected()){
+  const target=selection,content=target.type==='route'?target.lat+', '+target.lon:target.name;
+  try{
+   await navigator.clipboard.writeText(content);
+   if(target===selection)$('explain').textContent='복사했어요. 검색창에 붙여 넣을 수 있어요.';
+  }catch{if(target===selection)$('explain').textContent='브라우저가 복사를 허용하지 않았어요.'}
+  return;
+ }
+ const p=selection;
+ if(!preview&&status!=='READY'){statusInfo();return}
+ lock(true);$('send').lastElementChild.textContent='전송 중…';
+ let result;
+ try{
+  // A manual retry after a lost response must refer to this same delivery.
+  if(!deliveryId)deliveryId=requestId();
+  const body=destinationBody(deliveryId,p);
+  result=preview?'DEMO':await local('/destination',body);
+ }catch(e){result='UNKNOWN'}
+ lock(false);
+ if(['SENT','DUPLICATE','DEMO'].includes(result)){
+  remember(p);sent=true;
+  $('heading').textContent=preview?'전송 미리보기':'전송 요청 완료';
+  $('send').lastElementChild.textContent='다른 목적지 찾기';
+  $('explain').className='ok';
+  $('explain').textContent=preview?'미리보기입니다. 실제 차량으로 보내지 않았습니다.':
+    p.type==='route'?'경로 탐색 요청을 보냈습니다. 내비 화면에서 목적지를 확인하세요.':'검색어를 보냈습니다. 내비에서 검색 결과를 확인하세요.';
+ }else{
+  if(labels[result])updateStatus(result);
+  statusInfo();$('explain').textContent=messages[result]||messages.FAILED;$('explain').className='warn';
+  if(!portable||CarLink.connected())$('send').lastElementChild.textContent='다시 전송';
+ }
+};
+function list(){return mode==='results'?results:mode==='saved'?stars:recents}
+// Gauges and circuit only: hide the header and menu, use the browser's full screen where it
+// exists (Android, iPad), and keep the screen awake while driving.
+const FullView=(()=>{
+ const btn=$('fullView'),root=document.documentElement;let lock=null,calm=0;
+ const native=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ function settle(){clearTimeout(calm);document.body.classList.remove('calm');calm=setTimeout(()=>document.body.classList.add('calm'),2500)}
+ function set(on){
+  document.body.classList.toggle('immersive',on);btn.setAttribute('aria-pressed',String(on));
+  btn.firstElementChild.firstElementChild.setAttribute('href',on?'#s-shrink':'#s-expand');
+  btn.setAttribute('aria-label',on?'전체 화면 끝내기':'전체 화면');
+  if(on){
+   settle();
+   try{(root.requestFullscreen?.({navigationUI:'hide'})||root.webkitRequestFullscreen?.())?.catch?.(()=>{})}catch{}
+   navigator.wakeLock?.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}).catch(()=>{});
+  }else{
+   clearTimeout(calm);document.body.classList.remove('calm');
+   if(native())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)?.catch?.(()=>{})}catch{}
+   lock?.release().catch(()=>{});lock=null;
+  }
+  dispatchEvent(new Event('resize'));
+ }
+ btn.onclick=()=>set(!document.body.classList.contains('immersive'));
+ for(const e of ['fullscreenchange','webkitfullscreenchange'])
+  document.addEventListener(e,()=>{if(!native()&&document.body.classList.contains('immersive'))set(false)});
+ document.addEventListener('pointerdown',()=>{if(document.body.classList.contains('immersive'))settle()},true);
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&document.body.classList.contains('immersive')&&!lock)
+   navigator.wakeLock?.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}).catch(()=>{});
+ });
+ return {on(){if(!document.body.classList.contains('immersive'))set(true)},off(){if(document.body.classList.contains('immersive'))set(false)}};
+})();
+function show(next,restore=false){
+ FullView.off();
+ if(sending)return;
+ Quick.close();stopVoice();field.blur();dictating=false;
+ if(!['recent','results'].includes(next)){
+  cancelSearch();results=[];homeMode='recent';$('rows').replaceChildren();
+ }
+ lastPage[mode]=page;mode=next;
+ if(mode==='recent'||mode==='results')homeMode=mode;
+ page=restore?lastPage[mode]:0;editing=false;
+ resetList();draw();
+ if(mode==='connection')check();
+}
+function draw(){
+ if(selection||document.body.dataset.tab!=='destination')return;
+ Quick.shortcuts();
+ const rows=$('rows'),items=list();
+ $('listTitle').textContent=mode==='results'?'검색 결과':mode==='saved'?'저장한 장소':'최근 검색';
+ $('count').textContent=items.length||'';
+ $('toggleList').hidden=mode==='saved'||(mode==='recent'&&!results.length&&!pending);
+ $('toggleList').textContent=mode==='results'?'최근 검색':'검색 결과';
+ $('edit').hidden=mode==='results';$('edit').textContent=mode==='saved'?'+ 추가':editing?'완료':'편집';
+ rows.replaceChildren();$('pages').hidden=true;
+ const available=rows.clientHeight;
+ if(mode==='results'&&pending){
+  const progress=node('div','state finding');
+  progress.innerHTML='<svg viewBox="0 0 160 50" stroke="#27445b" fill="none" aria-hidden="true"><path id="findingRoute" d="M9 40H44Q51 40 56 33L65 20Q70 13 78 13H150" stroke-width="3" pathLength="100"/><use href="#findingRoute" stroke="#9addff"/><circle cx="9" cy="40" r="5" fill="#88d0ff"/><circle cx="150" cy="13" r="6" fill="#ff4f65"/></svg>';
+  progress.append(node('strong','','장소를 찾고 있어요'));rows.append(progress);return;
+ }
+ if(!items.length){
+  const empty=node('div','state'),badge=node('span','mark');
+  let title,desc;
+  if(mode==='results'){
+   title=reason?'검색을 완료하지 못했어요':'일치하는 장소를 찾지 못했어요';desc=reason||(portable?'지역이나 도로명과 건물 번호를 함께 입력해 주세요.':'지역을 함께 입력하거나 내비에서 검색하세요.');
+  }else if(mode==='recent'){title='최근 검색이 없습니다';desc='상호명이나 주소를 검색해 보세요.\n지도에서 복사한 좌표도 입력할 수 있어요.'}
+  else{title='저장한 장소가 없습니다';desc='검색 결과의 별을 누르면\n이 브라우저에 즐겨찾기로 저장됩니다.'}
+  badge.innerHTML=icon(mode==='recent'?'clock':mode==='saved'?'star':'search');
+  if(available>140)empty.append(badge);
+  empty.append(node('strong','',title),node('p','',desc));
+  if(mode==='saved'&&available>=190){
+   const find=node('button','action','목적지 찾기');
+   find.onclick=()=>show(homeMode,true);empty.append(find);
+  }
+  rows.append(empty);return;
+ }
+ const minimum=mode==='recent'?44:available<210?55:63;
+ const paged=items.length>Math.max(1,Math.floor(available/minimum));
+ $('pages').hidden=!paged;
+ size=Math.max(1,Math.floor(rows.clientHeight/minimum));
+ const total=Math.ceil(items.length/size);page=Math.min(page,total-1);
+ $('page').textContent=(page+1)+' / '+total;$('prev').disabled=page===0;$('next').disabled=page+1>=total;
+ for(const p of items.slice(page*size,page*size+size)){
+  const row=node('div','choice'),pick=node('button','pick'),mark=node('span','mark'),copy=node('span','copy'),fav=node('button','icon');
+  mark.innerHTML=icon(mode==='recent'?'clock':p.type==='route'?'pin':'search');
+  const subtitle=[Quick.tagged(p),p.alias?p.name:'',p.addr].filter(Boolean).join(' · ');
+  const saved=mode==='recent'&&stars.find(item=>match(p,item));
+  copy.append(node('strong','',saved?.alias||Quick.title(p)));
+  if(mode!=='recent'||p.type==='route')copy.append(node('span','',subtitle||
+    (p.type==='route'?p.lat.toFixed(5)+', '+p.lon.toFixed(5):'검색어 · 다시 검색')));
+  pick.append(mark,copy);
+  if(mode==='results'&&Number.isFinite(p.distanceM))pick.append(node('span','nearDistance',PlaceOrder.label(p.distanceM)));
+  pick.onclick=()=>mode==='results'?select(p):Quick.open(p);
+  if(editing){
+   fav.innerHTML=icon('close');fav.setAttribute('aria-label','최근 검색에서 삭제');
+   fav.onclick=()=>Quick.clearHistory(p);
+  }else star(fav,p);
+  row.append(pick,fav);rows.append(row);
+ }
+}
+$('prev').onclick=()=>{if(page>0){page--;draw()}};
+$('next').onclick=()=>{if(page+1<Math.ceil(list().length/size)){page++;draw()}};
+for(const btn of navigation)btn.onclick=()=>show(btn.id==='destination'?homeMode:btn.id,true);
+$('saved').onclick=()=>show(mode==='saved'?homeMode:'saved',true);
+$('toggleList').onclick=()=>show(mode==='results'?'recent':'results',true);
+$('edit').onclick=()=>{if(mode==='saved'){Quick.manage();return}editing=!editing;draw()};
+$('back').onclick=()=>{if(!sending){resetList();draw()}};
+function parsed(s){
+ const coords=s.match(/^(?:geo:)?\s*(\d{2,3}\.\d+)\s*[, ]\s*(\d{2,3}\.\d+)\s*$/i);
+ if(coords){
+  let lat=Number(coords[1]),lon=Number(coords[2]);if(lat>90)[lat,lon]=[lon,lat];
+  return inKorea(lat,lon)?{type:'route',name:'입력한 좌표',addr:'',lat,lon}:null;
+ }
+ if(/https?:\/\//i.test(s))return null;
+ return s.length<=100&&s?{type:'search',name:s,addr:''}:null;
+}
+function cleanPaste(s){
+ const lines=s.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^\[(네이버\s*지도|카카오맵|티맵)\]/.test(x));
+ const url=lines.find(x=>/^https?:\/\//i.test(x));
+ if(url){
+  try{
+   const u=new URL(url);
+   if(['maps.apple.com','www.google.com','maps.google.com'].includes(u.hostname)){
+    for(const k of ['destination','daddr','q','query','ll']){
+     const val=u.searchParams.get(k);
+     if(val&&parsed(val)?.type==='route')return val;
+    }
+   }
+  }catch(e){}
+ }
+ const useful=lines.filter(x=>!x.includes('://'));
+ return useful.find(x=>/(로|길|대로|동|리|읍|면)\s?\d/.test(x))||useful[0]||s.trim();
+}
+field.addEventListener('paste',e=>{
+ dictating=false;
+ const s=e.clipboardData?.getData('text/plain');if(!s)return;
+ if(/[\r\n]|https?:\/\//i.test(s)){e.preventDefault();field.value=cleanPaste(s).slice(0,160);edited()}
+});
+function spoken(s){
+ return text(s,160).replace(/[.。!?]+$/,'').replace(/(?:까지|으로)\s*(?:(?:길\s*)?안내해\s*줘|가\s*줘)$/,'').replace(/\s+(?:검색해|찾아)\s*줘$/,'').trim();
+}
+function query(){
+ if(dictating){field.value=spoken(field.value);dictating=false}
+ const s=text(field.value,160),p=parsed(s);
+ if(!p){
+  hint(!s?'주소나 장소명을 먼저 입력하세요.':s.includes('://')?'공유 링크 대신 주소나 좌표를 복사해 주세요.':'국내 좌표 또는 100자 이하의 검색어를 입력하세요.');
+  field.focus();return null;
+ }
+ field.blur();return p;
+}
+function edited(){
+ $('clear').hidden=!field.value;cancelSearch();results=[];
+ if(mode!=='recent'||selection){homeMode=mode='recent';resetList()}
+ page=0;editing=false;hint('');draw();Quick.suggest();
+}
+field.oninput=edited;
+field.addEventListener('compositionstart',()=>{ime=true;Quick.close()});
+field.addEventListener('compositionend',()=>{ime=false;Quick.suggest()});
+$('clear').onclick=()=>{stopVoice();dictating=false;field.value='';edited();field.focus()};
+$('direct').onclick=()=>{const place=query();if(place)select(place)};
+function cancelSearch(){attempt++;if(lookup)lookup.abort();lookup=null;pending=false}
+function locations(data,q){
+ if(!Array.isArray(data?.items))throw Error('response');
+ const found=[],seen=new Set();
+ for(const item of data.items.slice(0,15)){
+  if(typeof item?.name!=='string'||typeof item.addr!=='string'||!inKorea(item.lat,item.lon))continue;
+  const place={type:'route',name:text(item.name,100),addr:text(item.addr,160),lat:item.lat,lon:item.lon,kakaoQuery:q};
+  if(!valid(place)||seen.has(identity(place)))continue;
+  seen.add(identity(place));found.push(place);
+ }
+ return found;
+}
+async function requestPlaces(q,ctl,position=null){
+ const timeout=setTimeout(()=>ctl.abort(),8500);
+ try{
+  const endpoint=portable?'./search.php':'https://reikop.io/revia/search.php';
+  const body=position?{q,near:PlaceOrder.centre(position)}:{q};
+  const response=await fetch(endpoint,{method:'POST',body:JSON.stringify(body),signal:ctl.signal,
+   headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'});
+  if(!response.ok)throw Error(String(response.status));
+  return PlaceOrder.rank(locations(await response.json(),q),q,position);
+ }finally{clearTimeout(timeout)}
+}
+// 내비 검색: with the car connected, the stock navigation searches its own map data, nearest to the car first.
+function naviReady(){return !preview&&status==='READY'&&(!portable||CarLink.connected())}
+async function naviPlaces(q,ctl){
+ const reply=portable?await CarLink.request('navsearch',q,ctl.signal):await local('/navsearch',q,ctl);
+ if(typeof reply!=='string'||!reply.startsWith('OK'))return null;
+ const found=[],seen=new Set();
+ for(const line of reply.split('\n').slice(1)){
+  const [name,addr,dist,lat,lon,fuel]=line.split('\t');
+  const place={type:'route',name:text(name,100),addr:text(addr,160),lat:Number(lat),lon:Number(lon),navi:true};
+  if(/^\d{1,7}$/.test(dist||''))place.distanceM=Number(dist);
+  if(/^[1-9]\d{2,4}$/.test(fuel||''))place.fuel=Number(fuel);
+  if(!valid(place)||seen.has(identity(place)))continue;
+  seen.add(identity(place));found.push(place);
+ }
+ return found;
+}
+async function search(){
+ if(ime||sending)return;
+ const place=query();if(!place)return;
+ if(place.type==='route'){remember(place);select(place);return}
+ const q=place.name;
+ if(pending&&recents[0]?.name===q){show('results');return}
+ cancelSearch();const ticket=attempt;pending=true;results=[];reason='';show('results');
+ const viaNavi=naviReady()&&q.length<=60;
+ hint(viaNavi?'내비에서 검색 중…':Nearby.active()?'현재 위치 확인 중…':'카카오맵에서 검색 중…');
+ remember(place);
+ const ctl=new AbortController();lookup=ctl;
+ let note='';
+ try{
+  let found;
+  if(viaNavi){
+   try{found=await naviPlaces(q,ctl)}catch(e){found=null}
+   if(attempt!==ticket)return;
+   if(found?.length)note='차에서 가까운 순 · 순정 내비 검색';
+   else{found=null;hint(Nearby.active()?'현재 위치 확인 중…':'카카오맵에서 검색 중…')}
+  }
+  if(!found&&Nearby.active()){
+   try{found=await Nearby.lookup(q,ctl)}
+   catch(e){
+    if(attempt!==ticket)return;
+    if(!['location','popup','cancel'].includes(e.message))throw e;
+    Nearby.set(false);
+    note=e.message==='popup'?'팝업을 허용하면 거리순으로 볼 수 있어요.':
+     e.message==='cancel'?'거리순을 취소해 정확도순으로 표시해요.':'현재 위치를 확인할 수 없어 정확도순으로 표시해요.';
+   }
+  }
+  if(attempt!==ticket)return;
+  if(!found)found=await requestPlaces(q,ctl);
+  if(attempt!==ticket)return;
+  results=found;
+ }catch(e){
+  if(attempt!==ticket)return;
+  reason=e.message==='429'?'검색 요청이 많아요. 잠시 후 다시 시도해 주세요.':
+   e.message==='503'?'카카오맵 검색을 준비 중이에요.':
+   e.message==='400'?'장소명이나 주소를 다시 입력해 주세요.':'인터넷 연결을 확인한 뒤 다시 검색해 주세요.';
+  if(!portable)reason+='\n‘내비에서 검색’으로 직접 보낼 수 있어요.';
+ }finally{
+  if(attempt===ticket){
+   lookup=null;pending=false;
+   if(mode==='results'&&!selection)hint(note||(results.length&&Nearby.active()?'현재 위치에서 직선거리':''));
+   draw();
+  }
+ }
+}
+$('form').onsubmit=e=>{e.preventDefault();search()};
+function stopVoice(){
+ if(recognizer){const old=recognizer;recognizer=null;old.abort()}
+ $('voice').classList.remove('active');$('voice').lastElementChild.textContent='음성 검색';
+}
+function dictate(){
+ stopVoice();dictating=true;field.focus();field.select();
+ hint('키보드의 마이크를 눌러 주소를 말하고 검색을 누르세요.');
+}
+$('voice').onclick=()=>{
+ if(recognizer){stopVoice();hint('');return}
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech||!window.isSecureContext){dictate();return}
+ try{
+  const r=recognizer=new Speech();r.lang='ko-KR';r.interimResults=false;r.continuous=false;r.maxAlternatives=1;
+  $('voice').classList.add('active');$('voice').lastElementChild.textContent='듣기 중지';
+  hint('주소나 장소명을 말하세요. 인식한 내용을 확인한 뒤 검색하세요.');
+  r.onresult=e=>{
+   if(r!==recognizer)return;
+   dictating=false;field.value=spoken(e.results[0][0].transcript);
+   edited();hint('인식한 내용을 확인하고 검색을 누르세요.');
+  };
+  r.onerror=()=>{if(r===recognizer)dictate()};
+  r.onend=()=>{if(r===recognizer)stopVoice()};
+  r.start();
+ }catch(e){dictate()}
+};
+let lastLayout='';
+function fit(){
+ const h=Math.floor(Math.min(window.visualViewport?.height||window.innerHeight,window.innerHeight));
+ const keyboard=document.activeElement===field&&h<window.innerHeight*.83;
+ const layout=window.innerWidth+'-'+h+'-'+keyboard;
+ if(layout===lastLayout)return;
+ lastLayout=layout;
+ document.documentElement.style.setProperty('--vh',h+'px');
+ document.body.classList.toggle('keyboard',keyboard);
+ draw();
+}
+for(const event of ['gesturestart','gesturechange','gestureend','dblclick','contextmenu','dragstart']){
+ document.addEventListener(event,e=>{if(event!=='contextmenu'||!e.target.matches?.('input'))e.preventDefault()},{passive:false});
+}
+document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.target!==field&&!e.target.closest('.ocrSettings,#homeGuide,#placeEditor,#lapHistory,#matches,#fieldPicker .meterScroll,#book[data-view=welcome],body[data-tab=connection] #content')))e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{if(!e.target.closest('#homeGuide,.ocrSettings,#placeEditor,#lapHistory,#matches,#fieldPicker .meterScroll,#book[data-view=welcome],body[data-tab=connection] #content'))e.preventDefault()},{passive:false});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
+if(fixed.startsWith('http://revia.local:')){$('fixed').href=fixed;$('fixed').hidden=false}
+$('linkHostLabel').textContent=preview?'차량에서 접속할 주소':'접속 주소';
+$('linkHost').textContent=preview?'http://revia.local:8797':location.origin;
+$('recheck').hidden=preview;
+window.addEventListener('pagehide',()=>{stopVoice();cancelSearch()});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){requestAnimationFrame(fit);check()}
+});
+</script>
+<script src="place-order.js"></script>
+<script src="nav-quick.js"></script>
+<script>
+// A viewport resize can occur while the inline scripts are still loading.
+window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);
+window.addEventListener('pageshow',fit);
+function refitInput(e){
+ if(e.target.matches('input,textarea,[contenteditable=true]'))requestAnimationFrame(fit);
+}
+document.addEventListener('focusin',refitInput);
+document.addEventListener('focusout',refitInput);
+fit();if(!portable){check();setInterval(check,5000)}
+</script>
+<script src="approach.js"></script>
+<script src="circuit.js"></script>
+<script src="drive-rank.js"></script>
+<script src="drives.js"></script>
+<script src="ranking.js"></script>
+<script src="instruments.js"></script>
+<script src="expenses.js"></script>
+<!-- RECEIPT_READER -->
+<script src="ledger.js"></script>
+<script src="preferences.js"></script>
+<script src="record-csv.js"></script>
+<script src="records.js"></script>
+<!-- LOCAL_TRIP -->
+<!-- PRIVATE_BACKUP -->
+<!-- STANDALONE -->
+<script src="home-screen.js"></script>
+<script src="nearby.js"></script>
+</body>
+</html>

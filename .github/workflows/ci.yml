@@ -1,0 +1,84 @@
+# Every push and pull request: host tests, then both API17 apps built (unsigned) from the pinned inputs.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'build-tools;34.0.0' }
+      - name: Versions agree
+        run: python3 scripts/check_versions.py
+      - name: Translations
+        run: python3 scripts/generate_translations.py --check
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Prepare offline Korean receipt reader
+        run: |
+          npm ci --prefix webapp/ocr --ignore-scripts --no-audit --no-fund
+          python3 webapp/ocr/package_reader.py --download
+      - name: Host tests
+        run: |
+          python3 scripts/test.py
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          bash installer/test/run.sh linux
+          bash installer/android/test/test.sh
+      - name: Build both apps (unsigned)
+        run: |
+          bash scripts/ci_tools.sh build/ci-tools
+          for app in dashboard hub; do
+            python3 scripts/build.py "$app" --android-jar build/ci-tools/android.jar --r8-jar build/ci-tools/r8.jar \
+              --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --java "$JAVA_HOME/bin/java" --out "build/ci-$app" \
+              --platform-key build/ci-tools/platform.pk8 --platform-cert build/ci-tools/platform.x509.pem
+          done
+      - name: Embedded Bluetooth PAN server and local preview
+        run: |
+          node webapp/tests/expenses.cjs
+          node webapp/tests/csv.cjs
+          node webapp/tests/records.cjs
+          node webapp/tests/receipt.cjs
+          node webapp/tests/offline.cjs
+          node webapp/tests/launch.cjs
+          node webapp/tests/standalone.cjs
+          node webapp/tests/qr-address.cjs
+          node webapp/tests/trip.cjs
+          node webapp/tests/nav-quick.cjs
+          node webapp/tests/place-order.cjs
+          node webapp/tests/gauges.cjs
+          node webapp/tests/circuit.cjs
+          node webapp/tests/drives.cjs
+          node webapp/tests/drive-rank.cjs
+          python3 webapp/tests/laps.py
+          python3 webapp/tests/diag.py
+          python3 webapp/build.py
+      - name: Reproducible car APKs (two signed builds, two time zones, identical bytes; SECURITY.md)
+        run: |
+          AAPT2="$ANDROID_HOME/build-tools/34.0.0/aapt2"
+          TZ=Asia/Seoul python3 scripts/reproduce.py --aapt2 "$AAPT2" --tools build/ci-tools | tee build/repro-kst.txt
+          TZ=UTC python3 scripts/reproduce.py --aapt2 "$AAPT2" --tools build/ci-tools | tee build/repro-utc.txt
+          cmp build/repro-kst.txt build/repro-utc.txt
+          { echo '### Reproducible car APKs (SHA-256)'; echo '```'; cat build/repro-utc.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-apks
+          path: build/ci-*/*-UNSIGNED.apk
+  usb-tool:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: installer/usb-tool/go.mod, cache: false }
+      - name: USB client compatibility on Linux
+        working-directory: installer/usb-tool
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+          go vet ./...
+          go test ./...

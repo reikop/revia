@@ -1,0 +1,16 @@
+# owner installers: shells need LF, Windows scripts keep CRLF (install.ps1 also keeps its UTF-8 BOM)
+installer/*.command text eol=lf
+installer/linux/*.sh text eol=lf
+installer/test/* text eol=lf
+installer/*.cmd text eol=crlf
+installer/install.ps1 -text
+installer/gui.ps1 -text
+installer/test/windows.ps1 -text
+apps/dashboard/assets/car3d/*.cube binary
+third_party/vnnet/libvnnet.so binary
+third_party/vnnet/ca.crt -text
+third_party/vnnet/THIRD_PARTY_NOTICES.txt -text
+third_party/receipt/tesseract-core-lstm.js -text
+third_party/receipt/tesseract-core-lstm.wasm binary
+third_party/receipt/kor.traineddata binary
+third_party/receipt/NOTICES.txt text eol=lf

@@ -1,0 +1,99 @@
+<p align="center"><img src="docs/images/revia.png" alt="REVIA" width="108"></p>
+<h1 align="center">REVIA</h1>
+<p align="center"><strong>An app for Hyundai and Kia factory Gen5 navigation systems</strong><br>
+<a href="https://reikop.github.io/revia/?lang=en">Browse 21 screens</a> · <a href="INSTALL.md#english">Compatibility</a> · <a href="README.md">한국어</a></p>
+
+REVIA displays driving data and music on the factory navigation screen. Open the screen list to choose a view, then use **Settings → Screens** to arrange your favourites. **REVIA My Apps** provides shortcuts, EQ and brightness controls.
+
+**Development build 1.0.0.** Public installers and OTA updates are pending. In-car validation of REVIA is still outstanding. The previews use sample data.
+
+| Dashboard menu | REVIA My Apps |
+| --- | --- |
+| ![Dashboard menu and vehicle data](docs/images/screens-en.png) | ![My Apps](docs/images/my-apps-en.png) |
+
+## Compatibility and vehicle data
+
+REVIA targets Hyundai and Kia Gen5 head units with Android 4.2.2 (API 17) and the required factory services. Signals and features vary by vehicle.
+
+- Signed development updates currently target `jsn_kr`. Firmware build numbers do not restrict access.
+- On other supported units, open **Vehicle data** in the screen list to check reception. Model and year are optional. Leaving this screen pauses collection. Return to resume.
+- **100%** means 60 sample intervals have been collected for analysis. This does not read trouble codes or assess vehicle health. The upload service is pending. See [collection and deletion details](docs/VEHICLE_DATA.md) in Korean.
+
+## 21 dashboard screens
+
+[Browse the interactive gallery](https://reikop.github.io/revia/?lang=en#screens). Configure the display while parked.
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/screens/en/01-overview.png" alt="Overview" width="100%"><br><b>01　Overview</b></td>
+<td width="33%"><img src="docs/images/screens/en/02-f1.png" alt="F1" width="100%"><br><b>02　F1</b></td>
+<td width="33%"><img src="docs/images/screens/en/03-gauges.png" alt="Gauges" width="100%"><br><b>03　Gauges</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/en/04-graphs.png" alt="Graphs" width="100%"><br><b>04　Graphs</b></td>
+<td width="33%"><img src="docs/images/screens/en/06-taxi.png" alt="Taxi" width="100%"><br><b>05　Taxi</b></td>
+<td width="33%"><img src="docs/images/screens/en/07-records.png" alt="Records" width="100%"><br><b>06　Records</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/en/08-race.png" alt="Race" width="100%"><br><b>07　Race</b></td>
+<td width="33%"><img src="docs/images/screens/en/09-lambda.png" alt="Lambda" width="100%"><br><b>08　Lambda</b></td>
+<td width="33%"><img src="docs/images/screens/en/10-tacho.png" alt="Tachometer" width="100%"><br><b>09　Tachometer</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/en/12-night.png" alt="Night" width="100%"><br><b>10　Night</b></td>
+<td width="33%"><img src="docs/images/screens/en/14-hud.png" alt="HUD" width="100%"><br><b>11　HUD</b></td>
+<td width="33%"><img src="docs/images/screens/en/15-gcircle.png" alt="G-circle" width="100%"><br><b>12　G-circle</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/en/16-warp.png" alt="Warp" width="100%"><br><b>13　Warp</b></td>
+<td width="33%"><img src="docs/images/screens/en/17-drag.png" alt="Drag" width="100%"><br><b>14　Drag</b></td>
+<td width="33%"><img src="docs/images/screens/en/18-cassette.png" alt="Cassette" width="100%"><br><b>15　Cassette</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/en/19-show.png" alt="Show" width="100%"><br><b>16　Show</b></td>
+<td width="33%"><img src="docs/images/screens/en/20-circuit.png" alt="Circuit" width="100%"><br><b>17　Circuit</b></td>
+<td width="33%"><img src="docs/images/screens/en/22-retro-6.png" alt="Retro" width="100%"><br><b>18　Retro</b></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/screens/en/24-racer.png" alt="DF Gauges" width="100%"><br><b>19　DF Gauges</b></td>
+<td width="33%"><img src="docs/images/screens/en/25-eco.png" alt="ECO" width="100%"><br><b>20　ECO</b></td>
+<td width="33%"><img src="docs/images/screens/en/26-namp.png" alt="Retro Audio" width="100%"><br><b>21　Retro Audio</b></td>
+</tr>
+</table>
+
+## Retro Audio and Cassette
+
+In **Retro Audio**, swipe left for the next skin or right for the previous one. Start away from buttons and sliders. In the playlist, swipe horizontally to change skins or vertically to scroll. You can also tap the logo or title bar. Use the left title bar in Winamp. REVIA remembers your choice.
+
+In Winamp and Jet-Audio, tap **EQ** to switch between vehicle gauges and ten faders. With **ON** enabled, changing a fader or preset takes effect immediately. The Jet-Audio example below simulates a ten-band response.
+
+<table>
+<tr><td width="50%"><img src="docs/images/screens/en/26-audio-1.png" alt="COWON Jet-Audio · EQ" width="100%"><br>COWON Jet-Audio · EQ</td><td width="50%"><img src="docs/images/screens/en/26-audio-2.png" alt="RealPlayer 8" width="100%"><br>RealPlayer 8</td></tr>
+<tr><td width="50%"><img src="docs/images/screens/en/26-audio-3.png" alt="Windows Media Player" width="100%"><br>Windows Media Player</td><td width="50%"><img src="docs/images/screens/en/26-audio-4.png" alt="GOM Player" width="100%"><br>GOM Player</td></tr>
+</table>
+
+**Cassette** keeps the tape for tracks on the same album. A new album lifts the tape until its cover is ready. The deck stays lit after insertion. Missing artwork uses a default tape. USB, Bluetooth and iPod playback sessions can supply the waveform. The RMS lamp lights at −6 dB and the peak lamp at −1 dB. Peaks hold for 0.1 seconds. Levels are relative to the captured waveform. Missing values appear as — dB.
+
+## REVIA My Apps
+
+| Equalizer | Brightness |
+| --- | --- |
+| ![Ten-band editor](docs/images/my-apps-eq-en.png) | ![Factory settings and brightness levels](docs/images/my-apps-brightness-en.png) |
+
+- **EQ → Android mix** shares the 31 Hz–16 kHz curve with Winamp and Jet-Audio. Output starts off. **Apply to mix** maps the curve to the available bands. Use **Turn off** to stop. It stays off after reboot. Editing and saving remain available without output support.
+- **EQ → Vehicle AV** adjusts factory bass, mid and treble immediately. Use **Restore initial** to undo changes. Controls are unavailable on AUX or when factory values cannot be verified.
+- **Brightness** defaults to factory settings. While parked, adjust the daylight, daytime lights-on and night levels. Apply **Three brightness levels** to control the whole display using Seoul daylight estimates and factory lighting signals. This persists after reboot. Return to **Factory settings** to stop or before uninstalling.
+
+My Apps screenshots come from an emulator. Playback effects and brightness controls still need verification in each vehicle.
+
+## Development
+
+[Build and test](docs/BUILD.md) · [Installation status](INSTALL.md#english) · [Security and data use](SECURITY.md) · [Development notes in Korean](docs/releases/v1.0.0.md) · [Third-party notices](NOTICE.md)
+
+## License and attribution
+
+**REVIA © 2026 reikop — https://github.com/reikop/revia**
+
+REVIA is licensed under [GNU GPL version 3 only](LICENSE) with the [section 7(b) attribution term](ATTRIBUTION.md). Preserve the credit above and identify your changes and their dates when distributing modified versions. If you distribute binaries, provide recipients with the complete Corresponding Source for that version, including build and installation scripts, under section 6.
+
+Read the notices offline under **Settings → About → Licenses** or **My Apps → Help → Licenses**. Prior MIT grants remain in effect. Map data, fonts and logos have [separate terms](NOTICE.md). REVIA is independent of Hyundai and Kia.
