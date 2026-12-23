@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {webcrypto}=require('node:crypto'),{execFileSync}=require('node:child_process');
 const path=require('node:path'),os=require('node:os');
-const folder=fs.mkdtempSync(path.join(os.tmpdir(),'vn-web-test-'));
+const folder=fs.mkdtempSync(path.join(os.tmpdir(),'revia-test-'));
 async function phoneLink(){
  const html=fs.readFileSync(path.resolve(__dirname,'../assets/index.html'),'utf8');
  const bridge=html.match(/^if\(!preview&&location\.hash==='#vehicle-link'&&window\.opener\)\{[\s\S]*?^\}/m);
@@ -33,8 +33,8 @@ async function phoneLink(){
 async function check(){
  await phoneLink();
  execFileSync(process.env.PYTHON||'python3',[path.resolve(__dirname,'../pwa.py'),'--out',folder]);
- const file=name=>fs.readFileSync(path.join(folder,'n-web',name));
- const manifest=JSON.parse(file('n-web.webmanifest'));
+ const file=name=>fs.readFileSync(path.join(folder,'revia',name));
+ const manifest=JSON.parse(file('revia.webmanifest'));
  assert.equal(manifest.name,'REVIA');
  assert.equal(manifest.short_name,'REVIA');
  assert.equal(manifest.display,'standalone');
@@ -43,11 +43,11 @@ async function check(){
  assert.equal(new URL(manifest.start_url,scope).href,scope);
  assert.equal(new URL(manifest.scope,scope).href,scope);
  const page=file('index.html').toString();
- assert.match(manifest.n_drive_revision,/^[0-9a-f]{16}$/);
- assert.ok(page.includes("register('./sw.js?v="+manifest.n_drive_revision+"'"));
+ assert.match(manifest.revia_revision,/^[0-9a-f]{16}$/);
+ assert.ok(page.includes("register('./sw.js?v="+manifest.revia_revision+"'"));
  assert.ok(page.includes('sweepCoolant')&&page.includes('rpmSweep'));
  assert.ok(page.includes('class="ignitionTitle"')&&!page.includes('ignitionSignature'));
- const wordmark=fs.readFileSync(path.resolve(__dirname,'../assets/n-drive.svg'),'utf8').trim();
+ const wordmark=fs.readFileSync(path.resolve(__dirname,'../assets/revia.svg'),'utf8').trim();
  assert.ok(page.includes(wordmark)&&wordmark.includes('aria-label="REVIA"'));
  assert.doesNotMatch(wordmark,/<(?:image|text|use|filter|mask)\b|data:/i);
  assert.equal((wordmark.match(/<path /g)||[]).length,5);

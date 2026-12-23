@@ -308,13 +308,13 @@ final class Stream implements Runnable {
             return;
         }
         String asset=null;
-        if("GET /n-web.webmanifest HTTP/1.1".equals(lines[0]))asset="n-web.webmanifest";
+        if("GET /revia.webmanifest HTTP/1.1".equals(lines[0]))asset="revia.webmanifest";
         else if("GET /apple-touch-icon.png HTTP/1.1".equals(lines[0])||
                 "GET /apple-touch-icon-precomposed.png HTTP/1.1".equals(lines[0]))asset="apple-touch-icon.png";
-        else if("GET /n-web-48.png HTTP/1.1".equals(lines[0])||
-                "GET /favicon.ico HTTP/1.1".equals(lines[0]))asset="n-web-48.png";
-        else if("GET /n-web-192.png HTTP/1.1".equals(lines[0]))asset="n-web-192.png";
-        else if("GET /n-web-512.png HTTP/1.1".equals(lines[0]))asset="n-web-512.png";
+        else if("GET /revia-48.png HTTP/1.1".equals(lines[0])||
+                "GET /favicon.ico HTTP/1.1".equals(lines[0]))asset="revia-48.png";
+        else if("GET /revia-192.png HTTP/1.1".equals(lines[0]))asset="revia-192.png";
+        else if("GET /revia-512.png HTTP/1.1".equals(lines[0]))asset="revia-512.png";
         if(asset!=null&&assets!=null){
             String mime=asset.endsWith(".png")?"image/png":"application/manifest+json; charset=utf-8";
             InputStream file=assets.open(asset);

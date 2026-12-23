@@ -6,5 +6,10 @@ package io.reikop.revia.dashboard;
 public final class VehicleProduct {
     private VehicleProduct(){}
     public static boolean analysis(String product){return !"jsn_kr".equals(product);}
+    // Unknown products never inherit another car's display choice or decoder.
+    static boolean dashboardDefault(String product){
+        // Generated from the public vehicle list by scripts/vehicle_list.py.
+        return "jsn_kr".equals(product);
+    }
     static String suggested(String product){return "pd_kr".equals(product)?"i30 PD":"";}
 }

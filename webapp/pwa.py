@@ -23,11 +23,11 @@ def precision_assets():
 
 
 def build(output):
-    root = output / 'n-web'
+    root = output / 'revia'
     root.mkdir(parents=True, exist_ok=True)
     files = home_assets()
     # Relative paths also support an installation below a project subdirectory.
-    manifest = json.loads(files['n-web.webmanifest'])
+    manifest = json.loads(files['revia.webmanifest'])
     # An explicit manifest id would resolve against the host root. Use start_url as the id.
     del manifest['id']
     manifest['description'] = '차량용 실시간 게이지, 서킷 지도, 오프라인 차계부와 영수증 인식'
@@ -35,7 +35,7 @@ def build(output):
         manifest[field] = './'
     for icon in manifest['icons']:
         icon['src'] = '.' + icon['src']
-    files['n-web.webmanifest'] = json.dumps(manifest, ensure_ascii=False, indent=2).encode()
+    files['revia.webmanifest'] = json.dumps(manifest, ensure_ascii=False, indent=2).encode()
     parts = vehicle_parts(PUBLIC)
     files.update(parts)
     precision = precision_assets()
@@ -70,14 +70,14 @@ def build(output):
                        b''.join(files[name] for name in sorted(files))).hexdigest()[:16]
     # Let installed pages discover a fresh worker URL even when the CDN
     # continues to serve the previous script at its original versioned URL.
-    manifest['n_drive_revision'] = cache_tag
-    files['n-web.webmanifest'] = json.dumps(manifest, ensure_ascii=False, indent=2).encode()
+    manifest['revia_revision'] = cache_tag
+    files['revia.webmanifest'] = json.dumps(manifest, ensure_ascii=False, indent=2).encode()
     files['index.html'] = page.replace('__CACHE_TAG__', cache_tag).encode()
     hashes = {name: sha256(data).hexdigest() for name, data in sorted(files.items())}
     worker = (ASSETS / 'offline-worker.js').read_text().replace('__PRECACHE__', json.dumps(hashes))
     worker = worker.replace('__MODEL_HASH__', sha256(b''.join(precision.values())).hexdigest())
     files['sw.js'] = worker.replace('__VERSION__', sha256(worker.encode()).hexdigest()[:20]).encode()
-    with ZipFile(output / 'vn-web-pwa.zip', 'w') as archive:
+    with ZipFile(output / 'revia-pwa.zip', 'w') as archive:
         for name, data in sorted(files.items()):
             (root / name).write_bytes(data)
             archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)

@@ -21,7 +21,7 @@ public final class WebSession extends Service implements Stream.Source,Runnable 
         catch(RuntimeException unavailable){android.util.Log.w("NWeb","Web service not started",unavailable);}
     }
     private final Handler ui=new Handler(Looper.getMainLooper());
-    private final HandlerThread worker=new HandlerThread("N-Web-monitor");
+    private final HandlerThread worker=new HandlerThread("REVIA-monitor");
     private Handler monitor;
     private VehicleDataClient vehicle;
     private WebSettings settings;
@@ -153,7 +153,7 @@ public final class WebSession extends Service implements Stream.Source,Runnable 
     }
     private void open(PanAddress p,final PanPeer selected)throws IOException{
         ByteArrayOutputStream page=new ByteArrayOutputStream();
-        InputStream in=getAssets().open("nweb/index.html");
+        InputStream in=getAssets().open("revia/index.html");
         try{
             byte[] b=new byte[8192];int n;
             while((n=in.read(b))!=-1)page.write(b,0,n);
@@ -161,7 +161,7 @@ public final class WebSession extends Service implements Stream.Source,Runnable 
         if(readings==null)readings=new Readings(VehicleDash.webTelemetry());
         stream=new Stream(p.local,p.gateway,8797,page.toByteArray(),this,new NaviDestination(this,readings));
         stream.assets=new Stream.WebAssets(){
-            public InputStream open(String name)throws IOException{return getAssets().open("nweb/"+name);}
+            public InputStream open(String name)throws IOException{return getAssets().open("revia/"+name);}
         };
         lease=p;peer=selected;qr=LocalQr.encode(LocalQr.app(p.local,WhereToken.get(this)));
         final Stream source=stream;
@@ -169,8 +169,8 @@ public final class WebSession extends Service implements Stream.Source,Runnable 
             public String call(String cmd){return WebSession.this.call(source,selected,cmd);}
         };
         listening=stream;
-        new Thread(stream,"N-Web").start();
-        try{name=new PanName(p,stream);new Thread(name,"N-Web-name").start();}
+        new Thread(stream,"REVIA").start();
+        try{name=new PanName(p,stream);new Thread(name,"REVIA-name").start();}
         catch(IOException|RuntimeException unavailable){name=null;}
     }
     private void viewer(final boolean active){

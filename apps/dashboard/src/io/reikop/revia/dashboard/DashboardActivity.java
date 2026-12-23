@@ -21,8 +21,26 @@ public final class DashboardActivity extends Activity {
     private LogCleanup logs;
     /** On screen: the floating window (FloatService) stays down while true. */
     static volatile boolean resumed;
+    private static String choice(){return "dashboard."+android.os.Build.PRODUCT;}
+    static boolean enabled(android.content.Context context){
+        return context.getSharedPreferences(AnalysisService.PREFS,0)
+            .getBoolean(choice(),VehicleProduct.dashboardDefault(android.os.Build.PRODUCT));
+    }
+    static void enabled(android.content.Context context,boolean on){
+        context.getSharedPreferences(AnalysisService.PREFS,0).edit().putBoolean(choice(),on).apply();
+        if(!on)FloatService.stop(context);
+    }
     protected void onCreate(Bundle saved){
         super.onCreate(saved);
+        AnalysisService.ensure(this);
+        WebSession.ensure(this);
+        Ota.verifyRestart(this);
+        if(!enabled(this)){
+            startActivity(new android.content.Intent(this,AnalysisScreen.class)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP));
+            finish();
+            return;
+        }
         DriveSync.attach(this);
         LanguageSettings.init(this);
         LapSync.attach(this);   // laps timed from here on are kept for the circuit rankings
@@ -37,9 +55,6 @@ public final class DashboardActivity extends Activity {
         naviTurn.follow(naviOsd);   // Neon Drive: the turn right under the alert
         // One car data client for the app: the floating window keeps it running while the dashboard is away.
         client=VehicleDataClient.shared(this);
-        AnalysisService.ensure(this);
-        WebSession.ensure(this);
-        Ota.verifyRestart(this);
     }
     private void shortcut(android.content.Intent intent){
         if(intent!=null&&intent.getBooleanExtra(FROM_FLOAT,false))VehicleDash.returnFromShortcut(this);
@@ -53,9 +68,9 @@ public final class DashboardActivity extends Activity {
             .setPackage(FloatService.HUB).putExtra("visible",visible));}
         catch(RuntimeException ignored){/* the shortcut is optional */}
     }
-    protected void onResume(){super.onResume();resumed=true;dashboardVisible(true);FloatService.stop(this);LanguageSettings.init(this);VehicleDash.resumeStandalone(this);client.start();naviOsd.start();naviTurn.start();logs.resume();}
-    protected void onPause(){resumed=false;dashboardVisible(false);logs.pause();naviOsd.stop();naviTurn.stop();VehicleDash.pauseStandalone(this);FloatService.startIfOn(this);if(!FloatService.wanted)client.stop();super.onPause();}
-    @Override protected void onStop(){VehicleDash.stopStandalone(this);super.onStop();}
+    protected void onResume(){super.onResume();if(client==null||!enabled(this)){finish();return;}resumed=true;dashboardVisible(true);FloatService.stop(this);LanguageSettings.init(this);VehicleDash.resumeStandalone(this);client.start();naviOsd.start();naviTurn.start();logs.resume();}
+    protected void onPause(){if(client==null||!resumed){super.onPause();return;}resumed=false;dashboardVisible(false);logs.pause();naviOsd.stop();naviTurn.stop();VehicleDash.pauseStandalone(this);FloatService.startIfOn(this);if(!FloatService.wanted)client.stop();super.onPause();}
+    @Override protected void onStop(){if(client!=null)VehicleDash.stopStandalone(this);super.onStop();}
     /** The back key closes the settings first; otherwise the activity goes back as before. */
     @Override public void onBackPressed(){if(!VehicleDash.back(this))super.onBackPressed();}
     protected void onDestroy(){if(client!=null&&!FloatService.wanted&&!resumed)client.stop();super.onDestroy();}

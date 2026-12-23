@@ -154,7 +154,7 @@ const ReceiptTools=(()=>{
  async function precision(signal){
   if(!supported()||!window.caches)return null;
   const scope=new URL('./',document.baseURI).href;
-  const cache=await caches.open('n-drive-model:'+scope+':'+pack.hash);
+  const cache=await caches.open('revia-model:'+scope+':'+pack.hash);
   // Read only verified local chunks. Never download the model during a scan.
   const data=signal?new Uint8Array(pack.size):null;
   let offset=0;

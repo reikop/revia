@@ -21,8 +21,8 @@ PUBLIC = 'https://reikop.io/revia/'
 REPO = 'reikop/revia'
 KEYCHAIN = ['-s', 'io.reikop.revia.deploy', '-a', 'revia-deploy']
 PACKS = tuple(f'paddle-{n}.bin' for n in range(1, 6))
-FILES = (*PACKS, 'apple-touch-icon.png', 'n-web-48.png', 'n-web-192.png', 'n-web-512.png',
-         'n-web.webmanifest', 'receipt-notices.txt', 'car-art.bin',
+FILES = (*PACKS, 'apple-touch-icon.png', 'revia-48.png', 'revia-192.png', 'revia-512.png',
+         'revia.webmanifest', 'receipt-notices.txt', 'car-art.bin',
          'car-view.bin', 'index.html', 'sw.js')
 LIMIT = 16 * 1024 * 1024
 
@@ -66,7 +66,7 @@ class Endpoint:
         self.base = 'https://' + parsed.netloc + self.prefix
         # Request the same unmodified static response as the offline worker.
         self.headers = {'Cache-Control': 'no-cache', 'Accept-Encoding': 'identity',
-                        'Accept': '*/*', 'User-Agent': 'N-Web-Deploy/1.0'}
+                        'Accept': '*/*', 'User-Agent': 'REVIA-Deploy/1.0'}
         if user is not None:
             if not user or ':' in user or not password:
                 raise DeployError('Missing or invalid WebDAV account')
@@ -218,7 +218,7 @@ def save(config, github):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--site', type=Path, help='Already built n-web directory')
+    parser.add_argument('--site', type=Path, help='Already built revia directory')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--publish', action='store_true', help='Upload changed static assets and verify')
     group.add_argument('--setup', action='store_true', help='Validate and save WebDAV login in macOS Keychain')
@@ -232,7 +232,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         if not args.site:
             subprocess.run([sys.executable, ROOT / 'webapp/pwa.py', '--out', tmp], check=True)
-        deploy(load_build(args.site or Path(tmp) / 'n-web'), Endpoint(**config),
+        deploy(load_build(args.site or Path(tmp) / 'revia'), Endpoint(**config),
                Endpoint(PUBLIC), args.publish)
     if args.setup:
         save(config, args.github)

@@ -175,7 +175,7 @@ def main():
         from webapp import home_assets, vehicle_assets
         car_assets = {**home_assets(), **vehicle_assets(ROOT)}
         for name, data in car_assets.items():
-            native_assets["assets/nweb/" + name] = data
+            native_assets["assets/revia/" + name] = data
         native_assets["assets/navipatch/bridge.dex"] = (bridge / "dex" / "classes.dex").read_bytes()
         if args.platform_key and args.platform_cert:
             native_assets["assets/navipatch/platform.pk8"] = args.platform_key.read_bytes()
@@ -225,7 +225,7 @@ def main():
                     raise SystemExit("Missing dashboard component: " + component)
             for name in ("lib/armeabi-v7a/libvnnet.so", "assets/updates/ca.pem",
                          "assets/updates/THIRD_PARTY_NOTICES.txt", *(["assets/updates/notes.txt"] if notes else []),
-                         *("assets/nweb/" + key for key in car_assets)):
+                         *("assets/revia/" + key for key in car_assets)):
                 if apk.read(name) != native_assets[name]:
                     raise SystemExit("Missing or different dashboard asset: " + name)
     for name, digest in source_hashes.items():

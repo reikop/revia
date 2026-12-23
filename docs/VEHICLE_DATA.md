@@ -4,6 +4,10 @@
 
 REVIA 전용 수신 서버는 아직 배포하지 않았습니다. 현재 수집과 로컬 삭제를 시험할 수 있습니다.
 
+미수집·미지원 내비는 수집 화면에서 **계기판 켜기**를 선택할 수 있습니다. 받지 못한 값은 0 또는 —로 표시됩니다. 전체 목록에서 차량 데이터 수집을 열어 다시 끌 수 있습니다. 선택은 제품별로 저장합니다. 자료가 준비돼도 자동으로 켜지지 않습니다.
+
+![미수신 신호 표시 예시](images/unavailable.png)
+
 ### 언제 어떻게 모으나요?
 
 1. `jsn_kr` 이외의 호환 내비에서는 **설치 후 첫 실행부터** 자동으로 모읍니다. 통합 설치기가 여는 **내 앱**이나 계기판에서 시작합니다. 별도 설치 시 처음 앱을 실행해야 합니다. 화면 이동, 재부팅과 재실행 후에도 저장한 구간을 이어서 수집합니다. 수집에 휴대폰 연결은 필요 없습니다.
@@ -51,7 +55,7 @@ At 100%, capture stops and **Send report** is enabled. Once uploads open, park, 
 
 ## 지원 차량 목록 관리 · Maintaining the list
 
-[vehicles.json](vehicles.json)에 내비 제품명(`product`), 한영 차종명(`ko`, `en`), 상태(`status`)를 기록합니다. 같은 제품명을 쓰는 차종도 별도 행으로 관리할 수 있습니다. 연식·사양에 따라 범위가 다르면 차종명에 함께 적습니다. 이 목록은 안내용이며 설치·실행 조건에 사용하지 않습니다.
+[vehicles.json](vehicles.json)에 내비 제품명(`product`), 한영 차종명(`ko`, `en`), 상태(`status`)를 기록합니다. 같은 제품명을 쓰는 차종도 별도 행으로 관리할 수 있습니다. 연식·사양에 따라 범위가 다르면 차종명에 함께 적습니다. 기존 신호를 해석하는 jsn_kr과 실차 확인 제품은 기본으로 계기판을 엽니다. 다른 제품도 사용자가 직접 켤 수 있습니다. 이 목록은 설치를 제한하지 않습니다.
 
 - `samples_needed` · 데이터 수집 필요
 - `development` · 신호 분석 또는 구현 중
@@ -62,6 +66,6 @@ At 100%, capture stops and **Send report** is enabled. Once uploads open, park, 
 
 **완벽 호환 확인 항목** — 실제 사양과 REVIA 버전, 시동·재시작 후 자동 연결과 복구, 주요 표시값과 단위의 순정 계기 비교, 주행 상태 전환, 지원 센서·경고·문 상태, 후방 화면 복귀와 내 앱·오디오 등 제공하는 기능을 확인합니다. 미확인 또는 오표시 항목이 있으면 검증 중으로 유지합니다. 표본만으로 해석할 수 없는 신호에는 추가 확인이 필요할 수 있습니다.
 
-저장소 루트에서 `python3 scripts/vehicle_list.py`를 실행하고 한영 README와 `docs/index.html`을 함께 커밋합니다. CI가 원본과 표시 목록이 일치하는지 확인합니다. 전송된 원본 데이터와 접수번호는 공개 목록에 넣지 않습니다.
+저장소 루트에서 `python3 scripts/vehicle_list.py`를 실행하고 한영 README, `docs/index.html`과 생성된 `VehicleProduct.java`의 기본 표시 목록을 함께 커밋합니다. 차종별 신호 해석과 표본 수집 여부는 별도로 검토합니다. CI가 원본과 표시 목록이 일치하는지 확인합니다. 전송된 원본 데이터와 접수번호는 공개 목록에 넣지 않습니다.
 
-Edit [vehicles.json](vehicles.json), run `python3 scripts/vehicle_list.py` and commit both READMEs and the Pages index together. Use `verified` only for configurations tested in a vehicle with REVIA. Keep submissions and receipt IDs private.
+Edit [vehicles.json](vehicles.json), run `python3 scripts/vehicle_list.py` and commit both READMEs, the Pages index and the generated dashboard defaults together. Use `verified` only for configurations tested in a vehicle with REVIA. Keep submissions and receipt IDs private.

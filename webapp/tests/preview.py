@@ -9,7 +9,7 @@ html=bundle(PUBLIC)
 assert html.count("preview=false")==1
 html=html.replace("preview=false","preview=true").replace("__PAN_SESSION__","").replace("__LOCAL_URL__","")
 html=html.replace('<title>REVIA</title>', '<title>REVIA · 미리보기</title>')
-html=html.replace('<link rel="manifest" href="./n-web.webmanifest">','')
+html=html.replace('<link rel="manifest" href="./revia.webmanifest">','')
 for name,data in home_assets().items():
     if name.endswith('.png'):
         html=html.replace('./'+name, 'data:image/png;base64,'+b64encode(data).decode())

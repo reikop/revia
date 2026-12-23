@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE.parent))
 from webapp import ASSETS, reader_scripts
 
 PADDLE = 'https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/'
-MIRROR = 'https://reikop.io/n-web/'
+MIRROR = 'https://reikop.io/revia/'
 ORT = 'https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/'
 FILES = {
     'PP-OCRv5_mobile_det.tar': (PADDLE+'PP-OCRv5_mobile_det_onnx_infer.tar', '781056046c9ed77a15c94681605db6a0f62317c2e9cce6931c71da2478d4bc30'),

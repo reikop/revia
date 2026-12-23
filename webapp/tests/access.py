@@ -166,15 +166,15 @@ def artwork(name):
     c.close()
     return payload
 
-manifest=json.loads(artwork('n-web.webmanifest'))
+manifest=json.loads(artwork('revia.webmanifest'))
 assert manifest['display']=='standalone' and manifest['start_url']==manifest['scope']=='/'
 assert {icon['sizes'] for icon in manifest['icons']}=={'192x192','512x512'}
-for name,side in [('apple-touch-icon.png',180),('n-web-48.png',48),('n-web-192.png',192),('n-web-512.png',512)]:
+for name,side in [('apple-touch-icon.png',180),('revia-48.png',48),('revia-192.png',192),('revia-512.png',512)]:
     data=artwork(name)
     assert data.startswith(b'\x89PNG\r\n\x1a\n') and struct.unpack('>II',data[16:24])==(side,side)
-request(403,'/n-web.webmanifest',Origin='http://other.invalid')
+request(403,'/revia.webmanifest',Origin='http://other.invalid')
 request(403,'/apple-touch-icon.png',Host='other.invalid')
-request(404,'/n-web-512.png?extra')
+request(404,'/revia-512.png?extra')
 request(404,'/sw.js')
 request(404,'/index.html')
 print('OK: vehicle-only app manifest, icons, host and origin checks')

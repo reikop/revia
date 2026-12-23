@@ -9,10 +9,10 @@
 <meta name="apple-mobile-web-app-title" content="REVIA">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>REVIA</title>
-<link rel="manifest" href="./n-web.webmanifest">
+<link rel="manifest" href="./revia.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="48x48" href="./n-web-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./n-web-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./revia-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./revia-192.png">
 <script>
 if(navigator.standalone===true||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches){
  document.documentElement.classList.add('homeApp');
@@ -327,7 +327,7 @@ body.keyboard #hint{font-size:13px}
 </g></svg>
 <div class="kicker" id="eyebrow">DESTINATION</div>
 <h1 id="heading">어디로 갈까요?</h1>
-<button id="openGuide" aria-haspopup="dialog" aria-controls="homeGuide"><img src="./n-web-48.png" alt="" width="35" height="35"><span id="guideLabel">홈 화면에 추가</span><svg class="i" aria-hidden="true"><use href="#s-next"/></svg></button>
+<button id="openGuide" aria-haspopup="dialog" aria-controls="homeGuide"><img src="./revia-48.png" alt="" width="35" height="35"><span id="guideLabel">홈 화면에 추가</span><svg class="i" aria-hidden="true"><use href="#s-next"/></svg></button>
 </div>
 <form id="form" autocomplete="off" novalidate>
 <div id="queryBar">
@@ -377,6 +377,11 @@ body.keyboard #hint{font-size:13px}
   <ol id="linkSteps" hidden></ol>
   <span id="linkHostLabel">접속 주소</span><span id="linkHost"></span>
   <a id="fixed" hidden>고정 주소로 열기<svg class="i"><use href="#s-next"/></svg></a>
+ </div>
+ <div id="screenOptions">
+  <button id="toggleCluster" aria-pressed="false">차량 게이지 <span>꺼짐</span></button>
+  <button id="toggleTrack" aria-pressed="false">서킷 <span>꺼짐</span></button>
+  <small>차량 신호가 없는 항목은 0 또는 —로 표시됩니다.</small>
  </div>
  <div id="storage"><button id="snapshots" aria-label="계기판 설정 백업 및 복구">계기판 백업 <span>›</span></button><button id="openDragRank" aria-haspopup="dialog">드래그 랭킹 <span>›</span></button><button id="myData" aria-haspopup="dialog">내 데이터 <span>›</span></button></div>
  <a class="action" id="openVehicle" hidden href="http://revia.local:8797/#drive" target="_blank" rel="noopener noreferrer">차량 화면 열기 <svg class="i"><use href="#s-next"/></svg></a>
@@ -518,13 +523,59 @@ body.keyboard #hint{font-size:13px}
   <div id="backupNote" role="status"></div>
  </div>
 </section>
+<section id="myCar" hidden aria-label="내 차">
+ <div class="carViews">
+  <button id="driveView" aria-pressed="true">GPS 계기판</button>
+  <button id="serviceView" aria-pressed="false">소모품 관리 <b id="careBadge" hidden></b></button>
+ </div>
+ <section id="gpsPanel">
+  <div class="roadDial">
+   <svg viewBox="0 0 340 266" aria-hidden="true">
+    <defs><linearGradient id="arcBlue"><stop stop-color="#177aff"/><stop offset=".65" stop-color="#36cdff"/><stop offset="1" stop-color="#77f8e4"/></linearGradient></defs>
+    <path id="dialBase" d="M64.3 248.7 A138 138 0 1 1 275.7 248.7" fill="none" stroke="#23374e" stroke-width="8" stroke-linecap="round"/>
+    <path d="M64.3 248.7 A138 138 0 1 1 275.7 248.7" fill="none" stroke-width="8" stroke-linecap="round" id="roadArc" stroke-dasharray="0 700"/>
+    <g id="dialTicks"></g>
+    <text x="170" y="119" class="dialSource">GPS</text>
+    <text x="170" y="187" id="roadSpeed">—</text>
+    <text x="170" y="213" class="dialUnit">km/h</text>
+    <text x="170" y="253" id="roadFix">측정 대기</text>
+   </svg>
+  </div>
+  <div class="tripInfo">
+   <div class="tripStats">
+    <div>주행 거리<b id="roadKm">0.00</b>km</div>
+    <div>측정 시간<b id="roadTime">00:00</b>경과</div>
+    <div>평균 속도<b id="roadMean">—</b>km/h</div>
+   </div>
+   <p id="gpsNote" role="status">휴대폰 GPS로 측정합니다. 위치는 저장하거나 전송하지 않습니다.</p>
+   <div class="carActions"><button id="gpsStart">측정 시작</button><button id="gpsReset" disabled>초기화</button></div>
+  </div>
+ </section>
+ <section id="carePanel" hidden>
+  <h2>내 차의 주행거리</h2>
+  <form id="odoForm"><label><input id="carKm" required type="number" min="0" max="9999999" inputmode="numeric" placeholder="현재 누적 거리" aria-label="현재 누적 주행거리"> km</label><button>저장</button></form>
+  <p id="careSummary" role="status"></p>
+  <div class="careHeading"><h2>교체 일정</h2><button id="addCare">＋ 항목 추가</button></div>
+  <form id="careForm" hidden>
+   <label>소모품명<input id="partName" required maxlength="30" list="carParts" placeholder="예시 · 엔진오일"></label>
+   <datalist id="carParts"><option>엔진오일</option><option>타이어</option><option>에어컨 필터</option><option>브레이크 패드</option><option>브레이크액</option><option>와이퍼</option><option>배터리</option></datalist>
+   <label>교체 예정 거리 (km)<input id="partKm" type="number" min="0" max="9999999" inputmode="numeric" placeholder="누적 주행거리"></label>
+   <label>교체 예정일<input id="partDate" type="date"></label>
+   <p>차량 설명서에 따라 거리 또는 날짜를 입력하세요. 먼저 도래한 기준으로 알려드립니다.</p>
+   <div class="carActions"><button>일정 저장</button><button type="button" id="cancelCare">취소</button></div>
+  </form>
+  <div id="careList"></div>
+  <p>예정일까지 30일 또는 500km 이내면 이 화면에 알림을 표시합니다. 일정은 이 브라우저에만 저장됩니다.</p>
+ </section>
+</section>
 <section id="book" hidden aria-label="차계부"></section>
 </main>
 <footer>
  <nav aria-label="주요 메뉴">
   <button id="destination" aria-current="page"><svg class="i" aria-hidden="true"><use href="#s-pin"/></svg>네비</button>
-  <button id="gauges"><svg class="i" aria-hidden="true"><use href="#s-gauges"/></svg>게이지</button>
-  <button id="circuit" aria-controls="race"><svg class="i" aria-hidden="true"><use href="#s-circuit"/></svg>서킷</button>
+  <button id="car" aria-controls="myCar"><svg class="i" aria-hidden="true"><use href="#s-car"/></svg>내 차</button>
+  <button hidden id="gauges"><svg class="i" aria-hidden="true"><use href="#s-gauges"/></svg>게이지</button>
+  <button hidden id="circuit" aria-controls="race"><svg class="i" aria-hidden="true"><use href="#s-circuit"/></svg>서킷</button>
   <button id="ledger"><svg class="i" aria-hidden="true"><use href="#s-book"/></svg>차계부</button>
   <button id="connection"><svg class="i" aria-hidden="true"><use href="#s-gear"/></svg>설정</button>
  </nav>
@@ -589,7 +640,7 @@ body.keyboard #hint{font-size:13px}
 </dialog>
 <dialog id="homeGuide" aria-labelledby="homeTitle">
  <div class="homeHead">
-  <img width="54" height="54" alt="" src="./n-web-192.png">
+  <img width="54" height="54" alt="" src="./revia-192.png">
   <div><b>REVIA</b><h2 id="homeTitle">홈 화면에 추가</h2></div>
   <button id="closeGuide" aria-label="안내 닫기"><svg class="i"><use href="#s-close"/></svg></button>
  </div>
@@ -632,7 +683,7 @@ const labels={READY:'내비 연결됨',WAIT:'차량 신호 대기',CAMERA:'후�
 const messages={WAIT:'내비 연결을 확인하고 다시 시도하세요.',CAMERA:'후방 카메라 화면이 닫히면 다시 보내세요.',MOVING:'차량에서 전송을 보류했어요.',UNAVAILABLE:'순정 내비를 찾지 못했습니다.',EXPIRED:'웹 공유를 켜고 상단의 공유 다시 열기를 누르세요.',OFFLINE:'연결이 끊겼습니다. 웹 공유와 내비 화면을 확인하세요.',SLOW:'잠시 후에 다시 전송하세요.',FAILED:'전송하지 못했습니다. 순정 내비를 확인하세요.',INVALID:'주소와 좌표를 확인하세요.',UNKNOWN:'전송 결과를 확인할 수 없습니다. 내비 화면을 먼저 확인하세요.'};
 let status='',mode='recent',page=0,size=1,selection=null,sending=false,sent=false,editing=false;
 const navigation=document.querySelectorAll('nav button');
-const lastPage={recent:0,results:0,saved:0,connection:0,gauges:0,circuit:0,ledger:0};
+const lastPage={car:0,recent:0,results:0,saved:0,connection:0,gauges:0,circuit:0,ledger:0};
 let homeMode='recent';
 let results=[],recents=[],stars=[],pending=false,reason='',lookup,attempt=0,recognizer,ime=false,dictating=false,deliveryId='';
 
@@ -776,10 +827,12 @@ function resetList(){
  $('save').onclick=null;
  const link=mode==='connection',saved=mode==='saved';
  const driving=mode==='gauges'||mode==='circuit';
- const tab=link||driving||mode==='ledger'?mode:'destination';
+ const tab=link||driving||mode==='ledger'||mode==='car'?mode:'destination';
  document.body.dataset.mode=mode;
  $('saved').innerHTML=saved?icon('prev')+'검색으로':icon('star')+'즐겨찾기';
- $('search').hidden=$('content').hidden=driving||tab==='ledger';
+ $('search').hidden=$('content').hidden=driving||tab==='ledger'||tab==='car';
+ $('myCar').hidden=tab!=='car';
+ if(tab==='car')MyCar.open();else MyCar.pause();
  $('instrument').hidden=tab!=='gauges';
  $('race').hidden=tab!=='circuit';
  $('book').hidden=tab!=='ledger';
@@ -899,6 +952,7 @@ const FullView=(()=>{
  return {on(){if(!document.body.classList.contains('immersive'))set(true)},off(){if(document.body.classList.contains('immersive'))set(false)}};
 })();
 function show(next,restore=false){
+ if((next==='circuit'||next==='gauges')&&$(next).hidden)next='car';
  FullView.off();
  if(sending)return;
  Quick.close();stopVoice();field.blur();dictating=false;
@@ -1156,8 +1210,8 @@ for(const event of ['gesturestart','gesturechange','gestureend','dblclick','cont
  document.addEventListener(event,e=>{if(event!=='contextmenu'||!e.target.matches?.('input'))e.preventDefault()},{passive:false});
 }
 document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.target!==field&&!e.target.closest('.ocrSettings,#homeGuide,#placeEditor,#lapHistory,#matches,#fieldPicker .meterScroll,#book[data-view=welcome],body[data-tab=connection] #content')))e.preventDefault()},{passive:false});
-document.addEventListener('wheel',e=>{if(!e.target.closest('#homeGuide,.ocrSettings,#placeEditor,#lapHistory,#matches,#fieldPicker .meterScroll,#book[data-view=welcome],body[data-tab=connection] #content'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.target!==field&&!e.target.closest('.ocrSettings,#homeGuide,#placeEditor,#lapHistory,#matches,#fieldPicker .meterScroll,#book[data-view=welcome],#myCar,body[data-tab=connection] #content')))e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{if(!e.target.closest('#homeGuide,.ocrSettings,#placeEditor,#lapHistory,#matches,#fieldPicker .meterScroll,#book[data-view=welcome],#myCar,body[data-tab=connection] #content'))e.preventDefault()},{passive:false});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
 if(fixed.startsWith('http://revia.local:')){$('fixed').href=fixed;$('fixed').hidden=false}
 $('linkHostLabel').textContent=preview?'차량에서 접속할 주소':'접속 주소';
@@ -1193,6 +1247,7 @@ fit();if(!portable){check();setInterval(check,5000)}
 <script src="preferences.js"></script>
 <script src="record-csv.js"></script>
 <script src="records.js"></script>
+<script src="my-car.js"></script>
 <!-- LOCAL_TRIP -->
 <!-- PRIVATE_BACKUP -->
 <!-- STANDALONE -->

@@ -63,6 +63,7 @@ public final class FloatService extends Service implements Runnable {
 
     /** Starts the window if it is switched on (the dashboard just left the screen, or the head unit booted). */
     static void startIfOn(Context c){
+        if(!DashboardActivity.enabled(c))return;
         VehicleDash.loadFloat(c.getSharedPreferences("pit_vehicle_ui",0));
         if(DashboardActivity.resumed)return;   // boot's broadcast can come after the dashboard is already up
         if(FloatPanel.shape!=FloatPanel.OFF)try{wanted=c.startService(new Intent(c,FloatService.class))!=null;}catch(RuntimeException e){android.util.Log.w("VehicleDash","Floating window not started",e);}
@@ -74,6 +75,7 @@ public final class FloatService extends Service implements Runnable {
     public IBinder onBind(Intent intent){return null;}
     public void onCreate(){
         super.onCreate();
+        if(!DashboardActivity.enabled(this))return;
         DriveSync.attach(this);LapSync.attach(this);FloatPanel.dayNightReset();
         windows=(WindowManager)getSystemService(Context.WINDOW_SERVICE);
         int bar=getResources().getIdentifier("status_bar_height","dimen","android");
@@ -84,6 +86,7 @@ public final class FloatService extends Service implements Runnable {
         alive=true;Choreographer.getInstance().postFrameCallback(frame);
     }
     public int onStartCommand(Intent intent,int flags,int startId){
+        if(client==null||!DashboardActivity.enabled(this)){stopSelf();return START_NOT_STICKY;}
         VehicleDash.loadFloat(prefs());
         if(FloatPanel.shape==FloatPanel.OFF||DashboardActivity.resumed){stopSelf();return START_NOT_STICKY;}   // also when it is restarted with the dashboard up
         return START_STICKY;
@@ -301,6 +304,7 @@ public final class FloatService extends Service implements Runnable {
         try{sendBroadcast(new Intent(HIDE_ACTION).setPackage(HUB).putExtra("hide",on));}catch(RuntimeException ignored){/* 내 앱 not installed */}
     }
     public void onDestroy(){
+        if(client==null){wanted=false;super.onDestroy();return;}
         alive=false;Choreographer.getInstance().removeFrameCallback(frame);handler.removeCallbacksAndMessages(null);remove();VehicleDash.floatGone();
         wanted=false;if(client!=null){if(!DashboardActivity.resumed)client.stop();client=null;}
         super.onDestroy();

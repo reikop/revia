@@ -70,8 +70,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    table = list(rows(json.loads((ROOT / 'docs/vehicles.json').read_text(encoding='utf-8'))))
+    vehicles = json.loads((ROOT / 'docs/vehicles.json').read_text(encoding='utf-8'))
+    table = list(rows(vehicles))
     stale = []
+    # JSN already has an implemented signal map. New profiles require vehicle checks.
+    enabled = sorted({v['product'] for v in vehicles
+                      if v['product'] == 'jsn_kr' or v['status'] in ('verified', 'full')})
+    condition = '||'.join(f'"{code}".equals(product)' for code in enabled) or 'false'
+    product = ROOT / 'apps/dashboard/src/io/reikop/revia/dashboard/VehicleProduct.java'
+    source = product.read_text(encoding='utf-8')
+    begin = source.index('        return ', source.index('static boolean dashboardDefault('))
+    end = source.index(';', begin)
+    generated = source[:begin] + '        return ' + condition + source[end:]
+    if generated != source:
+        if args.check:
+            stale.append(product.name)
+        else:
+            product.write_text(generated, encoding='utf-8')
     for file, target in [('README.md', 0), ('README_en.md', 1), ('docs/index.html', 'html')]:
         path = ROOT / file
         original = path.read_text(encoding='utf-8')

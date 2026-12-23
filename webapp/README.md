@@ -4,6 +4,14 @@
 
 [English](#english) · [계기판 점검표](../docs/WEB_GAUGE_AUDIT_ko.md) · [데이터와 권한](../SECURITY_ko.md)
 
+## 차량 연결 없이 쓰는 웹앱
+
+**내 차 → GPS 계기판**에서 측정 시작을 누르고 위치 권한을 허용하면 휴대폰으로 속도·거리·시간·평균 속도를 확인할 수 있습니다. 위치를 저장하거나 전송하지 않으며 화면을 떠나면 측정을 일시 정지합니다.
+
+**내 차 → 소모품 관리**에서 현재 누적 거리와 교체할 항목을 등록하세요. 예정일과 예정 거리 중 먼저 다가오는 기준으로 30일 또는 500km 이내에 앱에서 알려드립니다. 일정은 이 브라우저에만 저장됩니다.
+
+## 순정 내비 연결
+
 계기판을 설치하고 한 번 실행하세요. 이후 부팅·업데이트·실행 시 내장 서비스가 자동 시작합니다. 브라우저를 닫아도 서버는 대기합니다. Android가 앱을 강제 종료한 경우 계기판을 다시 여세요.
 
 1. 테더링 기기를 내비와 Bluetooth **PAN**으로 연결합니다. 통화와 음악 페어링만 지원하는 순정 장치에서는 별도의 PAN 환경이 필요합니다. 자동 연결과 앱 업데이트는 [PAN 연결 설정](../pan/README.md)을 참고하세요.
@@ -33,7 +41,7 @@
 <a id="install"></a>
 ## 휴대폰 홈 화면에 추가
 
-<img src="assets/n-web-192.png" width="80" alt="REVIA 내비게이션 심벌">
+<img src="assets/revia-192.png" width="80" alt="REVIA 내비게이션 심벌">
 
 REVIA를 홈 화면에 추가하세요. 처음에는 인터넷에 연결한 상태로 **홈 화면 아이콘**을 열어 **설정 → 휴대폰 저장 상태 → 오프라인 준비 완료**를 확인합니다. **설치 내역**에서 REVIA와 한국어 영수증 인식기가 함께 저장됐는지 확인할 수 있습니다. 총 약 25 MB이며 모바일 데이터 요금이 발생할 수 있습니다. 설치 중 연결이 끊기면 인터넷에 연결하고 다시 시도하세요. 이미 검증된 파일은 재사용합니다. 이후에는 내비와 인터넷이 모두 끊겨도 차계부와 저장한 즐겨찾기를 볼 수 있습니다. 카카오맵에서 새 결과를 가져오거나 서버에 백업하려면 인터넷이 필요합니다.
 
@@ -151,6 +159,12 @@ The Korean UI has five tabs for navigation, gauges, circuit, expenses and settin
 The table shows the current lap, the session best and the last five completed laps with three sector times in seconds. KIC full-course splits are estimates based on the [2013 FIA map](https://www.fia.com/sites/default/files/external_archive/node4128/14-korea-circuit-print.pdf). The other five layouts use virtual thirds. The amber marker on the RPM bar indicates the last sample before a detected gear change.
 
 
+## Web app without a vehicle connection
+
+Open **My car → GPS dashboard** and grant location access to measure speed, distance, elapsed time and average speed. Coordinates stay in memory during measurement. Leaving the screen pauses tracking.
+
+In **My car → Maintenance**, enter your odometer reading and set a target mileage or date for each item. The app flags upcoming items within 500 km or 30 days, whichever comes first. Reminders are local to this browser.
+
 ## Local checks
 
 Run from the repository root with JDK 17, Python 3 and Node.js. The preview uses simulated readings and omits vehicle transport. Online place search uses the [Kakao Maps gateway](search/README.md) from the published site and a tethered dashboard. The preview does not have a production origin.
@@ -164,13 +178,13 @@ node webapp/tests/gauges.cjs
 node webapp/tests/circuit.cjs
 ```
 
-The generated preview is `build/webapp/vn-web-preview.html`. The dashboard build embeds a separate live HTML bundle in `assets/nweb/index.html`. See [build instructions](../docs/BUILD.md).
+The generated preview is `build/webapp/revia-preview.html`. The dashboard build embeds a separate live HTML bundle in `assets/revia/index.html`. See [build instructions](../docs/BUILD.md).
 
 ### Build the installable site
 
 See [WebDAV deployment](DEPLOY.md) for Mac setup, local verification and version tag publishing.
 
-Prepare the Korean reader using the commands below, then run `python3 webapp/pwa.py` from the repository root. Serve the contents of `build/webapp/revia/` or its equivalent `build/webapp/vn-web-pwa.zip` in a dedicated directory on a trusted HTTPS origin. Keep the directory URL stable, serve `sw.js` as JavaScript with revalidation, and preserve the file bytes. A loopback origin works for local testing. Opening the HTML from disk cannot register a [service worker](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register).
+Prepare the Korean reader using the commands below, then run `python3 webapp/pwa.py` from the repository root. Serve the contents of `build/webapp/revia/` or its equivalent `build/webapp/revia-pwa.zip` in a dedicated directory on a trusted HTTPS origin. Keep the directory URL stable, serve `sw.js` as JavaScript with revalidation, and preserve the file bytes. A loopback origin works for local testing. Opening the HTML from disk cannot register a [service worker](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/register).
 
 The worker checks the SHA-256 of every static file before activating an update. Its offline cache excludes location queries, session pages, vehicle telemetry, commands and receipts. An update takes effect after closing the previous app windows. The phone build includes the dashboard HTML, JavaScript and artwork, basic OCR and a Korean PaddleOCR pack. The install downloads about 25.3 MB. The worker verifies the five model parts and reuses them across UI updates. After setup, the phone can scan receipts offline. The vehicle page accepts matching UI files when the browser keeps the windows connected. Otherwise it tries its own local storage, then downloads the missing parts from the head unit. It needs no vehicle credentials. Vehicle functions use the direct Bluetooth link and never go through the HTTPS site.
 

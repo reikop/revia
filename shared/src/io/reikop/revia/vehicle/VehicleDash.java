@@ -244,7 +244,7 @@ public final class VehicleDash extends View implements Runnable {
         loadTyreTemperature(prefs);
         try{android.content.SharedPreferences p=prefs;
             Theme.select(p.getString("theme","n"));
-            {int[] o=DashboardPage.parse(p.getString("dashboard_order",null));int h=p.getInt("dashboard_hidden",0);
+            {int[] o=DashboardPage.parse(p.getString("dashboard_order",null));int h=p.getInt("dashboard_hidden",1<<DashboardPage.CIRCUIT);
              // The favourites line (i30 PD build v1.22): none saved = under the 7th shown screen of the order as it is now
              // A screen added by an update joins the end of the favourites once, so it has a tab.
              int known=p.getInt("dashboard_known",DashboardPage.KNOWN_BEFORE_ECO);
@@ -260,7 +260,7 @@ public final class VehicleDash extends View implements Runnable {
             naviOsd=p.getBoolean("navi_osd",true);naviTurn=p.getBoolean("navi_turn",true);naviMini=p.getBoolean("navi_mini",true);naviSafety=p.getBoolean("navi_safety",true);naviAlpha=Math.max(0,Math.min(SettingsPanel.NAVI_ALPHAS.length-1,p.getInt("navi_alpha",0)));
             for(int k=0;k<modeTargets.length;k++)modeTargets[k]=DriveModes.validTarget(p.getInt(modeKey(k),DriveModes.DEFAULT[k]));
         }
-        catch(ClassCastException e){Theme.select("n");DashboardPage.configure(null,0,DashboardPage.FAV_DEFAULT);}
+        catch(ClassCastException e){Theme.select("n");DashboardPage.configure(null,1<<DashboardPage.CIRCUIT,DashboardPage.FAV_DEFAULT);}
         Fonts.loadBold(a);
         try{
             int saved=prefs.getInt("dashboard_page",DashboardPage.OVERVIEW);

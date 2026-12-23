@@ -12,7 +12,7 @@ class ReviaBrandTest(unittest.TestCase):
         icon = "res/drawable-nodpi/ic_launcher.png"
         self.assertEqual((ROOT / "apps/dashboard" / icon).read_bytes(),
                          (ROOT / "apps/hub" / icon).read_bytes())
-        web = (ROOT / "webapp/assets/n-drive.svg").read_text(encoding="utf-8")
+        web = (ROOT / "webapp/assets/revia.svg").read_text(encoding="utf-8")
         dark = (ROOT / "docs/images/revia-dark.svg").read_text(encoding="utf-8")
         self.assertEqual(web.replace(' class="ignitionTitle"', ''), dark)
 

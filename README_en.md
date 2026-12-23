@@ -40,7 +40,21 @@ To support a new model, we need samples to identify signals such as speed and RP
 
 100% means the report is ready for analysis. **Fully compatible** requires in-car verification of readings and features on the specified model, year and configuration.
 
+## Web app without a vehicle connection
+
+Open **My car → GPS dashboard** and grant location access to measure speed, distance, elapsed time and average speed. Coordinates stay in memory during measurement. Leaving the screen pauses tracking.
+
+In **My car → Maintenance**, enter your odometer reading and set a target mileage or date for each item. The app flags upcoming items within 500 km or 30 days, whichever comes first. Reminders are local to this browser.
+
+<p><img src="docs/images/phone-gps.png" width="235" alt="Simulated GPS dashboard"> <img src="docs/images/phone-care.png" width="235" alt="Sample maintenance schedule"></p>
+
+[Web app build guide](webapp/README.md#english) · Dedicated path `/revia/` · Hosting is pending. Vehicle gauges and Circuit can be enabled separately in web app settings.
+
 ## 21 dashboard screens
+
+Unverified vehicles open **Vehicle data** first. Select **Enable dashboard** to opt in. Missing values display as 0 or —. Return to Vehicle data to disable it. Completing a report does not enable the dashboard. The existing `jsn_kr` signal profile opens the dashboard by default.
+
+The default list shows 20 screens. Select **Settings → Screens → Circuit** to show circuit and winding routes. Existing preferences and records are preserved.
 
 [Browse the interactive gallery](https://reikop.github.io/revia/?lang=en#screens). Configure the display while parked.
 

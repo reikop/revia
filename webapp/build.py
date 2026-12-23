@@ -34,7 +34,7 @@ def check(dest, work):
     if os.name == 'posix':
         subprocess.run([sys.executable, pan / 'tests/net_test.py', work], check=True)
     subprocess.run([sys.executable, HERE/'tests/loopback.py', work, work, page],check=True)
-    subprocess.run([sys.executable, HERE/'tests/preview.py', dest/'vn-web-preview.html'],check=True)
+    subprocess.run([sys.executable, HERE/'tests/preview.py', dest/'revia-preview.html'],check=True)
 
 
 if __name__ == '__main__':

@@ -66,3 +66,10 @@ footer small{margin-right:auto}
 .vehicles th{font-size:.88em;color:var(--muted);background:#0b182d}
 .vehicles td:nth-child(2){font-family:monospace;white-space:nowrap}
 .vehicles td:last-child{min-width:8em;color:var(--a);font-weight:600}
+.mobileShow{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
+.mobileShow h2{margin:14px 0}
+.mobileShow p{margin-bottom:16px}
+.mobileShow a{color:var(--a)}
+.phones{display:flex;gap:5%;max-width:450px}
+.phones img{width:47.5%;height:auto;border:1px solid #344c62;border-radius:15px}
+@media(max-width:760px){.mobileShow{grid-template-columns:1fr;gap:25px}.phones{margin:auto}}

@@ -11,7 +11,7 @@ import java.util.Map;
 public final class UiText {
     /** Korean startup needs only the small override table. English-only labels may still request en(). */
     private static final class English {
-        static final Map<String,String> EN=new HashMap<String,String>(1538);
+        static final Map<String,String> EN=new HashMap<String,String>(1542);
         static {
             EN.put("\n\nAP 켜짐·IP 할당은 상태와 실제 iPhone에서 따로 확인하세요.","\n\nCheck AP state and IP assignment separately in status and on the iPhone.");
             EN.put("\n\n바로가기 버튼이 꺼져 있습니다. ☆를 길게 눌러 순정 설정을 열면 ☆ 연결이 풀리는데, 그때 내 앱을 다시 열 방법이 없습니다. 바로가기 버튼도 켜 두세요.","\n\nThe shortcut button is off. Opening the stock settings with a long press of ☆ unlinks ☆, and then there is no way back to My Apps. Turn the shortcut button on too.");
@@ -173,9 +173,11 @@ public final class UiText {
             EN.put("계기 + 목록","Dial + list");
             EN.put("계기 묶음","Dials");
             EN.put("계기판","Dashboard");
+            EN.put("계기판 끄기","Disable dashboard");
             EN.put("계기판 따라","Follow the screen");
             EN.put("계기판 열기","Open the dashboard");
             EN.put("계기판 열기 · 길게 눌러 내 앱 · 끌어서 위치 변경 / Dashboard","Open the dashboard; hold for My Apps; drag to move");
+            EN.put("계기판 켜기","Enable dashboard");
             EN.put("계기판에 표시","On the dashboard");
             EN.put("계기판이 화면에서 사라질 때 자동 저장되고, 새로 설치하면 되돌릴지 한 번 묻습니다.","Saved whenever the dashboard leaves the screen; a fresh install asks once whether to restore it.");
             EN.put("고기삼거리","Gogi Jct");
@@ -396,6 +398,7 @@ public final class UiText {
             EN.put("미러 접기","Fold mirrors");
             EN.put("미리보기","Preview");
             EN.put("미리보기 · 화면을 누르면 시험 버튼","Preview · tap for test buttons");
+            EN.put("미수신 값은 0 또는 —로 표시됩니다.","Unavailable readings show 0 or —.");
             EN.put("바로가기 끄기","Turn shortcut off");
             EN.put("바로가기 버튼","Shortcut button");
             EN.put("바로가기 버튼 켜기","Turn on the shortcut button");

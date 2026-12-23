@@ -29,7 +29,7 @@
  };
  navigator.serviceWorker?.addEventListener('message',event=>{
   const msg=event.data;
-  if(event.source?.scriptURL!==workerURL||msg?.type!=='n-drive-install'||state!=='saving')return;
+  if(event.source?.scriptURL!==workerURL||msg?.type!=='revia-install'||state!=='saving')return;
   if(!Number.isInteger(msg.total)||!Number.isInteger(msg.done)||msg.total<=0||msg.done<0||msg.done>msg.total)return;
   meter.value=Math.floor(msg.done/msg.total*100);
   progressText=(msg.ocr?'PaddleOCR':'오프라인 설치 중')+' · '+msg.done+'/'+msg.total;
@@ -140,9 +140,9 @@
   if(!navigator.onLine||registration.installing||registration.waiting)return;
   try{
    // Use a query outside the offline cache. Only a build id is accepted.
-   const r=await fetch('./n-web.webmanifest?revision',{mode:'same-origin',credentials:'omit',redirect:'error',cache:'no-store'});
+   const r=await fetch('./revia.webmanifest?revision',{mode:'same-origin',credentials:'omit',redirect:'error',cache:'no-store'});
    if(!r.ok)return;
-   const next=(await r.json()).n_drive_revision;
+   const next=(await r.json()).revia_revision;
    if(typeof next!=='string'||!/^[a-f0-9]{16}$/.test(next)||next==='__CACHE_TAG__')return;
    await navigator.serviceWorker.register('./sw.js?v='+next,{scope:'./',updateViaCache:'none'});
   }catch{} // Keep the working offline app.
@@ -171,7 +171,7 @@
      state='ready';render();
      navigator.serviceWorker.removeEventListener('controllerchange',checkInstall);
     }else if(registration.waiting?.scriptURL===workerURL){
-     registration.waiting.postMessage('n-drive-activate');
+     registration.waiting.postMessage('revia-activate');
     }else if(!registration.installing&&!registration.waiting&&registration.active?.scriptURL!==workerURL){
      state='error';render();
      navigator.serviceWorker.removeEventListener('controllerchange',checkInstall);
@@ -198,7 +198,7 @@
    const registration=await navigator.serviceWorker.register('./sw.js?v=__CACHE_TAG__',{scope:'./',updateViaCache:'none'})
     .catch(e=>{if(controlled)return existing;throw e});
    function check(){
-    if(refresh&&registration.waiting)registration.waiting.postMessage('n-drive-activate');
+    if(refresh&&registration.waiting)registration.waiting.postMessage('revia-activate');
     if(registration.active?.state==='activated'){state='ready';render()}
     else if(!registration.active&&!registration.installing&&!registration.waiting){state='error';render()}
    }
@@ -209,7 +209,7 @@
   }catch{state='error';render()}
  }
  const auto=installed&&onboarding&&location.origin==='https://reikop.io';
- show(auto||Trip.pending()&&!fromCar?'recent':'connection');
+ show(Trip.pending()&&!fromCar?'recent':fromCar||refresh?'connection':'car');
  if(auto)CarLink.start(ios,true);
  if(fromCar||refresh)history.replaceState(null,'',location.pathname);
  let seen=false;

@@ -10,8 +10,8 @@
   "background_color": "#0a1019",
   "theme_color": "#0a1019",
   "icons": [
-    {"src": "/n-web-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/n-web-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "/n-web-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "/revia-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/revia-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/revia-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

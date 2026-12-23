@@ -17,7 +17,7 @@ RESOURCES = {
 
 def home_assets():
     """Files served from the same origin by the in-car server."""
-    names = ('n-web.webmanifest', 'apple-touch-icon.png', 'n-web-48.png', 'n-web-192.png', 'n-web-512.png')
+    names = ('revia.webmanifest', 'apple-touch-icon.png', 'revia-48.png', 'revia-192.png', 'revia-512.png')
     return {name: (ASSETS / name).read_bytes() for name in names}
 
 
@@ -118,14 +118,14 @@ def drives(app):
 
 def bundle(app, embed_art=True, installable=False):
     html = (ASSETS / 'index.html').read_text()
-    wordmark = (ASSETS / 'n-drive.svg').read_text()
+    wordmark = (ASSETS / 'revia.svg').read_text()
     html = html.replace('<!-- N_DRIVE_WORDMARK -->', wordmark)
     html = html.replace('<!-- REVIA_HEADER -->', wordmark.replace('class="ignitionTitle"', 'class="brand"', 1))
     html = html.replace('/* LOCAL_TRANSPORT */', (ASSETS / 'transport.js').read_text())
     css = (ASSETS / 'phone.css').read_text()
     html = html.replace('<link rel="stylesheet" href="phone.css">', f'<style>{css}</style>')
     html = html.replace('<!-- RECEIPT_READER -->', reader_scripts(app, installable))
-    for name in ('ignition', 'nav-quick', 'place-order', 'nearby', 'trip-receive', 'home-screen', 'approach', 'circuit', 'drive-rank', 'drives', 'ranking', 'instruments', 'expenses', 'ledger', 'preferences', 'record-csv', 'records'):
+    for name in ('ignition', 'nav-quick', 'place-order', 'nearby', 'trip-receive', 'home-screen', 'approach', 'circuit', 'drive-rank', 'drives', 'ranking', 'instruments', 'expenses', 'ledger', 'preferences', 'record-csv', 'records', 'my-car'):
         script = phone_only((ASSETS / f'{name}.js').read_text(), installable)
         html = html.replace(f'<script src="{name}.js"></script>', f'<script>{script}</script>')
     html = html.replace('__TRACKS__', circuits(app)).replace('__DRIVES__', drives(app))
@@ -159,8 +159,8 @@ def vehicle_parts(app):
     # The vehicle view reuses the small icon for its tab and guide. Avoid
     # fetching both PNGs over Bluetooth each time a new window is created.
     art = artwork(app)
-    art['CAR_ICON'] = b64encode((ASSETS / 'n-web-48.png').read_bytes()).decode('ascii')
-    for name in ('n-web-48.png', 'n-web-192.png'):
+    art['CAR_ICON'] = b64encode((ASSETS / 'revia-48.png').read_bytes()).decode('ascii')
+    for name in ('revia-48.png', 'revia-192.png'):
         view = view.replace('./'+name, 'data:image/png;base64,__CAR_ICON__')
     return {'car-view.bin': view.encode(),
             'car-art.bin': json.dumps(art, separators=(',', ':')).encode()}
@@ -174,7 +174,7 @@ def vehicle_assets(app):
     parts = vehicle_parts(app)
     page = (ASSETS / 'launch.html').read_text()
     # Same wordmark as the app, inline so the first Bluetooth load needs no image request.
-    logo = (ASSETS / 'n-drive.svg').read_text().replace('class="ignitionTitle"', 'class="logo"', 1)
+    logo = (ASSETS / 'revia.svg').read_text().replace('class="ignitionTitle"', 'class="logo"', 1)
     if page.count('<!-- N_DRIVE_WORDMARK -->') != 1 or 'class="logo"' not in logo:
         raise ValueError('Check the launch wordmark')
     page = page.replace('<!-- N_DRIVE_WORDMARK -->', logo)

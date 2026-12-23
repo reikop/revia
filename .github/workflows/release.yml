@@ -27,7 +27,7 @@ jobs:
           # WebDAV checks require OCR assets and run in CI.
           tests=()
           for file in tests/test_*.py; do
-            if [ "$file" != tests/test_n_web_deploy.py ]; then tests+=("$(basename "$file" .py)"); fi
+            if [ "$file" != tests/test_revia_deploy.py ]; then tests+=("$(basename "$file" .py)"); fi
           done
           PYTHONPATH=tests python3 -m unittest "${tests[@]}"
       - name: Build and verify the signed OTA

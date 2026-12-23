@@ -64,27 +64,39 @@ public final class AnalysisScreen extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);root.setPadding(22,12,22,12);
         root.setFocusableInTouchMode(true);
         scroll.addView(root);
-        LinearLayout header=row(root,64);
+        LinearLayout header=row(root,57);
         cell(header,new TextView(this),t("차량 데이터 수집"),26,WHITE,2).setGravity(Gravity.CENTER_VERTICAL);
         cell(header,new TextView(this),Build.PRODUCT,19,ICE,1.4f);
         phone=action(header,"휴대폰 연결",1,new Runnable(){public void run(){
             saveLabels();startActivity(new Intent(AnalysisScreen.this,PanPanel.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
         }});
-        LinearLayout fields=row(root,65);
+        LinearLayout display=row(root,52);
+        cell(display,new TextView(this),t("미수신 값은 0 또는 —로 표시됩니다."),16,MUTED,2);
+        boolean enabled=DashboardActivity.enabled(this);
+        action(display,enabled?"계기판 끄기":"계기판 켜기",1,new Runnable(){public void run(){
+            boolean next=!DashboardActivity.enabled(AnalysisScreen.this);
+            DashboardActivity.enabled(AnalysisScreen.this,next);
+            if(next){
+                startActivity(new Intent(AnalysisScreen.this,DashboardActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP));
+                finish();
+            }else recreate();
+        }});
+        LinearLayout fields=row(root,55);
         model=input(fields,"차종 (선택)",prefs.getString("model",VehicleProduct.suggested(Build.PRODUCT)),32,2);
         year=input(fields,"연식 (선택)",prefs.getString("year",""),4,1);
         year.setInputType(InputType.TYPE_CLASS_NUMBER);
-        LinearLayout gauge=row(root,64);
+        LinearLayout gauge=row(root,58);
         percent=cell(gauge,new TextView(this),"0%",38,ICE,1);
         counts=cell(gauge,new TextView(this),"",17,WHITE,4);
         counts.setSingleLine(false);
         bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         bar.setMax(AnalysisLog.TARGET);
         root.addView(bar,new LinearLayout.LayoutParams(-1,18));
-        status=cell(row(root,50),new TextView(this),"",20,ICE,1);
+        status=cell(row(root,40),new TextView(this),"",20,ICE,1);
         guidance=cell(row(root,76),new TextView(this),"",17,MUTED,1);
         guidance.setSingleLine(false);
-        LinearLayout controls=row(root,69);
+        LinearLayout controls=row(root,62);
         clear=action(controls,"기록 삭제",1,new Runnable(){public void run(){confirm(false);}});
         start=action(controls,"수집 시작",1.4f,new Runnable(){public void run(){
             saveLabels();
@@ -94,7 +106,7 @@ public final class AnalysisScreen extends Activity {
             if(Ota.address==null)phone.performClick();
             else confirm(true);
         }});
-        cell(row(root,36),new TextView(this),t("화면을 닫아도 자동 수집합니다. 전송 전까지 내비에만 저장합니다."),15,MUTED,1);
+        cell(row(root,30),new TextView(this),t("화면을 닫아도 자동 수집합니다. 전송 전까지 내비에만 저장합니다."),15,MUTED,1);
         setContentView(scroll);
         root.requestFocus();
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);

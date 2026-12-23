@@ -9,7 +9,7 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from scripts import deploy_n_web as web
+from scripts import deploy_revia as web
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -103,7 +103,7 @@ class WebDAVTest(unittest.TestCase):
         cls.public = web.Endpoint(origin + '/revia/')
         cls.cert = str(cert)
         subprocess.run([sys.executable, web.ROOT / 'webapp/pwa.py', '--out', root], check=True)
-        cls.folder = root / 'n-web'
+        cls.folder = root / 'revia'
         cls.build = web.load_build(cls.folder)
 
     def setUp(self):

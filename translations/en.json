@@ -1151,5 +1151,8 @@
   "내비 제품명, 입력한 차종·연식, 구간별 순정 속도와 차량 원본 신호 100초를 reikop.io로 한 번에 보냅니다. 미해석 신호에 차량 식별 정보가 포함될 수 있습니다. 휴대폰 데이터를 사용합니다.": "Send one report to reikop.io with the head unit product, optional model and year, factory speed and 100 seconds of raw vehicle signals? Raw signals may contain vehicle identifiers. Uses mobile data.",
   "정차": "Idle",
   "저속": "Low",
-  "감속": "Decel"
+  "감속": "Decel",
+  "미수신 값은 0 또는 —로 표시됩니다.": "Unavailable readings show 0 or —.",
+  "계기판 켜기": "Enable dashboard",
+  "계기판 끄기": "Disable dashboard"
 }
