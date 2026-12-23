@@ -15,13 +15,28 @@ REVIA displays driving data and music on the factory navigation screen. Open the
 | --- | --- |
 | ![Dashboard menu and vehicle data](docs/images/screens-en.png) | ![My Apps](docs/images/my-apps-en.png) |
 
-## Compatibility and vehicle data
+## Supported vehicles
 
-REVIA targets Hyundai and Kia Gen5 head units with Android 4.2.2 (API 17) and the required factory services. Signals and features vary by vehicle.
+REVIA requires Hyundai or Kia factory Gen5 navigation (Android 4.2.2, API 17) and the relevant vehicle services. Track progress below.
 
-- Signed development updates currently target `jsn_kr`. Firmware build numbers do not restrict access.
-- On other supported units, open **Vehicle data** in the screen list to check reception. Model and year are optional. Leaving this screen pauses collection. Return to resume.
-- **100%** means 60 sample intervals have been collected for analysis. This does not read trouble codes or assess vehicle health. The upload service is pending. See [collection and deletion details](docs/VEHICLE_DATA.md) in Korean.
+<!-- vehicles:start -->
+**REVIA in-car verifications · 0**
+
+| Vehicle | Head unit | Status |
+| --- | --- | --- |
+| Hyundai Veloster N (JSN) | `jsn_kr` | In development |
+| Hyundai i30 (PD) | `pd_kr` | Samples needed |
+<!-- vehicles:end -->
+
+Signals vary by model year and head unit. Signed development updates currently target `jsn_kr`. [Compatibility](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
+
+### Don’t see your car?
+
+To support a new model, we need samples to identify signals such as speed and RPM. We’ll analyze the data you send and work to get the dashboard running properly in your vehicle as soon as possible.
+
+1. While parked, open **Vehicle data** from the screen list on a compatible head unit other than `jsn_kr`. Model and year help us interpret the signals. Both are optional.
+2. Tap **Start**. Keep the screen open until 100% (60 usable intervals). Leaving pauses collection and you can resume later.
+3. **The upload service is pending.** Once available, park, connect your phone’s internet and select **Send report → Send**. Data stays on the head unit until you confirm. [Data and deletion details](docs/VEHICLE_DATA.md#english)
 
 ## 21 dashboard screens
 

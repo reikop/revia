@@ -61,3 +61,8 @@ footer small{margin-right:auto}
  main>section+section{padding:40px 0}.intro p{font-size:14px}.intro{gap:7px}
  .tools article{display:block}h3{margin:15px 0 6px}#support{grid-template-columns:1fr}footer{display:grid;gap:6px}
 }
+.vehicles{width:100%;margin:22px 0 30px;border-collapse:collapse;text-align:left;font-size:clamp(13px,1.6vw,16px)}
+.vehicles th,.vehicles td{padding:13px 7px;border-bottom:1px solid var(--line)}
+.vehicles th{font-size:.88em;color:var(--muted);background:#0b182d}
+.vehicles td:nth-child(2){font-family:monospace;white-space:nowrap}
+.vehicles td:last-child{min-width:8em;color:var(--a);font-weight:600}

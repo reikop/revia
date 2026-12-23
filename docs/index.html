@@ -13,7 +13,7 @@
 <body>
 <header class="wrap">
  <a class="brand" href="#preview"><img src="images/revia-dark.svg" width="166" height="34" alt="REVIA"></a>
- <nav><a href="#screens" data-en="Screens">화면 목록</a><a href="#support" data-en="Compatibility">지원 환경</a></nav>
+ <nav><a href="#screens" data-en="Screens">화면 목록</a><a href="#support" data-en="Vehicles">지원 차량</a></nav>
  <a id="language" href="?lang=en" lang="en">English</a>
  <a class="github" href="https://github.com/reikop/revia">GitHub ↗</a>
 </header>
@@ -43,14 +43,25 @@
    <article><img loading="lazy" src="images/my-apps-brightness-ko.png" alt="REVIA" width="800" height="480">
     <h3 data-en="My Apps">내 앱</h3><p data-en="Open shortcuts and adjust sound or brightness. The factory brightness setting is the default. Optional profiles also affect the factory navigation map.">자주 쓰는 앱을 열고 음장과 밝기를 조절합니다. 처음에는 순정 밝기를 사용합니다. 상황별 밝기를 적용하면 순정 지도 밝기도 함께 바뀝니다.</p></article>
    <article><img loading="lazy" src="images/screens-ko.png" alt="REVIA" width="800" height="480">
-    <h3 data-en="Vehicle data">차량 데이터 수집</h3><p data-en="On supported units other than jsn_kr, open Vehicle data to collect samples. Reaching 100% means 60 usable intervals. The upload service is pending.">jsn_kr 이외의 지원 내비에서는 전체 목록에서 수신 신호를 모을 수 있습니다. 100%는 분석용 표본 60개 구간을 모았다는 뜻입니다. 전송 서버는 준비 중입니다.</p></article>
+    <h3 data-en="Adding a vehicle">신규 차량 등록</h3><p data-en="To support a new model, we need samples to identify signals such as speed and RPM. We’ll analyze the data you send and work to get the dashboard running properly in your vehicle as soon as possible.">새 차종을 등록하려면 속도·RPM 등 차량 신호가 어떤 값으로 전달되는지 확인할 데이터가 필요합니다. 보내주신 데이터를 분석해 해당 차량에서 계기판이 정상 작동하도록 최대한 빠르게 지원하겠습니다.</p></article>
   </div>
  </section>
  <section id="support">
-  <div><div class="eyebrow">REVIA 1.0.0　 /　 DEV</div><h2 data-en="Compatibility">지원 환경</h2></div>
+  <div><div class="eyebrow">REVIA 1.0.0　 /　 DEV</div><h2 data-en="Vehicles">지원 차량</h2></div>
   <div>
-   <p data-en="REVIA is in development for Hyundai and Kia factory Gen5 systems running Android 4.2.2 (API 17). Features depend on vehicle signals and factory services. Signed development updates currently target jsn_kr.">현대·기아 순정 5세대 내비게이션의 Android 4.2.2(API 17) 환경을 대상으로 개발하고 있습니다. 차종과 순정 서비스에 따라 표시할 수 있는 정보가 다릅니다. 개발용 서명 업데이트는 현재 jsn_kr이 대상입니다.</p>
-   <p data-en="In-car testing is pending. Public installers and OTA updates are not available yet. Configure displays while parked.">REVIA 실차 검증과 정식 설치기·OTA 공개는 아직 진행 전입니다. 화면 설정은 정차 후 변경하세요.</p>
+   <p data-en="REVIA targets Hyundai and Kia factory Gen5 navigation (Android 4.2.2, API 17).">현대·기아 순정 5세대 내비게이션(Android 4.2.2, API 17)이 대상입니다.</p>
+<!-- vehicles:start -->
+<strong data-en="REVIA in-car verifications · 0">REVIA 실차 확인 완료 · 0개 차종</strong>
+<table class="vehicles">
+<tr><th data-en="Vehicle">차종</th><th data-en="Head unit">내비 제품명</th><th data-en="Status">지원 상태</th></tr>
+<tr><td data-en="Hyundai Veloster N (JSN)">현대 벨로스터 N (JSN)</td><td data-en="jsn_kr">jsn_kr</td><td data-en="In development">개발 중</td></tr>
+<tr><td data-en="Hyundai i30 (PD)">현대 i30 (PD)</td><td data-en="pd_kr">pd_kr</td><td data-en="Samples needed">데이터 수집 필요</td></tr>
+</table>
+<!-- vehicles:end -->
+   <h3 data-en="Don’t see your vehicle?">내 차가 목록에 없나요?</h3>
+   <p data-en="On a compatible unit other than jsn_kr, park and select Vehicle data → Start. Model and year are optional. At 100%, the head unit has saved 60 usable intervals.">jsn_kr 이외의 호환 내비에서 정차 후 전체 목록 → 차량 데이터 수집 → 수집 시작을 누르세요. 차종과 연식은 선택 사항입니다. 100%가 되면 분석 가능한 구간 60개가 내비에 저장됩니다.</p>
+   <p data-en="The upload service, installers and OTA are in preparation. Once uploads open, park, connect your phone’s internet and choose Send report → Send.">전송 서버와 정식 설치기·OTA는 준비 중입니다. 서버가 열리면 정차 후 휴대폰 인터넷을 연결하고 분석 자료 전송 → 전송을 선택하세요.</p>
+   <a href="https://github.com/reikop/revia/blob/main/docs/VEHICLE_DATA.md" data-en="Data and deletion ↗">전송 항목과 삭제 방법 ↗</a>
    <a href="https://github.com/reikop/revia/blob/main/INSTALL.md" data-en="Check compatibility ↗">호환성 확인 ↗</a>
    <a href="https://github.com/reikop/revia/blob/main/docs/BUILD.md" data-en="Build instructions ↗">개발용 빌드 ↗</a>
   </div>

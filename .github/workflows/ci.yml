@@ -17,6 +17,8 @@ jobs:
         with: { packages: 'build-tools;34.0.0' }
       - name: Versions agree
         run: python3 scripts/check_versions.py
+      - name: Vehicle lists agree
+        run: python3 scripts/vehicle_list.py --check
       - name: Translations
         run: python3 scripts/generate_translations.py --check
       - uses: actions/setup-node@v4

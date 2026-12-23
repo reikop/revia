@@ -38,6 +38,7 @@ public final class AnalysisScreen extends Activity {
     private volatile boolean stop;
     private boolean busy,recording,visible;
     private String message="";
+    private TextView guidance;
     private static String t(String key){return UiText.t(key);}
     private LinearLayout row(LinearLayout parent,int height){
         LinearLayout view=new LinearLayout(this);
@@ -87,22 +88,23 @@ public final class AnalysisScreen extends Activity {
         model=input(fields,"차종 (선택)",prefs.getString("model",VehicleProduct.suggested(Build.PRODUCT)),32,2);
         year=input(fields,"연식 (선택)",prefs.getString("year",""),4,1);
         year.setInputType(InputType.TYPE_CLASS_NUMBER);
-        LinearLayout gauge=row(root,77);
+        LinearLayout gauge=row(root,64);
         percent=cell(gauge,new TextView(this),"0%",38,ICE,1);
         counts=cell(gauge,new TextView(this),"",21,WHITE,4);
         bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
         bar.setMax(AnalysisLog.TARGET);
         root.addView(bar,new LinearLayout.LayoutParams(-1,18));
-        status=cell(row(root,58),new TextView(this),"",20,ICE,1);
-        TextView note=cell(row(root,76),new TextView(this),t("이 화면에서만 수집합니다. 차종과 연식은 수정할 수 있습니다.\n기록은 내비에 보관하며 전송 전에 내용을 안내합니다."),18,MUTED,1);
-        note.setSingleLine(false);
-        LinearLayout controls=row(root,74);
+        status=cell(row(root,50),new TextView(this),"",20,ICE,1);
+        guidance=cell(row(root,76),new TextView(this),"",17,MUTED,1);
+        guidance.setSingleLine(false);
+        LinearLayout controls=row(root,69);
         clear=action(controls,"기록 삭제",1,new Runnable(){public void run(){confirm(false);}});
         start=action(controls,"수집 시작",1.4f,new Runnable(){public void run(){
             if(recording){stop=true;return;}
             saveLabels();runJob(RECORD);
         }});
         send=action(controls,"분석 자료 전송",1.5f,new Runnable(){public void run(){confirm(true);}});
+        cell(row(root,36),new TextView(this),t("이 화면에서만 수집하며, 전송 전까지 내비에만 저장합니다."),15,MUTED,1);
         setContentView(scroll);
         root.requestFocus();
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
@@ -142,6 +144,10 @@ public final class AnalysisScreen extends Activity {
             else if(ready)state=t(Ota.address==null?"수집 완료 · 휴대폰 연결 후 전송하세요":"수집 완료 · 전송할 수 있습니다");
             else state=t(seconds==0?"정차 중 수집을 시작하세요":"수집 일시 정지 · 이어서 수집할 수 있습니다");
         }
+        String help=receipt.isEmpty()?
+            t("새 차종을 등록하려면 차량 신호를 수집해야 합니다.\n보내주신 데이터를 분석해 이 차량에서 계기판이 정상 작동하도록\n최대한 빠르게 지원하겠습니다."):
+            t("데이터를 보내주셔서 감사합니다.\n차량 신호를 분석해 계기판이 정상 작동하도록 최대한 빠르게 지원하겠습니다.");
+        if(!help.equals(guidance.getText()))guidance.setText(help);
         status.setText(state);
         button(phone,!busy,false);button(clear,!busy&&(seconds>0||broken),false);
         button(send,!busy&&ready&&!broken&&receipt.isEmpty()&&Ota.address!=null,ready);

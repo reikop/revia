@@ -1,0 +1,14 @@
+[
+  {
+    "product": "jsn_kr",
+    "ko": "현대 벨로스터 N (JSN)",
+    "en": "Hyundai Veloster N (JSN)",
+    "status": "development"
+  },
+  {
+    "product": "pd_kr",
+    "ko": "현대 i30 (PD)",
+    "en": "Hyundai i30 (PD)",
+    "status": "samples_needed"
+  }
+]

@@ -11,7 +11,7 @@ import java.util.Map;
 public final class UiText {
     /** Korean startup needs only the small override table. English-only labels may still request en(). */
     private static final class English {
-        static final Map<String,String> EN=new HashMap<String,String>(1525);
+        static final Map<String,String> EN=new HashMap<String,String>(1527);
         static {
             EN.put("\n\nAP 켜짐·IP 할당은 상태와 실제 iPhone에서 따로 확인하세요.","\n\nCheck AP state and IP assignment separately in status and on the iPhone.");
             EN.put("\n\n바로가기 버튼이 꺼져 있습니다. ☆를 길게 눌러 순정 설정을 열면 ☆ 연결이 풀리는데, 그때 내 앱을 다시 열 방법이 없습니다. 바로가기 버튼도 켜 두세요.","\n\nThe shortcut button is off. Opening the stock settings with a long press of ☆ unlinks ☆, and then there is no way back to My Apps. Turn the shortcut button on too.");
@@ -319,6 +319,7 @@ public final class UiText {
             EN.put("대기","Waiting");
             EN.put("대시보드 열기","Open the dashboard");
             EN.put("대전","Daejeon");
+            EN.put("데이터를 보내주셔서 감사합니다.\n차량 신호를 분석해 계기판이 정상 작동하도록 최대한 빠르게 지원하겠습니다.","Thank you for sharing your data.\nWe’ll review it and work to support your vehicle as soon as possible.");
             EN.put("도구","Tools");
             EN.put("도로에 표시","On the road");
             EN.put("도착","Arrival");
@@ -506,6 +507,7 @@ public final class UiText {
             EN.put("새 기기","New device");
             EN.put("새 업데이트가 있는 USB 메모리가 없습니다.\nUSB 메모리 맨 위에 revia-update 폴더를 넣고 다시 꽂으세요.","No USB stick with a newer update.\nPut the revia-update folder at the top of a USB stick and plug it in again.");
             EN.put("새 업데이트가 있습니다","A new update is ready");
+            EN.put("새 차종을 등록하려면 차량 신호를 수집해야 합니다.\n보내주신 데이터를 분석해 이 차량에서 계기판이 정상 작동하도록\n최대한 빠르게 지원하겠습니다.","New models need vehicle signal samples.\nWe’ll analyze the data you send and work to get the dashboard\nrunning properly in your vehicle as soon as possible.");
             EN.put("새로 시작","Start fresh");
             EN.put("새로고침","Refresh");
             EN.put("새로고침을 누르면 글꼴을 찾습니다","Press Refresh to look for fonts");
@@ -804,7 +806,7 @@ public final class UiText {
             EN.put("이 차의 순정 내비를 고쳐 설치합니다. 내비 데이터를 먼저 백업하고, 설치하는 동안 내비가 잠시 다시 시작됩니다. 원래대로로 되돌릴 수 있습니다.","Patches and installs this car's factory navigation. Its data is backed up first, and the navigation restarts briefly. Restore factory undoes it.");
             EN.put("이 헤드유닛과 호환되는 REVIA 업데이트를 선택하세요.","Choose a REVIA update compatible with this head unit.");
             EN.put("이 화면에서 시작한 검색을 종료했습니다.","Stopped discovery started from this screen.");
-            EN.put("이 화면에서만 수집합니다. 차종과 연식은 수정할 수 있습니다.\n기록은 내비에 보관하며 전송 전에 내용을 안내합니다.","Only collects on this screen. You can edit the model and year.\nRecords stay here until you review and send them.");
+            EN.put("이 화면에서만 수집하며, 전송 전까지 내비에만 저장합니다.","Records only on this screen. Data stays on the head unit until you send it.");
             EN.put("이동식 단속","Mobile speed camera");
             EN.put("이름 없는 기기","Unnamed device");
             EN.put("이미 기기를 검색 중입니다.","Discovery is already running.");
