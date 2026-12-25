@@ -5,7 +5,7 @@
   </picture>
 </h1>
 <p align="center"><strong>An app for Hyundai and Kia factory Gen5 navigation systems</strong><br>
-<a href="https://reikop.github.io/revia/?lang=en">Browse 21 screens</a> · <a href="INSTALL.md#english">Compatibility</a> · <a href="README.md">한국어</a></p>
+<a href="https://reikop.github.io/revia/?lang=en">Browse 21 screens</a> · <a href="https://reikop.github.io/revia/?lang=en#support">Find your navigation model</a> · <a href="INSTALL.md#english">Compatibility</a> · <a href="README.md">한국어</a></p>
 
 REVIA displays driving data and music on the factory navigation screen. Open the screen list to choose a view, then use **Settings → Screens** to arrange your favourites. **REVIA My Apps** provides shortcuts, EQ and brightness controls.
 
@@ -27,7 +27,23 @@ Before connecting the USB cable, enable USB debugging on the head unit. For the 
 
 ## Supported vehicles
 
-REVIA requires Hyundai or Kia factory Gen5 navigation (Android 4.2.2, API 17) and the relevant vehicle services. Track progress below.
+[Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [All 83 models](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
+
+**REVIA 1.0.0** requires Android API 17 and compatible factory services. Check the [installation requirements](INSTALL.md#english) before connecting. The catalogue covers 14 Hyundai and 12 Kia families with Korean Standard Gen5 units. A listing does not establish installation compatibility or live data support. Kia LG units still need in-car testing.
+
+### REVIA GPS 0.1.1 preview
+
+The trial identifies the car and head unit maker separately. A shared LG device name can leave the vehicle unknown. An i30 PD can match two units, so the trial lists both. Manual selection is available. The trial app, PC identification tool and five additional vehicle profiles are under development and unavailable in the public v1.0.0 downloads.
+
+| Recorded Veloster N device fields | Simulated Kia K5 and LG device fields |
+| --- | --- |
+| ![Emulator identifying a Veloster N and Mobis](docs/images/gps-jsn-en.png) | ![Emulator identifying a Kia K5 and LG](docs/images/gps-en.png) |
+
+Both images show simulated GPS on an emulator.
+
+### Vehicle data under development
+
+The product names for JS, AD PE, TL FL and QX are provisional. The catalogue above serves a different purpose from this six-vehicle signal table.
 
 <!-- vehicles:start -->
 **REVIA in-car verifications · 0**
@@ -35,10 +51,16 @@ REVIA requires Hyundai or Kia factory Gen5 navigation (Android 4.2.2, API 17) an
 | Vehicle | Head unit | Status |
 | --- | --- | --- |
 | Hyundai Veloster N (JSN) | `jsn_kr` | In development |
-| Hyundai i30 (PD) | `pd_kr` | Samples needed |
+| Hyundai i30 (PD) | `pd_kr` | In development |
+| Hyundai Veloster 2018 (JS) | `js_kr` | In development |
+| Hyundai Avante 2019 (AD PE) | `adpe_kr` | In development |
+| Hyundai Tucson 2018 (TL FL) | `tlfl_kr` | In development |
+| Hyundai Venue (QX) | `qx_kr` | In development |
 <!-- vehicles:end -->
 
-Signals vary by model year and head unit. Signed USB and OTA updates currently target `jsn_kr`. [Compatibility](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
+The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used simulated inputs. On-device readings depend on the model year, equipment and actual signal format. [Trial scope and limitations](docs/VEHICLE_DATA.md#trial-en)
+
+Signed USB and OTA updates in v1.0.0 target `jsn_kr` only. [Compatibility](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
 
 ### Don’t see your car?
 

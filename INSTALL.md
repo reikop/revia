@@ -4,6 +4,8 @@
 
 현대·기아 순정 5세대 내비용 비공식 앱입니다. **REVIA 실차 검증은 아직 끝나지 않았습니다.** Android 4.2.2(API 17)와 지원 서비스가 필요합니다. 설치기는 국내 벨로스터 N(`jsn_kr`) 외에 D-Audio Plus 제품 정보와 `automotive` 라이브러리가 모두 확인되는 내비를 대상으로 합니다. 펌웨어 빌드 번호 차이는 경고만 표시합니다. 차종에 따라 수신 가능한 값이 다릅니다.
 
+[차종과 내비 모델명 검색](https://reikop.github.io/revia/#support)에서 국내 표준형 5세대 모델을 찾아볼 수 있습니다. 검색 결과만으로 설치 가능 여부를 판단할 수 없습니다. [GPS 0.1.1과 자동 판별](docs/GPS.md)은 개발 중이며 아래 설치기에는 포함되지 않습니다. 기아 LG 내비는 설치와 실차 신호 모두 확인 전입니다.
+
 ## 1. 설치기 하나만 받으세요
 
 [REVIA v1.0.0 배포 파일](https://github.com/reikop/revia/releases/tag/v1.0.0)에서 **설치에 사용할 기기**에 맞춰 선택합니다. 설치기마다 계기판과 내 앱 두 개가 들어 있습니다. 처음 설치할 때 USB 업데이트 ZIP이나 Source code는 필요하지 않습니다.
@@ -85,7 +87,7 @@
 
 ## 5. 업데이트와 삭제
 
-[USB·OTA 안내](docs/USB_UPDATE.md)를 확인하세요. 현재 서명된 업데이트는 `jsn_kr` API 17 전용입니다. 다른 호환 제품은 새 설치기가 나오면 그 버전의 설치기를 다시 실행하세요.
+[USB·OTA 안내](docs/USB_UPDATE.md)를 확인하세요. v1.0.0의 서명된 업데이트는 `jsn_kr` API 17 전용입니다. [새 5개 차종의 시험 기능](docs/VEHICLE_DATA.md#trial)은 현재 개발 중입니다. 해당 기능을 포함한 설치기가 나오면 계기판과 내 앱을 한 번 함께 갱신해야 합니다.
 
 - **삭제** 전 내 앱에서 별 버튼 연결과 밝기를 순정으로 되돌리고 필요한 기록을 백업하세요. 설치기의 **삭제** 또는 Linux의 `bash uninstall.sh`를 사용합니다. 내비에서 지운 자료와 이미 전송된 자료는 별개입니다.
 - 해결되지 않으면 **진단 기록**을 만들고 기록을 직접 검토하세요. 공개 게시물에 원본 로그, 차대번호나 연락처를 올리지 마세요.
@@ -95,6 +97,8 @@
 This unofficial Gen5 build has not yet been validated in a car. It requires Android API 17 and either `jsn_kr` or a compatible D-Audio Plus head unit with the automotive library. A different firmware build only triggers a warning.
 
 Download one [v1.0.0 installer](https://github.com/reikop/revia/releases/tag/v1.0.0) for your computer or Android 8+ OTG phone. Verify SHA256SUMS.txt. Both car apps are included. Extract desktop ZIPs fully. The Mac app is ad-hoc signed and not notarized.
+
+[Search the Korean Standard Gen5 catalogue](https://reikop.github.io/revia/?lang=en#support). A match does not establish compatibility. [GPS 0.1.1 and auto-detection](docs/GPS.md#english) are in development and excluded from the installers below. Installation and live data on Kia LG units remain unverified.
 
 ### First installation on the head unit
 
@@ -120,4 +124,4 @@ Wait until both apps finish installing. Open REVIA from My Apps. A dashboard or 
 ### After installation
 
 - On compatible non-JSN units the first launch of either app starts local collection of factory speed and raw frames, which may contain identifiers. Pause or delete in **Vehicle data**. Upload is optional. [Data and retention](docs/VEHICLE_DATA.md). Unsupported gauges may show zero or a dash.
-- Signed USB and OTA bundles target `jsn_kr` only. Use newer installers for other supported products. Restore stock shortcuts and brightness before **삭제** (Uninstall). Back up first, as removal can erase data.
+- Signed v1.0.0 USB and OTA bundles target `jsn_kr` only. The [five trial profiles](docs/VEHICLE_DATA.md#trial-en) require a future installer that updates both car apps together. Restore stock shortcuts and brightness before **삭제** (Uninstall). Back up first, as removal can erase data.

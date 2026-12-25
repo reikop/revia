@@ -1,0 +1,74 @@
+# REVIA GPS 0.1.1 · 공통 계기판 시험판
+
+[English](#english) · [차종과 내비 모델명 전체 목록](GEN5_MODELS.md) · [내비 모델 검색](https://reikop.github.io/revia/#support)
+
+**개발 중인 기능입니다.** 정식 REVIA 1.0.0 설치기와 USB·OTA에는 GPS 시험판과 자동 판별 기능이 없습니다. 이 문서의 화면과 조작은 시험판 기준입니다. 실차 검증은 아직 끝나지 않았습니다.
+
+국내 현대 14개·기아 12개 차종군에서 내비 모델명 83개를 선택할 수 있습니다. [현대](https://update.hyundai.com/KR/KO/updateNoticeView/software-version)·[기아](https://update.kia.com/KR/KO/updateNoticeView/software-version)의 2026-12-26 국내 표준형 5세대 목록을 기준으로 같은 모델명을 합쳤습니다. 5세대 와이드, 경제형, 고급형과 해외 사양은 집계에서 제외했습니다. 같은 차명이라도 연식·트림에 따라 내비가 달라집니다.
+
+### 차종과 내비 제조사 자동 판별
+
+GPS 시험 앱의 첫 실행은 **자동 판별**입니다. GPS 계기판의 왼쪽 위에 차종, 오른쪽 위에 모비스·LG 등 내비 제조사와 모델을 표시합니다. 전체 REVIA 시험판에서도 **설정 → 정보**와 **차량 데이터 수집**에서 차종·제조사를 확인할 수 있습니다. 판별은 내비에 설정된 차량 사양을 기준으로 하며 내비를 바꿔 장착한 차량과 실제 차체가 다를 수 있습니다.
+
+| 벨로스터 N 실차 속성 재생 | 기아 K5 모델명 모의 입력 |
+| --- | --- |
+| ![모비스와 벨로스터 N 자동 판별](images/gps-jsn-ko.png) | ![LG와 기아 K5 자동 판별](images/gps-ko.png) |
+
+두 화면은 800×480 에뮬레이터에서 판별 입력을 재현한 예입니다. 속도는 모의 GPS입니다. K5 화면은 해당 내비가 모델명을 제공한다는 가정으로 시험했습니다.
+
+- **차종 선택 → 자동 판별**을 누르면 다시 읽습니다. 이전에 직접 고른 모델 또는 미지정은 유지합니다. 자동으로 돌아가려면 이 메뉴를 선택하세요. **신호 확인**에서 수동 선택과 별개로 감지된 차종과 차량 코드를 볼 수 있습니다.
+- **내비 모델 후보 보기**는 차종이 일치해도 세부 모델이 여러 개일 때 나타납니다. 예를 들어 i30 PD는 연결 서비스 사양을 알 수 없으면 두 모델을 모두 보여 줍니다. 모델명이 직접 확인되지 않았는데 후보가 하나면 ‘추정’으로 표시합니다.
+- 정보가 없으면 미확인, 서로 충돌하면 불일치로 표시합니다. LG 계열이라는 정보만으로는 K3·스팅어·K5를 구분할 수 없습니다. 수동으로 차종을 바꿔도 감지한 제조사는 유지합니다.
+- 기기 제조사·제품명·기기명·모델, 순정 차량 코드와 모델 식별값, LG 공유 라이브러리·순정 앱 여부만 대조합니다. 이 판별 과정은 VIN, 기기 일련번호, 펌웨어 버전, 차량 신호를 읽지 않습니다. 결과를 밖으로 전송하지 않습니다.
+
+![i30 PD의 내비 세부 모델 후보 2개](images/gps-pd-ko.png)
+
+### PC 판별 도구 개발 현황
+
+PC용 도구는 보관한 내비 속성 파일이나 이미 연결을 허용한 기기의 일부 속성을 읽어 앱과 같은 기준으로 대조합니다. 개발 중인 도구와 시험 APK는 공개 다운로드에 포함되지 않습니다. 전체 속성 파일에는 기기 식별 정보가 들어 있을 수 있으므로 공개 게시물에 올리지 마세요.
+
+[국내 LG 기기 자료](https://github.com/qlazzarus/stinger-native/blob/master/docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)와 [스팅어 관찰 기록](https://github.com/qlazzarus/stinger-native/blob/master/docs/STG01_KR_VEHICLE_LOG_EVIDENCE_REPORT.md)은 플랫폼 비교에 참고했습니다. `koecn`만 있으면 LG 추정으로, `TCC893X_EVM`만 있으면 제조사 미확인으로 둡니다.
+
+### 실행 방법과 조건
+
+- **독립 시험 앱**은 Android API 17 이상에서 일반 앱 설치와 실행이 허용돼야 합니다. 패키지는 `io.reikop.revia.common`이고 파일은 `REVIA-GPS-API17.apk`입니다. 필수 제조사 공유 라이브러리, 내 앱, 부팅 서비스, USB·OTA 기능이 없습니다. 위치 권한만 요청합니다. 정식 v1.0.0 설치기에 들어 있지 않습니다. 기아 LG 순정 기기의 설치·실행 권한과 GPS 제공 여부는 미확인입니다.
+- **기존 계기판 개발판**에서는 차량 데이터 수집 화면이 있는 기기에서 **차량 데이터 수집 → GPS 계기판**으로 엽니다. 기존 앱의 필수 `automotive` 조건과 [별도 차량 신호 수집](VEHICLE_DATA.md)은 유지됩니다. GPS 화면을 여는 동작으로 기존 수집을 중지할 수는 없습니다.
+- 수동 지정이 필요하면 정차 중 **차종 선택 → 현대 또는 기아 → 차종 → 내비 모델명**을 선택하세요. 판별 결과와 선택은 화면 표시에만 적용됩니다. 신호 해석, 타이어 온도 조회, 설치 및 서명 업데이트 대상과 무관합니다.
+- **GPS**는 화면이 활성화된 동안 위치 제공자가 보내는 속도와 방향을 사용합니다. 유효한 속도 표본 사이만 적분해 구간 거리·평균 속도·측정 시간을 계산합니다. 정지 시간도 유효한 표본이 있으면 포함합니다. 정확도 35m 초과, 속도 누락, 3.5초 이상 지난 신호는 사용하지 않습니다. 중단 구간을 더하지 않습니다. **구간 초기화**로 이번 기록을 지울 수 있습니다.
+- 좌표·주행 경로·시험값을 파일로 저장하거나 전송하지 않습니다. 독립 앱에는 인터넷 권한이 없습니다. 모델명·언어 선택과 권한 요청 여부만 기기에 남습니다. 시험 중에는 순정 계기판을 기준으로 하세요.
+
+### 정차 중 선택하는 시험
+
+| 조작 | 확인하는 항목 | 표시 조건 |
+| --- | --- | --- |
+| 신호 확인 → LG 신호 시험 | 공개 차속 읽기 메서드 후보를 한 번 호출 | 숫자 원시값만 표시합니다. 단위가 미확인이라 GPS 속도·구간 계산에 섞지 않습니다. |
+| 엔진 시험 → 수신 시작 | 이미 동작 중인 로컬 `hscan_mux`의 C7 수신 | 조건이 맞으면 오른쪽에 엔진 회전수·냉각수 온도·전압 추정값을 표시합니다. |
+| 구간 보기 또는 화면 이탈 | 엔진 수신 중지 | GPS와 엔진은 독립적으로 동작합니다. GPS 구간 계산은 화면을 떠나면 중지됩니다. |
+
+![합성 C7 신호를 주입한 에뮬레이터 예시. K5 실차 측정값이 아닙니다.](images/gps-engine-ko.png)
+
+위 화면은 **API 36 에뮬레이터의 합성 신호**입니다. 기아 K5 모델명과 LG 기기 정보를 모의 입력했습니다. 국내 LG 내비의 실제 통신 규격과 장착 차량별 측정값은 확인 전입니다.
+
+### 기술 범위와 근거
+
+- [차속 API 사례](https://link.springer.com/article/10.1007/s11416-022-00430-5)를 바탕으로 `CarInfoManager.getCarSpeed()`를 실험합니다. 두 클래스 경로와 객체 생성 방식은 가설입니다. 권한, 단위, 서비스 유무는 기기에서 확인해야 합니다. 시험 결과가 없더라도 GPS는 계속 동작합니다.
+- 엔진 시험은 차량에 요청을 보내지 않습니다. 264바이트 프레임 헤더·체크섬·길이·패딩을 검사합니다. 12가지 참조 형식 중 한 가지만 맞고 2초 이내에 모인 전체 슬롯과 길이가 독립적으로 세 번 확인돼야 합니다. EMS11·12·14를 읽고 EMS15와 그 밖의 슬롯은 형식을 확인하는 데 씁니다. 엔진 정지, 범위 오류, 형식 충돌, 2초 이상 된 필수 신호는 값을 숨깁니다. 같은 길이의 다른 신호를 완전히 구분할 수 없어 시험용으로만 씁니다. 전기차·하이브리드 전용 신호는 지원을 확정하지 않았습니다.
+- [공개 i30 PD 기록](https://github.com/sung9155/i30-pd-dashboard/tree/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port) 7,172프레임을 80ms 간격으로 재생했습니다. 초기 대기 후 7,167개 시점에서 추정값이 나왔습니다. 나머지 형식은 합성 시험만 했습니다. 이 결과로 설치·기기 권한·다른 차종의 호환성을 확정할 수 없습니다.
+- 정식 계기판으로 확대하려면 대상 기기의 실제 설치 및 실행, 신호 서비스, 정차·주행 기록과 순정 계기 대조가 각각 필요합니다. [개발판의 6개 차량 프로필](../README.md#지원-차량-목록)은 따로 관리합니다.
+
+## English
+
+The **REVIA GPS 0.1.1** trial and automatic identification are under development. These screenshots and controls describe the trial. [Look up a model](https://reikop.github.io/revia/?lang=en#support). The independent test app targets Android API 17 and later where app installation and launch are permitted. It is separate from the v1.0.0 installer and USB/OTA packages. Installation on Korean LG units and in-car data are unverified. The existing full development app also provides **Vehicle data → GPS dash** where that screen is available. Its original platform requirements and [separate data collection](VEHICLE_DATA.md) still apply.
+
+The app starts with **Auto-detect**. Vehicle and head unit maker are identified separately from local product fields and LG system components. Previous manual selections are preserved. Choose **Vehicle → Auto-detect** to read again, or pick a model under Hyundai or Kia. When a family has multiple matching units, **Choose detected variant** narrows the list. Model estimates are labelled. Missing or conflicting identifiers remain unresolved. The full development dashboard also shows the result under **Settings → Info** and **Vehicle data**.
+
+A read-only PC tool is being tested with saved properties and authorized devices. The tool and trial APK are not available for public download. Do not share full property dumps.
+
+The [83 Korean Standard Gen5 model labels](GEN5_MODELS.md) span 26 families. A detected or manually selected label only affects the display. It does not select a decoder or authorize updates. Wide and other generations are outside this list.
+
+![Emulator with mock Kia K5 product fields and simulated GPS](images/gps-en.png)
+
+- Grant location access for foreground GPS speed, course, integrated distance, average speed and sample time. Gaps and pauses are excluded. **Reset trip** clears the current interval. The standalone app has no internet permission. It saves the model, language and permission prompt state. Coordinates, journeys and test readings are never saved or sent by this screen.
+- While parked, **Signals → Test LG signal** attempts one public speed read. Class names, access and units are unconfirmed. A raw number never changes the gauges.
+- **Engine test → Listen** passively checks an existing local C7 feed. Three complete matching sets are required. Missing, conflicting or stale data blank the estimates. **Show trip** or leave the screen to stop. Treat the factory instruments as authoritative.
+- All screenshots use simulated data on an 800×480 API 36 emulator. The separate i30 PD replay used a public drive log. No vehicle has completed REVIA validation.

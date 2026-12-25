@@ -5,7 +5,7 @@
   </picture>
 </h1>
 <p align="center"><strong>현대·기아 순정 5세대 내비게이션용 앱</strong><br>
-<a href="https://reikop.github.io/revia/">21개 화면 둘러보기</a> · <a href="INSTALL.md">호환성</a> · <a href="README_en.md">English</a></p>
+<a href="https://reikop.github.io/revia/">21개 화면 둘러보기</a> · <a href="https://reikop.github.io/revia/#support">내 차 내비 찾기</a> · <a href="INSTALL.md">호환성</a> · <a href="README_en.md">English</a></p>
 
 REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계기판의 **전체 목록**에서 화면을 고르고 **설정 → 화면**에서 즐겨찾기를 정하세요. **REVIA 내 앱**에서 음장과 밝기를 조절하고 자주 쓰는 앱을 열 수 있습니다.
 
@@ -27,7 +27,23 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 ## 지원 차량 목록
 
-현대·기아 순정 5세대 내비게이션(Android 4.2.2, API 17)과 차량 서비스가 필요합니다. 아래에서 차종별 지원 상황을 확인하세요.
+[차종·내비 모델명 검색](https://reikop.github.io/revia/#support) · [내비 모델명 83개 전체 목록](docs/GEN5_MODELS.md) · [자동 판별 방식과 시험 결과](docs/GPS.md)
+
+**정식 REVIA 1.0.0**은 Android API 17과 호환되는 순정 차량 서비스가 필요합니다. 연결 전에 [설치 조건](INSTALL.md)을 확인하세요. 검색 목록은 국내 표준형 5세대 내비를 탑재한 현대 14개·기아 12개 차종군입니다. 목록에 있어도 설치 및 차량 신호 수신 여부는 따로 확인해야 합니다. 기아 LG 내비는 실차 검증 전입니다.
+
+### REVIA GPS 0.1.1 개발 화면
+
+시험 앱은 차종과 내비 제조사를 따로 판별합니다. LG 공통 기기명만 확인되면 차종을 미확인으로 남깁니다. i30 PD처럼 세부 모델이 두 개 남으면 후보를 보여주고, 직접 선택할 수도 있습니다. GPS 시험 앱과 PC 판별 도구, 추가 5개 차종의 시험 기능은 개발 중이며 정식 v1.0.0 설치기와 업데이트에 포함되지 않습니다.
+
+| 벨로스터 N · 실차 기기 정보 재생 | 기아 K5 · LG 기기 정보 모의 입력 |
+| --- | --- |
+| ![벨로스터 N과 모비스 판별 예시](docs/images/gps-jsn-ko.png) | ![K5와 LG 판별 예시](docs/images/gps-ko.png) |
+
+두 화면은 에뮬레이터에서 모의 GPS를 사용했습니다.
+
+### 차량 신호 개발 현황
+
+아래 6개 차종은 차량 신호 해석을 개발 중입니다. 벨로스터 JS·아반떼 AD PE·투싼 TL FL·베뉴 QX의 내비 제품명은 추정값입니다.
 
 <!-- vehicles:start -->
 **REVIA 실차 확인 완료 · 0개 차종**
@@ -35,10 +51,16 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 | 차종 | 내비 제품명 | 지원 상태 |
 | --- | --- | --- |
 | 현대 벨로스터 N (JSN) | `jsn_kr` | 개발 중 |
-| 현대 i30 (PD) | `pd_kr` | 데이터 수집 필요 |
+| 현대 i30 (PD) | `pd_kr` | 개발 중 |
+| 현대 벨로스터 2018 (JS) | `js_kr` | 개발 중 |
+| 현대 아반떼 2019 (AD PE) | `adpe_kr` | 개발 중 |
+| 현대 투싼 2018 (TL FL) | `tlfl_kr` | 개발 중 |
+| 현대 베뉴 (QX) | `qx_kr` | 개발 중 |
 <!-- vehicles:end -->
 
-같은 차종도 연식과 내비 사양에 따라 수신 신호가 다릅니다. 서명된 USB·OTA 업데이트 대상은 현재 `jsn_kr`입니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
+i30 PD는 공개 주행 기록을 재생했고 JS·AD PE·TL FL·QX는 모의 신호로 시험했습니다. 연식과 사양, 실제 수신 형식에 따라 표시값이 달라질 수 있습니다. [시험 범위와 한계](docs/VEHICLE_DATA.md#trial)
+
+v1.0.0의 서명된 USB·OTA 업데이트는 `jsn_kr` 전용입니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
 
 ### 내 차가 목록에 없나요?
 

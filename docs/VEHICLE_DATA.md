@@ -12,7 +12,7 @@ REVIA 전용 수신 서버가 운영 중입니다. 모의 보고서의 저장과
 
 1. `jsn_kr` 이외의 호환 내비에서는 **설치 후 첫 실행부터** 자동으로 모읍니다. 통합 설치기가 여는 **내 앱**이나 계기판에서 시작합니다. 별도 설치 시 처음 앱을 실행해야 합니다. 화면 이동, 재부팅과 재실행 후에도 저장한 구간을 이어서 수집합니다. 수집에 휴대폰 연결은 필요 없습니다.
 2. 정차 후 **전체 목록 → 차량 데이터 수집**에서 남은 구간을 확인합니다. **일시 정지**는 다시 시작할 때까지 유지됩니다. **기록 삭제**는 자동 수집을 멈추고 내비의 원본 표본과 접수 기록을 지웁니다. 서버에 보낸 자료는 지워지지 않습니다. 이전 개발판의 60초 표본은 새 보고서에 섞지 않으며 기록 삭제 시 함께 제거됩니다.
-3. 제품명이 `pd_kr`이면 i30 PD를 제안합니다. 차종과 연식은 선택 사항입니다. 제품명만으로 연식·사양을 알 수 없으므로 가능하면 확인해 주세요. 차대번호와 연락처는 입력하지 마세요.
+3. 개발판은 제품명이 일치하면 해당 차종을 제안합니다. 예를 들어 `pd_kr`이면 i30 PD가 표시됩니다. 차종과 연식은 선택 사항입니다. 제품명만으로 연식·사양을 알 수 없으므로 가능하면 확인해 주세요. 차대번호와 연락처는 입력하지 마세요.
 4. 평소 주행 중 다음 구간을 채웁니다. 표본을 얻기 위해 운전 습관을 바꾸거나 주행 중 화면을 조작할 필요는 없습니다.
 
 | 구간 | 필요한 표본 | 순정 속도 원시값에 따른 분류 |
@@ -33,7 +33,27 @@ REVIA 전용 수신 서버가 운영 중입니다. 모의 보고서의 저장과
 
 내비 제품명, 직접 확인한 입력값, 무작위 접수번호, 구간 분류, 각 표본의 상대 시각, 순정 속도 원시값과 수신 후 경과 시간, 원본 HSCAN 표본을 HTTPS로 `reikop.io/revia/diag.php`에 보냅니다. 별도로 VIN, GPS 좌표나 휴대폰 정보를 조회해 넣지 않습니다. 해석되지 않은 원본 신호에 차량 식별 정보 등이 들어 있을 수 있습니다. REVIA 진단 자료와 같은 저장 공간을 사용하며 서버 코드는 총 500건까지 저장하고 60일을 넘긴 파일은 다음 유효 보고서 접수 시 정리합니다. 전송은 선택 사항입니다.
 
-순정 서비스가 제공하는 264바이트 C7 형식만 수신합니다. 신호를 받을 수 없거나 형식이 다르면 진행률이 오르지 않습니다. 수집 화면은 ECU에 진단 요청이나 제어 명령을 보내지 않습니다. OBD 고장 코드 조회와 차종별 신호 해석은 포함하지 않습니다.
+순정 서비스가 제공하는 264바이트 C7 형식만 수신합니다. 신호를 받을 수 없거나 형식이 다르면 진행률이 오르지 않습니다. 수집 화면은 ECU에 진단 요청이나 제어 명령을 보내지 않습니다. 수집 자료에는 OBD 고장 코드나 계기판의 해석값을 넣지 않습니다.
+
+<a id="trial"></a>
+
+## 개발판의 시험 계기판
+
+[차종과 내비 제조사 자동 판별](GPS.md)은 표시 기능입니다. [내비 모델명 83개](GEN5_MODELS.md)가 모두 아래 신호 시험 대상에 해당하지는 않습니다. 기아 LG 내비의 실차 신호는 아직 확인되지 않았습니다.
+
+정식판 v1.0.0 이후 개발 중인 기능입니다. 정차 후 **차량 데이터 수집 → 계기판 켜기**를 선택하세요. 제품별로 선택을 저장하며, 끄면 시험값 수신도 멈춥니다. 수집 일시 정지와 계기판 켜기·끄기는 독립적입니다. 수집을 끝내도 시험 계기판은 자동으로 켜지지 않습니다.
+
+| 대상 | 정확한 내비 제품명 | 검증 자료 |
+| --- | --- | --- |
+| i30 PD | `pd_kr` | 공개 주행 기록 재생과 모의 시험 |
+| 벨로스터 JS | `js_kr` 추정 | 순정 JS 신호표와 모의 시험 |
+| 아반떼 AD PE · 투싼 TL FL · 베뉴 QX | `adpe_kr` · `tlfl_kr` · `qx_kr` 추정 | 순정 JFPE 계열 신호표와 모의 시험 |
+
+제품명과 264바이트 C7 형식을 확인하고 최근 2초 안에 차종별 CLU11·EMS11·EMS12·ECS11의 슬롯과 길이가 모두 맞아야 값을 표시합니다. 사용자가 입력하는 차종명이나 연식은 해석 방식을 바꾸지 않습니다. 순정 신호표에 해당 메시지가 있어도 사양에 따라 실제로 수신되지 않을 수 있습니다. 원본 수집은 그대로 유지됩니다.
+
+- 기본 시험 항목은 차량 속도, 엔진 회전수, 냉각수·흡기 온도, 가속 페달(기존 스로틀 항목), 브레이크 압력, 횡·종가속도, 조향각·조향 속도, 배터리 전압, 네 바퀴 공기압입니다. 공기압의 바퀴별 순서는 추정이며 순정 계기와 대조가 필요합니다. JFPE 계열은 휠 속도도 시험합니다. N 모드 전용 서비스는 `jsn_kr`에서만 사용합니다.
+- i30 PD의 **설정 → 주행 모드 → 타이어 온도**는 기본으로 꺼져 있습니다. 직접 켜고 유효한 공기압이 들어올 때만 BCM에 온도를 조회합니다. 확인한 23바이트 형식만 사용합니다. 온도는 [2026-11-18 후속 신호표](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/SIGNALS.md#L87-L88)의 앞좌·앞우·뒤우·뒤좌 순서로 해석합니다. 나머지 신규 4개 차종에는 온도 조회를 보내지 않습니다.
+- [i30 PD 공개 자료](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/HSCAN_DECODE.md)의 10분 기록을 재생해 C7 7,172개와 위 15개 항목별 3,582개 값을 읽었습니다. 같은 프레임의 계기판 차속(CLU11)에서 엔진 ECU 차속(EMS11 VS)을 뺀 값은 평균 +4.80km/h, 범위 −2.38~+9.25km/h입니다. 계기판 차속을 그대로 사용합니다. 파일에는 별도 순정 속도 콜백과 온도 조회 응답이 없습니다. [온도 응답](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/OBD_PROBE.md)은 별도 표본으로 시험했습니다. REVIA를 설치한 실차에서의 정확도는 미확인입니다.
 
 ## English
 
@@ -45,11 +65,21 @@ On supported non-JSN units, choose **Vehicle data** in the main screen list or t
 
 Local capture starts when My Apps or the dashboard first opens after installation. It runs in the background and resumes after reboot. Pause persists until you resume. Delete stops capture and removes local samples and receipt details. No phone is needed to collect.
 
-Drive normally. Coverage requires 20 stationary seconds, 20 at low speed, 40 cruising, 10 accelerating and 10 decelerating. Each interval must contain changing, valid C7 samples and recent factory speed readings. Completion requires rechecking every interval and the compressed report size. There are no active ECU queries. Completion indicates readiness for analysis. Full compatibility requires in-car testing.
+Drive normally. Coverage requires 20 stationary seconds, 20 at low speed, 40 cruising, 10 accelerating and 10 decelerating. Each interval must contain changing, valid C7 samples and recent factory speed readings. Completion requires rechecking every interval and the compressed report size. Background collection makes no active ECU queries. Completion indicates readiness for analysis. Full compatibility requires in-car testing.
 
 At 100%, capture stops and **Send report** is enabled. Park, connect a phone and confirm one upload. The report includes the product, optional model and year, receipt ID, interval type and relative timing, raw factory speed, sample age and raw vehicle frames, which may contain identifiers. Sending uses mobile data and HTTPS to `reikop.io/revia/diag.php`. The shared diagnostic store retains up to 500 reports and removes files older than 60 days at the next valid submission. Failed uploads can be retried. Successful uploads show the receipt and disable repeat sending.
 
 ![Ready to send, simulated signals](images/vehicle-data-en.png)
+
+<a id="trial-en"></a>
+
+## Trial dashboard in development builds
+
+[Automatic identification](GPS.md#english) labels the vehicle and head unit. The [83 model names](GEN5_MODELS.md) cover a wider range than the signal profiles under test. Kia LG live data remains unverified.
+
+The five trial profiles are absent from v1.0.0. While parked, select **Vehicle data → Enable dashboard**. The exact product code and four recent matching C7 message layouts are required. Editing a model label, pausing collection or completing the report does not select a decoder. Collection is independent of the dashboard switch.
+
+We replayed 7,172 frames from a public i30 PD drive and obtained 3,582 readings per channel for 15 channels. The displayed cluster speed averaged 4.80 km/h above the engine ECU speed. The wheel order for pressure needs confirmation. The PD temperature query is off by default. If enabled under **Settings → Drive mode → Tyre temperature**, it requires valid pressure and a matching BCM response. The PD temperature order is front left, front right, rear right, rear left, following the correction dated 2026-11-18. The four other trial models use provisional product names, have synthetic tests only and send no temperature queries. All five need in-car checks.
 
 <a id="vehicle-list"></a>
 
