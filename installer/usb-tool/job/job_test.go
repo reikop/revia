@@ -1,6 +1,8 @@
 package job
 
 import (
+	"crypto/sha256"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -20,14 +22,17 @@ func TestWriteReplacesOldBundle(t *testing.T) {
 	if st := ReadStick(mount); st.State != "ok" || st.Release != "1.15.0" {
 		t.Fatalf("%+v", st)
 	}
-	zip := testbundle.WriteZip(t.TempDir(), testbundle.Files("1.16.0", 36, 22))
+	files := testbundle.Files("1.16.0", 36, 22)
+	payload := []byte(fmt.Sprintf("REVIA-TARGETS-1\n%x\njs_kr,pd_kr\n", sha256.Sum256(files["manifest.txt"])))
+	files["targets.bin"] = append(testbundle.Sign(payload), payload...)
+	zip := testbundle.WriteZip(t.TempDir(), files)
 	var log []string
 	var last float64
 	m, err := Write(zip, mount, func(s string) { log = append(log, s) }, func(f float64) { last = f })
 	if err != nil {
 		t.Fatal(err)
 	}
-	if m.Release != "1.16.0" || ReadStick(mount).Release != "1.16.0" {
+	if m.Release != "1.16.0" || ReadStick(mount).Release != "1.16.0" || len(ReadStick(mount).Manifest.Targets) != 2 {
 		t.Fatal("not replaced")
 	}
 	if _, err := os.Stat(filepath.Join(mount, "revia-update", "stale.txt")); err == nil {

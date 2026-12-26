@@ -51,6 +51,13 @@ final class VehicleDataClient implements Runnable {
      *  twice and values survive the hand-over. Main thread only. */
     static VehicleDataClient shared(Context c){if(shared==null)shared=new VehicleDataClient(c.getApplicationContext());return shared;}
     synchronized void start(){if(active)return;active=true;generation++;retryMs=2000;ignition=false;VehicleDash.resetSamples();run();}
+    static void dashboardChanged(){
+        VehicleDataClient client=shared;
+        if(client!=null&&client.active){
+            client.run();
+            VehicleDash.resetSamples();
+        }
+    }
     private boolean accepts(int token){return active&&token==generation&&ignition;}
     public synchronized void run(){
         if(!active)return;
@@ -74,7 +81,10 @@ final class VehicleDataClient implements Runnable {
             }};
             power.addPowerListener(plistener);
         }catch(RuntimeException e){releasePower();ignition=false;log("power",e);}catch(LinkageError e){releasePower();ignition=false;log("power",e);}
-        boolean jsn=!VehicleProduct.analysis(android.os.Build.PRODUCT);
+        String product=android.os.Build.PRODUCT;
+        final boolean jsn=VehicleProduct.layout(product)==VehicleProduct.Layout.JSN;
+        boolean live=jsn||(VehicleProduct.trial(product)&&DashboardActivity.enabled(context));
+        if(!live&&hscan!=null){hscan.stop();hscan=null;}
         if(jsn&&nmode==null)try{
             nmode=new NModeManager(context);
             nlistener=new NModeListener(){
@@ -94,7 +104,7 @@ final class VehicleDataClient implements Runnable {
         }catch(RuntimeException e){releaseNmode();log("NMode",e);}catch(LinkageError e){releaseNmode();log("NMode",e);}
         if(vehicle==null)try{
             vehicle=new VehicleInfoManager(context);
-            vlistener=new VehicleInfoListener(){public void onVehicleSpeedChanged(int speed){if(vlistener==this&&accepts(token))VehicleDash.speed(speed);}};
+            vlistener=new VehicleInfoListener(){public void onVehicleSpeedChanged(int speed){if(jsn&&vlistener==this&&accepts(token))VehicleDash.speed(speed);}};
             vehicle.addListener(vlistener);
         }catch(RuntimeException e){releaseVehicle();log("speed",e);}catch(LinkageError e){releaseVehicle();log("speed",e);}
         if(rear==null)try{
@@ -111,13 +121,13 @@ final class VehicleDataClient implements Runnable {
             video.addListener(dlistener);
             io.reikop.revia.vehicle.DayNight.oemDim=video.getDim();io.reikop.revia.vehicle.DayNight.oemIllum=video.getIlluminateStatus()?1:0;
         }catch(RuntimeException e){releaseVideo();log("video setup",e);}catch(LinkageError e){releaseVideo();log("video setup",e);}
-        if(jsn&&hscan==null)try{
+        if(live&&hscan==null)try{
             hscan=new HscanDataClient(new HscanDataClient.Gate(){public boolean accepts(){return VehicleDataClient.this.accepts(token);}});
         }catch(RuntimeException e){hscan=null;log("HSCAN",e);}catch(LinkageError e){hscan=null;log("HSCAN",e);}
         if(hscan!=null&&ignition)hscan.start();
         // Retry every missing subscriber, including PGS and HSCAN construction.
         // Existing registrations stay in place; unavailable services back off.
-        if(power==null||vehicle==null||rear==null||(jsn&&(nmode==null||hscan==null))){
+        if(power==null||vehicle==null||rear==null||(jsn&&nmode==null)||(live&&hscan==null)){
             handler.postDelayed(this,retryMs);retryMs=Math.min(30000,retryMs*2);
         }else retryMs=2000;
     }

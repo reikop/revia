@@ -1153,6 +1153,9 @@
   "저속": "Low",
   "감속": "Decel",
   "미수신 값은 0 또는 —로 표시됩니다.": "Unavailable readings show 0 or —.",
+  "이 차종의 온도 응답은 확인 전입니다": "Temperature response unverified for this model",
+  "시험 표시 · 순정 계기와 대조해 주세요": "Trial readings · Check against factory gauges",
   "계기판 켜기": "Enable dashboard",
+  "GPS 계기판": "GPS dash",
   "계기판 끄기": "Disable dashboard"
 }

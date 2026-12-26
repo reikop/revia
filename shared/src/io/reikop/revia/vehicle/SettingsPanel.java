@@ -220,10 +220,10 @@ public final class SettingsPanel {
     public static final class State{public int cat,page;public boolean analysis;
         /** How far the category column is scrolled (px; stays 0 while every category fits). */
         public float catScroll;
-        public String backupPath="",backupTime="",version="",usbStatus="";
+        public String backupPath="",backupTime="",version="",usbStatus="",identity="";
         public String language="auto";
         /** 주행 모드: accent follows the mode, the mode opens its screen, the screen per mode (-1 원래 화면), the mode now (-1 none). */
-        public boolean modeColor,modeScreen,tyreTemperature;public String tyreStatus="";
+        public boolean modeColor,modeScreen,tyreTemperature,tyreSupported=true;public String tyreStatus="";
         /** 사운드: switches, voices and volumes (percent). */
         public boolean engineOn,beepOn,floatEngine,floatBeep,enginePack;public String packState="",packSize="";public int packPercent=-1;public int engine,yield,boost,engineVol=70,beep,beepVol=70,chimeKmh,chime,fxVol=70;public int[] modeTargets=new int[DriveModes.NAMES.length];public int modeNow=-1;
         /** 글꼴: the last scan (null before the first one ends), the row picked, the first row shown, and work in progress. */
@@ -396,6 +396,10 @@ public final class SettingsPanel {
         fitted(c,UiText.t("모드 색: SPORT 빨강, ECO 초록"),PREVIEW_L+4,PREVIEW_T+172,11,PANE_R-PREVIEW_L-8,MUTED);
         panel(c,PREVIEW_L,PREVIEW_T+198,PANE_R-PREVIEW_L,110,0xff0b0f12,LINE);
         fitted(c,UiText.t("타이어 온도"),PREVIEW_L+12,PREVIEW_T+225,16,PANE_R-PREVIEW_L-24,WHITE);
+        if(!s.tyreSupported){
+            fitted(c,UiText.t("이 차종의 온도 응답은 확인 전입니다"),PREVIEW_L+12,PREVIEW_T+260,12,PANE_R-PREVIEW_L-24,MUTED);
+            return;
+        }
         fitted(c,UiText.t("공기압 수신 후 BCM에 조회합니다"),PREVIEW_L+12,PREVIEW_T+253,12,PANE_R-PREVIEW_L-24,MUTED);
         fitted(c,s.tyreTemperature?s.tyreStatus:UiText.t("응답이 있을 때만 °C로 표시합니다"),PREVIEW_L+12,PREVIEW_T+277,12,PANE_R-PREVIEW_L-24,s.tyreTemperature?BLUE:MUTED);
         button(c,UiText.t("켜기"),PREVIEW_L,TOGGLE_T1,PANE_R-PREVIEW_L,TOGGLE_H,s.tyreTemperature,15);
@@ -560,6 +564,7 @@ public final class SettingsPanel {
         float y=TOP+34;
         text(c,UiText.t("REVIA")+"  "+s.version,PANE_L+16,y,18,WHITE,true,Paint.Align.LEFT);y+=34;
         button(c,UiText.t("라이선스"),LICENSE_L,LICENSE_T,LICENSE_W,LICENSE_H,false,15);
+        fitted(c,s.identity,PANE_L+16,y,15,PANE_R-PANE_L-32,BLUE);y+=24;
         String[] lines={
             UiText.t("차량이 이미 받는 데이터를 읽기만 합니다. 차량에 아무것도 보내지 않습니다."),
             "REVIA © 2026 reikop — https://github.com/reikop/revia",

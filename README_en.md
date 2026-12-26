@@ -9,9 +9,9 @@
 
 REVIA displays driving data and music on the factory navigation screen. Open the screen list to choose a view, then use **Settings → Screens** to arrange your favourites. **REVIA My Apps** provides shortcuts, EQ and brightness controls.
 
-**[REVIA 1.0.0 release](https://github.com/reikop/revia/releases/tag/v1.0.0)** · [Install or remove](INSTALL.md#english) · [USB and OTA](docs/USB_UPDATE.md#english) · [Source ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.0.0.zip)
+**[REVIA 1.1.0 release](https://github.com/reikop/revia/releases/tag/v1.1.0)** · [Install or remove](INSTALL.md#english) · [USB and OTA](docs/USB_UPDATE.md#english) · [Source ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.1.0.zip)
 
-**First installation**　[Windows](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-android.apk)
+**First installation**　[Windows](https://github.com/reikop/revia/releases/download/v1.1.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.1.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.1.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.1.0/revia-installer-android.apk)
 
 Choose one installer for your PC or phone. Both apps are bundled. In-car validation is pending. Screens use sample data. Compatible non-JSN units collect raw signals locally from first launch. Upload requires confirmation. [Pause or delete samples](docs/VEHICLE_DATA.md#english)
 
@@ -29,11 +29,13 @@ Before connecting the USB cable, enable USB debugging on the head unit. For the 
 
 [Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [All 83 models](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
-**REVIA 1.0.0** requires Android API 17 and compatible factory services. Check the [installation requirements](INSTALL.md#english) before connecting. The catalogue covers 14 Hyundai and 12 Kia families with Korean Standard Gen5 units. A listing does not establish installation compatibility or live data support. Kia LG units still need in-car testing.
+**REVIA 1.1.0** requires Android API 17 and compatible factory services. Check the [installation requirements](INSTALL.md#english) before connecting. The catalogue covers 14 Hyundai and 12 Kia families with Korean Standard Gen5 units. A listing does not establish installation compatibility or live data support. Kia LG units still need in-car testing.
 
-### REVIA GPS 0.1.1 preview
+### REVIA GPS 0.1.1 and automatic identification
 
-The trial identifies the car and head unit maker separately. A shared LG device name can leave the vehicle unknown. An i30 PD can match two units, so the trial lists both. Manual selection is available. The trial app, PC identification tool and five additional vehicle profiles are under development and unavailable in the public v1.0.0 downloads.
+REVIA 1.1.0 shows the car and head unit maker separately under **Settings → Info**. A shared LG device name can leave the vehicle unknown. Open **Vehicle data → GPS dash** to choose between matching models, such as the two i30 PD variants. Choices affect display only. [Identify a unit from a PC](docs/GPS.md#english)
+
+[Download the standalone GPS 0.1.1 trial](https://github.com/reikop/revia/releases/download/v1.1.0/REVIA-GPS-API17.apk). Use it only on units that allow app installation and launch. It requests location access only. This APK is separate from the installers and USB/OTA packages.
 
 | Recorded Veloster N device fields | Simulated Kia K5 and LG device fields |
 | --- | --- |
@@ -52,15 +54,15 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 | --- | --- | --- |
 | Hyundai Veloster N (JSN) | `jsn_kr` | In development |
 | Hyundai i30 (PD) | `pd_kr` | In development |
-| Hyundai Veloster 2018 (JS) | `js_kr` | In development |
-| Hyundai Avante 2019 (AD PE) | `adpe_kr` | In development |
-| Hyundai Tucson 2018 (TL FL) | `tlfl_kr` | In development |
-| Hyundai Venue (QX) | `qx_kr` | In development |
+| Hyundai Veloster 2018 (JS) | `js_kr` | In development · Product unconfirmed |
+| Hyundai Avante 2019 (AD PE) | `adpe_kr` | In development · Product unconfirmed |
+| Hyundai Tucson 2018 (TL FL) | `tlfl_kr` | In development · Product unconfirmed |
+| Hyundai Venue (QX) | `qx_kr` | In development · Product unconfirmed |
 <!-- vehicles:end -->
 
 The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used simulated inputs. On-device readings depend on the model year, equipment and actual signal format. [Trial scope and limitations](docs/VEHICLE_DATA.md#trial-en)
 
-Signed USB and OTA updates in v1.0.0 target `jsn_kr` only. [Compatibility](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
+**Updating**　Existing Veloster N (`jsn_kr`) owners can use [USB or OTA](docs/USB_UPDATE.md#english). On the other five trial products, **install both apps once using a 1.1.0 installer**. Future signed updates require an exact product match. [Compatibility](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
 
 ### Don’t see your car?
 
@@ -155,7 +157,7 @@ My Apps screenshots come from an emulator. Playback effects and brightness contr
 
 ## Development
 
-[Build and test](docs/BUILD.md) · [Installation status](INSTALL.md#english) · [Security and data use](SECURITY.md) · [Development notes in Korean](docs/releases/v1.0.0.md) · [Third-party notices](NOTICE.md)
+[Build and test](docs/BUILD.md) · [Installation status](INSTALL.md#english) · [Security and data use](SECURITY.md) · [1.1.0 release notes](docs/releases/v1.1.0.md) · [Third-party notices](NOTICE.md)
 
 ## License and attribution
 

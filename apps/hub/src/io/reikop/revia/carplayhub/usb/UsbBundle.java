@@ -42,6 +42,8 @@ import java.util.jar.JarFile;
 public final class UsbBundle {
     public static final String DASHBOARD = "io.reikop.revia.dashboard", HUB = "io.reikop.revia.carplayhub";
     public static final String FOLDER = "revia-update", MANIFEST = "manifest.txt", SIGNATURE = "manifest.sig";
+    public static final String TARGETS="targets.bin";
+    public static final int MAX_TARGETS=448;
     public static final int MAX_MANIFEST = 2048, MAX_APK = 64 * 1024 * 1024;
     static final long MAX_EXPANDED = 256L * 1024 * 1024;
 
@@ -58,7 +60,10 @@ public final class UsbBundle {
     /** In install order: the dashboard before My Apps (installing My Apps ends the process doing the install). */
     public final List<App> apps;
 
-    private UsbBundle(String release, String product, int sdk, String signer, List<App> apps) {
+    private final String manifestHash;
+    private final PublicKey verificationKey;
+    private UsbBundle(String release, String product, int sdk, String signer, List<App> apps, String hash, PublicKey key) {
+        manifestHash=hash; verificationKey=key;
         this.release = release; this.product = product; this.sdk = sdk; this.signer = signer; this.apps = apps;
     }
 
@@ -92,7 +97,8 @@ public final class UsbBundle {
         }
         require(!apps.isEmpty(), "no app");
         if (apps.size() == 2 && HUB.equals(apps.get(0).packageName)) apps = Arrays.asList(apps.get(1), apps.get(0));
-        return new UsbBundle(release, product, number(sdk), signer, apps);
+        return new UsbBundle(release, product, number(sdk), signer, apps,
+                hex(MessageDigest.getInstance("SHA-256").digest(data)),key);
     }
 
     private static String field(String line, String name) throws IOException {
@@ -108,6 +114,29 @@ public final class UsbBundle {
     /** The bundle is for this head unit. */
     public void checkDevice(String liveProduct, int liveSdk) throws IOException {
         require(product.equals(liveProduct) && sdk == liveSdk, "made for " + product + " / API " + sdk);
+    }
+
+    /** Optional product authorization signed by the same key, bound to this exact manifest.
+     * The original product still works with a v1.0.0 four-file USB stick. */
+    public void checkTarget(String liveProduct,int liveSdk,byte[] authorization) throws IOException,GeneralSecurityException {
+        if(product.equals(liveProduct)){checkDevice(liveProduct,liveSdk);return;}
+        require(sdk==liveSdk && sdk==17 && "jsn_kr".equals(product),"target platform");
+        require(authorization!=null&&authorization.length>256&&authorization.length<=MAX_TARGETS,"target size");
+        Signature check=Signature.getInstance("SHA256withRSA");
+        check.initVerify(verificationKey);
+        check.update(authorization,256,authorization.length-256);
+        require(check.verify(Arrays.copyOf(authorization,256)),"target signature");
+        String[] lines=new String(authorization,256,authorization.length-256,"US-ASCII").split("\n",-1);
+        require(lines.length==4 && "REVIA-TARGETS-1".equals(lines[0]) && manifestHash.equals(lines[1])
+                && lines[3].isEmpty(),"target manifest");
+        String previous="";
+        boolean found=false;
+        for(String name:lines[2].split(",",-1)){
+            require(name.matches("[a-z0-9_]{1,32}") && !product.equals(name) && previous.compareTo(name)<0,"target list");
+            if(name.equals(liveProduct))found=true;
+            previous=name;
+        }
+        require(found,"device not listed");
     }
 
     /** An app worth installing: newer than the one installed (versionCode; 0 = not installed is refused) and signed the same. */

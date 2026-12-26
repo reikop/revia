@@ -13,6 +13,7 @@ STUBS = {
     'android/os/Build.java': 'package android.os; public class Build {public static String PRODUCT="jsn_kr";}',
 
     "io/reikop/revia/diagnostics/ErrorLog.java": "package io.reikop.revia.diagnostics;public class ErrorLog {public static void record(String s,Throwable e){}}",
+    'io/reikop/revia/dashboard/DashboardActivity.java': 'package io.reikop.revia.dashboard;class DashboardActivity { static boolean show; static boolean enabled(android.content.Context c){return show;} }',
     'android/content/Context.java': 'package android.content; public class Context {public Context getApplicationContext(){return this;}}',
     'android/util/Log.java': 'package android.util; public class Log {public static int e(String t,String m,Throwable e){return 0;}}',
     'android/os/Handler.java': '''package android.os; import java.util.*;
@@ -104,7 +105,16 @@ public class VehicleDataClientHarness {
   VehicleDataClient c=fresh();c.start();
   check(NModeManager.adds==0&&HscanDataClient.creates==0,"do not decode other cars as JSN");
   check(VehicleInfoManager.creates==1&&PgsManager.adds==1&&Handler.jobs.isEmpty(),"regular subscriptions remain available");
-  c.stop();android.os.Build.PRODUCT="jsn_kr";
+  c.stop();DashboardActivity.show=true;
+  for(String p:new String[]{"pd_kr","js_kr","adpe_kr","tlfl_kr","qx_kr","other_kr","pd_kr2"}){
+   android.os.Build.PRODUCT=p;c=fresh();c.start();
+   boolean known=!(p.equals("other_kr")||p.equals("pd_kr2"));
+   check(NModeManager.adds==0&&HscanDataClient.starts==(known?1:0),"trial start "+p);
+   VehicleInfoManager.current.onVehicleSpeedChanged(100);
+   check(VehicleDash.writes==0,"no unitless speed overwrite");
+   c.stop();
+  }
+  DashboardActivity.show=false;android.os.Build.PRODUCT="jsn_kr";
  }
  public static void main(String[] a){other();web();ready();delayedRear();delayedHscan();failedRegistration();failedCleanup();powerFailure();stopInvalidates();boundedRetry();ignitionGate();System.out.println("PASS 10 vehicle subscription lifecycle scenarios");}
 }'''

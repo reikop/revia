@@ -12,6 +12,7 @@ P = "android.permission."
 
 # Must match the permission tables in SECURITY.md / SECURITY_ko.md.
 PERMISSIONS = {
+    "apps/common/AndroidManifest.xml": {"ACCESS_FINE_LOCATION"},
     "apps/dashboard/AndroidManifest.xml": {
         "INTERNET", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "SYSTEM_ALERT_WINDOW", "RECEIVE_BOOT_COMPLETED",
         "RECORD_AUDIO", "ACCESS_FINE_LOCATION", "REBOOT", "BLUETOOTH", "BLUETOOTH_ADMIN", "INSTALL_PACKAGES"},

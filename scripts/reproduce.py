@@ -9,16 +9,16 @@ RSA signature is deterministic. So anyone can make the identical files, and a ma
 holds exactly this source code and nothing else. Background and limits: SECURITY.md.
 
 usage:
-  reproduce.py --aapt2 PATH [--release vX.Y.Z | --bundle bundle.txt] [--tools DIR] [--out DIR] [--java JAVA]
+  reproduce.py --aapt2 PATH [--release vX.Y.Z | --bundle bundle.txt] [--include-common] [--tools DIR] [--out DIR] [--java JAVA]
 
   --release vX.Y.Z  check the OTA archive against SHA256SUMS.txt and compare the two enclosed APKs.
                     For older releases without OTA, check the Linux installer and its bundle.txt instead.
   --bundle FILE     compare with a bundle.txt you already have (e.g. unpacked from any installer ZIP)
+  --include-common  build the standalone GPS trial too. With --release, verify its separate asset.
   neither           only build and print the hashes
 
   Check out the release's tag first (git checkout vX.Y.Z): other sources give other bytes.
-  Exit status: 0 identical, 1 different or failed. Releases from v1.16.0 on are reproducible; v1.15.0 and earlier
-  stamped build times into the APK and cannot be matched byte for byte.
+  Exit status: 0 identical, 1 different or failed.
 
 Needs python3, JDK 17 (javac), openssl, curl and aapt2 from Android SDK build-tools 34.0.0. Never connects to a vehicle.
 """
@@ -57,16 +57,23 @@ def fetch(url):
         return response.read()
 
 
-def release_bundle(tag):
+def release_bundle(tag, include_common=False):
     base = "https://github.com/%s/releases/download/%s/" % (REPO, tag)
     sums = fetch(base + "SHA256SUMS.txt").decode("utf-8")
     listed = {name.strip(): digest.lower() for digest, name in (l.split(None, 1) for l in sums.splitlines() if l.strip())}
+    hashes = {}
+    if include_common:
+        name = "REVIA-GPS-API17.apk"
+        if name not in listed:
+            raise SystemExit("Release has no standalone GPS trial in SHA256SUMS.txt")
+        hashes[name] = sha256(fetch(base + name))
+        if listed[name] != hashes[name]:
+            raise SystemExit(name + " does not match SHA256SUMS.txt")
     if "revia-usb-update.zip" in listed:
         archive = fetch(base + "revia-usb-update.zip")
         if listed["revia-usb-update.zip"] != sha256(archive):
             raise SystemExit("revia-usb-update.zip does not match the release's SHA256SUMS.txt")
         with zipfile.ZipFile(io.BytesIO(archive)) as z:
-            hashes = {}
             for app, name in APPS:
                 path = "revia-update/" + app + ".apk"
                 if z.namelist().count(path) != 1:
@@ -81,14 +88,16 @@ def release_bundle(tag):
         for name in bundle:   # bundle.txt describes the APKs right beside it
             if sha256(z.read(name)) != bundle[name]:
                 raise SystemExit("%s in the release ZIP does not match its bundle.txt" % name)
-    return bundle
+    hashes.update(bundle)
+    return hashes
 
 
 def build(args, out):
     tools = args.tools.resolve()
     subprocess.run(["bash", str(ROOT / "scripts/ci_tools.sh"), str(tools)], check=True, stdout=subprocess.DEVNULL)
     hashes = {}
-    for app, name in APPS:
+    apps = APPS + (("common", "REVIA-GPS-API17.apk"),) if args.include_common else APPS
+    for app, name in apps:
         subprocess.run([sys.executable, str(ROOT / "scripts/build.py"), app, "--android-jar", str(tools / "android.jar"),
                         "--r8-jar", str(tools / "r8.jar"), "--aapt2", str(args.aapt2), "--java", args.java,
                         "--out", str(out / ("build-" + app)),
@@ -109,18 +118,21 @@ def main():
     p.add_argument("--java", default=os.path.join(os.environ["JAVA_HOME"], "bin", "java") if os.environ.get("JAVA_HOME") else "java")
     p.add_argument("--tools", type=Path, default=ROOT / "build/ci-tools", help="pinned build inputs (scripts/ci_tools.sh)")
     p.add_argument("--out", type=Path, help="keep the rebuilt APKs here (default: a temporary folder)")
+    p.add_argument("--include-common", action="store_true", help="also build the independent GPS trial APK")
     source = p.add_mutually_exclusive_group()
     source.add_argument("--release", metavar="vX.Y.Z")
     source.add_argument("--bundle", type=Path)
     a = p.parse_args()
+    if a.include_common and a.bundle:
+        p.error("The standalone GPS APK is outside the installer bundle. Use --release to compare all three APKs.")
 
-    expected = release_bundle(a.release) if a.release else read_bundle(a.bundle.read_text("utf-8")) if a.bundle else None
+    expected = release_bundle(a.release, a.include_common) if a.release else read_bundle(a.bundle.read_text("utf-8")) if a.bundle else None
     with tempfile.TemporaryDirectory(prefix="vn-reproduce-") as tmp:
         out = a.out.resolve() if a.out else Path(tmp)
         out.mkdir(parents=True, exist_ok=True)
         rebuilt = build(a, out)
     same = True
-    for _, name in APPS:
+    for name in rebuilt:
         if expected is None:
             print("%s  %s" % (rebuilt[name], name))
             continue

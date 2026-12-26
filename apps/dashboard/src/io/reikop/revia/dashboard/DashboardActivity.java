@@ -29,6 +29,7 @@ public final class DashboardActivity extends Activity {
     static void enabled(android.content.Context context,boolean on){
         context.getSharedPreferences(AnalysisService.PREFS,0).edit().putBoolean(choice(),on).apply();
         if(!on)FloatService.stop(context);
+        VehicleDataClient.dashboardChanged();
     }
     protected void onCreate(Bundle saved){
         super.onCreate(saved);

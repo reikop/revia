@@ -29,7 +29,23 @@ public final class BundleCheck {
                 }
                 ReleaseFile.need(app.sha256.equals(UsbBundle.hex(hash.digest())),"RANGE");
             }
-            System.out.println("Verified signed USB/OTA release "+args[1]+" and both APK ranges");
+            ReleaseFile.Stop running=()->false;
+            release.authorize(null,running,"jsn_kr",17); // no extra fetch for original head units
+            ReleaseFile.Source ranges=(tag,start,length,out,stop)->{
+                ReleaseFile.need(release.bundle.release.equals(tag)&&length==512,"RANGE");
+                file.seek(start);
+                byte[] bytes=new byte[length];
+                file.readFully(bytes);
+                out.write(bytes);
+            };
+            for(String product:new String[]{"pd_kr","js_kr","adpe_kr","tlfl_kr","qx_kr"}){
+                release.authorize(ranges,running,product,17);
+            }
+            try{
+                release.authorize(ranges,running,"pd_kr2",17);
+                throw new AssertionError("wrong product accepted");
+            }catch(ReleaseFile.Failure expected){ReleaseFile.need("DEVICE".equals(expected.code),"DEVICE");}
+            System.out.println("Verified signed USB/OTA release "+args[1]+", six products and both APK ranges");
             if(args.length>4){
                 // the notes asset: the update key, this release, and the same text the new dashboard APK carries
                 String text=ReleaseNotes.verify(args[1],java.nio.file.Files.readAllBytes(new File(args[4]).toPath()));

@@ -236,7 +236,7 @@ final class Ota {
         report(State.WAIT,"인터넷 연결 후 자동으로 버전을 확인합니다.");
     }
     static void check(){
-        if(VehicleProduct.analysis(Build.PRODUCT))return; // Current OTA bundle targets JSN.
+        if(!VehicleProduct.updates(Build.PRODUCT))return;
         if(address==null||busy()||state==State.FETCH||state==State.CHECK)return;
         offer=null;file=null;notes=null;bytes=0;percent=0;resume=false;
         netError="";verifiedUntil=0;
@@ -344,12 +344,11 @@ final class Ota {
             }});
         }
         void checkIndex(UsbInstaller installer)throws Exception{
-            need(PRODUCT.equals(Build.PRODUCT)&&SDK==Build.VERSION.SDK_INT,"DEVICE");
+            need(VehicleProduct.updates(Build.PRODUCT)&&SDK==Build.VERSION.SDK_INT,"DEVICE");
             ReleaseHttp http=client(pan,meter);
             release=http.check(this);
             active(this);
-            File folder=release.prepare(root());
-            plan=ordered(installer,folder);
+            boolean newer=false;
             names=new String[release.bundle.apps.size()];
             Map<String,File> apks=new HashMap<String,File>();
             int index=0;
@@ -357,10 +356,18 @@ final class Ota {
                 try{
                     PackageInfo info=context.getPackageManager().getPackageInfo(a.packageName,0);
                     names[index]=info.versionName==null?String.valueOf(info.versionCode):info.versionName;installed=true;
+                    newer|=UsbBundle.newer(a,info.versionCode);
                     apks.put(a.packageName,new File(info.applicationInfo.sourceDir));
                 }catch(PackageManager.NameNotFoundException absent){names[index]="미설치";}
                 index++;
             }
+            // v1.0.0 has no targets record. No target check or staging is needed
+            // to report that the signed versions are already installed.
+            if(!newer&&VehicleProduct.trial(Build.PRODUCT)){plan=null;return;}
+            release.authorize(http,this,Build.PRODUCT,Build.VERSION.SDK_INT);
+            active(this);
+            File folder=release.prepare(root());
+            plan=ordered(installer,folder);
             // Unchanged entries come from the installed APK; usually about 1 MB is left to fetch instead of 32 MB.
             for(UsbBundle.App a:plan.apps){
                 String result;
@@ -495,10 +502,10 @@ final class Ota {
                 file=release;offer=plan;bytes=0;notes=found;
                 recovery.reset();netError="";probeAfter=probeFailures=0;verifiedUntil=SystemClock.elapsedRealtime()+65000;
                 next=SystemClock.elapsedRealtime()+6L*3600000;
-                for(UsbBundle.App app:plan.apps)bytes+=file.cost(app);
+                if(plan!=null)for(UsbBundle.App app:plan.apps)bytes+=file.cost(app);
                 resume=cached;received=cachedBytes;installedNames=names;
                 if(!installed)report(State.CURRENT,"업데이트할 앱이 설치되어 있지 않습니다.");
-                else if(plan.apps.isEmpty())report(State.CURRENT,"설치할 새 버전이 없습니다");
+                else if(plan==null||plan.apps.isEmpty())report(State.CURRENT,"설치할 새 버전이 없습니다");
                 else{
                     report(State.OFFER,"새 버전  v"+file.bundle.release+"   ·   "+mb(bytes));
                     if(auto())download();

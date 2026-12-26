@@ -6,7 +6,7 @@
 
 The zip holds one folder, revia-update/, to unzip onto the top of a USB stick: manifest.txt (the release, the head unit
 it is for, the APK signer and each app's versionCode / size / SHA-256 / file name), manifest.sig (RSA SHA-256 over
-manifest.txt with the update key, via openssl) and the APKs. My Apps checks all of it before installing
+manifest.txt with the update key, via openssl), the APKs and a separately signed targets.bin for additional products. My Apps checks all of it before installing
 (apps/hub/.../usb/UsbBundle.java has the format). Version numbers come from the app manifests in this tree, which
 scripts/check_versions.py keeps equal to the release; the APKs must be the ones built from it.
 
@@ -16,10 +16,10 @@ secret); its public half is UsbUpdateKey.java. Never connects to a vehicle.
 import argparse
 import base64
 import hashlib
+import json
 import re
 import subprocess
 import sys
-import tempfile
 import zipfile
 from pathlib import Path
 
@@ -61,7 +61,23 @@ def manifest_text(release, signer, apps, product=PRODUCT, sdk=SDK):
     return ("\n".join(lines) + "\n").encode("ascii")
 
 
-def build(dashboard, hub, key, cert, out, product=PRODUCT, sdk=SDK):
+def additional_targets():
+    profiles = json.loads((ROOT / "docs/vehicles.json").read_text(encoding="utf-8"))
+    targets = sorted({v["product"] for v in profiles if v.get("layout") in ("PD", "JS", "JFPE")})
+    if not targets or PRODUCT in targets or any(not re.fullmatch(r"[a-z0-9_]{1,32}", x) for x in targets):
+        raise ValueError("invalid update targets")
+    return targets
+
+
+def sign(key, text):
+    signed = subprocess.run(["openssl", "dgst", "-sha256", "-sign", str(key)], input=text,
+                            stdout=subprocess.PIPE, check=True).stdout
+    if len(signed) != 256:
+        raise SystemExit("the update key must be RSA 2048")
+    return signed
+
+
+def build(dashboard, hub, key, cert, out, product=PRODUCT, sdk=SDK, include_targets=True):
     releases = set()
     apps = []
     for (package, rel, name), apk in zip(APPS, (dashboard, hub)):
@@ -72,13 +88,16 @@ def build(dashboard, hub, key, cert, out, product=PRODUCT, sdk=SDK):
         raise SystemExit("the two apps have different releases: %s" % sorted(releases))
     release = releases.pop()
     text = manifest_text(release, cert_sha256(cert), apps, product, sdk)
-    with tempfile.TemporaryDirectory(prefix="revia-usb-") as tmp:
-        m, s = Path(tmp) / "manifest.txt", Path(tmp) / "manifest.sig"
-        m.write_bytes(text)
-        subprocess.run(["openssl", "dgst", "-sha256", "-sign", str(key), "-out", str(s), str(m)], check=True)
-        signature = s.read_bytes()
-    if len(signature) != 256:
-        raise SystemExit("the update key must be RSA 2048 (signature of %d bytes)" % len(signature))
+    signature = sign(key, text)
+    extension = None
+    if product == PRODUCT and sdk == SDK and include_targets:
+        # Keep the exact v1.0.0 JSN prefix and both APK offsets. Authorize the
+        # extra products only for this manifest, including both APK digests.
+        names = ",".join(additional_targets())
+        payload = ("REVIA-TARGETS-1\n" + hashlib.sha256(text).hexdigest() + "\n" + names + "\n").encode("ascii")
+        extension = sign(key, payload) + payload
+        if len(extension) > 448:
+            raise ValueError("target authorization exceeds the OTA range")
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as z:   # APKs are already compressed
@@ -86,6 +105,8 @@ def build(dashboard, hub, key, cert, out, product=PRODUCT, sdk=SDK):
         z.writestr("revia-update/manifest.sig", signature)
         z.write(dashboard, "revia-update/dashboard.apk")
         z.write(hub, "revia-update/hub.apk")
+        if extension:
+            z.writestr("revia-update/targets.bin", extension)
     return release, text
 
 

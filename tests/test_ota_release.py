@@ -21,9 +21,9 @@ def archive(files):
 
 
 class OtaReleaseTest(unittest.TestCase):
-    def read_release(self, files):
+    def read_release(self, files, include_common=False):
         with patch.object(reproduce, "fetch", side_effect=lambda url: files[url.rsplit("/", 1)[1]]):
-            return reproduce.release_bundle("v1.0.0")
+            return reproduce.release_bundle("v1.1.0" if include_common else "v1.0.0", include_common)
 
     def test_verify_ota_without_any_installer(self):
         apks = {"revia-update/" + app + ".apk": app.encode() for app, _ in reproduce.APPS}
@@ -35,6 +35,22 @@ class OtaReleaseTest(unittest.TestCase):
         files["revia-usb-update.zip"] += b"changed"
         with self.assertRaisesRegex(SystemExit, "SHA256SUMS"):
             self.read_release(files)
+
+    def test_separate_gps_download_is_required_only_when_requested(self):
+        ota = archive({"revia-update/" + app + ".apk": app.encode() for app, _ in reproduce.APPS})
+        gps = "REVIA-GPS-API17.apk"
+        files = {"revia-usb-update.zip": ota,
+                 "SHA256SUMS.txt": (reproduce.sha256(ota) + "  revia-usb-update.zip\n").encode()}
+        self.assertNotIn(gps, self.read_release(files))
+        with self.assertRaisesRegex(SystemExit, "no standalone GPS"):
+            self.read_release(files, True)
+        files[gps] = b"trial"
+        digest = reproduce.sha256(files[gps])
+        files["SHA256SUMS.txt"] += (digest + "  " + gps + "\n").encode()
+        self.assertEqual(self.read_release(files, True)[gps], digest)
+        files[gps] += b"changed"
+        with self.assertRaisesRegex(SystemExit, "SHA256SUMS"):
+            self.read_release(files, True)
 
     def test_missing_hub_stops_verification(self):
         data = archive({"revia-update/dashboard.apk": b"dashboard"})

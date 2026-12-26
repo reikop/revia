@@ -170,7 +170,7 @@ final class EcoReadings {
     }
     // A batch commonly contains eight zero and nonzero injection samples with the same timestamp.
     // Average by record, never by the number of UI refreshes or transport packets.
-    private void fuel(int raw,long now){
+    void fuel(int raw,long now){
         if(now<times[RATE] || now-times[RATE]>=FRESH_MS || raw==65535)next=used=sum=0;
         if(raw==65535){last=-1;set(RATE,now,Float.NaN);return;}
         if(used==amounts.length)sum-=amounts[next];
@@ -181,28 +181,31 @@ final class EcoReadings {
         set(RATE,now,used>=20 ? sum*.04608f/used : Float.NaN);
     }
     private static int le(byte[] b,int i){return (b[i]&255)|((b[i+1]&255)<<8);}
+    void cluster(float kmh,long now){set(SPEED,now,kmh);trip(now);}
+    void engine(int rpm,long now){set(RPM,now,rpm<65535 ? rpm*.25f : Float.NaN);}
+    void pedal(int raw,long now){set(PEDAL,now,raw<255 ? raw*.390625f : Float.NaN);}
+    void tripComputer(byte[] b,long now){
+        int avg=le(b,0)>>>6, range=le(b,3)&1023;
+        set(AVG,now,avg<1023 && (b[0]&24)==0 ? avg*.1f : Float.NaN);
+        set(RANGE,now,range<1023 && ((b[4]>>2)&3)==1 ? range : Float.NaN);
+    }
     void accept(int fn,byte[] b,long now){
         if(fn==0x76 && b.length==6){fuel(le(b,0),now);return;}
         if(fn==0x10 && b.length==4){
             int speed=(b[1]&255)|((b[2]&1)<<8);
-            set(SPEED,now,speed==511 ? Float.NaN : speed*.5f*((b[2]&2)==0?1f:1.609344f));
-            trip(now);
+            cluster(speed==511 ? Float.NaN : speed*.5f*((b[2]&2)==0?1f:1.609344f),now);
             return;
         }
         if(b.length!=8)return;
         switch(fn){
             case 0x73: // EMS12, verified accelerator position on JSN
-                int pedal=b[6]&255;
-                set(PEDAL,now,pedal<255 ? pedal*.390625f : Float.NaN);
+                pedal(b[6]&255,now);
                 break;
             case 0x20: // EMS11
-                int rpm=le(b,2);
-                set(RPM,now,rpm<65535 ? rpm*.25f : Float.NaN);
+                engine(le(b,2),now);
                 break;
             case 0x12: // CLU13: withhold unknown economy units
-                int avg=le(b,0)>>>6, range=le(b,3)&1023;
-                set(AVG,now,avg<1023 && (b[0]&24)==0 ? avg*.1f : Float.NaN);
-                set(RANGE,now,range<1023 && ((b[4]>>2)&3)==1 ? range : Float.NaN);
+                tripComputer(b,now);
                 break;
             case 0x2d: // 0x557, bank 1 trims, absolute manifold and gauge rail pressure
                 int rail=le(b,5), map=b[4]&255, st=b[0]&255, lt=b[1]&255;

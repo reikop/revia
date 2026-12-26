@@ -12,6 +12,8 @@ import android.util.TypedValue;
 import android.view.*;
 import android.widget.*;
 import io.reikop.revia.i18n.LanguageSettings;
+import io.reikop.revia.common.DeviceIdentity;
+import io.reikop.revia.common.UnitIdentity;
 import io.reikop.revia.i18n.UiText;
 
 /** In-app collection for other head units. Never start the JSN client or make an ECU request. */
@@ -70,8 +72,11 @@ public final class AnalysisScreen extends Activity {
         phone=action(header,"휴대폰 연결",1,new Runnable(){public void run(){
             saveLabels();startActivity(new Intent(AnalysisScreen.this,PanPanel.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
         }});
+        UnitIdentity identity=DeviceIdentity.read(this);
+        cell(row(root,34),new TextView(this),("ko".equals(UiText.language())?"자동 판별   ":"Detected   ")+
+            identity.summary(),18,ICE,1);
         LinearLayout display=row(root,52);
-        cell(display,new TextView(this),t("미수신 값은 0 또는 —로 표시됩니다."),16,MUTED,2);
+        cell(display,new TextView(this),t(VehicleProduct.trial(Build.PRODUCT)?"시험 표시 · 순정 계기와 대조해 주세요":"미수신 값은 0 또는 —로 표시됩니다."),16,MUTED,2);
         boolean enabled=DashboardActivity.enabled(this);
         action(display,enabled?"계기판 끄기":"계기판 켜기",1,new Runnable(){public void run(){
             boolean next=!DashboardActivity.enabled(AnalysisScreen.this);
@@ -81,6 +86,10 @@ public final class AnalysisScreen extends Activity {
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP));
                 finish();
             }else recreate();
+        }});
+        action(display,"GPS 계기판",1,new Runnable(){public void run(){
+            saveLabels();
+            startActivity(new Intent(AnalysisScreen.this,io.reikop.revia.common.CommonActivity.class));
         }});
         LinearLayout fields=row(root,55);
         model=input(fields,"차종 (선택)",prefs.getString("model",VehicleProduct.suggested(Build.PRODUCT)),32,2);

@@ -9,9 +9,9 @@
 
 REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계기판의 **전체 목록**에서 화면을 고르고 **설정 → 화면**에서 즐겨찾기를 정하세요. **REVIA 내 앱**에서 음장과 밝기를 조절하고 자주 쓰는 앱을 열 수 있습니다.
 
-**[REVIA 1.0.0 정식 릴리즈](https://github.com/reikop/revia/releases/tag/v1.0.0)** · [설치 방법과 삭제](INSTALL.md) · [USB·OTA 업데이트](docs/USB_UPDATE.md) · [소스 ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.0.0.zip)
+**[REVIA 1.1.0 정식 릴리즈](https://github.com/reikop/revia/releases/tag/v1.1.0)** · [설치 방법과 삭제](INSTALL.md) · [USB·OTA 업데이트](docs/USB_UPDATE.md) · [소스 ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.1.0.zip)
 
-**첫 설치**　[Windows](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.0.0/revia-installer-android.apk)
+**첫 설치**　[Windows](https://github.com/reikop/revia/releases/download/v1.1.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.1.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.1.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.1.0/revia-installer-android.apk)
 
 설치할 PC나 휴대폰에 맞는 파일 하나만 받으세요. 계기판과 내 앱이 함께 설치됩니다. **실차 검증 전**이며 아래 화면은 예시 데이터입니다. 미확인 차량은 첫 실행부터 원본 신호를 내비에 저장하며 사용자가 확인해야 전송됩니다. [수집 중지와 삭제 방법](docs/VEHICLE_DATA.md)
 
@@ -29,11 +29,13 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 [차종·내비 모델명 검색](https://reikop.github.io/revia/#support) · [내비 모델명 83개 전체 목록](docs/GEN5_MODELS.md) · [자동 판별 방식과 시험 결과](docs/GPS.md)
 
-**정식 REVIA 1.0.0**은 Android API 17과 호환되는 순정 차량 서비스가 필요합니다. 연결 전에 [설치 조건](INSTALL.md)을 확인하세요. 검색 목록은 국내 표준형 5세대 내비를 탑재한 현대 14개·기아 12개 차종군입니다. 목록에 있어도 설치 및 차량 신호 수신 여부는 따로 확인해야 합니다. 기아 LG 내비는 실차 검증 전입니다.
+**정식 REVIA 1.1.0**은 Android API 17과 호환되는 순정 차량 서비스가 필요합니다. 연결 전에 [설치 조건](INSTALL.md)을 확인하세요. 검색 목록은 국내 표준형 5세대 내비를 탑재한 현대 14개·기아 12개 차종군입니다. 목록에 있어도 설치 및 차량 신호 수신 여부는 따로 확인해야 합니다. 기아 LG 내비는 실차 검증 전입니다.
 
-### REVIA GPS 0.1.1 개발 화면
+### REVIA GPS 0.1.1과 자동 판별
 
-시험 앱은 차종과 내비 제조사를 따로 판별합니다. LG 공통 기기명만 확인되면 차종을 미확인으로 남깁니다. i30 PD처럼 세부 모델이 두 개 남으면 후보를 보여주고, 직접 선택할 수도 있습니다. GPS 시험 앱과 PC 판별 도구, 추가 5개 차종의 시험 기능은 개발 중이며 정식 v1.0.0 설치기와 업데이트에 포함되지 않습니다.
+REVIA 1.1.0은 **설정 → 정보**에서 차종과 내비 제조사를 따로 표시합니다. LG 공통 기기명만 확인되면 차종을 미확인으로 남깁니다. **차량 데이터 수집 → GPS 계기판**에서는 i30 PD처럼 후보가 여러 개일 때 직접 모델을 선택할 수 있습니다. 선택은 표시용입니다. [PC에서 판별하기](docs/GPS.md)
+
+[독립 GPS 시험 앱 0.1.1 다운로드](https://github.com/reikop/revia/releases/download/v1.1.0/REVIA-GPS-API17.apk) · 내비에서 일반 앱 설치와 실행이 허용된 경우에만 사용하세요. 위치 권한만 요청합니다. 전체 설치기와 USB·OTA에 별도 APK가 들어 있지는 않습니다.
 
 | 벨로스터 N · 실차 기기 정보 재생 | 기아 K5 · LG 기기 정보 모의 입력 |
 | --- | --- |
@@ -52,15 +54,15 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 | --- | --- | --- |
 | 현대 벨로스터 N (JSN) | `jsn_kr` | 개발 중 |
 | 현대 i30 (PD) | `pd_kr` | 개발 중 |
-| 현대 벨로스터 2018 (JS) | `js_kr` | 개발 중 |
-| 현대 아반떼 2019 (AD PE) | `adpe_kr` | 개발 중 |
-| 현대 투싼 2018 (TL FL) | `tlfl_kr` | 개발 중 |
-| 현대 베뉴 (QX) | `qx_kr` | 개발 중 |
+| 현대 벨로스터 2018 (JS) | `js_kr` | 개발 중 · 제품명 추정 |
+| 현대 아반떼 2019 (AD PE) | `adpe_kr` | 개발 중 · 제품명 추정 |
+| 현대 투싼 2018 (TL FL) | `tlfl_kr` | 개발 중 · 제품명 추정 |
+| 현대 베뉴 (QX) | `qx_kr` | 개발 중 · 제품명 추정 |
 <!-- vehicles:end -->
 
 i30 PD는 공개 주행 기록을 재생했고 JS·AD PE·TL FL·QX는 모의 신호로 시험했습니다. 연식과 사양, 실제 수신 형식에 따라 표시값이 달라질 수 있습니다. [시험 범위와 한계](docs/VEHICLE_DATA.md#trial)
 
-v1.0.0의 서명된 USB·OTA 업데이트는 `jsn_kr` 전용입니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
+**업데이트**　기존 벨로스터 N(`jsn_kr`) 사용자는 [USB·OTA](docs/USB_UPDATE.md)로 갱신하세요. 나머지 5개 시험 차종은 **1.1.0 설치기로 계기판과 내 앱을 한 번 함께 설치**한 뒤, 제품명이 맞으면 이후 서명된 업데이트를 받을 수 있습니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
 
 ### 내 차가 목록에 없나요?
 
@@ -155,7 +157,7 @@ Winamp와 제트오디오는 **EQ**를 누르면 차량 게이지와 10밴드 �
 
 ## 개발과 문서
 
-[빌드·검사](docs/BUILD.md) · [설치 가이드](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [1.0.0 변경 내역](docs/releases/v1.0.0.md) · [외부 자료와 라이선스](NOTICE.md)
+[빌드·검사](docs/BUILD.md) · [설치 가이드](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [1.1.0 변경 내역](docs/releases/v1.1.0.md) · [외부 자료와 라이선스](NOTICE.md)
 
 ## 라이선스와 출처
 

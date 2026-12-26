@@ -17,6 +17,16 @@ public class UsbHarness {
   File dir = new File(a[0]);
   UsbBundle b = UsbBundle.verify(UsbBundle.read(new File(dir, "manifest.txt"), 2048), UsbBundle.read(new File(dir, "manifest.sig"), 256), UsbBundle.key(a[1]));
   b.checkDevice("jsn_kr", 17);
+  byte[] extra=UsbBundle.read(new File(dir,UsbBundle.TARGETS),UsbBundle.MAX_TARGETS);
+  for(String name:new String[]{"pd_kr","js_kr","adpe_kr","tlfl_kr","qx_kr"})b.checkTarget(name,17,extra);
+  for(String bad:new String[]{"pd","pd_kr2","PD_KR","",null}){
+   try{b.checkTarget(bad,17,extra);throw new AssertionError("unexpected target");}catch(java.io.IOException expected){}
+  }
+  try{b.checkTarget("pd_kr",18,extra);throw new AssertionError("other SDK");}catch(java.io.IOException expected){}
+  try{b.checkTarget("pd_kr",17,null);throw new AssertionError("missing targets");}catch(java.io.IOException expected){}
+  extra[0]^=1;
+  try{b.checkTarget("pd_kr",17,extra);throw new AssertionError("tampered");}catch(java.io.IOException expected){}
+
   for (UsbBundle.App app : b.apps) b.checkApk(new File(dir, app.file), app);
   System.out.println("OK " + b.release + " " + b.apps.get(0).packageName + " " + b.apps.get(1).packageName);
  }
@@ -61,7 +71,7 @@ class UsbUpdateTests(unittest.TestCase):
             out = t / "revia-usb-update.zip"
             release, text = usb.build(apks[0], apks[1], t / "update.pem", t / "cert.pem", out)
             with zipfile.ZipFile(out) as z:
-                self.assertEqual(sorted(z.namelist()), ["revia-update/dashboard.apk", "revia-update/hub.apk", "revia-update/manifest.sig", "revia-update/manifest.txt"])
+                self.assertEqual(sorted(z.namelist()), ["revia-update/dashboard.apk", "revia-update/hub.apk", "revia-update/manifest.sig", "revia-update/manifest.txt", "revia-update/targets.bin"])
                 z.extractall(t / "stick")
             self.assertIn(b"product=jsn_kr\nsdk=17\n", text)
             # My Apps' checks, compiled from the app source
@@ -73,6 +83,33 @@ class UsbUpdateTests(unittest.TestCase):
             ok = run(java, "-cp", classes, "UsbHarness", stick, pub_hex)
             self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
             self.assertIn("OK " + release + " io.reikop.revia.dashboard io.reikop.revia.carplayhub", ok.stdout)
+            # Compile the production OTA range reader with only the ephemeral test key.
+            key_java = t / "UsbUpdateKey.java"
+            key_java.write_text("package io.reikop.revia.carplayhub.usb; public class UsbUpdateKey {"
+                                f'public static final String DER="{pub_hex}";}}')
+            pan = ROOT / "pan/src"
+            r = run(javac, "-encoding", "UTF-8", "-cp", classes, "-d", classes, key_java,
+                    pan / "ReleaseFile.java", pan / "ApkDelta.java", pan / "ReleaseNotes.java",
+                    ROOT / "pan/tests/BundleCheck.java")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            check = [java, "-cp", classes, "io.reikop.revia.dashboard.BundleCheck", out, release, *apks]
+            good = run(*check)
+            self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+            with zipfile.ZipFile(out) as z:
+                payload = z.read("revia-update/targets.bin")
+            modified = out.read_bytes().replace(payload, bytes([payload[0] ^ 1]) + payload[1:])
+            out.write_bytes(modified)
+            self.assertNotEqual(run(*check).returncode, 0)
+            # No v1.0.0 manifest alone may authorize a trial product.
+            usb.build(apks[0], apks[1], t / "update.pem", t / "cert.pem", out, include_targets=False)
+            self.assertNotEqual(run(*check).returncode, 0)
+            # A valid signature bound to another manifest must also be refused.
+            extra = stick / "targets.bin"
+            import hashlib
+            wrong = payload[256:].replace(hashlib.sha256(text).hexdigest().encode(), b"0" * 64)
+            extra.write_bytes(usb.sign(t / "update.pem", wrong) + wrong)
+            self.assertNotEqual(run(java, "-cp", classes, "UsbHarness", stick, pub_hex).returncode, 0)
+            extra.write_bytes(payload)
             # a different APK under the same name is refused (size / SHA-256)
             data = bytearray((stick / "hub.apk").read_bytes()); data[-30] ^= 1; (stick / "hub.apk").write_bytes(bytes(data))
             bad = run(java, "-cp", classes, "UsbHarness", stick, pub_hex)

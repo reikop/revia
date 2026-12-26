@@ -20,6 +20,19 @@ python3 scripts/apk_info.py build/local/*.apk
 
 두 앱은 공개 AOSP 플랫폼 테스트 인증서를 사용합니다. 배포용 업데이트 서명키는 별개이며 저장소에 포함하지 않습니다.
 
+## 공통 GPS 시험판 · Standalone GPS trial
+
+`--include-common`을 지정하면 위 두 앱과 함께 API 17 이상용 [REVIA GPS](GPS.md)를 만듭니다. 새 출력 폴더를 사용하세요. 공개 AOSP 테스트 인증서로 서명합니다. v1.1.0 태그 소스에서 마지막 명령으로 공개한 APK 3개의 일치 여부를 확인할 수 있습니다. 기아 LG 기기의 설치와 서비스는 실차 확인 전입니다.
+
+This optional local build adds `io.reikop.revia.common` to the two APKs above. The GPS trial is separate from the two-app installer and OTA bundle. Run the last command from the v1.1.0 tag to verify all three published APKs.
+
+```sh
+python3 scripts/vehicle_list.py --check
+python3 scripts/reproduce.py --include-common --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --out build/gen5-gps
+python3 scripts/apk_info.py build/gen5-gps/REVIA-GPS-API17.apk
+python3 scripts/reproduce.py --include-common --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release v1.1.0
+```
+
 ## Tests
 
 The full web tests also require Node.js, npm and the pinned OCR assets. See [CI](../.github/workflows/ci.yml) for all checks.
@@ -33,11 +46,11 @@ python3 webapp/build.py
 
 ## 배포 경계 · Release boundaries
 
-- [Ubuntu 워크플로](../.github/workflows/release.yml)는 REVIA 전용 `REVIA_OTA_KEY`가 설정된 경우에만 서명할 수 있습니다. 버전 태그는 정식 배포용이고 수동 실행은 시험 산출물만 만듭니다. 첫 설치판 v1.0.0은 아래 macOS 빌드를 사용하며 태그 자동 배포에서 제외합니다.
+- [Ubuntu 워크플로](../.github/workflows/release.yml)는 REVIA 전용 `REVIA_OTA_KEY`가 설정된 경우에만 서명할 수 있습니다. 버전 태그는 정식 배포용이고 수동 실행은 시험 산출물만 만듭니다. 전체 설치판 v1.0.0과 v1.1.0은 아래 macOS 빌드를 사용하며 태그 자동 배포에서 제외합니다.
 - The OTA workflow requires REVIA's own update signing key. It produces `revia-usb-update.zip`, `revia-release-notes.bin` and `SHA256SUMS.txt`. It never deploys the original project's website. Tag publication is separate from a source push.
 - A signed local build via `scripts/build_release.sh` creates `build/release/release.json`. `scripts/verify_release.py` and the legacy command-line installer read that local inventory. This project does not ship historical installation APKs in the current tree.
 
-## 설치기 4종과 OTA 전체 빌드
+## 설치기 4종, OTA와 독립 GPS 시험판 전체 빌드
 
 macOS에서 JDK 17, Build Tools 34.0.0, platforms/android-34, osacompile, codesign을 준비합니다. 저장소 밖의 REVIA 전용 업데이트 키와 휴대폰 서명용 PKCS12를 사용합니다. 키스토어의 별칭은 `installer`입니다. 비밀값은 출력하거나 소스에 저장하지 마세요.
 
@@ -48,7 +61,7 @@ export KS_PASS_FILE="$HOME/.config/revia/phone-installer.pass"
 bash scripts/build_full_release.sh
 ```
 
-The last line prints the verified folder. The script verifies both embedded APKs in every installer against the signed USB bundle, verifies the phone signature and writes one checksum list for all six downloads. Publishing is separate. This first release is locally signed and has no GitHub Actions build attestation.
+The last line prints the verified folder. The script compares both embedded APKs in all four installers with the signed USB bundle, verifies the phone and standalone GPS signatures and writes one checksum list for all seven downloads. The v1.0.0 and v1.1.0 full releases are signed locally on macOS and have no GitHub Actions build attestation. Publishing is separate.
 
 ## 대응 소스 · Corresponding Source
 

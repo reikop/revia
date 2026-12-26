@@ -24,6 +24,7 @@ final class ReleaseFile {
     static void active(Stop stop)throws Failure{need(!stop.stopped(),"STOP");}
     final UsbBundle bundle;
     final byte[] data,signature;
+    private byte[] targets;
     private final long first;
     /** Plans to rebuild an APK from the installed one (ApkDelta), by SHA-256. */
     private final Map<String,ApkDelta> deltas=Collections.synchronizedMap(new HashMap<String,ApkDelta>());
@@ -66,6 +67,25 @@ final class ReleaseFile {
         active(stop);
         return parse(out.toByteArray());
     }
+    /** A v1 reader stops at the two APKs. New products need one extra range
+     * at their signed sizes, pinned to the release selected by latest(). */
+    void authorize(Source source,Stop stop,String product,int sdk)throws Exception{
+        targets=null;
+        if(bundle.product.equals(product)){bundle.checkDevice(product,sdk);return;}
+        UsbBundle.App last=bundle.apps.get(1);
+        ByteArrayOutputStream out=new ByteArrayOutputStream(512);
+        source.get(bundle.release,offset(last)+last.bytes,512,out,stop);
+        active(stop);
+        byte[] raw=out.toByteArray();
+        need(raw.length==512,"FORMAT");
+        int size=record(raw,0,UsbBundle.TARGETS,UsbBundle.MAX_TARGETS);
+        int start=header(UsbBundle.TARGETS);
+        need(start+size<=raw.length,"FORMAT");
+        byte[] signed=Arrays.copyOfRange(raw,start,start+size);
+        try{bundle.checkTarget(product,sdk,signed);}
+        catch(Exception e){throw new Failure("DEVICE");}
+        targets=signed;
+    }
     long offset(UsbBundle.App app)throws Failure{
         long at=first;
         for(UsbBundle.App known:bundle.apps){
@@ -105,6 +125,9 @@ final class ReleaseFile {
         need(root.isDirectory()||root.mkdirs(),"SPACE");
         File folder=new File(root,bundle.apps.get(0).sha256+"-"+bundle.apps.get(1).sha256);
         need(folder.isDirectory()||folder.mkdir(),"SPACE");
+        File extra=new File(folder,UsbBundle.TARGETS);
+        if(targets!=null)write(extra,targets);
+        else if(extra.exists())need(extra.delete(),"SPACE");
         write(new File(folder,UsbBundle.MANIFEST),data);
         write(new File(folder,UsbBundle.SIGNATURE),signature);
         return folder;
@@ -115,7 +138,7 @@ final class ReleaseFile {
         if(list==null)return;
         for(File dir:list){
             if(dir.equals(keep)||!dir.getName().matches("[0-9a-f]{64}-[0-9a-f]{64}"))continue;
-            for(String n:new String[]{"manifest.txt","manifest.sig","hub.apk","dashboard.apk","hub.apk.part","dashboard.apk.part"})
+            for(String n:new String[]{"manifest.txt","manifest.sig",UsbBundle.TARGETS,"hub.apk","dashboard.apk","hub.apk.part","dashboard.apk.part"})
                 new File(dir,n).delete();
             dir.delete();
         }

@@ -14,9 +14,9 @@ final class TyreReader extends IHscanMicomListener.Stub {
     private final TyrePoll poll;
     private volatile boolean listening;
 
-    TyreReader(HscanDataClient.Gate gate,Telemetry data,long session){
+    TyreReader(HscanDataClient.Gate gate,Telemetry data,long session,boolean pd){
         this.gate=gate;
-        poll=new TyrePoll(data,session,SystemClock.elapsedRealtime());
+        poll=new TyrePoll(data,session,SystemClock.elapsedRealtime(),pd);
     }
 
     public void onMicomReadyChanged(boolean ready){poll.ready(true,ready,SystemClock.elapsedRealtime());}

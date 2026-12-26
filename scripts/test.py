@@ -26,6 +26,7 @@ def main():
     sources = [ROOT / "shared/src/io/reikop/revia/vehicle/Telemetry.java", ROOT / "shared/src/io/reikop/revia/vehicle/Fmt.java",
                ROOT / "shared/src/io/reikop/revia/i18n/UiText.java",
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/HscanFrameDecoder.java",
+               ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/TrialSignals.java",
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/AnalysisLog.java",
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/VehicleProduct.java",
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/TyrePoll.java",
@@ -34,6 +35,9 @@ def main():
                ROOT / "shared/src/io/reikop/revia/vehicle/NaviLanes.java", ROOT / "shared/src/io/reikop/revia/vehicle/NaviSafety.java",
                ROOT / "shared/src/io/reikop/revia/vehicle/RoadAhead.java"]
     sources += [hub / (name + ".java") for name in ("RadioTrial", "BluetoothSession", "RebootRequest", "QuickEntryPolicy", "BrightnessProfiles")]
+    sources.append(ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/CommonSignals.java")
+    sources += [ROOT / "shared/src/io/reikop/revia/common" / name for name in
+                ("Models.java", "UnitIdentity.java", "SpeedProbe.java", "GpsTrip.java")]
     tests = sorted((ROOT / "tests").glob("*Test.java"))
     sources += [ROOT / "shared/src/io/reikop/revia/diagnostics/ErrorLog.java", ROOT / "shared/src/io/reikop/revia/vehicle/DashboardPage.java", ROOT / "shared/src/io/reikop/revia/vehicle/HeaderClock.java",
                 ROOT / "shared/src/io/reikop/revia/vehicle/TaxiMeter.java"]
@@ -54,6 +58,7 @@ def main():
     sources += [ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/NaviRecord.java"]
     libs = os.pathsep.join(str(ROOT / "third_party/dexlib2" / n) for n in ("dexlib2-2.5.2.jar", "guava-27.1-android.jar", "failureaccess-1.0.1.jar"))
     sources += [ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/WebVault.java"]
+    sources += [ROOT / "scripts/VehicleReplay.java"]
     sources += tests
     with tempfile.TemporaryDirectory(prefix="vn-public-tests-") as temporary:
         subprocess.run([str(javac), "-encoding", "UTF-8", "-nowarn", "-cp", libs, "-d", temporary,

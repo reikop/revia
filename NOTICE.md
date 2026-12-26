@@ -9,6 +9,8 @@ REVIA 프로그램은 [GNU GPL 제3판 전용](LICENSE)이며 [제7조 b항 저�
 
 REVIA는 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard/tree/0da8d27f100687db7ffe48cc99550209e60bed0a)의 소스에서 출발했습니다. 2026-12-23에 공통 계기판 21개로 정리하고 REVIA의 독립 이력을 시작했습니다. 원 프로젝트 및 기여자의 저작권과 외부 의존성 고지를 보존합니다. REVIA 전용 웹 서비스는 아직 배포되지 않았습니다.
 
+REVIA GPS의 내비 모델명과 차종 코드는 2026-12-26 [현대](https://update.hyundai.com/KR/KO/updateNoticeView/software-version)·[기아](https://update.kia.com/KR/KO/updateNoticeView/software-version) 국내 표준형 5세대 목록을 대조했습니다. 상표와 제품명의 권리는 각 권리자에게 있습니다. 제조사의 보증이나 호환성 인증은 없습니다.
+
 주유 영수증 인식은 PaddleOCR 한국어 모델과 ONNX Runtime Web 묶음을 사용합니다. APK에는 포함하지 않으며, 차량 화면이 처음 한 번 `https://reikop.io/revia/`에서 받아 고정 해시로 검증한 뒤 휴대폰에 저장합니다. 묶음의 원본과 라이선스는 `webapp/ocr/package_reader.py`가 생성하는 `paddle-notices.txt`(공개 사이트의 `receipt-notices.txt`, 릴리스의 `vn-receipt-ko.html`)를 참고하세요.
 
 계기판의 ARMv7 HTTPS 실행 파일과 CA 묶음은 [별도 고지문](third_party/vnnet/THIRD_PARTY_NOTICES.txt)의 curl, OpenSSL, c-ares, Mozilla 인증서 조건을 따릅니다. 이 고지문을 APK에도 넣습니다.
@@ -28,6 +30,8 @@ REVIA의 내비게이션 화살표와 도로 심벌은 OpenAI 이미지 생성 �
 선택형 `menu-entry/`에는 직접 작성한 메뉴 연결 helper, 컴파일 선언, 원본 식별 해시만 제공합니다. 빌드 스크립트는 사용자가 제공한 정확한 OEM 원본을 로컬에서 재구성합니다. 생성 APK와 디컴파일 트리는 제조사 코드를 포함하므로 이 프로젝트 산출물로 재배포하지 않습니다. `prepare_menu_tools.py`가 받는 외부 JAR·공개 AOSP 테스트 키·인증서는 출처별 권리가 적용되며 저장소/릴리스에 번들하지 않습니다.
 
 ## i30 PD 포팅에서 가져온 부분
+
+REVIA 1.1.0의 i30 PD 신호 해석과 오프라인 재생 시험에는 sung9155의 [HSCAN 해석 기록](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/HSCAN_DECODE.md), [타이어 온도 응답 기록](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/OBD_PROBE.md), [뒤 두 바퀴 온도 순서 정정](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/SIGNALS.md#L87-L88)과 해당 버전의 공개 주행 표본을 참고했습니다. 원본 주행 기록은 REVIA에 포함하지 않습니다.
 
 ECO 화면의 순간 연비, 주행 연료비 계기와 2분 막대그래프는 [sung9155의 i30 PD EcoCluster](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/shared/src/io/reikop/revia/vehicle/EcoCluster.java)(MIT)를 바탕으로 JSN에 맞게 다시 그렸습니다. 벨로스터의 수신 신호로 계산하고 엔진 그래프를 별도 보기로 제공합니다.
 

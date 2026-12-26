@@ -17,6 +17,13 @@ phone="$out/revia-installer-android.apk"
 OUT="$phone" bash installer/android/build.sh
 "$JAVA_HOME/bin/java" -jar "$ANDROID_HOME/build-tools/34.0.0/lib/apksigner.jar" verify --verbose --print-certs "$phone"
 python3 scripts/package_installer.py --out "$out" --apks "$APKS" --android-apk "$phone"
+# Independent GPS trial. Keep it outside the two-app installers and USB bundle.
+tools="${TOOLS:-$PWD/build/ci-tools}"
+python3 scripts/build.py common --android-jar "$tools/android.jar" --r8-jar "$tools/r8.jar" \
+    --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --java "$JAVA_HOME/bin/java" --out "$stage/build-common"
+python3 scripts/sign_apk_v1_legacy.py --key "$tools/platform.pk8" --cert "$tools/platform.x509.pem" \
+    "$stage/build-common/common-UNSIGNED.apk" "$out/REVIA-GPS-API17.apk"
+"$JAVA_HOME/bin/java" -jar "$ANDROID_HOME/build-tools/34.0.0/lib/apksigner.jar" verify --min-sdk-version 17 "$out/REVIA-GPS-API17.apk"
 python3 - "$out" <<'PY'
 from pathlib import Path
 from zipfile import ZipFile
@@ -33,7 +40,7 @@ for os in ['windows.zip','linux.zip','mac.zip','android.apk']:
             if not files or any(z.read(s) != data for s in files):
                 raise SystemExit('Wrong APK: ' + os + ' ' + name)
 files = sorted(p for p in folder.iterdir() if p.name != 'SHA256SUMS.txt')
-if len(files) != 6: raise SystemExit('Unexpected release assets')
+if len(files) != 7: raise SystemExit('Unexpected release assets')
 (folder/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in files))
 PY
 (cd "$out" && shasum -a 256 -c SHA256SUMS.txt)

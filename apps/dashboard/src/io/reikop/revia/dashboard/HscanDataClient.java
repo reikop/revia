@@ -15,12 +15,12 @@ import java.util.ArrayDeque;
 final class HscanDataClient {
     interface Gate { boolean accepts(); }
     private final Gate gate;
+    private final VehicleProduct.Layout layout=VehicleProduct.layout(android.os.Build.PRODUCT);
     private Session session;
     HscanDataClient(Gate gate) { this.gate = gate; }
 
     synchronized void start() {
-        // Any jsn_kr build: the decoder takes only exact captured-250902 frames, so other framing is simply ignored.
-        if (session != null || !"jsn_kr".equals(android.os.Build.PRODUCT)) return;
+        if (session != null || layout==VehicleProduct.Layout.NONE) return;
         session = new Session();
         session.decoder.start();
         session.reader.start();
@@ -53,19 +53,26 @@ final class HscanDataClient {
         private long sequence;
         final Thread reader, decoder;
         private volatile Thread tyreWorker;
+        private final TrialSignals trial=layout==VehicleProduct.Layout.JSN?null:
+            new TrialSignals(layout,VehicleDash.webTelemetry());
+        private volatile long trialReadyUntil=-1;
+        private boolean canQuery(long now){
+            return layout==VehicleProduct.Layout.JSN || (layout==VehicleProduct.Layout.PD&&now<trialReadyUntil);
+        }
         private long lastTyreSession=-1;
 
         // Start only alongside live HSCAN traffic. Never block the receiver or UI on an OEM call.
         private void checkTyres(long now){
+            if(!canQuery(now))return;
             final Telemetry data=VehicleDash.webTelemetry();
             final long tyreSession=data.tyreSession();
             if(tyreSession<0||tyreSession==lastTyreSession||!active||!gate.accepts()||!data.hasTyrePressure(now)
                 ||(tyreWorker!=null&&tyreWorker.isAlive()))return;
             lastTyreSession=tyreSession;
-            final Gate live=new Gate(){public boolean accepts(){return active&&gate.accepts()&&data.tyreSession()==tyreSession;}};
+            final Gate live=new Gate(){public boolean accepts(){return active&&gate.accepts()&&canQuery(SystemClock.elapsedRealtime())&&data.tyreSession()==tyreSession;}};
             Thread worker=new Thread(new Runnable(){public void run(){
                 try{
-                    if(live.accepts())new TyreReader(live,data,tyreSession).runSession();
+                    if(live.accepts())new TyreReader(live,data,tyreSession,layout==VehicleProduct.Layout.PD).runSession();
                 }catch(InterruptedException stop){Thread.currentThread().interrupt();}
                 catch(android.os.RemoteException e){android.util.Log.w("VehicleDash","TPMS BCM disconnected",e);}
                 catch(RuntimeException e){android.util.Log.w("VehicleDash","TPMS BCM unavailable",e);}
@@ -138,7 +145,15 @@ final class HscanDataClient {
         }
 
         private void decode() {
-            HscanFrameDecoder parser = new HscanFrameDecoder(new HscanFrameDecoder.Sink() {
+            HscanFrameDecoder parser = trial!=null ? HscanFrameDecoder.analysis(new HscanFrameDecoder.Frames(){
+                public void valid(byte[] frame,long now){
+                    synchronized(delivery){
+                        if(!active||!gate.accepts())return;
+                        trial.valid(frame,now);
+                        trialReadyUntil=trial.readyUntil();
+                    }
+                }
+            }) : new HscanFrameDecoder(new HscanFrameDecoder.Sink() {
                 public void record(int function, byte[] data, long receivedAt) {
                     synchronized (delivery) {
                         if (active && gate.accepts()) VehicleDash.hscanJsn(0xc7, function, data, receivedAt);
@@ -156,7 +171,10 @@ final class HscanDataClient {
                         if (!active) break;
                         chunk = queue.removeFirst();
                     }
-                    if (chunk.sequence != previous + 1) parser.reset();
+                    if (chunk.sequence != previous + 1){
+                        parser.reset();
+                        if(trial!=null){trial.reset();trialReadyUntil=-1;}
+                    }
                     previous = chunk.sequence;
                     parser.setDriveActive(DriveFeed.active());
                     parser.accept(chunk.bytes, 0, chunk.length, chunk.time);

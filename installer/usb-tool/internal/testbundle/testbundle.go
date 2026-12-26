@@ -74,7 +74,10 @@ func WriteZip(dir string, files map[string][]byte) string {
 		panic(err)
 	}
 	z := zip.NewWriter(f)
-	for _, n := range []string{"manifest.txt", "manifest.sig", "dashboard.apk", "hub.apk"} {
+	for _, n := range []string{"manifest.txt", "manifest.sig", "dashboard.apk", "hub.apk", "targets.bin"} {
+		if _, ok := files[n]; !ok {
+			continue
+		}
 		w, _ := z.Create("revia-update/" + n)
 		w.Write(files[n])
 	}

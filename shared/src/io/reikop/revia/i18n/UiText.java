@@ -11,7 +11,7 @@ import java.util.Map;
 public final class UiText {
     /** Korean startup needs only the small override table. English-only labels may still request en(). */
     private static final class English {
-        static final Map<String,String> EN=new HashMap<String,String>(1542);
+        static final Map<String,String> EN=new HashMap<String,String>(1546);
         static {
             EN.put("\n\nAP 켜짐·IP 할당은 상태와 실제 iPhone에서 따로 확인하세요.","\n\nCheck AP state and IP assignment separately in status and on the iPhone.");
             EN.put("\n\n바로가기 버튼이 꺼져 있습니다. ☆를 길게 눌러 순정 설정을 열면 ☆ 연결이 풀리는데, 그때 내 앱을 다시 열 방법이 없습니다. 바로가기 버튼도 켜 두세요.","\n\nThe shortcut button is off. Opening the stock settings with a long press of ☆ unlinks ☆, and then there is no way back to My Apps. Turn the shortcut button on too.");
@@ -72,6 +72,7 @@ public final class UiText {
             EN.put("F1 핸들 스킨","F1 wheel skins");
             EN.put("G 원","G circle");
             EN.put("GPLv3 · 수정 및 재배포 가능 · 무보증","GPLv3 · Modification and redistribution allowed · No warranty");
+            EN.put("GPS 계기판","GPS dash");
             EN.put("GPS 끊김","GPS lost");
             EN.put("GPS 수신 대기","Waiting for GPS");
             EN.put("GPS 신호를 기다리는 중","Waiting for GPS");
@@ -626,6 +627,7 @@ public final class UiText {
             EN.put("시작합니다","Starting");
             EN.put("시험 접속정보 보기","Show test credentials");
             EN.put("시험 중","Testing");
+            EN.put("시험 표시 · 순정 계기와 대조해 주세요","Trial readings · Check against factory gauges");
             EN.put("시험 핫스팟 켜기","Test hotspot");
             EN.put("신호 3종과 값 변화 2종이 확인된 구간만 저장합니다","Saving samples with 3+ slots, at least 2 changing");
             EN.put("신호 단속","Red light camera");
@@ -811,6 +813,7 @@ public final class UiText {
             EN.put("이 기기에서 재시작 기능을 사용할 수 없습니다.","Restart is unavailable on this device.");
             EN.put("이 시스템에서 바로가기 서비스를 시작할 수 없습니다.","This system cannot start the shortcut service.");
             EN.put("이 차의 순정 내비를 고쳐 설치합니다. 내비 데이터를 먼저 백업하고, 설치하는 동안 내비가 잠시 다시 시작됩니다. 원래대로로 되돌릴 수 있습니다.","Patches and installs this car's factory navigation. Its data is backed up first, and the navigation restarts briefly. Restore factory undoes it.");
+            EN.put("이 차종의 온도 응답은 확인 전입니다","Temperature response unverified for this model");
             EN.put("이 헤드유닛과 호환되는 REVIA 업데이트를 선택하세요.","Choose a REVIA update compatible with this head unit.");
             EN.put("이 화면에서 시작한 검색을 종료했습니다.","Stopped discovery started from this screen.");
             EN.put("이동식 단속","Mobile speed camera");

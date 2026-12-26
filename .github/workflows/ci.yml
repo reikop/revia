@@ -1,4 +1,4 @@
-# Every push and pull request: host tests, then both API17 apps built (unsigned) from the pinned inputs.
+# Every push and pull request: host tests, then both car apps and the standalone GPS trial built (unsigned) from the pinned inputs.
 name: CI
 on:
   push:
@@ -33,10 +33,10 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_*.py'
           bash installer/test/run.sh linux
           bash installer/android/test/test.sh
-      - name: Build both apps (unsigned)
+      - name: Build the car apps and standalone GPS trial (unsigned)
         run: |
           bash scripts/ci_tools.sh build/ci-tools
-          for app in dashboard hub; do
+          for app in dashboard hub common; do
             python3 scripts/build.py "$app" --android-jar build/ci-tools/android.jar --r8-jar build/ci-tools/r8.jar \
               --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --java "$JAVA_HOME/bin/java" --out "build/ci-$app" \
               --platform-key build/ci-tools/platform.pk8 --platform-cert build/ci-tools/platform.x509.pem
@@ -64,8 +64,8 @@ jobs:
       - name: Reproducible car APKs (two signed builds, two time zones, identical bytes; SECURITY.md)
         run: |
           AAPT2="$ANDROID_HOME/build-tools/34.0.0/aapt2"
-          TZ=Asia/Seoul python3 scripts/reproduce.py --aapt2 "$AAPT2" --tools build/ci-tools | tee build/repro-kst.txt
-          TZ=UTC python3 scripts/reproduce.py --aapt2 "$AAPT2" --tools build/ci-tools | tee build/repro-utc.txt
+          TZ=Asia/Seoul python3 scripts/reproduce.py --include-common --aapt2 "$AAPT2" --tools build/ci-tools | tee build/repro-kst.txt
+          TZ=UTC python3 scripts/reproduce.py --include-common --aapt2 "$AAPT2" --tools build/ci-tools | tee build/repro-utc.txt
           cmp build/repro-kst.txt build/repro-utc.txt
           { echo '### Reproducible car APKs (SHA-256)'; echo '```'; cat build/repro-utc.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

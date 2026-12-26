@@ -89,7 +89,7 @@ func Write(zipPath, mount string, log func(string), progress func(float64)) (*bu
 	}
 	removeAppleDouble(mount, final)
 	got := ReadStick(mount)
-	if got.State != "ok" || got.Release != m.Release {
+	if got.State != "ok" || got.Release != m.Release || strings.Join(got.Manifest.Targets, ",") != strings.Join(m.Targets, ",") {
 		return nil, errors.New("USB에서 다시 읽은 번들이 맞지 않습니다: " + got.Problem)
 	}
 	log("USB에서 다시 읽어 확인")

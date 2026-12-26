@@ -3,6 +3,7 @@
 package io.reikop.revia.vehicle;
 
 import io.reikop.revia.i18n.UiText;
+import io.reikop.revia.dashboard.VehicleProduct;
 import io.reikop.revia.i18n.LanguageSettings;
 import android.app.Activity;
 import android.graphics.Canvas;
@@ -238,7 +239,8 @@ public final class VehicleDash extends View implements Runnable {
         recordsReady=true;
     }
     private VehicleDash(Activity a) { super(a); activity=a; artwork=new ArtworkLoader(a,this);
-        settingsState.analysis=io.reikop.revia.dashboard.VehicleProduct.analysis(android.os.Build.PRODUCT);
+        settingsState.analysis=VehicleProduct.analysis(android.os.Build.PRODUCT);
+        settingsState.tyreSupported=VehicleProduct.tyreQuery(android.os.Build.PRODUCT);
         renderer.setAnalysisAvailable(settingsState.analysis);
         android.content.SharedPreferences prefs=ui();
         loadTyreTemperature(prefs);
@@ -1125,6 +1127,7 @@ public final class VehicleDash extends View implements Runnable {
                 break;
             case SettingsPanel.FONT: fontFirstScan();break;
             case SettingsPanel.INFO:
+                settingsState.identity=io.reikop.revia.common.DeviceIdentity.read(activity).summary();
                 if(settingsState.version.isEmpty())try{
                     String version=activity.getPackageManager().getPackageInfo(activity.getPackageName(),0).versionName;
                     if(version!=null)settingsState.version=version;
@@ -1211,6 +1214,7 @@ public final class VehicleDash extends View implements Runnable {
         if(a==SettingsPanel.N_MINI_ON||a==SettingsPanel.N_MINI_OFF){naviMini=a==SettingsPanel.N_MINI_ON;ui().edit().putBoolean("navi_mini",naviMini).apply();syncNaviState();return;}
         if(a==SettingsPanel.N_SAFE_ON||a==SettingsPanel.N_SAFE_OFF){naviSafety=a==SettingsPanel.N_SAFE_ON;ui().edit().putBoolean("navi_safety",naviSafety).apply();syncNaviState();return;}
         if(a==SettingsPanel.D_TYRE_ON||a==SettingsPanel.D_TYRE_OFF){
+            if(!settingsState.tyreSupported)return;
             boolean enabled=a==SettingsPanel.D_TYRE_ON;
             DATA.enableTyreTemperature(enabled);
             ui().edit().putBoolean(TYRE_PREF,enabled).apply();
@@ -1526,9 +1530,11 @@ public final class VehicleDash extends View implements Runnable {
     }
     // Keep the original key so an explicit off survives upgrades. Both entry points
     // load it before starting the shared receiver, including a floating-only boot.
-    private static final String TYRE_PREF="tyre_temperature_trial";
+    private static final String TYRE_PREF=VehicleProduct.analysis(android.os.Build.PRODUCT)?
+        "tyre_temperature_trial."+android.os.Build.PRODUCT:"tyre_temperature_trial";
     public static void loadTyreTemperature(android.content.SharedPreferences prefs){
-        try{DATA.enableTyreTemperature(prefs.getBoolean(TYRE_PREF,true));}
+        String product=android.os.Build.PRODUCT;
+        try{DATA.enableTyreTemperature(VehicleProduct.tyreQuery(product)&&prefs.getBoolean(TYRE_PREF,!VehicleProduct.analysis(product)));}
         catch(ClassCastException invalid){DATA.enableTyreTemperature(false);}
     }
     public static Telemetry webTelemetry(){return DATA;}

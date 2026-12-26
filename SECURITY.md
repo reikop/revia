@@ -4,11 +4,11 @@
 
 ## 1. Distribution
 
-REVIA 1.0.0 includes four installers, signed updates for jsn_kr and optional report delivery. Other online services are described for development. In-car use is unverified. Compatible non-jsn_kr units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
+REVIA 1.1.0 includes four installers, a separate GPS trial, signed updates for six product names (the five new ones require both 1.1.0 apps first) and optional report delivery. Other online services are described for development. In-car use is unverified. Compatible non-jsn_kr units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
 
 ## 2. Verification
 
-[Build instructions](docs/BUILD.md) cover both APKs. A dedicated key signs REVIA update bundles and release notes. The separate public AOSP platform test certificate used on the APKs for head unit compatibility cannot establish publisher identity.
+[Build instructions](docs/BUILD.md) cover the two car APKs and the separate GPS trial. A dedicated key signs REVIA update bundles and release notes. The separate public AOSP platform test certificate used on the APKs for head unit compatibility cannot establish publisher identity.
 
 Android phone installer signing certificate, SHA-256　`68c4c0228cc8498831e39fab669292f62de4107f9c6d4f8a4c04dbffb84c5e8f`
 
@@ -18,8 +18,11 @@ Android phone installer signing certificate, SHA-256　`68c4c0228cc8498831e39fab
 |---|---|---|
 | REVIA | yes | Bluetooth PAN web server and WebRTC link, local name discovery, optional GitHub release checks and downloads, tethering address notice, drag and open-road rankings at `reikop.io` |
 | My Apps | none (from 1.16.0) | None |
+| Standalone REVIA GPS trial | none | Optional local reads on the active screen |
 | Phone installer | yes | GitHub only (version check, its own update) |
 | PC installers | — | GitHub releases; Google's official platform-tools when adb is missing |
+
+The [standalone GPS trial](docs/GPS.md#english) requests only `ACCESS_FINE_LOCATION` to show foreground speed and course and calculate trip distance and average. It never stores or sends coordinates or test data. Only the model, language and prompt state persist. The optional engine test listens locally, and the LG test attempts a single speed read when requested. The full app’s separate collection policy still applies.
 
 REVIA uses `INTERNET` for its built-in server and app updates. It waits automatically after boot, updates and launch. HTTP binds to the private Bluetooth PAN address and accepts only the tethering gateway. mDNS advertises revia.local on PAN. Sessions have random tokens and Host and Origin checks. This is plain HTTP and WebSocket without TLS or a separate password. Anyone operating the tethering device can open the page. Use only trusted devices.
 
@@ -51,7 +54,7 @@ REVIA (`io.reikop.revia.dashboard`)
 | `BLUETOOTH`, `BLUETOOTH_ADMIN` | List bonded devices and reconnect the selected PAN |
 | `INSTALL_PACKAGES` | Apply verified dashboard and My Apps updates after a local tap with the ignition on |
 | `RECORD_AUDIO` | Android requires this for the Cassette and Retro Audio meters. The player reads waveform and frequency data from the selected playback session while visible. It never opens a microphone, saves audio or sends audio over the network. |
-| `ACCESS_FINE_LOCATION` | Regional taxi fares, circuit lap timer, day/night |
+| `ACCESS_FINE_LOCATION` | Regional taxi fares, circuit lap timer, day/night and the GPS dashboard |
 | `SYSTEM_ALERT_WINDOW` | Floating window |
 | `RECEIVE_BOOT_COMPLETED` | Start REVIA and resume enabled PAN and floating window options |
 | `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` | Settings backup, records, fonts and USB music title lookup in Retro Audio |
@@ -84,7 +87,7 @@ CI checks the permission list, placement of network code and prohibited network 
 
 ## 4. Not covered
 - The PC installers have no paid code signing, so Windows SmartScreen and macOS Gatekeeper warn.
-- Compatibility beyond the target head unit (`jsn_kr`, API 17) and in-car behaviour: see [status](docs/STATUS.md).
+- [Profile status](README_en.md#supported-vehicles) and [trial limits](docs/VEHICLE_DATA.md#trial-en) describe what still needs in-car validation.
 
 ## Reporting a vulnerability
 Please use **Security → Report a vulnerability** instead of a public issue.

@@ -38,6 +38,7 @@ const (
 	Folder        = "revia-update"
 	ManifestTxt   = "manifest.txt"
 	SignatureFile = "manifest.sig"
+	TargetsFile   = "targets.bin"
 	Dashboard     = "io.reikop.revia.dashboard"
 	Hub           = "io.reikop.revia.carplayhub"
 	Product       = "jsn_kr"
@@ -61,11 +62,12 @@ type App struct {
 
 // Manifest is a signed, parsed manifest.txt.
 type Manifest struct {
-	Release string `json:"release"`
-	Product string `json:"product"`
-	SDK     int    `json:"sdk"`
-	Signer  string `json:"signer"`
-	Apps    []App  `json:"apps"`
+	Targets []string `json:"targets,omitempty"`
+	Release string   `json:"release"`
+	Product string   `json:"product"`
+	SDK     int      `json:"sdk"`
+	Signer  string   `json:"signer"`
+	Apps    []App    `json:"apps"`
 }
 
 // Error says in Korean why a bundle was refused.
@@ -218,6 +220,37 @@ func readSmall(open Opener, name string, limit int64) ([]byte, error) {
 	return b, nil
 }
 
+// Additional devices are authorized by the update key for just one manifest.
+// Old JSN-only sticks have no extension.
+func targets(open Opener, key *rsa.PublicKey, manifest []byte) ([]string, error) {
+	data, err := readSmall(open, TargetsFile, 448)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if len(data) <= 256 {
+		return nil, refuse("targets.bin 형식 오류")
+	}
+	hash := sha256.Sum256(data[256:])
+	if rsa.VerifyPKCS1v15(key, crypto.SHA256, hash[:], data[:256]) != nil {
+		return nil, refuse("대상 제품 서명 오류")
+	}
+	lines := strings.Split(string(data[256:]), "\n")
+	digest := sha256.Sum256(manifest)
+	if len(lines) != 4 || lines[0] != "REVIA-TARGETS-1" || lines[1] != hex.EncodeToString(digest[:]) || lines[3] != "" {
+		return nil, refuse("대상 제품과 manifest.txt 불일치")
+	}
+	names := strings.Split(lines[2], ",")
+	for i, name := range names {
+		if !productRE.MatchString(name) || name == Product || (i > 0 && name <= names[i-1]) {
+			return nil, refuse("대상 제품 목록 오류")
+		}
+	}
+	return names, nil
+}
+
 // Check reads a whole bundle through open: the signed manifest, then every APK's size and SHA-256.
 func Check(open Opener, key *rsa.PublicKey) (*Manifest, error) {
 	data, err := readSmall(open, ManifestTxt, MaxManifest)
@@ -233,6 +266,10 @@ func Check(open Opener, key *rsa.PublicKey) (*Manifest, error) {
 		return nil, err
 	}
 	if err := m.ForThisCar(); err != nil {
+		return nil, err
+	}
+	m.Targets, err = targets(open, key, data)
+	if err != nil {
 		return nil, err
 	}
 	for _, a := range m.Apps {
@@ -298,6 +335,9 @@ func (m *Manifest) Files() []string {
 	var out []string
 	for _, a := range m.Apps {
 		out = append(out, a.File)
+	}
+	if len(m.Targets) > 0 {
+		out = append(out, TargetsFile)
 	}
 	return append(out, ManifestTxt, SignatureFile)
 }

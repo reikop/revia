@@ -76,7 +76,9 @@ public final class UsbInstaller {
     public Offer check(File folder) throws Exception {
         UsbBundle b = UsbBundle.verify(UsbBundle.read(new File(folder, UsbBundle.MANIFEST), UsbBundle.MAX_MANIFEST),
             UsbBundle.read(new File(folder, UsbBundle.SIGNATURE), 256), UsbBundle.key(UsbUpdateKey.DER));
-        b.checkDevice(Build.PRODUCT, Build.VERSION.SDK_INT);
+        byte[] authorization=b.product.equals(Build.PRODUCT)?null:
+            UsbBundle.read(new File(folder,UsbBundle.TARGETS),UsbBundle.MAX_TARGETS);
+        b.checkTarget(Build.PRODUCT, Build.VERSION.SDK_INT, authorization);
         Offer o = new Offer(b, folder);
         for (UsbBundle.App a : b.apps) {
             PackageInfo p = installedInfo(a.packageName);

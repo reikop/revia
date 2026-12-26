@@ -12,7 +12,7 @@ REVIA 전용 수신 서버가 운영 중입니다. 모의 보고서의 저장과
 
 1. `jsn_kr` 이외의 호환 내비에서는 **설치 후 첫 실행부터** 자동으로 모읍니다. 통합 설치기가 여는 **내 앱**이나 계기판에서 시작합니다. 별도 설치 시 처음 앱을 실행해야 합니다. 화면 이동, 재부팅과 재실행 후에도 저장한 구간을 이어서 수집합니다. 수집에 휴대폰 연결은 필요 없습니다.
 2. 정차 후 **전체 목록 → 차량 데이터 수집**에서 남은 구간을 확인합니다. **일시 정지**는 다시 시작할 때까지 유지됩니다. **기록 삭제**는 자동 수집을 멈추고 내비의 원본 표본과 접수 기록을 지웁니다. 서버에 보낸 자료는 지워지지 않습니다. 이전 개발판의 60초 표본은 새 보고서에 섞지 않으며 기록 삭제 시 함께 제거됩니다.
-3. 개발판은 제품명이 일치하면 해당 차종을 제안합니다. 예를 들어 `pd_kr`이면 i30 PD가 표시됩니다. 차종과 연식은 선택 사항입니다. 제품명만으로 연식·사양을 알 수 없으므로 가능하면 확인해 주세요. 차대번호와 연락처는 입력하지 마세요.
+3. REVIA 1.1.0은 제품명이 일치하면 해당 차종을 제안합니다. 예를 들어 `pd_kr`이면 i30 PD가 표시됩니다. 차종과 연식은 선택 사항입니다. 제품명만으로 연식·사양을 알 수 없으므로 가능하면 확인해 주세요. 차대번호와 연락처는 입력하지 마세요.
 4. 평소 주행 중 다음 구간을 채웁니다. 표본을 얻기 위해 운전 습관을 바꾸거나 주행 중 화면을 조작할 필요는 없습니다.
 
 | 구간 | 필요한 표본 | 순정 속도 원시값에 따른 분류 |
@@ -37,11 +37,11 @@ REVIA 전용 수신 서버가 운영 중입니다. 모의 보고서의 저장과
 
 <a id="trial"></a>
 
-## 개발판의 시험 계기판
+## 1.1.0에 추가된 시험 계기판
 
 [차종과 내비 제조사 자동 판별](GPS.md)은 표시 기능입니다. [내비 모델명 83개](GEN5_MODELS.md)가 모두 아래 신호 시험 대상에 해당하지는 않습니다. 기아 LG 내비의 실차 신호는 아직 확인되지 않았습니다.
 
-정식판 v1.0.0 이후 개발 중인 기능입니다. 정차 후 **차량 데이터 수집 → 계기판 켜기**를 선택하세요. 제품별로 선택을 저장하며, 끄면 시험값 수신도 멈춥니다. 수집 일시 정지와 계기판 켜기·끄기는 독립적입니다. 수집을 끝내도 시험 계기판은 자동으로 켜지지 않습니다.
+[1.1.0 설치기](../INSTALL.md)로 계기판과 내 앱을 함께 설치하세요. 정차 후 **차량 데이터 수집 → 계기판 켜기**를 선택하세요. 제품별로 선택을 저장하며, 끄면 시험값 수신도 멈춥니다. 수집 일시 정지와 계기판 켜기·끄기는 독립적입니다. 수집을 끝내도 시험 계기판은 자동으로 켜지지 않습니다.
 
 | 대상 | 정확한 내비 제품명 | 검증 자료 |
 | --- | --- | --- |
@@ -73,13 +73,29 @@ At 100%, capture stops and **Send report** is enabled. Park, connect a phone and
 
 <a id="trial-en"></a>
 
-## Trial dashboard in development builds
+## Trial dashboard in 1.1.0
 
 [Automatic identification](GPS.md#english) labels the vehicle and head unit. The [83 model names](GEN5_MODELS.md) cover a wider range than the signal profiles under test. Kia LG live data remains unverified.
 
-The five trial profiles are absent from v1.0.0. While parked, select **Vehicle data → Enable dashboard**. The exact product code and four recent matching C7 message layouts are required. Editing a model label, pausing collection or completing the report does not select a decoder. Collection is independent of the dashboard switch.
+Use a [1.1.0 installer](../INSTALL.md#english) once to update both apps on these five trial products. While parked, select **Vehicle data → Enable dashboard**. The exact product code and four recent matching C7 message layouts are required. Editing a model label, pausing collection or completing the report does not select a decoder. Collection is independent of the dashboard switch.
 
 We replayed 7,172 frames from a public i30 PD drive and obtained 3,582 readings per channel for 15 channels. The displayed cluster speed averaged 4.80 km/h above the engine ECU speed. The wheel order for pressure needs confirmation. The PD temperature query is off by default. If enabled under **Settings → Drive mode → Tyre temperature**, it requires valid pressure and a matching BCM response. The PD temperature order is front left, front right, rear right, rear left, following the correction dated 2026-11-18. The four other trial models use provisional product names, have synthetic tests only and send no temperature queries. All five need in-car checks.
+
+## 오프라인 표본 비교 · Offline replay
+
+[개발용 빌드](BUILD.md)를 만든 뒤 저장소 루트에서 JDK 17로 실행합니다. `pd_kr`을 보고서의 실제 제품명으로 바꾸세요. 원본은 저장소 밖에 보관하세요.
+
+After a [local build](BUILD.md), use JDK 17 and the exact product from the report. Keep reports outside the repository.
+
+```sh
+classes=build/local/build-dashboard/classes
+javac -cp "$classes" -d build/replay scripts/VehicleReplay.java
+java -cp "build/replay:$classes" io.reikop.revia.dashboard.VehicleReplay pd_kr /path/to/report.txt.gz
+```
+
+`VNDIAG1 HSCAN2` 보고서(일반 텍스트 또는 gzip)는 100개 구간별로 수신 상태를 초기화합니다. 500ms 이내에 받은 순정 속도 원시값과 정차·이동 여부를 비교합니다. `speedPairs`는 비교 쌍 수이고 `stopDisagreements`는 한쪽이 0이고 다른 쪽이 2 이상인 횟수입니다. 순정 원시값에 특정 단위를 가정하지 않습니다. PD 공개 `RAW` 로그의 시각은 재생용으로 80ms 간격을 부여합니다. 자동 보정이나 지원 상태 변경은 하지 않습니다.
+
+The tool reads plain or gzipped HSCAN2 reports and prints aggregates. Each interval starts a fresh match. It compares stopped versus moving with recent OEM speed samples, without assuming their unit. PD RAW logs use synthetic 80 ms spacing and lack OEM callbacks. A separate comparison uses the PD engine ECU vehicle speed in km/h from the same frame. No changes are made to profiles, calibration or verification status.
 
 <a id="vehicle-list"></a>
 
@@ -96,6 +112,6 @@ We replayed 7,172 frames from a public i30 PD drive and obtained 3,582 readings 
 
 **완벽 호환 확인 항목** — 실제 사양과 REVIA 버전, 시동·재시작 후 자동 연결과 복구, 주요 표시값과 단위의 순정 계기 비교, 주행 상태 전환, 지원 센서·경고·문 상태, 후방 화면 복귀와 내 앱·오디오 등 제공하는 기능을 확인합니다. 미확인 또는 오표시 항목이 있으면 검증 중으로 유지합니다. 표본만으로 해석할 수 없는 신호에는 추가 확인이 필요할 수 있습니다.
 
-저장소 루트에서 `python3 scripts/vehicle_list.py`를 실행하고 한영 README, `docs/index.html`과 생성된 `VehicleProduct.java`의 기본 표시 목록을 함께 커밋합니다. 차종별 신호 해석과 표본 수집 여부는 별도로 검토합니다. CI가 원본과 표시 목록이 일치하는지 확인합니다. 전송된 원본 데이터와 접수번호는 공개 목록에 넣지 않습니다.
+저장소 루트에서 `python3 scripts/vehicle_list.py`를 실행하고 한영 README, `docs/index.html`과 생성된 `VehicleProduct.java`의 신호표·추천 차종·기본 표시 목록을 함께 커밋합니다. `layout`은 제품별 해석 방식과 서명할 업데이트 대상에 연결됩니다. 제품명이 추정이면 `provisional`을 유지하세요. 같은 제품명을 공유하는 행은 `layout`과 `suggest`가 일치해야 합니다. CI가 원본과 표시 목록이 일치하는지 확인합니다. 전송된 원본 데이터와 접수번호는 공개 목록에 넣지 않습니다.
 
 Edit [vehicles.json](vehicles.json), run `python3 scripts/vehicle_list.py` and commit both READMEs, the Pages index and the generated dashboard defaults together. Use `verified` only for configurations tested in a vehicle with REVIA. Keep submissions and receipt IDs private.

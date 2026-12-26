@@ -50,7 +50,7 @@ public final class PanPanel extends Activity implements Runnable {
         LinearLayout top=new LinearLayout(this);
         FrameLayout.LayoutParams at=new FrameLayout.LayoutParams(320,46,Gravity.TOP|Gravity.RIGHT);
         at.setMargins(0,13,24,0);root.addView(top,at);
-        if(!VehicleProduct.analysis(Build.PRODUCT))small(top,"앱 업데이트",1.4f,new Runnable(){public void run(){handoff=true;startActivity(new Intent(PanPanel.this,OtaScreen.class));}});
+        if(VehicleProduct.updates(Build.PRODUCT))small(top,"앱 업데이트",1.4f,new Runnable(){public void run(){handoff=true;startActivity(new Intent(PanPanel.this,OtaScreen.class));}});
         else small(top,io.reikop.revia.i18n.UiText.t("차량 데이터 수집"),1.6f,new Runnable(){public void run(){
             handoff=true;
             startActivity(new Intent(PanPanel.this,AnalysisScreen.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));

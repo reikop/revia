@@ -102,3 +102,31 @@ func TestCompareRelease(t *testing.T) {
 		}
 	}
 }
+
+func TestAdditionalTargets(t *testing.T) {
+	files := testbundle.Files("1.0.1", 2, 2)
+	digest := sha256.Sum256(files[ManifestTxt])
+	payload := []byte("REVIA-TARGETS-1\n" + hex.EncodeToString(digest[:]) + "\nadpe_kr,js_kr,pd_kr,qx_kr,tlfl_kr\n")
+	files[TargetsFile] = append(testbundle.Sign(payload), payload...)
+	check := func() (*Manifest, error) {
+		z, err := OpenZip(testbundle.WriteZip(t.TempDir(), files))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer z.Close()
+		return Check(z.Open, &testbundle.Key().PublicKey)
+	}
+	m, err := check()
+	if err != nil || len(m.Targets) != 5 || m.Files()[2] != TargetsFile {
+		t.Fatalf("%+v %v", m, err)
+	}
+	files[TargetsFile][0] ^= 1
+	if _, err = check(); err == nil {
+		t.Fatal("bad signature accepted")
+	}
+	files = testbundle.Files("1.0.2", 3, 3)
+	files[TargetsFile] = append(testbundle.Sign(payload), payload...)
+	if _, err = check(); err == nil {
+		t.Fatal("wrong manifest accepted")
+	}
+}

@@ -394,6 +394,90 @@ public final class Telemetry {
         if(now>=fuelLampAt&&now-fuelLampAt<CONTROL_MS)result|=lamps&LOW_FUEL;
         return result;
     }
+    // Passive CAN messages after a product-specific slot and length check. PD field
+    // evidence: sung9155/i30-pd-dashboard (MIT), i30pd_port/HSCAN_DECODE.md.
+    // No NMode estimates, gearbox inference or warning-lamp decisions on these cars.
+    private static int le16(byte[] b,int at){return (b[at]&255)|((b[at+1]&255)<<8);}
+    private static boolean populated(byte[] b){
+        int any=0,all=255;
+        for(byte v:b){any|=v&255;all&=v&255;}
+        return any!=0 && all!=255;
+    }
+    // Return true for validated messages that can also update the driving view.
+    public synchronized boolean trialCan(int id,byte[] b,long now){
+        if(b==null)return false;
+        int dlc=id==0x4f1?4:id==0x2b0?5:id==0x200||id==0x593?6:8;
+        if(b.length!=dlc)return false;
+        boolean present=populated(b);
+        switch(id){
+            case 0x4f1: { // CLU11, including the two fractional bits
+                int raw=le16(b,1)&511;
+                float speed=(raw*.5f+((b[0]>>6)&3)*.125f)*((b[2]&2)==0?1f:1.609344f);
+                put(7,speed,raw!=511,now);
+                if(eco!=null)eco.cluster(raw!=511?speed:Float.NaN,now);
+                return true;
+            }
+            case 0x316: {
+                int rpm=le16(b,2);
+                put(0,rpm*.25f,present&&rpm<65535,now);
+                if(eco!=null)eco.engine(present?rpm:65535,now);
+                break;
+            }
+            case 0x329: {
+                int temp=b[1]&255,pedal=b[6]&255;
+                put(2,temp*.75f-48,present&&temp<255,now);
+                put(9,pedal*.390625f,present&&pedal<255,now);
+                if(eco!=null)eco.pedal(present?pedal:255,now);
+                return present&&pedal<255;
+            }
+            case 0x545: {
+                int raw=b[3]&255;
+                put(BAT_VOLTAGE,raw*.1f,raw>=60&&raw<=200,now);
+                break;
+            }
+            case 0x547: {
+                int raw=b[2]&255;
+                put(INTAKE,raw*.75f-48,present&&raw<255,now);
+                break;
+            }
+            case 0x220: {
+                int lat=le16(b,0)&2047,lon=le16(b,1)>>5,bar=(le16(b,3)>>2)&4095;
+                boolean pressure=present&&(b[4]&128)==0&&bar<4095;
+                put(10,bar*.1f,pressure,now);
+                put(11,(lat-1023)*.01f/9.80665f,present&&(b[1]&16)==0&&lat<2047,now);
+                put(12,(lon-1023)*.01f/9.80665f,present&&(b[3]&2)==0&&lon<2047,now);
+                return pressure;
+            }
+            case 0x2b0: {
+                int angle=(short)le16(b,0),speed=b[2]&255;
+                boolean ok=present&&Math.abs(angle)<32767;
+                put(STEERING,angle*.1f,ok,now);
+                put(STEERING_SPEED,speed*4,present&&speed<255,now);
+                return ok;
+            }
+            case 0x593: {
+                int unit=(b[1]>>3)&3;
+                boolean active=(b[1]&7)==1&&unit<3;
+                float factor=unit==1?.7251887f:unit==2?1.4503774f:1f;
+                for(int i=0;i<4;i++){
+                    int raw=b[2+i]&255;
+                    float psi=raw*factor;
+                    put(TPMS_FL+i,psi,active&&raw>0&&raw<255&&psi<=100,now);
+                }
+                break;
+            }
+            case 0x386:
+                for(int i=0;i<4;i++){
+                    int raw=le16(b,2*i)&16383;
+                    put(3+i,raw*.03125f,raw<16352,now);
+                }
+                break;
+            case 0x541: return present;
+            case 0x200: if(eco!=null)eco.fuel(le16(b,0),now);break;
+            case 0x50c: if(eco!=null)eco.tripComputer(b,now);break;
+        }
+        return false;
+    }
     /** Only new IL frames from the JSN HSCAN bridge. No cached getter polling. */
     public synchronized void hscanJsn(int cid,int funcLow,byte[] b,long now){
         if(cid!=0xc7||(funcLow&0x80)!=0||b==null)return;
@@ -469,7 +553,7 @@ public final class Telemetry {
             if(seen[i]&&valid[i]&&values[i]>0&&now>=times[i]&&now-times[i]<STALE_MS)return true;
         return false;
     }
-    /** Veloster 23-byte BCM C00B layout. Offsets after the positive response header are
+    /** Shared 23-byte BCM C00B layout. Offsets after the positive response header are
      *  5/9/13/17 in FL, FR, RR, RL order. Never substitute pressure or ambient temperature. */
     public synchronized boolean tyreReply(long session,byte[] b,long now){
         if(!tyreEnabled||session!=tyreGeneration||b==null||b.length!=23||
@@ -481,6 +565,14 @@ public final class Telemetry {
             put(TIRE_TEMP_FL+wheel,ok?raw-50:0,ok,now);
         }
         return true;
+    }
+
+    /** PD header and per-wheel status from i30pd_port/OBD_PROBE.md (2026-11-12).
+     * SIGNALS.md (2026-11-18) corrects rear order to RR, RL, matching the shared layout. */
+    public synchronized boolean pdTyreReply(long session,byte[] b,long now){
+        if(b==null||b.length!=23||b[3]!=-1||b[4]!=-1||b[5]!=0||b[6]!=0)return false;
+        for(int i=7;i<23;i+=4)if(b[i+2]!=1||b[i+3]!=0)return false;
+        return tyreReply(session,b,now);
     }
 
     private void pressures(byte[] b,long now){

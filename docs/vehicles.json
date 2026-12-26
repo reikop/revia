@@ -3,40 +3,51 @@
     "product": "jsn_kr",
     "ko": "현대 벨로스터 N (JSN)",
     "en": "Hyundai Veloster N (JSN)",
-    "status": "development"
+    "status": "development",
+    "layout": "JSN"
   },
   {
     "product": "pd_kr",
     "ko": "현대 i30 (PD)",
     "en": "Hyundai i30 (PD)",
-    "status": "development"
+    "status": "development",
+    "layout": "PD",
+    "suggest": "i30 PD"
   },
   {
     "product": "js_kr",
     "ko": "현대 벨로스터 2018 (JS)",
     "en": "Hyundai Veloster 2018 (JS)",
     "status": "development",
-    "provisional": true
+    "provisional": true,
+    "layout": "JS",
+    "suggest": "Veloster JS"
   },
   {
     "product": "adpe_kr",
     "ko": "현대 아반떼 2019 (AD PE)",
     "en": "Hyundai Avante 2019 (AD PE)",
     "status": "development",
-    "provisional": true
+    "provisional": true,
+    "layout": "JFPE",
+    "suggest": "Avante AD PE"
   },
   {
     "product": "tlfl_kr",
     "ko": "현대 투싼 2018 (TL FL)",
     "en": "Hyundai Tucson 2018 (TL FL)",
     "status": "development",
-    "provisional": true
+    "provisional": true,
+    "layout": "JFPE",
+    "suggest": "Tucson TL FL"
   },
   {
     "product": "qx_kr",
     "ko": "현대 베뉴 (QX)",
     "en": "Hyundai Venue (QX)",
     "status": "development",
-    "provisional": true
+    "provisional": true,
+    "layout": "JFPE",
+    "suggest": "Venue QX"
   }
 ]

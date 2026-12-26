@@ -6,11 +6,14 @@ import io.reikop.revia.vehicle.Telemetry;
 final class TyrePoll {
     private final Telemetry data;
     private final long session;
+    private final boolean pd;
     private long next,deadline;
     private int failures;
     private boolean micom=true,system=true;
 
-    TyrePoll(Telemetry data,long session,long now){
+    TyrePoll(Telemetry data,long session,long now){this(data,session,now,false);}
+    TyrePoll(Telemetry data,long session,long now,boolean pd){
+        this.pd=pd;
         this.data=data;
         this.session=session;
         next=now+5000;
@@ -37,7 +40,7 @@ final class TyrePoll {
     synchronized void receive(int device,byte[] packet,long now){
         if(!active()||packet==null||packet.length==0)return;
         if(device==0x30&&deadline!=0&&now<deadline){
-            if(data.tyreReply(session,packet,now)){
+            if(pd?data.pdTyreReply(session,packet,now):data.tyreReply(session,packet,now)){
                 deadline=0;
                 failures=0;
                 next=now+10000;

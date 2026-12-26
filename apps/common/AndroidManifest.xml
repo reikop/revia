@@ -1,0 +1,17 @@
+<!-- REVIA © 2026 reikop — https://github.com/reikop/revia
+     GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.reikop.revia.common" android:versionCode="2" android:versionName="0.1.1">
+    <uses-sdk android:minSdkVersion="17" android:targetSdkVersion="28" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <application android:label="REVIA GPS" android:allowBackup="false" android:icon="@drawable/ic_launcher"
+        android:theme="@android:style/Theme.Holo.NoActionBar.Fullscreen">
+        <uses-library android:name="com.lge.ivi" android:required="false" />
+        <activity android:name=".CommonActivity" android:exported="true" android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

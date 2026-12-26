@@ -46,7 +46,7 @@ def legal_files(app):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("app", choices=("dashboard", "hub"))
+    parser.add_argument("app", choices=("dashboard", "hub", "common"))
     parser.add_argument("--android-jar", required=True, type=Path)
     parser.add_argument("--r8-jar", required=True, type=Path)
     parser.add_argument("--aapt2", required=True)
@@ -93,7 +93,10 @@ def main():
                    (stub_root / "com/hkmc/setup").glob("VideoSetup*.java"))
     if args.app == "hub":
         stubs += sorted((stub_root / "com/hkmc/media").glob("*.java"))
-    run("compile-abi", [javac, "-encoding", "UTF-8", "-source", "7", "-target", "7",
+    if args.app == "common":
+        stubs = []
+    if stubs:
+        run("compile-abi", [javac, "-encoding", "UTF-8", "-source", "7", "-target", "7",
                         "-classpath", sdk, "-d", abi, *stubs])
     classpath = os.pathsep.join([str(sdk), str(abi)] + [str(l) for l in libs])
     if args.app == "dashboard":
@@ -104,10 +107,17 @@ def main():
         sources += sorted((ROOT / "apps/hub/src/io/reikop/revia/carplayhub/usb").glob("*.java"))
     else:
         sources.append(shared / "io/reikop/revia/LegalNotices.java")
-        sources.append(shared / "io/reikop/revia/vehicle/UsbDebugControl.java")
-        sources += [shared / "io/reikop/revia/vehicle" / name for name in ("ReviaBrand.java", "DayPhase.java", "VehicleEq.java", "MicomTone.java", "EqCurve.java")]
+        if args.app == "common":
+            sources += sorted((shared / "io/reikop/revia/common").glob("*.java"))
+            sources += [shared / "io/reikop/revia/vehicle" / name for name in ("ReviaBrand.java", "DriveSignals.java")]
+            sources += [ROOT / "apps/dashboard/src/io/reikop/revia/dashboard" / name for name in
+                        ("HscanFrameDecoder.java", "CommonSignals.java")]
+        else:
+            sources.append(shared / "io/reikop/revia/vehicle/UsbDebugControl.java")
+            sources += [shared / "io/reikop/revia/vehicle" / name for name in ("ReviaBrand.java", "DayPhase.java", "VehicleEq.java", "MicomTone.java", "EqCurve.java")]
         sources += sorted((shared / "io/reikop/revia/i18n").rglob("*.java"))
-        sources += sorted((shared / "io/reikop/revia/diagnostics").rglob("*.java"))
+        if args.app == "hub":
+            sources += sorted((shared / "io/reikop/revia/diagnostics").rglob("*.java"))
     tracked = list(sources) + stubs + libs + [app / 'AndroidManifest.xml', Path(__file__).resolve()]
     notices = legal_files(args.app)
     tracked.extend(notices.values())
@@ -138,6 +148,11 @@ def main():
         tracked += [ROOT / "webapp/webapp.py", ROOT / "webapp/ocr/pack.json", ROOT / "third_party/chakra-petch/OFL.txt"]
     tracked += sorted((app / 'res').rglob('*')) if (app / 'res').is_dir() else []
     tracked += sorted((app / 'assets').rglob('*')) if (app / 'assets').is_dir() else []
+    if args.app == "common":
+        icon = ROOT / "apps/dashboard/res/drawable-nodpi/ic_launcher.png"
+        tracked.append(icon)
+        (out / "res/drawable-nodpi").mkdir(parents=True)
+        shutil.copyfile(icon, out / "res/drawable-nodpi/ic_launcher.png")
     source_hashes = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
                      for path in tracked if path.is_file()}
     run("javac", [javac, "-encoding", "UTF-8", "-source", "7", "-target", "7",
@@ -186,15 +201,16 @@ def main():
     if list(out.glob("classes[2-9]*.dex")):
         raise SystemExit("Multidex output is not supported by this build")
     resources = []
-    if (app / "res").is_dir():
+    res = (out if args.app == "common" else app) / "res"
+    if res.is_dir():
         # --no-crunch: PNGs go in as they are. aapt2's PNG re-encoding differs between its macOS and Linux builds (v1.16.0:
         # My Apps' icon made the Linux rebuild differ from the macOS release), so a re-encoded PNG is not reproducible.
-        run("resources", [aapt2, "compile", "--no-crunch", "--dir", app / "res", "-o", out / "resources.zip"])
+        run("resources", [aapt2, "compile", "--no-crunch", "--dir", res, "-o", out / "resources.zip"])
         resources = ["--auto-add-overlay", "-R", out / "resources.zip"]
     if (app / "assets").is_dir():   # dashboard: the fonts offered in 설정 → 글꼴 (BundledFonts)
         resources += ["-A", app / "assets"]
     run("manifest", [aapt2, "link", "-I", sdk, "--manifest", app / "AndroidManifest.xml", *resources,
-                     "--min-sdk-version", "17", "--target-sdk-version", "17", "-o", out / "base.apk"])
+                     "--min-sdk-version", "17", "--target-sdk-version", "28" if args.app == "common" else "17", "-o", out / "base.apk"])
     target = out / (args.app + "-UNSIGNED.apk")
     # Reproducible output: every entry gets one fixed timestamp. aapt2 stamps entries in the local time zone and a
     # plain write() would stamp classes.dex with the build time, so the same sources gave different APK bytes on a
