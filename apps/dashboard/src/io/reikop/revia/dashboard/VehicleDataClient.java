@@ -83,7 +83,7 @@ final class VehicleDataClient implements Runnable {
         }catch(RuntimeException e){releasePower();ignition=false;log("power",e);}catch(LinkageError e){releasePower();ignition=false;log("power",e);}
         String product=android.os.Build.PRODUCT;
         final boolean jsn=VehicleProduct.layout(product)==VehicleProduct.Layout.JSN;
-        boolean live=jsn||(VehicleProduct.trial(product)&&DashboardActivity.enabled(context));
+        boolean live=jsn||DashboardActivity.enabled(context);
         if(!live&&hscan!=null){hscan.stop();hscan=null;}
         if(jsn&&nmode==null)try{
             nmode=new NModeManager(context);

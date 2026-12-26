@@ -1,4 +1,4 @@
-> **REVIA 1.1.0** · [설치와 삭제 안내](https://github.com/reikop/revia/blob/main/INSTALL.md) · 실차 검증 전입니다. 다른 프로젝트의 설치기나 업데이트 파일을 섞지 마세요.
+> **REVIA 1.2.0** · [설치와 삭제 안내](https://github.com/reikop/revia/blob/main/INSTALL.md) · 실차 검증 전입니다. 다른 프로젝트의 설치기나 업데이트 파일을 섞지 마세요.
 
 # REVIA 설치기 (Windows · macOS · 리눅스 · 안드로이드)
 
@@ -12,7 +12,7 @@
 
 ## 받기
 
-[Releases](https://github.com/reikop/revia/releases/tag/v1.1.0)에서 내 기기에 맞는 것 **하나만** 받습니다. 최초 설치에는 설치기 하나로 충분합니다. USB·OTA 묶음은 이미 설치한 차량의 업데이트용입니다.
+[Releases](https://github.com/reikop/revia/releases/tag/v1.2.0)에서 내 기기에 맞는 것 **하나만** 받습니다. 최초 설치에는 설치기 하나로 충분합니다. USB·OTA 묶음은 이미 설치한 차량의 업데이트용입니다.
 
 | 파일 | 기기 | 여는 것 |
 | --- | --- | --- |

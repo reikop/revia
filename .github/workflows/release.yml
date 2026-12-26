@@ -15,7 +15,7 @@ jobs:
   release:
     # Locally signed full releases also include the native Mac installer.
     # Leave their release assets and checksums to build_full_release.sh.
-    if: github.event_name == 'workflow_dispatch' || (github.ref != 'refs/tags/v1.0.0' && github.ref != 'refs/tags/v1.1.0')
+    if: github.event_name == 'workflow_dispatch' || (github.ref != 'refs/tags/v1.0.0' && github.ref != 'refs/tags/v1.1.0' && github.ref != 'refs/tags/v1.2.0')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

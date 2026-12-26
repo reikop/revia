@@ -41,11 +41,15 @@ public final class BundleCheck {
             for(String product:new String[]{"pd_kr","js_kr","adpe_kr","tlfl_kr","qx_kr"}){
                 release.authorize(ranges,running,product,17);
             }
+            for(String product:new String[]{"extra_kr","unlisted-us"}){
+                boolean compatible=UsbBundle.compatible(product,17,"daudioplus","",new String[]{"automotive"});
+                release.authorize(ranges,running,product,17,compatible);
+            }
             try{
                 release.authorize(ranges,running,"pd_kr2",17);
                 throw new AssertionError("wrong product accepted");
             }catch(ReleaseFile.Failure expected){ReleaseFile.need("DEVICE".equals(expected.code),"DEVICE");}
-            System.out.println("Verified signed USB/OTA release "+args[1]+", six products and both APK ranges");
+            System.out.println("Verified signed USB/OTA release "+args[1]+", six legacy products, compatible D-Audio Plus and both APK ranges");
             if(args.length>4){
                 // the notes asset: the update key, this release, and the same text the new dashboard APK carries
                 String text=ReleaseNotes.verify(args[1],java.nio.file.Files.readAllBytes(new File(args[4]).toPath()));

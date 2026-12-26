@@ -78,7 +78,7 @@ final class TrialSignals implements HscanFrameDecoder.Frames {
                     // The renderer holds the last display value. Do not keep a trial
                     // reading after a frame contradicts the selected layout.
                     if(published){
-                        telemetry.clear();
+                        telemetry.resetTrial();
                         DriveFeed.signals().clear();
                         published=false;
                     }

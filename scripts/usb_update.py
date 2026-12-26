@@ -66,7 +66,12 @@ def additional_targets():
     targets = sorted({v["product"] for v in profiles if v.get("layout") in ("PD", "JS", "JFPE")})
     if not targets or PRODUCT in targets or any(not re.fullmatch(r"[a-z0-9_]{1,32}", x) for x in targets):
         raise ValueError("invalid update targets")
-    return targets
+    # v1.1.0 readers still recognize the five original names. A v1.2+ reader also
+    # checks D-Audio Plus and the automotive library before using this signed selector.
+    selector = "revia_daudioplus_api17"
+    if selector in targets:
+        raise ValueError("reserved update selector")
+    return sorted(targets + [selector])
 
 
 def sign(key, text):

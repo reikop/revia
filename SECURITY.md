@@ -4,7 +4,7 @@
 
 ## 1. Distribution
 
-REVIA 1.1.0 includes four installers, a separate GPS trial, signed updates for six product names (the five new ones require both 1.1.0 apps first) and optional report delivery. Other online services are described for development. In-car use is unverified. Compatible non-jsn_kr units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
+REVIA 1.2.0 includes four installers, a separate GPS trial, signed updates and optional report delivery. Signed updates cover the existing six product names and eligible D-Audio Plus units with the automotive library on API 17. The latter require 1.2.0 installed first. Signal detection and manual labels do not authorize updates. Other online services are described for development. In-car use is unverified. Compatible non-jsn_kr units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
 
 ## 2. Verification
 

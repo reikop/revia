@@ -54,6 +54,13 @@ public final class UsbInstaller {
     private final Context context;
     public UsbInstaller(Context c) { context = c.getApplicationContext(); }
 
+    public static boolean compatible(Context context){
+        try{
+            return UsbBundle.compatible(Build.PRODUCT,Build.VERSION.SDK_INT,Build.MODEL,Build.DEVICE,
+                    context.getPackageManager().getSystemSharedLibraryNames());
+        }catch(RuntimeException unavailable){return false;}
+    }
+
     /** The first mounted stick (the given root first) with a valid bundle newer than the installed apps; null when none. */
     public Offer find(String preferredRoot) {
         lastError = null; current = null;
@@ -78,7 +85,7 @@ public final class UsbInstaller {
             UsbBundle.read(new File(folder, UsbBundle.SIGNATURE), 256), UsbBundle.key(UsbUpdateKey.DER));
         byte[] authorization=b.product.equals(Build.PRODUCT)?null:
             UsbBundle.read(new File(folder,UsbBundle.TARGETS),UsbBundle.MAX_TARGETS);
-        b.checkTarget(Build.PRODUCT, Build.VERSION.SDK_INT, authorization);
+        b.checkTarget(Build.PRODUCT,Build.VERSION.SDK_INT,authorization,compatible(context));
         Offer o = new Offer(b, folder);
         for (UsbBundle.App a : b.apps) {
             PackageInfo p = installedInfo(a.packageName);

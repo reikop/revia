@@ -243,6 +243,7 @@ public final class VehicleDash extends View implements Runnable {
         settingsState.tyreSupported=VehicleProduct.tyreQuery(android.os.Build.PRODUCT);
         renderer.setAnalysisAvailable(settingsState.analysis);
         android.content.SharedPreferences prefs=ui();
+        renderer.automaticOverview=settingsState.analysis&&prefs.getBoolean("automatic_overview",true);
         loadTyreTemperature(prefs);
         try{android.content.SharedPreferences p=prefs;
             Theme.select(p.getString("theme","n"));
@@ -512,7 +513,7 @@ public final class VehicleDash extends View implements Runnable {
     public static boolean overviewRpmBar(){
         VehicleDash d=current.get();
         return d!=null&&d.getVisibility()==VISIBLE&&d.page==DashboardPage.OVERVIEW
-                &&!d.settings&&!d.listOpen&&d.overviewLayout!=null&&d.overviewLayout.style(0)==1;
+                &&!d.settings&&!d.listOpen&&!d.renderer.automaticOverview&&d.overviewLayout!=null&&d.overviewLayout.style(0)==1;
     }
     public static boolean dfFull(){
         VehicleDash d=current.get();
@@ -533,6 +534,7 @@ public final class VehicleDash extends View implements Runnable {
             d.setPage(DashboardPage.startup(d.page),false);
         }else d.preparePage();
         d.standaloneStopped=false;
+        d.renderer.automaticOverview=d.settingsState.analysis&&d.ui().getBoolean("automatic_overview",true);
         if(d.settings&&d.settingsState.cat==SettingsPanel.FONT)d.fontFirstScan();
         if(d.page==DashboardPage.RACER)d.renderer.racer().enter();
         if(d.phone!=null)d.phone.resume();
@@ -903,7 +905,7 @@ public final class VehicleDash extends View implements Runnable {
             catDrag=settings&&SettingsPanel.inCats(x,y)&&SettingsPanel.catMaxScroll()>0;catDownScroll=settingsState.catScroll;
             if((settings||listOpen)&&y>52){taxiPressed=-1;overviewDown=-1;return true;}
             taxiPressed=taxiPage&&!blocked&&!taxiReceipt?TaxiRenderer.slot(x,y,taxi.region()):-1;if(taxiPressed>=0)invalidate();
-            overviewDown=page==DashboardPage.OVERVIEW&&!blocked&&!overviewCovered(y)?overviewLayout.hit(x,y):-1;
+            overviewDown=page==DashboardPage.OVERVIEW&&!renderer.automaticOverview&&!blocked&&!overviewCovered(y)?overviewLayout.hit(x,y):-1;
             if(!blocked&&((gauges&&gaugeEditor.hit(x,y)>=0)||(graphs&&graphLayout.hit(x,y)>=0)))postDelayed(editHold,600);
             if(!blocked&&!settings&&tileAt(tileLayout(),x,y)>=0)postDelayed(tileHold,600);
             return true;
@@ -948,6 +950,14 @@ public final class VehicleDash extends View implements Runnable {
             playSoundEffect(android.view.SoundEffectConstants.CLICK);phone.show();return true;
         }
         if(tap&&!blocked&&DashboardPage.gear(x,y)&&DashboardPage.gear(downX,downY)){if(settings)closeSettings();else{listOpen=false;openSettings(settingsState.cat);}return true;}
+        if(tap&&!blocked&&page==DashboardPage.OVERVIEW&&renderer.automaticOverview
+                &&y>=57&&y<=103&&downY>=57&&downY<=103){
+            if(x>=486&&x<644&&downX>=486&&downX<644){openAnalysis();return true;}
+            if(x>=644&&downX>=644){
+                activity.startActivity(new android.content.Intent(activity,io.reikop.revia.common.CommonActivity.class));
+                return true;
+            }
+        }
         if(tap&&!blocked&&page==DashboardPage.RACE){
             int cmd=renderer.raceCommand(x,y);
             if(cmd!=RaceRenderer.NO_COMMAND&&cmd==renderer.raceCommand(downX,downY)){requestMedia(cmd);return true;}

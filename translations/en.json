@@ -1157,5 +1157,10 @@
   "시험 표시 · 순정 계기와 대조해 주세요": "Trial readings · Check against factory gauges",
   "계기판 켜기": "Enable dashboard",
   "GPS 계기판": "GPS dash",
+  "자동 게이지": "Auto gauges",
+  "기본 배치로 전환": "Use classic layout",
+  "자동 게이지로 전환": "Use auto gauges",
+  "수신 가능한 차량 신호를 기다리고 있습니다": "Waiting for valid vehicle signals",
+  "신호가 없으면 GPS 계기판에서 속도와 거리를 확인하세요.": "Open GPS dash for speed and distance if no signals arrive.",
   "계기판 끄기": "Disable dashboard"
 }

@@ -70,6 +70,9 @@ final class ReleaseFile {
     /** A v1 reader stops at the two APKs. New products need one extra range
      * at their signed sizes, pinned to the release selected by latest(). */
     void authorize(Source source,Stop stop,String product,int sdk)throws Exception{
+        authorize(source,stop,product,sdk,false);
+    }
+    void authorize(Source source,Stop stop,String product,int sdk,boolean compatible)throws Exception{
         targets=null;
         if(bundle.product.equals(product)){bundle.checkDevice(product,sdk);return;}
         UsbBundle.App last=bundle.apps.get(1);
@@ -82,7 +85,7 @@ final class ReleaseFile {
         int start=header(UsbBundle.TARGETS);
         need(start+size<=raw.length,"FORMAT");
         byte[] signed=Arrays.copyOfRange(raw,start,start+size);
-        try{bundle.checkTarget(product,sdk,signed);}
+        try{bundle.checkTarget(product,sdk,signed,compatible);}
         catch(Exception e){throw new Failure("DEVICE");}
         targets=signed;
     }

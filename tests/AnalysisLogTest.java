@@ -30,7 +30,7 @@ public final class AnalysisLogTest {
     }
     public static void main(String[] args)throws Exception{
         assert VehicleProduct.dashboardDefault("jsn_kr");
-        assert !VehicleProduct.dashboardDefault("unknown")&&!VehicleProduct.dashboardDefault(null);
+        assert VehicleProduct.dashboardDefault("unknown")&&VehicleProduct.dashboardDefault(null);
         assert !VehicleProduct.analysis("jsn_kr");
         assert VehicleProduct.analysis("pd_kr")&&VehicleProduct.analysis(null);
         assert VehicleProduct.suggested("pd_kr").equals("i30 PD")&&VehicleProduct.suggested("unknown").isEmpty();

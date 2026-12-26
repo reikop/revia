@@ -108,8 +108,7 @@ public class VehicleDataClientHarness {
   c.stop();DashboardActivity.show=true;
   for(String p:new String[]{"pd_kr","js_kr","adpe_kr","tlfl_kr","qx_kr","other_kr","pd_kr2"}){
    android.os.Build.PRODUCT=p;c=fresh();c.start();
-   boolean known=!(p.equals("other_kr")||p.equals("pd_kr2"));
-   check(NModeManager.adds==0&&HscanDataClient.starts==(known?1:0),"trial start "+p);
+   check(NModeManager.adds==0&&HscanDataClient.starts==1,"trial start "+p);
    VehicleInfoManager.current.onVehicleSpeedChanged(100);
    check(VehicleDash.writes==0,"no unitless speed overwrite");
    c.stop();

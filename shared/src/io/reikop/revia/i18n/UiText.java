@@ -11,7 +11,7 @@ import java.util.Map;
 public final class UiText {
     /** Korean startup needs only the small override table. English-only labels may still request en(). */
     private static final class English {
-        static final Map<String,String> EN=new HashMap<String,String>(1546);
+        static final Map<String,String> EN=new HashMap<String,String>(1553);
         static {
             EN.put("\n\nAP 켜짐·IP 할당은 상태와 실제 iPhone에서 따로 확인하세요.","\n\nCheck AP state and IP assignment separately in status and on the iPhone.");
             EN.put("\n\n바로가기 버튼이 꺼져 있습니다. ☆를 길게 눌러 순정 설정을 열면 ☆ 연결이 풀리는데, 그때 내 앱을 다시 열 방법이 없습니다. 바로가기 버튼도 켜 두세요.","\n\nThe shortcut button is off. Opening the stock settings with a long press of ☆ unlinks ☆, and then there is no way back to My Apps. Turn the shortcut button on too.");
@@ -233,6 +233,7 @@ public final class UiText {
             EN.put("기록실 크게 보기","Open records room");
             EN.put("기본","Default");
             EN.put("기본 배치로 복원","Reset layout");
+            EN.put("기본 배치로 전환","Use classic layout");
             EN.put("기본값으로 되돌리기","Back to the default");
             EN.put("기본앱","System");
             EN.put("기본요금","Base fare");
@@ -580,6 +581,7 @@ public final class UiText {
             EN.put("속리산로","Songnisan-ro");
             EN.put("손글씨","handwriting");
             EN.put("쇼","Show");
+            EN.put("수신 가능한 차량 신호를 기다리고 있습니다","Waiting for valid vehicle signals");
             EN.put("수신 대기","Waiting for data");
             EN.put("수신 항목","Slots");
             EN.put("수온","Water temp");
@@ -632,6 +634,7 @@ public final class UiText {
             EN.put("신호 3종과 값 변화 2종이 확인된 구간만 저장합니다","Saving samples with 3+ slots, at least 2 changing");
             EN.put("신호 단속","Red light camera");
             EN.put("신호 없음","No signal");
+            EN.put("신호가 없으면 GPS 계기판에서 속도와 거리를 확인하세요.","Open GPS dash for speed and distance if no signals arrive.");
             EN.put("실시간","Live");
             EN.put("실제 RPM에 맞춰 녹음 음원을 재생합니다","Recordings follow the measured engine RPM");
             EN.put("실행 가능한 기본 앱이 더 없습니다.","No other system apps are available to open.");
@@ -843,6 +846,8 @@ public final class UiText {
             EN.put("일시 정지","Pause");
             EN.put("자동","Auto");
             EN.put("자동 · 가장 가까운 서킷","Auto · nearest circuit");
+            EN.put("자동 게이지","Auto gauges");
+            EN.put("자동 게이지로 전환","Use auto gauges");
             EN.put("자동 수집을 멈추고 내비에 저장된 수집 기록을 지울까요?","Stop automatic collection and delete the samples on this head unit?");
             EN.put("작게","Small");
             EN.put("작동","Active");

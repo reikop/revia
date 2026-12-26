@@ -649,7 +649,59 @@ public final class PitRenderer {
         stroke(c,x,y,x+(float)Math.cos(a)*r*.82f,y+(float)Math.sin(a)*r*.82f,WHITE,2);
         paint.setColor(color);c.drawCircle(x,y,3,paint);
     }
+    // Keep the existing overview ID, favourites, gestures on the header and all saved tile styles.
+    boolean automaticOverview;
+    private final int[] liveIds=new int[Telemetry.LIVE_COUNT];
+    private void automaticDashboard(Canvas c){
+        int count=Telemetry.liveIds(samples,liveIds);
+        text(c,UiText.t("자동 게이지"),16,88,20,WHITE,true);
+        fitted(c,UiText.t("시험 표시 · 순정 계기와 대조해 주세요"),150,87,14,319,MUTED);
+        soft(c,486,59,640,99,8,0xff16354a);
+        soft(c,648,59,788,99,8,0xff16354a);
+        fittedCentered(c,UiText.t("차량 데이터 수집"),563,85,16,140,BLUE,true);
+        fittedCentered(c,UiText.t("GPS 계기판"),718,85,16,124,BLUE,true);
+        if(count==0){
+            soft(c,12,109,788,469,12,0xff0b1b27);
+            for(int i=0;i<5;i++){
+                float x=360+18*i,h=9+8*(2-Math.abs(i-2));
+                soft(c,x-4,218-h,x+4,218+h,4,i==2?BLUE:0xff30536b);
+            }
+            centered(c,UiText.t("수신 가능한 차량 신호를 기다리고 있습니다"),400,293,25,WHITE,true);
+            fittedCentered(c,UiText.t("신호가 없으면 GPS 계기판에서 속도와 거리를 확인하세요."),400,332,18,740,MUTED,false);
+            return;
+        }
+        int main=Math.min(3,count),more=count-main;
+        int cols=more<=3?Math.max(1,more):4,rows=(more+cols-1)/cols;
+        float mainHeight=more==0?369:rows==1?211:rows==2?169:rows==3?139:113;
+        for(int slot=0;slot<count;slot++){
+            boolean hero=slot<main;
+            int id=liveIds[slot],k=hero?slot:slot-main;
+            int col=hero?k:k%cols,row=hero?0:k/cols;
+            int columns=hero?main:Math.min(cols,more-row*cols);
+            float width=784f/columns,height=hero?mainHeight:(369-mainHeight)/rows;
+            float l=12+col*width,t=108+(hero?0:mainHeight+row*height),r=l+width-8,b=t+height-8;
+            int accent=hero?(k==0?0xff60e0ff:k==1?0xff68e2b1:0xffffbe75):BLUE;
+            soft(c,l,t,r,b,9,hero?(k==0?0xff10354a:k==1?0xff113633:0xff34281f):0xff0f202d);
+            String label=UiText.t(id==9?"가속 페달":Telemetry.LABELS[id]);
+            String unit=Telemetry.UNITS[id];
+            float v=Telemetry.displayValue(id,samples[id].value);
+            String value=Fmt.f(id==0||id==7||Telemetry.tyrePressure(id)||id==27?"%.0f":
+                    id==11||id==12?"%+.2f":id==13?"%+.1f":"%.1f",v);
+            if(hero){
+                float mid=(l+r)*.5f;
+                fittedCentered(c,label,mid,t+height*.24f,Math.min(21,height*.16f),width-30,accent,true);
+                fittedCentered(c,value,mid,t+height*.67f,Math.min(66,height*.43f),width-30,WHITE,true);
+                fittedCentered(c,unit,mid,t+height*.86f,Math.min(18,height*.13f),width-30,accent,false);
+            }else{
+                fitted(c,label,l+12,t+Math.min(30,height*.32f),16,width-28,MUTED);
+                float baseline=b-Math.min(22,height*.12f);
+                text(c,value,l+11,baseline,Math.min(34,height*.39f),WHITE,true);
+                fittedCentered(c,unit,r-34,baseline,15,52,accent,false);
+            }
+        }
+    }
     private void drawDashboard(Canvas c){
+        if(automaticOverview){automaticDashboard(c);return;}
         paint.setShader(fascia);
         soft(c,12,60,788,218,12,WHITE);
         paint.setShader(null);

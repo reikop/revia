@@ -76,7 +76,13 @@ public final class AnalysisScreen extends Activity {
         cell(row(root,34),new TextView(this),("ko".equals(UiText.language())?"자동 판별   ":"Detected   ")+
             identity.summary(),18,ICE,1);
         LinearLayout display=row(root,52);
-        cell(display,new TextView(this),t(VehicleProduct.trial(Build.PRODUCT)?"시험 표시 · 순정 계기와 대조해 주세요":"미수신 값은 0 또는 —로 표시됩니다."),16,MUTED,2);
+        final android.content.SharedPreferences ui=getSharedPreferences("pit_vehicle_ui",0);
+        final boolean automatic=ui.getBoolean("automatic_overview",true);
+        action(display,automatic?"기본 배치로 전환":"자동 게이지로 전환",1.45f,new Runnable(){public void run(){
+            saveLabels();
+            ui.edit().putBoolean("automatic_overview",!automatic).apply();
+            recreate();
+        }});
         boolean enabled=DashboardActivity.enabled(this);
         action(display,enabled?"계기판 끄기":"계기판 켜기",1,new Runnable(){public void run(){
             boolean next=!DashboardActivity.enabled(AnalysisScreen.this);

@@ -25,8 +25,8 @@ public final class TrialSignalsTest {
     }
     private static void test(String product,Layout layout){
         assert VehicleProduct.layout(product)==layout && VehicleProduct.trial(product);
-        assert VehicleProduct.analysis(product)&&VehicleProduct.updates(product);
-        assert !VehicleProduct.dashboardDefault(product);
+        assert VehicleProduct.analysis(product)&&VehicleProduct.listed(product);
+        assert VehicleProduct.dashboardDefault(product);
         assert AnalysisLog.validModel(VehicleProduct.suggested(product))&&!VehicleProduct.suggested(product).isEmpty();
         assert VehicleProduct.tyreQuery(product)==(layout==Layout.PD);
         Telemetry t=new Telemetry();
@@ -74,7 +74,7 @@ public final class TrialSignalsTest {
         test("pd_kr",Layout.PD);test("js_kr",Layout.JS);
         for(String name:new String[]{"adpe_kr","tlfl_kr","qx_kr"})test(name,Layout.JFPE);
         for(String name:new String[]{null,"","pd","PD_KR","jsn_kr2","js_kr2","other_kr"}){
-            assert !VehicleProduct.trial(name)&&!VehicleProduct.updates(name)&&!VehicleProduct.tyreQuery(name);
+            assert !VehicleProduct.trial(name)&&!VehicleProduct.listed(name)&&!VehicleProduct.tyreQuery(name);
         }
         assert !VehicleProduct.trial("jsn_kr")&&VehicleProduct.tyreQuery("jsn_kr");
         Telemetry t=new Telemetry();

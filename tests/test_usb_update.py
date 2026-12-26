@@ -24,7 +24,21 @@ public class UsbHarness {
   }
   try{b.checkTarget("pd_kr",18,extra);throw new AssertionError("other SDK");}catch(java.io.IOException expected){}
   try{b.checkTarget("pd_kr",17,null);throw new AssertionError("missing targets");}catch(java.io.IOException expected){}
+  String[] libs={"shared","automotive"};
+  boolean ok=UsbBundle.compatible("new-car",17,"daudioplus","",libs);
+  b.checkTarget("new-car",17,extra,ok);
+  if(!UsbBundle.compatible("new_kr",17,"","daudioplus_new_kr",libs))throw new AssertionError();
+  if(UsbBundle.compatible("new_kr",17,"other","generic",libs)
+     ||UsbBundle.compatible("new_kr",17,"daudioplus","",null)
+     ||UsbBundle.compatible("new_kr",17,"daudioplus","",new String[]{"automotive2"})
+     ||UsbBundle.compatible("new_kr",18,"daudioplus","",libs))throw new AssertionError();
+  for(String bad:new String[]{"","unknown",null,"revia_daudioplus_api17"}){
+   try{b.checkTarget(bad,17,extra,true);throw new AssertionError("bad platform");}catch(java.io.IOException expected){}
+  }
+  try{b.checkTarget("new-car",18,extra,true);throw new AssertionError("wrong API");}catch(java.io.IOException expected){}
+  try{b.checkTarget("new-car",17,null,true);throw new AssertionError("no extension");}catch(java.io.IOException expected){}
   extra[0]^=1;
+  try{b.checkTarget("new-car",17,extra,true);throw new AssertionError("tampered scope");}catch(java.io.IOException expected){}
   try{b.checkTarget("pd_kr",17,extra);throw new AssertionError("tampered");}catch(java.io.IOException expected){}
 
   for (UsbBundle.App app : b.apps) b.checkApk(new File(dir, app.file), app);

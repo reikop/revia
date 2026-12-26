@@ -22,15 +22,15 @@ python3 scripts/apk_info.py build/local/*.apk
 
 ## 공통 GPS 시험판 · Standalone GPS trial
 
-`--include-common`을 지정하면 위 두 앱과 함께 API 17 이상용 [REVIA GPS](GPS.md)를 만듭니다. 새 출력 폴더를 사용하세요. 공개 AOSP 테스트 인증서로 서명합니다. v1.1.0 태그 소스에서 마지막 명령으로 공개한 APK 3개의 일치 여부를 확인할 수 있습니다. 기아 LG 기기의 설치와 서비스는 실차 확인 전입니다.
+`--include-common`을 지정하면 위 두 앱과 함께 API 17 이상용 [REVIA GPS](GPS.md)를 만듭니다. 새 출력 폴더를 사용하세요. 공개 AOSP 테스트 인증서로 서명합니다. v1.2.0 태그 소스에서 마지막 명령으로 공개한 APK 3개의 일치 여부를 확인할 수 있습니다. 기아 LG 기기의 설치와 서비스는 실차 확인 전입니다.
 
-This optional local build adds `io.reikop.revia.common` to the two APKs above. The GPS trial is separate from the two-app installer and OTA bundle. Run the last command from the v1.1.0 tag to verify all three published APKs.
+This optional local build adds `io.reikop.revia.common` to the two APKs above. The GPS trial is separate from the two-app installer and OTA bundle. Run the last command from the v1.2.0 tag to verify all three published APKs.
 
 ```sh
 python3 scripts/vehicle_list.py --check
 python3 scripts/reproduce.py --include-common --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --out build/gen5-gps
 python3 scripts/apk_info.py build/gen5-gps/REVIA-GPS-API17.apk
-python3 scripts/reproduce.py --include-common --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release v1.1.0
+python3 scripts/reproduce.py --include-common --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release v1.2.0
 ```
 
 ## Tests
@@ -46,7 +46,7 @@ python3 webapp/build.py
 
 ## 배포 경계 · Release boundaries
 
-- [Ubuntu 워크플로](../.github/workflows/release.yml)는 REVIA 전용 `REVIA_OTA_KEY`가 설정된 경우에만 서명할 수 있습니다. 버전 태그는 정식 배포용이고 수동 실행은 시험 산출물만 만듭니다. 전체 설치판 v1.0.0과 v1.1.0은 아래 macOS 빌드를 사용하며 태그 자동 배포에서 제외합니다.
+- [Ubuntu 워크플로](../.github/workflows/release.yml)는 REVIA 전용 `REVIA_OTA_KEY`가 설정된 경우에만 서명할 수 있습니다. 버전 태그는 정식 배포용이고 수동 실행은 시험 산출물만 만듭니다. 전체 설치판 v1.0.0, v1.1.0, v1.2.0은 아래 macOS 빌드를 사용하며 태그 자동 배포에서 제외합니다.
 - The OTA workflow requires REVIA's own update signing key. It produces `revia-usb-update.zip`, `revia-release-notes.bin` and `SHA256SUMS.txt`. It never deploys the original project's website. Tag publication is separate from a source push.
 - A signed local build via `scripts/build_release.sh` creates `build/release/release.json`. `scripts/verify_release.py` and the legacy command-line installer read that local inventory. This project does not ship historical installation APKs in the current tree.
 
@@ -61,7 +61,7 @@ export KS_PASS_FILE="$HOME/.config/revia/phone-installer.pass"
 bash scripts/build_full_release.sh
 ```
 
-The last line prints the verified folder. The script compares both embedded APKs in all four installers with the signed USB bundle, verifies the phone and standalone GPS signatures and writes one checksum list for all seven downloads. The v1.0.0 and v1.1.0 full releases are signed locally on macOS and have no GitHub Actions build attestation. Publishing is separate.
+The last line prints the verified folder. The script compares both embedded APKs in all four installers with the signed USB bundle, verifies the phone and standalone GPS signatures and writes one checksum list for all seven downloads. The v1.0.0, v1.1.0 and v1.2.0 full releases are signed locally on macOS and have no GitHub Actions build attestation. Publishing is separate.
 
 ## 대응 소스 · Corresponding Source
 

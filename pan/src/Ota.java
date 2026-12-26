@@ -235,8 +235,11 @@ final class Ota {
         current=null;offer=null;file=null;notes=null;
         report(State.WAIT,"인터넷 연결 후 자동으로 버전을 확인합니다.");
     }
+    static boolean supported(Context c){
+        return Build.VERSION.SDK_INT==SDK && (VehicleProduct.listed(Build.PRODUCT)||UsbInstaller.compatible(c));
+    }
     static void check(){
-        if(!VehicleProduct.updates(Build.PRODUCT))return;
+        if(!supported(context))return;
         if(address==null||busy()||state==State.FETCH||state==State.CHECK)return;
         offer=null;file=null;notes=null;bytes=0;percent=0;resume=false;
         netError="";verifiedUntil=0;
@@ -344,7 +347,7 @@ final class Ota {
             }});
         }
         void checkIndex(UsbInstaller installer)throws Exception{
-            need(VehicleProduct.updates(Build.PRODUCT)&&SDK==Build.VERSION.SDK_INT,"DEVICE");
+            need(supported(context),"DEVICE");
             ReleaseHttp http=client(pan,meter);
             release=http.check(this);
             active(this);
@@ -363,8 +366,8 @@ final class Ota {
             }
             // v1.0.0 has no targets record. No target check or staging is needed
             // to report that the signed versions are already installed.
-            if(!newer&&VehicleProduct.trial(Build.PRODUCT)){plan=null;return;}
-            release.authorize(http,this,Build.PRODUCT,Build.VERSION.SDK_INT);
+            if(!newer&&!PRODUCT.equals(Build.PRODUCT)){plan=null;return;}
+            release.authorize(http,this,Build.PRODUCT,Build.VERSION.SDK_INT,UsbInstaller.compatible(context));
             active(this);
             File folder=release.prepare(root());
             plan=ordered(installer,folder);

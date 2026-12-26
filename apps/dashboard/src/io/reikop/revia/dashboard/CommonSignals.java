@@ -23,6 +23,14 @@ public final class CommonSignals {
         {11,12,13,14, 1,8, 3,3, 4,2, 7,8, 0x16,7, 0x19,5, 0x20,6, 0x21,3, 0x25,8}, // UM PE
         {11,12,13,14, 1,6, 3,3, 4,2, 7,8, 0x13,7, 0x16,5, 0x1d,2, 0x20,3, 0x22,8} // 2A
     };
+    // Only these three complete layouts have a wider, passive decoder.
+    enum Kind { PD, JS, JFPE, ENGINE }
+    private static Kind kind(int[] match){
+        if(match==SHAPES[0])return Kind.PD;
+        if(match==SHAPES[1])return Kind.JS;
+        if(match==SHAPES[6])return Kind.JFPE;
+        return Kind.ENGINE;
+    }
     private static final boolean[] USED=new boolean[128];
     static {
         for(int[] shape:SHAPES){
@@ -32,7 +40,11 @@ public final class CommonSignals {
     }
     public static final class Reading {
         public final float rpm,coolant,volts;
-        private Reading(int rpm,int temp,int voltage){
+        final Kind kind;
+        final long until;
+        private Reading(int rpm,int temp,int voltage,Kind kind,long until){
+            this.kind=kind;
+            this.until=until;
             this.rpm=rpm*.25f;
             coolant=temp*.75f-48;
             volts=voltage*.1f;
@@ -55,6 +67,15 @@ public final class CommonSignals {
         latest=now;
         stream.accept(bytes,0,length,now);
     }
+    // The integrated dashboard already validated this C7 frame. Never join sessions.
+    Reading validated(byte[] frame,long now){
+        if(now<0||now<latest)return null;
+        if(latest>=0&&now-latest>=WINDOW)clear();
+        latest=now;
+        batch(frame,now);
+        return snapshot(now);
+    }
+    void reset(){clear();latest=-1;stream.reset();}
     public synchronized Reading snapshot(long now){
         return now>=latest&&now<expires?reading:null;
     }
@@ -103,6 +124,6 @@ public final class CommonSignals {
         expires=first+WINDOW;
         // Require three independent rounds, including all markers. A burst cannot count twice.
         if(first>confirmed){confirmed=now;if(repeats<3)repeats++;}
-        if(repeats>=3)reading=new Reading(rpm,temp,voltage);
+        if(repeats>=3)reading=new Reading(rpm,temp,voltage,kind(match),expires);
     }
 }

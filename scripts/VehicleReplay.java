@@ -11,7 +11,7 @@ import java.util.zip.GZIPInputStream;
 /** Offline comparison only. Prints aggregates, no raw frames, labels, paths or receipt IDs. */
 public final class VehicleReplay {
     private final Telemetry data=new Telemetry();
-    private final TrialSignals trial;
+    private final AdaptiveSignals trial;
     private final String product;
     private final HscanFrameDecoder parser;
     private final int[] channels={7,0,2,9,10,11,12,13,18,19,20,21,26,27,29};
@@ -26,7 +26,7 @@ public final class VehicleReplay {
     private void frame(byte[] bytes,long now){
         valid++;
         trial.valid(bytes,now);
-        if(!"pd_kr".equals(product)||!trial.ready(now))return;
+        if(!"pd_kr".equals(product)||now>=trial.readyUntil())return;
         for(int i=0,p=11;i<(bytes[9]&255);i++){
             int fn=bytes[p++]&255,size=bytes[p++]&255;
             if(fn==8&&size==8)engineSpeedKmh=bytes[p+6]&255;
@@ -35,9 +35,9 @@ public final class VehicleReplay {
     }
 
     VehicleReplay(String product){
-        if(!VehicleProduct.trial(product))throw new IllegalArgumentException("Unknown trial product");
+        if(!VehicleProduct.trial(product)&&!"auto".equals(product))throw new IllegalArgumentException("Unknown trial product");
         this.product=product;
-        trial=new TrialSignals(VehicleProduct.layout(product),data);
+        trial=new AdaptiveSignals(VehicleProduct.layout(product),data);
         parser=HscanFrameDecoder.analysis(this::frame);
         for(int id:channels)stats.put(id,new DoubleSummaryStatistics());
     }
@@ -53,7 +53,7 @@ public final class VehicleReplay {
         int before=valid;
         parser.accept(bytes,0,264,now);
         if(valid==before){trial.reset();return;}
-        if(!trial.ready(now))return;
+        if(now>=trial.readyUntil())return;
         matched++;
         for(int id:channels){
             Telemetry.Sample sample=data.sample(id,now);
@@ -73,7 +73,7 @@ public final class VehicleReplay {
         if(line==null||!line.startsWith("id "))throw new IOException("Missing report header");
         String product=in.readLine();
         if(product==null||!product.matches("product [a-z0-9_]+"))throw new IOException("Invalid product");
-        if(!this.product.equals(product.substring(8)))throw new IOException("Model mismatch");
+        if(!"auto".equals(this.product)&&!this.product.equals(product.substring(8)))throw new IOException("Model mismatch");
         for(String field:new String[]{"model ","year "})
             if((line=in.readLine())==null||!line.startsWith(field))throw new IOException("Missing metadata");
         if(!"groups stop low cruise rise fall".equals(in.readLine())||
@@ -102,7 +102,7 @@ public final class VehicleReplay {
         if(previous!=99||total!=expected||total<400||total>3200)throw new IOException("Incomplete report");
     }
     public static void main(String[] args)throws Exception{
-        if(args.length!=2)throw new IllegalArgumentException("product report.txt[.gz] | pd_kr drive.log");
+        if(args.length!=2)throw new IllegalArgumentException("product report.txt[.gz] | pd_kr|auto drive.log");
         VehicleReplay replay=new VehicleReplay(args[0]);
         try(InputStream file=new FileInputStream(args[1]);InputStream source=args[1].endsWith(".gz")?new GZIPInputStream(file):file){
             byte[] raw=source.readNBytes(16*1024*1024);
@@ -110,7 +110,7 @@ public final class VehicleReplay {
             BufferedReader in=new BufferedReader(new StringReader(new String(raw,StandardCharsets.UTF_8)));
             String line=in.readLine();
             if("VNDIAG1 HSCAN2".equals(line))replay.report(in);
-            else if("pd_kr".equals(args[0])){
+            else if("pd_kr".equals(args[0])||"auto".equals(args[0])){
                 // A public RAW dump has no per-frame timestamp. Synthetic spacing, no rate claims.
                 for(;line!=null;line=in.readLine())if(line.startsWith("RAW "))
                     replay.accept(line.substring(4).replace(" ",""),80L*replay.total,-1);
@@ -126,7 +126,7 @@ public final class VehicleReplay {
             if(s.getCount()>0)System.out.printf(Locale.ROOT,"%s n=%d min=%.3f max=%.3f%n",
                 id==9?"가속 페달":Telemetry.LABELS[id],s.getCount(),s.getMin(),s.getMax());
         });
-        if(replay.total==0||replay.valid!=replay.total||replay.matched==0||replay.stats.get(7).getCount()==0||
+        if(replay.total==0||replay.valid!=replay.total||replay.matched==0||(!"auto".equals(args[0])&&replay.stats.get(7).getCount()==0)||
             replay.stats.get(0).getCount()==0)throw new IOException("Insufficient valid trial signals");
     }
 }

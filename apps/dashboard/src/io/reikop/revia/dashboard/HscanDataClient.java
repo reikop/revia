@@ -20,7 +20,7 @@ final class HscanDataClient {
     HscanDataClient(Gate gate) { this.gate = gate; }
 
     synchronized void start() {
-        if (session != null || layout==VehicleProduct.Layout.NONE) return;
+        if (session != null) return;
         session = new Session();
         session.decoder.start();
         session.reader.start();
@@ -53,8 +53,8 @@ final class HscanDataClient {
         private long sequence;
         final Thread reader, decoder;
         private volatile Thread tyreWorker;
-        private final TrialSignals trial=layout==VehicleProduct.Layout.JSN?null:
-            new TrialSignals(layout,VehicleDash.webTelemetry());
+        private final AdaptiveSignals trial=layout==VehicleProduct.Layout.JSN?null:
+            new AdaptiveSignals(layout,VehicleDash.webTelemetry());
         private volatile long trialReadyUntil=-1;
         private boolean canQuery(long now){
             return layout==VehicleProduct.Layout.JSN || (layout==VehicleProduct.Layout.PD&&now<trialReadyUntil);
@@ -173,7 +173,10 @@ final class HscanDataClient {
                     }
                     if (chunk.sequence != previous + 1){
                         parser.reset();
-                        if(trial!=null){trial.reset();trialReadyUntil=-1;}
+                        if(trial!=null)synchronized(delivery){
+                            if(!active)break;
+                            trial.reset();trialReadyUntil=-1;
+                        }
                     }
                     previous = chunk.sequence;
                     parser.setDriveActive(DriveFeed.active());

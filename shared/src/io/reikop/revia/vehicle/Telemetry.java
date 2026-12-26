@@ -18,6 +18,19 @@ public final class Telemetry {
     public static final int MIL=78,ENGINE_RUNTIME=79,ENGINE_IDLE=80,ENGINE_DRIVE=81;
     /** Stable ID range used for saved telemetry selections. ELSD is reserved. */
     public static final int CORE=30;
+    // Speed, engine, temperatures, chassis, tyres. Preserve the same ordering on every frame.
+    private static final int[] LIVE={7,0,2,BAT_VOLTAGE,INTAKE,9,10,STEERING,STEERING_SPEED,11,12,
+        TPMS_FL,TPMS_FR,TPMS_RL,TPMS_RR,3,4,5,6,TIRE_TEMP_FL,TIRE_TEMP_FR,TIRE_TEMP_RL,TIRE_TEMP_RR};
+    static final int LIVE_COUNT=LIVE.length;
+    public static int liveIds(Sample[] samples,int[] ids){
+        int count=0;
+        for(int id:LIVE){
+            Sample s=samples[id];
+            if(s!=null&&s.valid&&s.seen&&!s.stale&&!Float.isNaN(s.value)&&!Float.isInfinite(s.value))
+                ids[count++]=id;
+        }
+        return count;
+    }
     public static boolean tyreTemperature(int id){return id>=TIRE_TEMP_FL&&id<=TIRE_TEMP_RR;}
     public static boolean tyrePressure(int id){return id>=TPMS_FL&&id<=TPMS_RR;}
     /** Picker availability is independent of the BCM temperature setting. */
@@ -218,7 +231,23 @@ public final class Telemetry {
         if(eco!=null)eco.restartSamples();
         clearSignals();
     }
+    // A non-JSN layout is valid only while its independent markers stay fresh.
+    private long trialUntil=Long.MAX_VALUE;
+    public synchronized void trialWindow(long until){trialUntil=until;}
+    public synchronized void estimatedEngine(float rpm,float temp,float volts,long now,long until){
+        trialUntil=until;
+        put(0,rpm,rpm>0&&rpm<=9000,now);
+        put(2,temp,temp>=-40&&temp<144,now);
+        put(BAT_VOLTAGE,volts,volts>=6&&volts<=20,now);
+    }
+    // Losing a signal layout must not clear a separately received reversing-camera state.
+    public synchronized void resetTrial(){
+        int camera=rearView;
+        clear();
+        rearView=camera;
+    }
     private void clearSignals(){
+        trialUntil=Long.MAX_VALUE;
         speedUnit=-1; rearView=0; rawSpeed=0;
         lamps=0;
         tyreGeneration++;
@@ -253,6 +282,8 @@ public final class Telemetry {
         long age=Math.max(0,now-times[i]);
         boolean tyre=tyreTemperature(i),control=i>=TCS&&i<=ABS;
         long limit=tyre?TYRE_STALE_MS:control?CONTROL_MS:STALE_MS;
+        if(trialUntil!=Long.MAX_VALUE&&(now>=trialUntil||now<times[i]||age>=(tyre?TYRE_STALE_MS:2000)))
+            return new Sample(values[i],false,false,true,true,age);
         boolean stale=age>=limit&&!onChange(i);
         return new Sample(values[i],valid[i]&&(!stale||display),changed[i]&&!stale,true,stale,age);
     }
