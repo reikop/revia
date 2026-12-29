@@ -1,15 +1,35 @@
 #!/usr/bin/env python3
+# REVIA © 2026 reikop — https://github.com/reikop/revia
+# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
 """Prepare external NEMESIS recordings. Does not build an APK or contact a vehicle."""
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
 import subprocess
 import urllib.parse
 import urllib.request
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+PACK_SHA256 = '1854f5eb175a274b55133362caab8f504fa5a102b2ef25fc32dadb18664ff7d4'
+
+
+def archive_pack(folder, destination):
+    """Reproduce the exact ZIP accepted by already installed dashboards."""
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, 'w') as archive:
+        for path in sorted(folder.iterdir()):
+            info = zipfile.ZipInfo(path.name, (2026, 12, 19, 0, 0, 0))
+            info.create_system = 3  # Unix ZIP metadata on every build host
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+    if hashlib.sha256(data.getvalue()).hexdigest() != PACK_SHA256:
+        raise ValueError('Archive differs from the published v1 engine pack')
+    with destination.open('xb') as output:
+        output.write(data.getvalue())
 
 
 def blob_sha(data):
@@ -19,6 +39,7 @@ def blob_sha(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--archive', type=Path, help='Also write a byte-verified v1 release ZIP')
     parser.add_argument('--ffmpeg', default='ffmpeg')
     args = parser.parse_args()
     ffmpeg = shutil.which(args.ffmpeg)
@@ -77,10 +98,13 @@ def main():
         layers(profile, 'on', profile + '_on_', on)
         layers(profile, 'off', profile + '_off_', off, None if profile == 'gt' else on)
         layers(profile, 'limit', profile + '_lim_', [limit])
-    fetch('LICENSE', source['license_blob_sha1'], out / 'LICENSE-AGPL-3.0.txt')
+    license_data = fetch('LICENSE', source['license_blob_sha1'], originals / 'LICENSE-AGPL-3.0.txt')
+    (out / 'LICENSE-AGPL-3.0.txt').write_bytes(license_data)
     (out / 'bank.properties').write_text('\n'.join(properties) + '\n')
     (out / 'SOURCE.json').write_text(json.dumps({'upstream': source, 'conversion': 'ffmpeg mono 11025 Hz signed PCM16 LE',
                                                'converted_sha256': hashes}, indent=2) + '\n')
+    if args.archive:
+        archive_pack(out, args.archive)
     print(f'Prepared {len(hashes)} verified recordings in {out}')
     print('External AGPL-3.0 recording data; not bundled in the REVIA APK.')
 

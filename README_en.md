@@ -167,6 +167,14 @@ In Winamp and Jet-Audio, tap **EQ** to switch between vehicle gauges and ten fad
 
 **Cassette** keeps the tape for tracks on the same album. A new album lifts the tape until its cover is ready. The deck stays lit after insertion. Missing artwork uses a default tape. USB, Bluetooth and iPod playback sessions can supply the waveform. The RMS lamp lights at −6 dB and the peak lamp at −1 dB. Peaks hold for 0.1 seconds. Levels are relative to the captured waveform. Missing values appear as — dB.
 
+## Download the engine sound pack
+
+Park and connect the head unit to your phone’s internet. On the dashboard, choose **Settings → Sound → Get recording pack · 2.1 MB**. If a previous attempt failed, tap **retry**. REVIA 1.0.0 through 1.3.0 can download the pack without reinstalling the apps.
+
+<img src="docs/images/engine-pack-en.png" width="600" alt="Get recording pack on the right of the Sound settings screen">
+
+Select **Engine sound → Enable**. The player stays silent in reverse or without valid RPM readings. The [six engine profiles and recording sources](third_party/nemesis_audio/README.md) are available separately. The download tag `v1.19.6` is reserved for this pack.
+
 ## REVIA My Apps
 
 | Equalizer | Brightness |
