@@ -21,8 +21,9 @@ import java.lang.ref.WeakReference;
 public final class VehicleDash extends View implements Runnable {
     private static final Telemetry DATA=new Telemetry(false);
     private static WeakReference<VehicleDash> current=new WeakReference<VehicleDash>(null);
+    private static final DriveMeasurements DRIVE=new DriveMeasurements(DATA);
     private final Activity activity;
-    private final PitRenderer renderer=new PitRenderer();
+    private final PitRenderer renderer=new PitRenderer(DRIVE.distance);
     private AmpCapture ampCapture;
     private AmpLibrary ampQueue;
     private AmpEq ampEq;
@@ -74,10 +75,6 @@ public final class VehicleDash extends View implements Runnable {
     private SettingsPanel settingsPanel;
     private final SettingsPanel.State settingsState=new SettingsPanel.State();
     private final TilePicker cellPicker=new TilePicker();
-    /** This drive's acceleration runs and peaks (기록 page); process-wide so a drive survives the view being recreated. */
-    private static DriveStats stats;
-    private static boolean learnGears,trackBoost;
-    private static long statsSpeedAt=Long.MIN_VALUE;
     /** Start-up welcome sweep (PitRenderer.drawIntro). */
     private long introStart;private static final long INTRO_MS=1500;
     /** Which hold-to-edit tile set (Tiles) the page has, or -1: the current wheel's data fields and the race page's four. */
@@ -201,11 +198,11 @@ public final class VehicleDash extends View implements Runnable {
     private boolean tabDrag;
     /** 설정: a drag on the category column (only once it scrolls) and the scroll it started from. */
     private boolean catDrag;private float catDownScroll;
-    /** Taxi meter: process-wide so a ride survives the view being recreated; advanced from received speed. */
-    private static TaxiMeter taxi;
     private boolean attached;
     private int activePages;
-    private long taxiTick=-1;
+    private static boolean floating;
+    private static long taxiPlaceAt;
+    private static android.content.SharedPreferences taxiPrefs;
     /** Paper receipt shown after paying, until tapped. */
     private boolean taxiReceipt;
     /** Taxi button held down (TaxiRenderer.slot), for the pressed look. */
@@ -238,6 +235,20 @@ public final class VehicleDash extends View implements Runnable {
              public void put(String k,String l){rp.edit().putString(k,l).apply();}public void clear(){rp.edit().clear().apply();}});
         recordsReady=true;
     }
+    /** Both entry points must use the same saved favourites and one-time screen migration. */
+    private static void loadPages(android.content.SharedPreferences p){
+        try{
+            int[] o=DashboardPage.parse(p.getString("dashboard_order",null));int h=p.getInt("dashboard_hidden",1<<DashboardPage.CIRCUIT);
+            // A screen added by an update joins the end of the favourites once, so it has a tab.
+            int known=p.getInt("dashboard_known",DashboardPage.KNOWN_BEFORE_ECO);
+            boolean added=DashboardPage.configureSaved(o,h,p.getInt("dashboard_fav",-1),known);
+            if(known!=DashboardPage.KNOWN){
+                android.content.SharedPreferences.Editor e=p.edit().putInt("dashboard_known",DashboardPage.KNOWN);
+                if(added)e.putString("dashboard_order",DashboardPage.csv(DashboardPage.order())).putInt("dashboard_fav",DashboardPage.fav());
+                e.apply();
+            }
+        }catch(ClassCastException invalid){DashboardPage.configure(null,1<<DashboardPage.CIRCUIT,DashboardPage.FAV_DEFAULT);}
+    }
     private VehicleDash(Activity a) { super(a); activity=a; artwork=new ArtworkLoader(a,this);
         settingsState.analysis=VehicleProduct.analysis(android.os.Build.PRODUCT);
         settingsState.tyreSupported=VehicleProduct.tyreQuery(android.os.Build.PRODUCT);
@@ -245,25 +256,16 @@ public final class VehicleDash extends View implements Runnable {
         android.content.SharedPreferences prefs=ui();
         renderer.automaticOverview=settingsState.analysis&&prefs.getBoolean("automatic_overview",true);
         loadTyreTemperature(prefs);
+        loadPages(prefs);
         try{android.content.SharedPreferences p=prefs;
             Theme.select(p.getString("theme","n"));
-            {int[] o=DashboardPage.parse(p.getString("dashboard_order",null));int h=p.getInt("dashboard_hidden",1<<DashboardPage.CIRCUIT);
-             // The favourites line (i30 PD build v1.22): none saved = under the 7th shown screen of the order as it is now
-             // A screen added by an update joins the end of the favourites once, so it has a tab.
-             int known=p.getInt("dashboard_known",DashboardPage.KNOWN_BEFORE_ECO);
-             boolean added=DashboardPage.configureSaved(o,h,p.getInt("dashboard_fav",-1),known);
-             if(known!=DashboardPage.KNOWN){
-                 android.content.SharedPreferences.Editor e=p.edit().putInt("dashboard_known",DashboardPage.KNOWN);
-                 if(added)e.putString("dashboard_order",DashboardPage.csv(DashboardPage.order())).putInt("dashboard_fav",DashboardPage.fav());
-                 e.apply();
-             }}
             clock12=p.getBoolean("clock_12h",false);
             loadFloat(p);loadSound(a,p);
             modeColor=p.getBoolean("mode_color",false);modeScreen=p.getBoolean("mode_screen",false);
             naviOsd=p.getBoolean("navi_osd",true);naviTurn=p.getBoolean("navi_turn",true);naviMini=p.getBoolean("navi_mini",true);naviSafety=p.getBoolean("navi_safety",true);naviAlpha=Math.max(0,Math.min(SettingsPanel.NAVI_ALPHAS.length-1,p.getInt("navi_alpha",0)));
             for(int k=0;k<modeTargets.length;k++)modeTargets[k]=DriveModes.validTarget(p.getInt(modeKey(k),DriveModes.DEFAULT[k]));
         }
-        catch(ClassCastException e){Theme.select("n");DashboardPage.configure(null,1<<DashboardPage.CIRCUIT,DashboardPage.FAV_DEFAULT);}
+        catch(ClassCastException e){Theme.select("n");}
         Fonts.loadBold(a);
         try{
             int saved=prefs.getInt("dashboard_page",DashboardPage.OVERVIEW);
@@ -308,8 +310,6 @@ public final class VehicleDash extends View implements Runnable {
         return false;
     }
     private boolean uses(int id){return (activePages&(1<<id))!=0;}
-    private static final int BOOST_PAGES=(1<<DashboardPage.RECORDS)|(1<<DashboardPage.RACE)|(1<<DashboardPage.F1)
-            |(1<<DashboardPage.RETRO)|(1<<DashboardPage.WARP);
     private static final int MEDIA_PAGES=(1<<DashboardPage.OVERVIEW)|(1<<DashboardPage.GAUGES)|(1<<DashboardPage.F1)
             |(1<<DashboardPage.RACE)|(1<<DashboardPage.CASSETTE)|(1<<DashboardPage.NAMP);
 
@@ -327,24 +327,11 @@ public final class VehicleDash extends View implements Runnable {
             if(!uses(DashboardPage.NAMP)&&!uses(DashboardPage.CASSETTE)){stopAmp();ampCapture=null;}
         }
         renderer.activePages(next);
-        DATA.recording(uses(DashboardPage.GRAPHS),uses(DashboardPage.GCIRCLE),uses(DashboardPage.ECO));
         mediaState.recentEnabled(uses(DashboardPage.NAMP));
-        learnGears=uses(DashboardPage.LAMBDA)||uses(DashboardPage.TACHO);
-        trackBoost=(next&BOOST_PAGES)!=0;
-        if(!learnGears&&!trackBoost){
-            stats=null;statsSpeedAt=Long.MIN_VALUE;
-        }else{
-            if(stats==null)stats=new DriveStats();
-            stats.collect(uses(DashboardPage.RECORDS),uses(DashboardPage.RACE),uses(DashboardPage.F1));
-        }
-        renderer.setRecords(stats);
-        if(uses(DashboardPage.RECORDS)||uses(DashboardPage.CIRCUIT))initRecords(activity);
-        if(uses(DashboardPage.TAXI)){
-            if(taxi==null)startTaxi();
-        }else{
-            taxi=null;taxiTick=-1;taxiPlaceAt=0;taxiReceipt=false;taxiPressed=-1;
-        }
-        if(attached)Gps.dashboard(activity.getApplicationContext(),uses(DashboardPage.TAXI),uses(DashboardPage.CIRCUIT));
+        configureMeasurements(activity,next);
+        renderer.setRecords(DRIVE.stats);
+        if(DRIVE.taxi==null){taxiReceipt=false;taxiPressed=-1;}
+        if(attached)syncGps(activity);
         if(showing&&resumed)syncMedia();
         else if((next&MEDIA_PAGES)==0&&floatArt==null)stopMedia();
     }
@@ -358,15 +345,34 @@ public final class VehicleDash extends View implements Runnable {
             mediaReceiver.cassetteVisible(page==DashboardPage.CASSETTE||page==DashboardPage.NAMP);
         }else if(floatArt==null)stopMedia();
     }
-    private void startTaxi(){
-        taxi=new TaxiMeter();
-        android.content.SharedPreferences prefs=ui();
-        try{taxi.setArea(prefs.getString("taxi_area","서울"));}catch(ClassCastException ignored){}
-        try{taxi.setRegion(prefs.getInt("taxi_region",TaxiMeter.KOREA));}catch(ClassCastException ignored){}
-        taxiPlace();
-        taxiPlaceAt=taxiTick=SystemClock.elapsedRealtime();
-        long wall=System.currentTimeMillis();
-        taxi.startOnLaunch(hour(),wall);
+    private static void configureMeasurements(android.content.Context c,int pages){
+        DRIVE.configure(pages);
+        if(DRIVE.uses(DashboardPage.RECORDS)||DRIVE.uses(DashboardPage.CIRCUIT))initRecords(c);
+        if(!DRIVE.uses(DashboardPage.TAXI)){taxiPrefs=null;return;}
+        if(DRIVE.taxi!=null)return;
+        taxiPrefs=c.getApplicationContext().getSharedPreferences("pit_vehicle_ui",0);
+        String area="서울";int region=TaxiMeter.KOREA;
+        try{area=taxiPrefs.getString("taxi_area",area);}catch(ClassCastException ignored){}
+        try{region=taxiPrefs.getInt("taxi_region",region);}catch(ClassCastException ignored){}
+        int zone=taxiZone();
+        DRIVE.startTaxi(area,region,zone,hour(),System.currentTimeMillis());
+        if(zone>=0&&!DRIVE.taxi.area().equals(area))saveTaxiArea();
+        taxiPlaceAt=SystemClock.elapsedRealtime();
+    }
+    private static void syncGps(android.content.Context c){
+        VehicleDash d=current.get();
+        boolean active=floating||d!=null&&d.attached;
+        Gps.dashboard(c.getApplicationContext(),active&&DRIVE.taxi!=null,active&&DRIVE.uses(DashboardPage.CIRCUIT));
+    }
+    /** Called only after checking the overlay setting, before subscribing to the car. */
+    public static void startFloating(android.content.Context c){
+        floating=true;
+        VehicleDash d=current.get();
+        if(d==null||!d.attached)loadPages(c.getSharedPreferences("pit_vehicle_ui",0));
+        // A paused Activity can still be attached with a temporary tab until onStop.
+        configureMeasurements(c,DashboardPage.pinnedMask());
+        if(d!=null&&DRIVE.taxi==null){d.taxiReceipt=false;d.taxiPressed=-1;}
+        syncGps(c);
     }
     private void loadTiles(int layout){
         android.content.SharedPreferences prefs=ui();
@@ -426,7 +432,7 @@ public final class VehicleDash extends View implements Runnable {
         if(page==DashboardPage.F1)renderer.formula().load(activity);
         if(page==DashboardPage.DRAG)renderer.loadDrag(activity);
         if(page==DashboardPage.CASSETTE)renderer.loadDeck(activity);
-        if(page==DashboardPage.TAXI)renderer.loadTaxi(activity,taxi.region());
+        if(page==DashboardPage.TAXI)renderer.loadTaxi(activity,DRIVE.taxi.region());
     }
     private void setPage(int value,boolean save){
         int before=page;
@@ -532,7 +538,10 @@ public final class VehicleDash extends View implements Runnable {
         VehicleDash d=current.get();if(d==null||d.activity!=a)return;
         if(d.standaloneStopped&&!DashboardPage.pinned(d.page)){
             d.setPage(DashboardPage.startup(d.page),false);
-        }else d.preparePage();
+        }else{
+            if(!DashboardPage.pinned(d.page))d.syncPages(true);
+            d.preparePage();
+        }
         d.standaloneStopped=false;
         d.renderer.automaticOverview=d.settingsState.analysis&&d.ui().getBoolean("automatic_overview",true);
         if(d.settings&&d.settingsState.cat==SettingsPanel.FONT)d.fontFirstScan();
@@ -615,13 +624,20 @@ public final class VehicleDash extends View implements Runnable {
     public static void regulation(boolean blocked){
         VehicleDash d=current.get();if(d!=null)regulation(d.activity,blocked);
     }
-    public static void resetSamples(){DATA.restartSamples();DriveFeed.signals().clear();}
-    /** Only actual BCM transitions drive the animation. A subscription reset is not ignition off. */
+    public static void resetSamples(){
+        DATA.restartSamples();DriveFeed.signals().clear();
+        DRIVE.breakInterval();
+    }
+    /** Reset live input before HSCAN resumes. Change the shared counters on the main
+     * thread even when there is no Activity to post to. A resubscription is not a new drive. */
     public static void ignition(final boolean on){
-        resetSamples();
-        final VehicleDash d=current.get();
-        if(d!=null)d.post(new Runnable(){public void run(){
-            if(d==current.get()&&d.resumed&&d.page==DashboardPage.RACER){
+        if(on)DATA.clear();else DATA.restartSamples();
+        DriveFeed.signals().clear();
+        final long wall=System.currentTimeMillis();
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable(){public void run(){
+            if(on)DRIVE.newDrive(hour(),wall);else DRIVE.breakInterval();
+            VehicleDash d=current.get();
+            if(d!=null&&d.resumed&&d.page==DashboardPage.RACER){
                 d.renderer.racer().ignition(on);d.invalidate();
             }
         }});
@@ -646,6 +662,7 @@ public final class VehicleDash extends View implements Runnable {
     public static void wheels(byte[] data) { DATA.wheels(data,SystemClock.elapsedRealtime()); }
     public static void rearView(int data) { DATA.rearView(data);DriveFeed.signals().rearView(data); }
     public static void units(byte[] data) { DATA.units(data,SystemClock.elapsedRealtime()); }
+    public static void lgSpeed(int raw,long at){DATA.lgSpeed(raw,at);}
     public static void speed(int data) { DATA.speed(data,SystemClock.elapsedRealtime()); }
     public static void additional(byte[] data) {
         long now=SystemClock.elapsedRealtime();
@@ -667,7 +684,7 @@ public final class VehicleDash extends View implements Runnable {
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         attached=true;
-        Gps.dashboard(activity.getApplicationContext(),uses(DashboardPage.TAXI),uses(DashboardPage.CIRCUIT));
+        syncGps(activity);
         artwork.open();
         if(resumed)syncMedia();
         if(settings)prepareSettings();
@@ -680,7 +697,7 @@ public final class VehicleDash extends View implements Runnable {
         if(current.get()==this){
             renderer.trim(-1);
             syncPages(false);
-            Gps.dashboard(activity.getApplicationContext(),false,false);
+            syncGps(activity);
         }
         removeCallbacks(this);removeCallbacks(editHold);removeCallbacks(stripHold);removeCallbacks(tileHold);removeCallbacks(clockHold);
         touching=false;cellPicker.dismiss();
@@ -693,18 +710,8 @@ public final class VehicleDash extends View implements Runnable {
         if(ampActive&&(!resumed||!isShown()||getWindowVisibility()!=VISIBLE||settings||listOpen||blocked))stopAmp();
         if(resumed&&!standalone&&tick-lastPolicyCheck>=1000){lastPolicyCheck=tick;int status=RegulationState.read(activity);if(status>=0)policy(status==1,"service");}
         tryRequestedEntry();
-        if(taxi!=null&&(resumed||DashboardPage.pinned(DashboardPage.TAXI))){
-            int taxiHour=hour();
-            if(tick-taxiPlaceAt>=1000){taxiPlaceAt=tick;taxiPlace();}
-            float kmh=taxiSpeed(tick);
-            if(taxi.autoStart(kmh,taxiHour)){taxiReceipt=false;taxiTick=tick;}
-            if(taxiTick>=0)taxi.update(kmh,tick-taxiTick,taxiHour);
-            taxiTick=tick;
-        }
-        // An Activity can stay attached and VISIBLE after onPause. The floating service
-        // already owns the stats and sound tick while its panel is on screen.
-        if(resumed||!floatUp){
-            feedStats(tick);
+        if(current.get()==this&&(resumed||!floating)){
+            if(resumed)measure(tick);
             savedShift=shiftTarget;soundTick(resumed&&getVisibility()==VISIBLE);
         }
         if(resumed)modeTick(tick);
@@ -739,9 +746,10 @@ public final class VehicleDash extends View implements Runnable {
         // Retro Audio uses track metadata and the spectrum, but never displays the cover.
         MediaState.Snapshot track=needsCover||page==DashboardPage.NAMP?mediaState.snapshot(now):null;
         if(!standalone||resumed)artwork.request(needsCover?track:null);
-        renderer.setRecords(stats);renderer.setSettingsOpen(settings);
+        TaxiMeter taxi=DRIVE.taxi;
+        renderer.setRecords(DRIVE.stats);renderer.setSettingsOpen(settings);
         renderer.setTabScroll(tabScroll);renderer.setClock12(clock12);renderer.setListOpen(listOpen);
-        if(taxiPage&&taxi!=null)renderer.setTaxi(taxi,taxiSpeed(now),hour(),taxiReceipt,taxiPressed);
+        if(taxiPage&&taxi!=null)renderer.setTaxi(taxi,DRIVE.taxiSpeed(now),hour(),taxiReceipt,taxiPressed);
         else renderer.setTaxi(null,Float.NaN,0,false,-1);
         boolean coverLoading=page==DashboardPage.CASSETTE&&artwork.loading();
         renderer.setArtwork(artwork.bitmap(),coverLoading);
@@ -809,7 +817,7 @@ public final class VehicleDash extends View implements Runnable {
             int saved=c.save();
             c.scale(getWidth()/800f,getHeight()/480f);
             int color=cluster&&!settings?renderer.formula().skin().accent():Theme.current().accent;
-            cellPicker.draw(c,color,renderer.currentSamples(),stats,now);
+            cellPicker.draw(c,color,renderer.currentSamples(),DRIVE.stats,now);
             c.restoreToCount(saved);
         }
     }
@@ -820,22 +828,18 @@ public final class VehicleDash extends View implements Runnable {
         if(second!=hourSecond){hourSecond=second;hourNow=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);}
         return hourNow;
     }
-    private long taxiPlaceAt;
-    /** Once a second: the GPS business area for the meter's table and out-of-area surcharge; a new area table is saved. */
-    private void taxiPlace(){
-        // Built-in and external GPS share this fix. Placement also advances the 3-second border check.
-        int z=GpsFix.fresh()?TaxiZones.at(GpsFix.lat,GpsFix.lon):-1;
-        if(taxi.place(z,z>=0?TaxiZones.tariff(z):null))activity.getSharedPreferences("pit_vehicle_ui",0).edit().putString("taxi_area",taxi.area()).apply();
-    }
-    /**
-     * Speed for the taxi meter, km/h: the mean of the two rear wheel speeds (WHL_SPD11, about every 40 ms and
-     * 0.03 km/h steps; the rear wheels are not driven, so they do not spin). The cluster speed only arrives
-     * on change and is invalid until the unit is known, so it is only the fallback; NaN pauses the meter.
-     */
-    private static float taxiSpeed(long now){
-        Telemetry.Sample rl=DATA.sample(5,now),rr=DATA.sample(6,now);
-        if(rl.valid&&rr.valid)return (rl.value+rr.value)/2f;
-        Telemetry.Sample s=DATA.sample(7,now);return s.valid?s.value:Float.NaN;
+    private static int taxiZone(){return GpsFix.fresh()?TaxiZones.at(GpsFix.lat,GpsFix.lon):-1;}
+    private static void saveTaxiArea(){taxiPrefs.edit().putString("taxi_area",DRIVE.taxi.area()).apply();}
+    private static void measure(long now){
+        if(DRIVE.taxi!=null&&now-taxiPlaceAt>=1000){
+            taxiPlaceAt=now;
+            int z=taxiZone();
+            if(DRIVE.taxi.place(z,z>=0?TaxiZones.tariff(z):null))saveTaxiArea();
+        }
+        if(DRIVE.tick(now,DRIVE.taxi==null?0:hour())){
+            VehicleDash d=current.get();
+            if(d!=null)d.taxiReceipt=false;
+        }
     }
     private void requestMedia(final int command){
         if(blocked||!mediaPending.compareAndSet(false,true))return;
@@ -854,6 +858,7 @@ public final class VehicleDash extends View implements Runnable {
     }
     private boolean overviewCovered(float y){return y>=347&&mediaState.snapshot(SystemClock.elapsedRealtime()).notice;}
     public boolean onTouchEvent(MotionEvent event) {
+        TaxiMeter taxi=DRIVE.taxi;
         float x=event.getX()*800/getWidth(), y=event.getY()*480/getHeight();
         if(ampActive&&page==DashboardPage.NAMP&&!settings&&!listOpen&&!blocked){
             NAmpCluster amp=renderer.amp();
@@ -904,7 +909,7 @@ public final class VehicleDash extends View implements Runnable {
             if(!blocked&&DashboardPage.inStrip(x,y))postDelayed(stripHold,700);
             catDrag=settings&&SettingsPanel.inCats(x,y)&&SettingsPanel.catMaxScroll()>0;catDownScroll=settingsState.catScroll;
             if((settings||listOpen)&&y>52){taxiPressed=-1;overviewDown=-1;return true;}
-            taxiPressed=taxiPage&&!blocked&&!taxiReceipt?TaxiRenderer.slot(x,y,taxi.region()):-1;if(taxiPressed>=0)invalidate();
+            taxiPressed=taxiPage&&taxi!=null&&!blocked&&!taxiReceipt?TaxiRenderer.slot(x,y,taxi.region()):-1;if(taxiPressed>=0)invalidate();
             overviewDown=page==DashboardPage.OVERVIEW&&!renderer.automaticOverview&&!blocked&&!overviewCovered(y)?overviewLayout.hit(x,y):-1;
             if(!blocked&&((gauges&&gaugeEditor.hit(x,y)>=0)||(graphs&&graphLayout.hit(x,y)>=0)))postDelayed(editHold,600);
             if(!blocked&&!settings&&tileAt(tileLayout(),x,y)>=0)postDelayed(tileHold,600);
@@ -1001,7 +1006,7 @@ public final class VehicleDash extends View implements Runnable {
         }
         if(taxiPressed>=0){taxiPressed=-1;invalidate();}
         if(tap&&!blocked&&taxiPage&&taxiReceipt&&y>52&&downY>52){taxiReceipt=false;playSoundEffect(android.view.SoundEffectConstants.CLICK);invalidate();return true;}   // any tap closes the receipt
-        if(tap&&!blocked&&taxiPage){
+        if(tap&&!blocked&&taxiPage&&taxi!=null){
             int region=taxi.region(),button=TaxiRenderer.hit(x,y,region);
             if(button>=0&&button==TaxiRenderer.hit(downX,downY,region)&&TaxiRenderer.enabled(button,taxi)){
                 renderer.cancelEntry();
@@ -1246,6 +1251,7 @@ public final class VehicleDash extends View implements Runnable {
         if(a==SettingsPanel.B_SAVE){activity.getSharedPreferences(SettingsBackup.PREFS,0).edit().putBoolean(SettingsBackup.ASKED,true).commit();backupWritten=null;
             backupSave(activity,new Runnable(){public void run(){activity.runOnUiThread(new Runnable(){public void run(){refreshBackupTime();invalidate();
                 Toast.makeText(activity,UiText.t(backupFile().isFile()?"설정을 저장했습니다":"설정을 저장하지 못했습니다"),Toast.LENGTH_SHORT).show();}});}});return;}
+        if(a==SettingsPanel.USAGE){io.reikop.revia.dashboard.Usage.settings(activity);return;}
         if(a==SettingsPanel.LICENSES){io.reikop.revia.LegalNotices.show(activity);return;}
         if(a==SettingsPanel.U_ON||a==SettingsPanel.U_OFF){usbRequest(a==SettingsPanel.U_ON);return;}
         if(a>=SettingsPanel.FONT_UP&&a<SettingsPanel.FONT_PICK+SettingsPanel.FONT_ROWS){fontAction(a);return;}
@@ -1475,30 +1481,6 @@ public final class VehicleDash extends View implements Runnable {
         }});
     }
 
-    // ---- 기록: this drive's runs and peaks, from the rear wheel speed (every ~40 ms; the cluster speed only comes on change) ----
-    private static void feedStats(long now){
-        if(stats==null)return;
-        float boost=trackBoost?f(DATA.sample(Telemetry.BOOST,now)):Float.NaN;
-        if(!learnGears&&!stats.needsAcceleration()){
-            stats.peaks(now,Float.NaN,boost);return;
-        }
-        Telemetry.Sample rl=DATA.sample(5,now),rr=DATA.sample(6,now),sp=DATA.sample(7,now);
-        float speed;long at;
-        if(rl.valid&&rr.valid&&rl.ageMs<=1000){speed=(rl.value+rr.value)/2f;at=now-Math.max(rl.ageMs,rr.ageMs);}
-        else if(sp.valid&&sp.ageMs<=1000){speed=sp.value;at=now-sp.ageMs;}
-        else{speed=Float.NaN;at=statsSpeedAt;}
-        if(!Float.isNaN(speed))statsSpeedAt=at;
-        float rpm=learnGears||stats.needsRpm()?f(DATA.sample(0,now)):Float.NaN;
-        if(stats.needsAcceleration()){
-            Telemetry.Sample lat=DATA.sample(11,now),lon=DATA.sample(12,now);
-            float coolant=stats.needsCooling()?f(DATA.sample(2,now)):Float.NaN;
-            float pedal=stats.needsPedal()?f(DATA.sample(9,now)):Float.NaN;
-            stats.update(now,speed,at,rpm,boost,f(lat),f(lon),now-lon.ageMs,coolant,pedal);
-        }else stats.peaks(now,speed,boost);
-        if(learnGears){Telemetry.Sample g=DATA.sample(8,now);stats.gear(now,g.valid?g.value:Float.NaN,rpm,speed);}   // learned ratios: 람다 / 타코 downshift targets
-    }
-    private static float f(Telemetry.Sample s){return s.valid&&s.ageMs<=1000?s.value:Float.NaN;}
-
     // ---- 설정 백업 (SettingsBackup, from the i30 PD build): a file on the head unit's storage, which 삭제 does not remove ----
     private static volatile String backupWritten;
     private static java.io.File backupFile(){return new java.io.File(new java.io.File(android.os.Environment.getExternalStorageDirectory(),SettingsBackup.DIR),SettingsBackup.FILE);}
@@ -1651,8 +1633,16 @@ public final class VehicleDash extends View implements Runnable {
     public static android.graphics.Bitmap floatArtwork(){return floatArt==null?null:floatArt.bitmap();}
     /** The rear camera is showing: the floating window steps aside. */
     public static boolean rearCamera(){return DATA.rearCamera();}
-    /** Keeps feeding this drive's runs while only the floating window is up. */
-    public static void floatTick(){feedStats(SystemClock.elapsedRealtime());VehicleDash d=current.get();soundTick(d!=null&&d.resumed);}
-    /** The floating window went away: the engine sound stops with it unless the dashboard is back. */
-    public static void floatGone(){floatUp=false;VehicleDash d=current.get();soundTick(d!=null&&d.resumed);}
+    /** Measurement follows the service, even when the reversing camera hides the panel. */
+    public static void floatTick(){
+        VehicleDash d=current.get();
+        if(!floating||d!=null&&d.resumed)return;
+        measure(SystemClock.elapsedRealtime());
+        soundTick(false);
+    }
+    public static void floatGone(android.content.Context c){
+        floating=floatUp=false;
+        syncGps(c);
+        VehicleDash d=current.get();soundTick(d!=null&&d.resumed);
+    }
 }

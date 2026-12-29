@@ -148,10 +148,13 @@ class SecurityPolicyTest(unittest.TestCase):
                 self.assertIn('command.add("--url");command.add(WHERE)', src)
                 self.assertIn('LAPS="https://reikop.io/revia/laps.php"', src)
                 self.assertIn('command.add("--url");command.add(query==null?LAPS:LAPS+query)', src)
+                self.assertIn('USAGE="https://reikop.io/revia/usage.php"', src)
+                self.assertEqual(src.count('command.add("--url");command.add(USAGE)'), 1)
+                self.assertIn('json(null,body,null,stop,true)', src)
             self.assertLessEqual(set(re.findall(r'"https://([^/"]+)', src)), hosts)
-            # Only the address notice, owner-requested report and ranking endpoints.
+            # Fixed address, owner-requested report, opt-in usage and ranking endpoints.
             for url in re.findall(r'"https://reikop\.io[^"]*"', src):
-                self.assertIn(url, ('"https://reikop.io/revia/where.php"', '"https://reikop.io/revia/diag.php"', '"https://reikop.io/revia/laps.php"'), p)
+                self.assertIn(url, ('"https://reikop.io/revia/where.php"', '"https://reikop.io/revia/diag.php"', '"https://reikop.io/revia/laps.php"', '"https://reikop.io/revia/usage.php"'), p)
         for p in java_files("webapp/src"):
             self.assertNotRegex(p.read_text(), r"Ota[.]|OtaScreen|UsbInstaller|AutoPan[.](?:retry|refresh)")
         self.assertIn('getBondState()!=BluetoothDevice.BOND_BONDED', (ROOT / "pan/src/Wake.java").read_text())

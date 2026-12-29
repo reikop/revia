@@ -1,6 +1,8 @@
 package drives
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"strings"
 	"testing"
 )
@@ -52,18 +54,18 @@ func TestCheck(t *testing.T) {
 		}
 	}
 	bad := Check(Drive{FS: "exFAT", Scheme: "GPT", Partitions: 2, Mount: t.TempDir(), Free: 1 << 20})
-	if status(bad, "파일 시스템") != Fail || status(bad, "파티션 방식") != Warn || status(bad, "파티션 수") != Warn || status(bad, "남은 공간") != Fail {
+	if status(bad, display.Text("파일 시스템", "File system")) != Fail || status(bad, display.Text("파티션 방식", "Partition scheme")) != Warn || status(bad, display.Text("파티션 수", "Partition count")) != Warn || status(bad, display.Text("남은 공간", "Free space")) != Fail {
 		t.Errorf("%+v", bad)
 	}
 	if !strings.Contains(bad[0].Message, "exFAT") {
 		t.Error(bad[0].Message)
 	}
 	unmounted := Check(Drive{FS: "FAT32", Scheme: "MBR", Partitions: 1})
-	if status(unmounted, "연결") != Fail {
+	if status(unmounted, display.Text("연결", "Connection")) != Fail {
 		t.Errorf("%+v", unmounted)
 	}
 	ro := Check(Drive{FS: "FAT32", Scheme: "MBR", Partitions: 1, Mount: "/nonexistent-vn-test", Free: 1 << 30})
-	if status(ro, "쓰기·읽기") != Fail {
+	if status(ro, display.Text("쓰기·읽기", "Write/read")) != Fail {
 		t.Errorf("%+v", ro)
 	}
 }
@@ -78,7 +80,7 @@ func TestFormatSteps(t *testing.T) {
 	for _, l := range out {
 		formatLine(l, func(f float64, s string) { got = append(got, f); steps = append(steps, s) })
 	}
-	if len(got) != 13 || got[6] != 1 || got[12] != 1 || steps[4] != "FAT32로 포맷하는 중" || steps[5] != "다시 연결하는 중" {
+	if len(got) != 13 || got[6] != 1 || got[12] != 1 || steps[4] != display.Text("FAT32로 포맷하는 중", "Formatting FAT32") || steps[5] != display.Text("다시 연결하는 중", "Remounting") {
 		t.Fatal(got, steps)
 	}
 	for i := 1; i < 7; i++ {

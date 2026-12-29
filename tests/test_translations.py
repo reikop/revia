@@ -1,4 +1,5 @@
 """Catalog coverage and generated-source checks; no Android or vehicle required."""
+import ast
 import importlib.util
 import json
 from pathlib import Path
@@ -18,16 +19,41 @@ class TranslationTests(unittest.TestCase):
 
     def test_every_literal_translation_has_english(self):
         catalog = json.loads((ROOT / "translations/en.json").read_text(encoding="utf-8"))
-        for name in ("apps", "shared/src"):
+        for name in ("apps", "shared/src", "pan/src", "webapp/src"):
             for file in (ROOT / name).rglob("*.java"):
-                for match in re.finditer(r'UiText\.t\(("(?:\\.|[^"\\])*")\)', file.read_text(encoding="utf-8")):
-                    key = json.loads(match[1])
-                    self.assertIn(key, catalog, str(file) + ": " + key)
+                source = file.read_text(encoding="utf-8")
+                # Include static imports, cluster wrappers and both arms of conditional labels.
+                for match in re.finditer(r'\bt\(([^;\n]*?)\)(?=[,;.:+)\s])', source):
+                    expr = match[1]
+                    if not expr.startswith('"') and '?' not in expr:
+                        continue
+                    if '","' in expr or '", "' in expr:  # bilingual t(ko, en)
+                        continue
+                    for raw in re.findall(r'"(?:\\.|[^"\\])*"', expr):
+                        if re.search('[가-힣]', raw):
+                            self.assertIn(json.loads(raw), catalog, str(file) + ": " + raw)
         for key, value in catalog.items():
             self.assertTrue(value.strip(), key)
             self.assertIsNone(re.search("[가-힣]", value), key)
         korean = json.loads((ROOT / "translations/ko.json").read_text(encoding="utf-8"))
         self.assertTrue(set(korean) <= set(catalog))
+
+    def test_web_display_keys(self):
+        assets = ROOT / "webapp/assets"
+        groups = {
+            "index": [assets / "index.html", *(p for p in assets.glob("*.js") if p.name != "launch.js")],
+            "launch": [assets / "launch.html", assets / "launch.js"],
+            "offline": [ROOT / "webapp/ocr/offline.html", assets / "expenses.js", *assets.glob("receipt*.js")],
+        }
+        for page, files in groups.items():
+            catalog = json.loads((assets / ("en-" + page + ".json")).read_text())
+            for file in files:
+                for raw in re.findall(r"""rvText\(('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\)""", file.read_text()):
+                    key = ast.literal_eval(raw)
+                    self.assertIn(key, catalog, str(file) + ": " + key)
+            for key, value in catalog.items():
+                self.assertTrue(value.strip(), key)
+                self.assertIsNone(re.search("[가-힣]", value), key)
 
     def test_launcher_labels_have_system_locale_resources(self):
         for app, english, korean in (("hub", "REVIA My Apps", "REVIA 내 앱"), ("dashboard", "REVIA", "REVIA")):

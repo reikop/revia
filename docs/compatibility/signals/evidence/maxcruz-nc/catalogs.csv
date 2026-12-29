@@ -1,0 +1,3 @@
+﻿package,version,unit,manifest,manifest_version,manifest_bytes,manifest_sha256,rows,micom_total,micom_model,micom_model_ids,upgrade_id,upgrade_bytes,upgrade_crc32
+MAXCRUZ_2018_BlueLink,NC18.KOR.SOP.V141.260114.STD_H,NCAS.S5AMC.KR,MAXCRUZ_2018_BlueLink.ver,NC18.KOR.SOP.V141.260114.STD_H,39239,1bebec5f490f9edcb7125ab07dc77451d94963729b1c89742eb158d03053d06c,422,7,2,348815 348847,,,
+MAXCRUZ_2018_Navigation,NC18.KOR.SOP.V141.260114.STD_M,NCAS.S5AMN.KR,MAXCRUZ_2018_Navigation.ver,NC18.KOR.SOP.V141.260114.STD_M,37175,63ce2a5e8123e26101dad0ad037294484dcc234488ad9a3ceca3ba1916f32926,392,6,2,348861 348884,,,

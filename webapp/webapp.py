@@ -15,6 +15,14 @@ RESOURCES = {
 }
 
 
+def language_script(page):
+    """Keep the first Bluetooth download small and all three documents offline-capable."""
+    catalog = json.loads((ASSETS / ('en-' + page + '.json')).read_text())
+    values = json.dumps(catalog, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    script = (ASSETS / 'language.js').read_text().replace('__DISPLAY_TEXT__', values)
+    return '<script>' + script + '</script>'
+
+
 def home_assets():
     """Files served from the same origin by the in-car server."""
     names = ('revia.webmanifest', 'apple-touch-icon.png', 'revia-48.png', 'revia-192.png', 'revia-512.png')
@@ -118,6 +126,7 @@ def drives(app):
 
 def bundle(app, embed_art=True, installable=False):
     html = (ASSETS / 'index.html').read_text()
+    html = html.replace('<!-- LANGUAGE -->', language_script('index'))
     wordmark = (ASSETS / 'revia.svg').read_text()
     html = html.replace('<!-- N_DRIVE_WORDMARK -->', wordmark)
     html = html.replace('<!-- REVIA_HEADER -->', wordmark.replace('class="ignitionTitle"', 'class="brand"', 1))
@@ -173,6 +182,7 @@ def part_info(parts):
 def vehicle_assets(app):
     parts = vehicle_parts(app)
     page = (ASSETS / 'launch.html').read_text()
+    page = page.replace('<!-- LANGUAGE -->', language_script('launch'))
     # Same wordmark as the app, inline so the first Bluetooth load needs no image request.
     logo = (ASSETS / 'revia.svg').read_text().replace('class="ignitionTitle"', 'class="logo"', 1)
     if page.count('<!-- N_DRIVE_WORDMARK -->') != 1 or 'class="logo"' not in logo:

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Phone installer without a phone or a car: Flow + Adb on the desktop JDK (17) against fake_adbd.py. Runs on macOS / Linux.
 # Covers new-key prompt, known-key signature, signature clash reinstall, uninstall (two apps only, ☆ never changed),
-# a non-jsn_kr navi, a jsn_kr navi on API 19, another build number (warned, installed), skipping an identical install, the masked diagnostics file, and a
+# a non-jsn_kr navi, a jsn_kr navi on API 19, firmware-independent installation, skipping an identical install, the masked diagnostics file, and a
 # tampered bundled APK / a missing bundle.txt (refused before the car is touched). The APKs are bundled (no download).
 # Adapted from sung9155/i30-pd-dashboard (i30pd_port/installer/android/test/test.sh, MIT).
 set -euo pipefail
@@ -45,9 +45,18 @@ before=$(conns); printf 'x' >> "$T/server/REVIA-My-Apps-API17.apk"; stop 9
 apks; rm "$T/server/bundle.txt"; stop 10
 [ "$(conns)" = "$before" ] && grep -q 'bundle.txt' "$T/out10.txt" || fail "10 missing bundle.txt must stop before the car"
 
+apks
+stop 11
+grep -q 'LG 차량 서비스' "$T/out11.txt" || fail "11 LG service missing"
+run install 12 || fail "12 LG install"
+grep -q 'LG 차량 신호' "$T/out12.txt" || fail "12 LG status"
+run install 13 || fail "13 LG IVI only"
 L="$T/fake.log"
 grep -q 'FAKE ERROR' "$L" && fail "fake adbd rejected something"
 c(){ awk -v n="== connection $1" '$0==n{on=1;next} /^== connection/{on=0} on' "$L"; }
+! c 9 | grep -qE 'push|pm install' || fail "11 LG install before service response"
+[ "$(c 10 | grep -c 'pm install')" = 2 ] || fail "12 LG installer APKs"
+[ "$(c 11 | grep -c 'pm install')" = 2 ] || fail "13 LG IVI installer APKs"
 c 1 | head -1 | grep -qx 'auth pubkey' || fail "1 should send the public key"
 [ "$(c 1 | grep -c '^push ')" = 2 ] && c 1 | grep -q 'push /data/local/tmp/REVIA-API17.apk 170002' && c 1 | grep -q 'push /data/local/tmp/REVIA-My-Apps-API17.apk 9002' || fail "1 pushes"
 [ "$(c 1 | grep -c 'pm install')" = 2 ] && c 1 | grep -q 'am start -n io.reikop.revia.carplayhub/.HubActivity' || fail "1 installs + 내 앱"
@@ -60,13 +69,19 @@ grep -q '삭제 완료' "$T/out3.txt" && grep -q '☆를 길게 눌러' "$T/out3
 ! grep -q 'service call' "$L" || fail "no installer step may run service call (☆ is never changed)"
 ! c 4 | grep -qE 'push|pm ' && grep -q 'jsn_kr2' "$T/out4.txt" || fail "4 must reject unknown device"
 ! c 5 | grep -qE 'push|pm |am start' && grep -q '지원하지 않는 내비입니다(API 19' "$T/out5.txt" || fail "5 must not install on API 19"
-[ "$(c 6 | grep -c '^push ')" = 2 ] && grep -q '다른 빌드입니다(eng.vmadmin.20260114.084130)' "$T/out6.txt" || fail "6 another build warns and installs both"
+[ "$(c 6 | grep -c '^push ')" = 2 ] || fail "6 installs both"
+for n in 1 6 7 12 13; do
+  [ "$(grep -Fc '내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다.' "$T/out$n.txt")" = 1 ] || fail "$n firmware advice"
+done
+for n in 1 2 3 4 5 6 7 9 10 11; do
+  ! c "$n" | grep -Eq 'ro[.]build[.](version[.]incremental|fingerprint)' || fail "$n firmware lookup outside diagnostics"
+done
 ! c 7 | grep -qE '^push |pm install' && [ "$(c 7 | grep -c '^pull ')" = 2 ] && [ "$(grep -c '건너뜀' "$T/out7.txt")" = 2 ] || fail "7 skips identical apps"
 ! c 8 | grep -qE '^push |pm ' || fail "8 diagnostics must not change the car"
 D=$(sed -n 's/^DIAG //p' "$T/out8.txt"); [ -f "$D" ] || fail "8 no diagnostics file"
 case "$(basename "$D")" in vn_진단기록_[0-9]*_[0-9]*.txt) ;; *) fail "8 diagnostics file name: $D" ;; esac
-grep -q 'ro.product.name: jsn_kr' "$D" && grep -q 'persist.sys.key.custom: com.mobis.intent.action.CUSTOM_SHORTCUT' "$D" && grep -q 'versionName=1.9' "$D" && grep -q 'draw avg' "$D" || fail "8 diagnostics content"
+grep -q 'ro.build.version.incremental: diagnostic-only' "$D" && grep -q 'ro.product.name: jsn_kr' "$D" && grep -q 'persist.sys.key.custom: com.mobis.intent.action.CUSTOM_SHORTCUT' "$D" && grep -q 'versionName=1.9' "$D" && grep -q 'draw avg' "$D" || fail "8 diagnostics content"
 grep -q 'VN-ERROR 1 1794880000000 rear_view' "$D" && grep -q 'errors.previous.log: 없음' "$D" && grep -q "읽지 못함 (run-as: Package" "$D" || fail "8 error records"
 ! grep -qE '00:1A:7D|1234-5678|kim@example|FAKESERIAL42' "$D" && grep -q '<MAC>' "$D" && grep -q '<전화번호>' "$D" && grep -q '<메일>' "$D" && grep -q '<기기번호>' "$D" || fail "8 diagnostics must be masked"
 [ "$(grep -c 'draw avg' "$D")" -le 1000 ] || fail "8 log tail is capped"
-echo "OK: phone installer flow (10 scenarios)"
+echo "OK: phone installer flow (13 scenarios)"

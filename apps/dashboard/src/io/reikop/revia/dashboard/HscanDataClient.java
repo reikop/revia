@@ -1,3 +1,5 @@
+// REVIA © 2026 reikop — https://github.com/reikop/revia
+// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
 package io.reikop.revia.dashboard;
 
 import android.net.LocalSocket;
@@ -16,11 +18,19 @@ final class HscanDataClient {
     interface Gate { boolean accepts(); }
     private final Gate gate;
     private final VehicleProduct.Layout layout=VehicleProduct.layout(android.os.Build.PRODUCT);
+    private final Gen5Profile profile;
+    private final int speedAddress;
     private Session session;
-    HscanDataClient(Gate gate) { this.gate = gate; }
+    HscanDataClient(Gate gate, Gen5Profile profile, int speedAddress) {
+        this.gate = gate;
+        this.profile = profile;
+        this.speedAddress = speedAddress;
+    }
 
     synchronized void start() {
         if (session != null) return;
+        String product = android.os.Build.PRODUCT;
+        if (VehicleProduct.lg(product) || (profile != null && !VehicleProduct.collect(product))) return;
         session = new Session();
         session.decoder.start();
         session.reader.start();
@@ -53,7 +63,7 @@ final class HscanDataClient {
         private long sequence;
         final Thread reader, decoder;
         private volatile Thread tyreWorker;
-        private final AdaptiveSignals trial=layout==VehicleProduct.Layout.JSN?null:
+        private final AdaptiveSignals trial=profile!=null||layout==VehicleProduct.Layout.JSN?null:
             new AdaptiveSignals(layout,VehicleDash.webTelemetry());
         private volatile long trialReadyUntil=-1;
         private boolean canQuery(long now){
@@ -132,6 +142,8 @@ final class HscanDataClient {
                         }
                     } catch (IOException unavailable) {
                         // No diagnostic/handshake fallback; readings expire normally.
+                    } catch (SecurityException unavailable) {
+                        // A restricted socket is not a reason to change permissions.
                     } finally {
                         synchronized (socketLock) {
                             closeSocket(current);
@@ -145,7 +157,9 @@ final class HscanDataClient {
         }
 
         private void decode() {
-            HscanFrameDecoder parser = trial!=null ? HscanFrameDecoder.analysis(new HscanFrameDecoder.Frames(){
+            HscanFrameDecoder parser = profile != null
+                ? HscanFrameDecoder.analysis(new Gen5Stream(profile, VehicleDash.webTelemetry(), speedAddress))
+                : trial!=null ? HscanFrameDecoder.analysis(new HscanFrameDecoder.Frames(){
                 public void valid(byte[] frame,long now){
                     synchronized(delivery){
                         if(!active||!gate.accepts())return;
@@ -179,6 +193,13 @@ final class HscanDataClient {
                         }
                     }
                     previous = chunk.sequence;
+                    if (profile != null) {
+                        synchronized (delivery) {
+                            if (active && gate.accepts()) parser.accept(chunk.bytes, 0, chunk.length, chunk.time);
+                            else parser.reset();
+                        }
+                        continue;
+                    }
                     parser.setDriveActive(DriveFeed.active());
                     parser.accept(chunk.bytes, 0, chunk.length, chunk.time);
                     if(chunk.time>=nextCheck){nextCheck=chunk.time+1000;checkTyres(SystemClock.elapsedRealtime());}

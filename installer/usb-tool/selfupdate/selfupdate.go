@@ -6,6 +6,8 @@
 package selfupdate
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"archive/zip"
 	"context"
 	"fmt"
@@ -80,7 +82,7 @@ func Apply(ctx context.Context, r *release.Release, exe string) (string, error) 
 		}
 	}
 	if entry == nil {
-		return "", fmt.Errorf("%s 안에 %s가 없습니다", Asset(), Entry())
+		return "", fmt.Errorf(display.Text("%s 안에 %s가 없습니다", "%s does not contain %s"), Asset(), Entry())
 	}
 	return exe, Replace(exe, entry.Open)
 }
@@ -96,7 +98,7 @@ func Replace(exe string, open func() (io.ReadCloser, error)) error {
 	tmp := exe + ".new"
 	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0o755)
 	if err != nil {
-		return fmt.Errorf("새 실행 파일을 쓸 수 없습니다: %w", err)
+		return fmt.Errorf(display.Text("새 실행 파일을 쓸 수 없습니다: %w", "Cannot write executable: %w"), err)
 	}
 	_, err = io.Copy(f, io.LimitReader(src, 256<<20))
 	if cerr := f.Close(); err == nil {
@@ -110,11 +112,11 @@ func Replace(exe string, open func() (io.ReadCloser, error)) error {
 	os.Remove(old)
 	if err := os.Rename(exe, old); err != nil {
 		os.Remove(tmp)
-		return fmt.Errorf("실행 파일을 바꿀 수 없습니다: %w", err)
+		return fmt.Errorf(display.Text("실행 파일을 바꿀 수 없습니다: %w", "Cannot replace executable: %w"), err)
 	}
 	if err := os.Rename(tmp, exe); err != nil {
 		os.Rename(old, exe)
-		return fmt.Errorf("실행 파일을 바꿀 수 없습니다: %w", err)
+		return fmt.Errorf(display.Text("실행 파일을 바꿀 수 없습니다: %w", "Cannot replace executable: %w"), err)
 	}
 	// macOS can delete the running file at once (an extra file inside the .app breaks its seal); Windows cannot, so
 	// Cleanup removes it on the next start.
@@ -138,7 +140,7 @@ func Executable() (string, error) {
 		exe = r
 	}
 	if strings.HasSuffix(exe, ".old") {
-		return "", fmt.Errorf("이전 실행 파일에서 시작했습니다: %s", exe)
+		return "", fmt.Errorf(display.Text("이전 실행 파일에서 시작했습니다: %s", "Started previous executable: %s"), exe)
 	}
 	return exe, nil
 }

@@ -1,6 +1,8 @@
 package drives
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"bufio"
 	"bytes"
 	"fmt"
@@ -142,7 +144,7 @@ func Eject(d Drive) error {
 // Verify runs the system's file system check on the volume (fsck_msdos through diskutil verifyVolume).
 func Verify(d Drive) (string, error) {
 	if d.Volume == "" {
-		return "", fmt.Errorf("검사할 볼륨이 없습니다")
+		return "", fmt.Errorf("%s", display.Text("검사할 볼륨이 없습니다", "No volume to check"))
 	}
 	b, err := diskutil("verifyVolume", d.Volume)
 	return strings.TrimSpace(string(b)), err

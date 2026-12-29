@@ -138,6 +138,16 @@ button{font:inherit;padding:.6rem 1rem;border-radius:.5rem;border:0;background:#
 <script nonce="<?= $nonce ?>">
 (()=>{
  const $=id=>document.getElementById(id),PREFIX='revia-diag-';
+ const english=typeof navigator!=='undefined'&&!/^ko(?:-|$)/i.test(navigator.language||'ko');
+ const tr=(ko,en)=>english?en:ko;
+ if(english){
+  document.documentElement.lang='en';
+  document.title=document.querySelector('h1').textContent='REVIA vehicle data and Bluetooth diagnostics';
+  $('state').textContent='Checking QR code…';
+  $('done').firstElementChild.textContent='Report ID';
+  $('done').lastElementChild.textContent='Share this ID with the developer.';
+  $('retry').textContent='Retry';
+ }
  const say=(state,note)=>{$('state').textContent=state;$('note').textContent=note||''};
  const m=/^#([a-hj-km-np-z2-9]{8})\.([1-9][0-9]?)\.([1-9][0-9]?)\.([A-Za-z0-9_-]+)$/.exec(location.hash);
  let id=null;
@@ -159,7 +169,7 @@ button{font:inherit;padding:.6rem 1rem;border-radius:.5rem;border:0;background:#
   try{if(Date.now()-JSON.parse(localStorage.getItem(k)).at>86400000)localStorage.removeItem(k)}catch(e){localStorage.removeItem(k)}
  }
  let saved=null;try{saved=id&&JSON.parse(localStorage.getItem(PREFIX+id))}catch(e){}
- if(!saved){say('내비의 진단 QR을 휴대폰 카메라로 찍어 주세요.','내비: 휴대폰 아이콘 → 연결 설정 → 진단 보내기');return}
+ if(!saved){say(tr('내비의 진단 QR을 휴대폰 카메라로 찍어 주세요.','Scan the diagnostic QR code in the car.'),tr('내비: 휴대폰 아이콘 → 연결 설정 → 진단 보내기','Phone icon → Connection → Send report'));return}
  const dots=$('dots'),missing=[];
  for(let i=1;i<=saved.pages;i++){
   const d=document.createElement('span');d.textContent=i;
@@ -167,20 +177,20 @@ button{font:inherit;padding:.6rem 1rem;border-radius:.5rem;border:0;background:#
   dots.append(d);
  }
  if(missing.length){
-  say(`${saved.pages-missing.length} / ${saved.pages}장 받음`,`내비에서 '다음'을 눌러 ${missing.join(', ')}번 QR도 찍어 주세요. 찍을 때마다 이 화면이 다시 열립니다.`);
+  say(tr(`${saved.pages-missing.length} / ${saved.pages}장 받음`,'Received '+(saved.pages-missing.length)+' / '+saved.pages),tr(`내비에서 '다음'을 눌러 ${missing.join(', ')}번 QR도 찍어 주세요. 찍을 때마다 이 화면이 다시 열립니다.`,`Tap Next in the car and scan codes ${missing.join(', ')}. This page reopens after each scan.`));
   return;
  }
  const send=async()=>{
-  $('retry').hidden=true;say('보내는 중…');
+  $('retry').hidden=true;say(tr('보내는 중…','Sending…'));
   let data='';for(let i=1;i<=saved.pages;i++)data+=saved.parts[i];
   try{
    const r=await fetch('diag.php',{method:'POST',headers:{'Content-Type':'text/plain'},body:`v1 ${id}\n${data}`,credentials:'omit',cache:'no-store'});
    const j=await r.json().catch(()=>({}));
    if(!r.ok||!j.ok)throw new Error(j.error||r.status);
    localStorage.removeItem(PREFIX+id);
-   say('보냈습니다. 고맙습니다.');$('id').textContent=id;$('done').hidden=false;
+   say(tr('보냈습니다. 고맙습니다.','Sent. Thank you.'));$('id').textContent=id;$('done').hidden=false;
   }catch(e){
-   say('보내지 못했습니다',`휴대폰 인터넷을 확인한 뒤 다시 보내 주세요. (${e.message})`);$('retry').hidden=false;
+   say(tr('보내지 못했습니다','Send failed'),tr(`휴대폰 인터넷을 확인한 뒤 다시 보내 주세요. (${e.message})`,'Check your internet connection and retry. ('+e.message+')'));$('retry').hidden=false;
   }
  };
  $('retry').onclick=send;send();

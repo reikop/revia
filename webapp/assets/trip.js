@@ -1,4 +1,6 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 // Only the installable app holds the next destination. Never include it in Records or URLs.
 const Trip=(()=>{
  const key='revia.nextDestination.v1',lifetime=24*60*60*1000,origin='http://revia.local:8797';
@@ -41,18 +43,18 @@ const Trip=(()=>{
   card.hidden=!current||mode!=='recent'||!!selection;
   const waiting=current?.state==='pending';
   const app=installed();
-  const label=app?'직접 연결':'차량 화면 열기';
-  open.firstChild.textContent=label+(waiting?' · 예약 전송 ':' ');
+  const label=app?rvText('직접 연결'):rvText('차량 화면 열기');
+  open.firstChild.textContent=label+(waiting?rvText(' · 예약 전송 '):' ');
   if(!current)return;
   const until=new Date(current.created+lifetime);
   const fmt=v=>String(v).padStart(2,'0');
-  $('tripBadge').textContent=waiting?'전송 예약 · '+(until.getMonth()+1)+'/'+until.getDate()+' '+fmt(until.getHours())+':'+fmt(until.getMinutes())+'까지':'내비 확인 필요';
+  $('tripBadge').textContent=waiting?rvText('전송 예약 · ')+(until.getMonth()+1)+'/'+until.getDate()+' '+fmt(until.getHours())+':'+fmt(until.getMinutes())+(globalThis.rvLocale==='en-US'?'':'까지'):rvText('내비 확인 필요');
   $('tripTitle').textContent=current.query||(current.place.type==='search'?current.place.name:
    current.place.name==='입력한 좌표'?current.place.lat+', '+current.place.lon:current.place.name);
-  const help=app?(current.auto?'앱을 다시 열고 차량에 연결되면 자동으로 보내요.':'연결 후 예약 전송을 눌러 주세요.'):'예약 전송을 누르면 차량 화면을 열고 내비로 보내요.';
-  $('tripNote').textContent=notice||(waiting?help:'전송 여부를 확인할 수 없어요. 내비를 먼저 확인하세요.');
-  $('tripCancel').textContent=waiting?'예약 취소':'목록에서 삭제';
-  $('tripLaunch').textContent='예약 전송';
+  const help=app?(current.auto?rvText('앱을 다시 열고 차량에 연결되면 자동으로 보내요.'):rvText('연결 후 예약 전송을 눌러 주세요.')):rvText('예약 전송을 누르면 차량 화면을 열고 내비로 보내요.');
+  $('tripNote').textContent=notice||(waiting?help:rvText('전송 여부를 확인할 수 없어요. 내비를 먼저 확인하세요.'));
+  $('tripCancel').textContent=waiting?rvText('예약 취소'):rvText('목록에서 삭제');
+  $('tripLaunch').textContent=rvText('예약 전송');
   $('tripLaunch').hidden=!waiting||app&&!CarLink.connected();
   $('tripCancel').disabled=$('tripLaunch').disabled=busy;
  }
@@ -63,15 +65,15 @@ const Trip=(()=>{
  }
  function detail(p){
   const prev=read();
-  $('reserve').hidden=false;$('reserve').lastElementChild.textContent=prev?'예약 교체':'전송 예약';
-  $('send').lastElementChild.textContent='복사';
+  $('reserve').hidden=false;$('reserve').lastElementChild.textContent=prev?rvText('예약 교체'):rvText('전송 예약');
+  $('send').lastElementChild.textContent=rvText('복사');
   $('explain').className='';
-  $('explain').textContent=(prev?'기존 예약을 교체해요. ':'')+
-   (PlaceOrder.originOf(p)?'검색 기준 위치도 휴대폰에 최대 24시간 보관해요. ':'휴대폰에 24시간 보관해요. ')+
-   (installed()?'다음에 앱을 열고 차량에 연결되면 ':'예약 전송을 누르면 ')+
-   (p.kakaoQuery?'같은 장소를 다시 조회해 보내요.':
-    p.type==='search'?'순정 내비에 검색어를 보내요.':'이 지점으로 경로 탐색을 요청해요.')+
-   (p.type==='route'?' 기존 경로가 바뀔 수 있어요.':'');
+  $('explain').textContent=(prev?rvText('기존 예약을 교체해요. '):'')+
+   (PlaceOrder.originOf(p)?rvText('검색 기준 위치도 휴대폰에 최대 24시간 보관해요. '):rvText('휴대폰에 24시간 보관해요. '))+
+   (installed()?rvText('다음에 앱을 열고 차량에 연결되면 '):rvText('예약 전송을 누르면 '))+
+   (p.kakaoQuery?rvText('같은 장소를 다시 조회해 보내요.'):
+    p.type==='search'?rvText('순정 내비에 검색어를 보내요.'):rvText('이 지점으로 경로 탐색을 요청해요.'))+
+   (p.type==='route'?rvText(' 기존 경로가 바뀔 수 있어요.'):'');
  }
  $('reserve').onclick=async()=>{
   const target=selection,prev=read(),id=requestId();
@@ -87,19 +89,19 @@ const Trip=(()=>{
    }else row.place=Quick.plain(target);
    if(selection!==target)return;
    if(!await change(old=>old?.id===prev?.id&&old?.state===prev?.state?row:undefined)){
-    $('explain').textContent='다른 창에서 예약을 변경했어요. 예약을 확인하세요.';return;
+    $('explain').textContent=rvText('다른 창에서 예약을 변경했어요. 예약을 확인하세요.');return;
    }
    notice='';visit?.stop();field.value='';$('clear').hidden=true;
    cancelSearch();results=[];show('recent');
-  }catch{$('explain').textContent='휴대폰에 저장할 수 없어요. 저장 공간과 브라우저 설정을 확인하세요.'}
+  }catch{$('explain').textContent=rvText('휴대폰에 저장할 수 없어요. 저장 공간과 브라우저 설정을 확인하세요.')}
   finally{$('reserve').disabled=false}
  };
  $('tripCancel').onclick=async()=>{
   const row=current;if(!row)return;
   try{
    const removed=await change(old=>old?.id===row.id&&old.state===row.state?null:undefined);
-   if(removed){visit?.stop();notice='';hint(row.state==='pending'?'전송 예약을 취소했어요.':'목록에서 삭제했어요.')}
-  }catch{notice='삭제하지 못했어요. 저장 공간을 확인하세요.'}
+   if(removed){visit?.stop();notice='';hint(row.state==='pending'?rvText('전송 예약을 취소했어요.'):rvText('목록에서 삭제했어요.'))}
+  }catch{notice=rvText('삭제하지 못했어요. 저장 공간을 확인하세요.')}
   refresh();
  };
  async function resolvePlace(row,ctl){
@@ -121,20 +123,20 @@ const Trip=(()=>{
   const row=read();
   if(busy||sending||!id||row?.id!==id||row.state!=='pending'||visit)return;
   const ready=()=>!document.hidden&&CarLink.connected()&&status==='READY'&&!sending&&mode==='recent'&&!selection;
-  if(!ready()){notice='내비 연결을 확인한 뒤 다시 보내세요.';render();return}
+  if(!ready()){notice=rvText('내비 연결을 확인한 뒤 다시 보내세요.');render();return}
   const ctl=new AbortController();
-  busy=true;notice='예약한 목적지를 확인하고 있어요.';render();
+  busy=true;notice=rvText('예약한 목적지를 확인하고 있어요.');render();
   try{
    const target=await resolvePlace(row,ctl);
-   if(!target){notice='장소가 달라졌어요. 다시 검색해 주세요.';return}
+   if(!target){notice=rvText('장소가 달라졌어요. 다시 검색해 주세요.');return}
    // Claim before POST. A lost reply must not cause another route request.
    const claimed=await change(old=>ready()&&old?.id===id&&old.state==='pending'?{...old,state:'review'}:undefined);
    if(!claimed){notice='';return}
    const result=ready()?await CarLink.send(destinationBody(id,target)):'CANCEL';
    const {sent,retry}=await complete(id,result);
-   notice=retry?'예약이 남아 있어요. 내비 연결 후 다시 보내세요.':'';
-   if(sent&&mode==='recent'&&!selection)hint('내비에 예약한 목적지를 보냈어요.');
-  }catch{notice=read()?.state==='review'?'차량 내비에서 전송 결과를 확인하세요.':'예약을 유지했어요. 인터넷 연결 후 다시 시도하세요.'}
+   notice=retry?rvText('예약이 남아 있어요. 내비 연결 후 다시 보내세요.'):'';
+   if(sent&&mode==='recent'&&!selection)hint(rvText('내비에 예약한 목적지를 보냈어요.'));
+  }catch{notice=read()?.state==='review'?rvText('차량 내비에서 전송 결과를 확인하세요.'):rvText('예약을 유지했어요. 인터넷 연결 후 다시 시도하세요.')}
   finally{busy=false;refresh()}
  }
  $('tripLaunch').onclick=()=>installed()?deliver(current?.id):open.click();
@@ -144,7 +146,7 @@ const Trip=(()=>{
   if(visit&&!visit.child.closed){visit.child.focus();return}
   visit?.stop();
   const token=requestId(),child=window.open(origin+'/#trip-'+token,'_blank');
-  if(!child){notice='차량 창을 열 수 없어요. 팝업을 허용해 주세요.';show('recent');return}
+  if(!child){notice=rvText('차량 창을 열 수 없어요. 팝업을 허용해 주세요.');show('recent');return}
   const ctl=new AbortController(),end=Date.now()+48000;
   let phase='waiting';
   function post(message){child.postMessage({channel,token,...message},origin)}
@@ -159,17 +161,17 @@ const Trip=(()=>{
    refresh();
   }
   const watch=setInterval(()=>{
-   if(child.closed||Date.now()>end)stop(phase==='sent'?'전송 응답이 없어요. 차량 내비를 확인하세요.':'차량 연결과 내장 REVIA 버전을 확인해 주세요.');
+   if(child.closed||Date.now()>end)stop(phase==='sent'?rvText('전송 응답이 없어요. 차량 내비를 확인하세요.'):rvText('차량 연결과 내장 REVIA 버전을 확인해 주세요.'));
   },800);
   async function listen(e){
    const msg=e.data;
    if(e.source!==child||e.origin!==origin||msg?.channel!==channel||msg.token!==token||phase==='done')return;
    try{
-    if(msg.action==='stop'&&phase!=='sent'){stop('예약을 유지했어요. 차량 화면을 다시 열어 주세요.');return}
+    if(msg.action==='stop'&&phase!=='sent'){stop(rvText('예약을 유지했어요. 차량 화면을 다시 열어 주세요.'));return}
     if(msg.action==='ready'&&phase==='waiting'){
      phase='checking';
      const target=await resolvePlace(row,ctl);
-     if(!target){post({action:'changed'});stop('장소가 달라졌어요. 다시 검색해 주세요.');return}
+     if(!target){post({action:'changed'});stop(rvText('장소가 달라졌어요. 다시 검색해 주세요.'));return}
      if(phase!=='checking')return;
      // Persist the uncertain state before handing off. No automatic resend after a lost acknowledgement.
      const claimed=await change(old=>phase==='checking'&&!child.closed&&Date.now()<end&&
@@ -182,15 +184,15 @@ const Trip=(()=>{
     if(msg.action!=='result'||phase!=='sent'||msg.id!==row.id)return;
     phase='result';
     const {sent,retry}=await complete(row.id,msg.result);
-    stop(sent?'':retry?'예약을 유지했어요. 차량 화면을 다시 열어 주세요.':'응답을 확인할 수 없어요. 차량 내비를 확인하세요.');
-    if(sent&&mode==='recent'&&!selection)hint('내비에 요청을 보냈어요. 차량 화면에서 확인하세요.');
+    stop(sent?'':retry?rvText('예약을 유지했어요. 차량 화면을 다시 열어 주세요.'):rvText('응답을 확인할 수 없어요. 차량 내비를 확인하세요.'));
+    if(sent&&mode==='recent'&&!selection)hint(rvText('내비에 요청을 보냈어요. 차량 화면에서 확인하세요.'));
    }catch{
     if(phase==='done')return;
     if(phase!=='sent'&&phase!=='result')post({action:'failed'});
-    stop(phase==='checking'?'장소를 확인하지 못했어요. 인터넷 연결 후 다시 열어 주세요.':'차량 내비에서 전송 결과를 확인하세요.');
+    stop(phase==='checking'?rvText('장소를 확인하지 못했어요. 인터넷 연결 후 다시 열어 주세요.'):rvText('차량 내비에서 전송 결과를 확인하세요.'));
    }
   }
-  notice='차량과 내비 연결을 확인하고 있어요.';
+  notice=rvText('차량과 내비 연결을 확인하고 있어요.');
   visit={child,stop};window.addEventListener('message',listen);
   mileage(child);render();
  }

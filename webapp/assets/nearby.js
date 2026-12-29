@@ -1,4 +1,6 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 const Nearby=(()=>{
  const site='https://reikop.io',channel='nweb-near-1';
  let distance=false,consented=false;
@@ -23,7 +25,7 @@ const Nearby=(()=>{
   if(!window.isSecureContext&&!portable)return viaPhone(q,ctl.signal);
   const position=await PlaceOrder.locate(ctl.signal);
   if(ctl.signal.aborted)throw Error('cancel');
-  hint('가까운 장소를 찾고 있어요…');
+  hint(rvText('가까운 장소를 찾고 있어요…'));
   return requestPlaces(q,ctl,coarse?PlaceOrder.centre(position):position);
  }
 
@@ -99,7 +101,7 @@ const Nearby=(()=>{
    Quick.askNear(q,async()=>{
     if(finished||source.closed)return;
     try{
-     hint('현재 위치 확인 중…');
+     hint(rvText('현재 위치 확인 중…'));
      // Several precise distances can disclose the starting point by trilateration.
      const items=await lookup(q,ctl,true);
      finish({action:'results',items});

@@ -53,6 +53,14 @@ final class CircuitCluster extends ClusterKit {
         if(GpsFix.any())java.util.Arrays.sort(o,new java.util.Comparator<Integer>(){public int compare(Integer a,Integer b){return Double.compare(session.dist[a],session.dist[b]);}});
         int[] r=new int[o.length];for(int i=0;i<r.length;i++)r[i]=o[i];return r;
     }
+    static String courseName(int index){
+        String name=Circuits.name(index),id=Circuits.id(index);
+        if(!Circuits.custom(id))return t(name);
+        String number=id.substring(2);
+        if(name.equals("내 구간 "+number))return String.format(Locale.US,t("내 구간 %s"),number);
+        if(name.equals("내 코스 "+number))return String.format(Locale.US,t("내 코스 %s"),number);
+        return name;
+    }
     private String km(double m){return m<1000?Fmt.f("%.0f m",m):Fmt.f("%.0f km",m/1000);}
     private long current(){return lap.state()==CircuitLap.TIMING?session.fixT+(System.nanoTime()/1000000-session.fixNano)-lap.startAt:-1;}
 
@@ -65,7 +73,7 @@ final class CircuitCluster extends ClusterKit {
         if(winding){drive(c);return;}
         switchMode(c);
         // the name is the button for the list; the same header as the winding roads
-        String name=session.circuit>=0?t(Circuits.name(session.circuit)):t("서킷 선택");
+        String name=session.circuit>=0?courseName(session.circuit):t("서킷 선택");
         fitLabel(c,name,28,86,21,290,TX);
         float tx=28+Math.min(290,width(name,21,Typeface.DEFAULT_BOLD))+8;   // a drawn ▾: the head unit's font has no such glyph
         path.reset();path.moveTo(tx,76);path.lineTo(tx+11,76);path.lineTo(tx+5.5f,83);path.close();poly(c,TX);
@@ -160,7 +168,7 @@ final class CircuitCluster extends ClusterKit {
             float y=LIST_T+r*h;boolean on=r==0?session.chosen<0:session.chosen==o[r-1];
             round(c,ML+10,y,MR-10,y+h-6,6,on?0xff1d2a30:0xff15181a);
             if(on)fill(c,ML+10,y,ML+14,y+h-6,ACC);
-            String a=r==0?t("자동 · 가장 가까운 서킷"):t(Circuits.name(o[r-1]));
+            String a=r==0?t("자동 · 가장 가까운 서킷"):courseName(o[r-1]);
             bold(c,a,ML+24,y+ty,15,on?TX:MU,Paint.Align.LEFT);
             boolean mine=r>0&&o[r-1]>=Circuits.builtIn();
             if(r>0&&GpsFix.any())text(c,km(session.dist[o[r-1]]),mine?MR-74:MR-22,y+ty,13,MU,Paint.Align.RIGHT,Typeface.DEFAULT);

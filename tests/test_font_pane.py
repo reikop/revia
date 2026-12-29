@@ -156,7 +156,7 @@ def render(folder):
         p.write_text(HARNESS)
         sources.append(p)
         sources += [ROOT / 'shared/src/io/reikop/revia/vehicle' / (name + '.java') for name in
-                    ('SettingsPanel', 'RecordedEngine', 'FloatBounds', 'DashboardPage', 'Theme', 'ThemedPaint', 'ThemeShapes', 'KeyPath', 'Fmt', 'DriveModes', 'SpeedChime', 'Records', 'DriveStats', 'VehicleProfile', 'ShiftGuide', 'Telemetry', 'EcoReadings', 'GearRatios', 'ShiftCoach', 'RevMatch')]
+                    ('SettingsPanel', 'RecordedEngine', 'FloatBounds', 'DashboardPage', 'Theme', 'ThemedPaint', 'ThemeShapes', 'KeyPath', 'Fmt', 'DriveModes', 'SpeedChime', 'Records', 'DriveStats', 'VehicleProfile', 'ShiftGuide', 'Telemetry', 'Gen5Can', 'EcoReadings', 'GearRatios', 'ShiftCoach', 'RevMatch')]
         sources.append(ROOT / 'shared/src/io/reikop/revia/i18n/UiText.java')
         result = subprocess.run([javac, '-encoding', 'UTF-8', '-d', str(root), *map(str, sources)], capture_output=True, text=True)
         if result.returncode:

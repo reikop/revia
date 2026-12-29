@@ -1,19 +1,21 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 // 서킷 내 랩 · 기록: the lap table, or every lap the head unit saved with its trace for a comparison. The circuit's
 // standings open in the same ranking dialog as the winding roads and drag (DriveRank), from 순위 in the heading.
 const Ranking=(()=>{
  const timing=$('timing'),table=$('lapTable');
  // 기록: every lap the head unit saved (revia/laps.csv), by day and circuit, and the file as CSV
- const history=node('section','');history.id='lapHistory';history.hidden=true;history.setAttribute('aria-label','랩 기록');
- const days=node('div','historyDays'),csv=node('button','','CSV 저장');
+ const history=node('section','');history.id='lapHistory';history.hidden=true;history.setAttribute('aria-label',rvText('랩 기록'));
+ const days=node('div','historyDays'),csv=node('button','',rvText('CSV 저장'));
  // 분석: one lap against the circuit's best saved lap, along the distance (RaceChrono-style comparison)
  const study=node('section','study');study.hidden=true;
- const studyHead=node('div','studyHead'),back=node('button','','‹ 기록'),studyTitle=node('b','');
+ const studyHead=node('div','studyHead'),back=node('button','',rvText('‹ 기록')),studyTitle=node('b','');
  const plot=node('canvas','studyPlot'),studyNote=node('p','rankNote');
  studyHead.append(back,studyTitle);study.append(studyHead,plot,studyNote);
  history.append(days,csv,study);table.after(history);
  const views=node('div','lapViews');
- const buttons=['내 랩','기록'].map((label,i)=>{const b=node('button','',label);b.setAttribute('aria-pressed',String(!i));b.onclick=()=>view(i);return b});
+ const buttons=[rvText('내 랩'),rvText('기록')].map((label,i)=>{const b=node('button','',label);b.setAttribute('aria-pressed',String(!i));b.onclick=()=>view(i);return b});
  views.append(...buttons);
  timing.querySelector('.lapHeading>div')?.append(views);
  let saved='';
@@ -42,7 +44,7 @@ const Ranking=(()=>{
  async function laps(){
   const text=await navi('laps');
   if(history.hidden)return;
-  if(!text||!text.startsWith('time,')){days.replaceChildren(node('p','rankNote',text?'기록을 읽지 못했어요.':'차량에 연결되면 저장된 랩을 보여 드려요.'));csv.hidden=true;return}
+  if(!text||!text.startsWith('time,')){days.replaceChildren(node('p','rankNote',text?rvText('기록을 읽지 못했어요.'):rvText('차량에 연결되면 저장된 랩을 보여 드려요.')));csv.hidden=true;return}
   saved=text;closeStudy();
   const names=Circuit.names(),groups=new Map(),all=[];
   for(const line of text.trim().split('\n').slice(1)){
@@ -54,10 +56,10 @@ const Ranking=(()=>{
    groups.get(key).push(f);
   }
   csv.hidden=!groups.size;
-  if(!groups.size){days.replaceChildren(node('p','rankNote','아직 저장된 랩이 없어요.'));return}
+  if(!groups.size){days.replaceChildren(node('p','rankNote',rvText('아직 저장된 랩이 없어요.')));return}
   days.replaceChildren(...[...groups].reverse().map(([key,rows])=>{
    const box=node('div','historyDay'),best=Math.min(...rows.map(f=>+f[3]));
-   box.append(node('h3','',key+' · '+rows.length+'랩'));
+   box.append(node('h3','',key+' · '+rows.length+rvText('랩')));
    const ol=node('ol','rankList');
    for(const f of rows.slice().reverse()){
     const li=node('li',+f[3]===best?'mine':'');
@@ -95,15 +97,15 @@ const Ranking=(()=>{
   const ref=peers.find(r=>r[11]!==f[11]);
   days.hidden=true;csv.hidden=true;study.hidden=false;
   studyTitle.textContent='L'+f[2]+' '+clock(+f[3])+(ref?'  vs  L'+ref[2]+' '+clock(+ref[3]):'');
-  studyNote.textContent='불러오는 중…';
+  studyNote.textContent=rvText('불러오는 중…');
   const [a,b]=await Promise.all([navi('trace','trace '+f[11]),ref?navi('trace','trace '+ref[11]):null]);
   if(run!==studyRun||study.hidden)return;
   const A=a&&parse(a),B=b&&parse(b);
-  if(!A){studyNote.textContent='이 랩의 주행 기록이 내비에 없어요(오래된 랩은 300개까지만 보관).';return}
+  if(!A){studyNote.textContent=rvText('이 랩의 주행 기록이 내비에 없어요(오래된 랩은 300개까지만 보관).');return}
   draw(A,B);
   const trap=r=>[8,9,10].map(i=>r[i]?r[i]:'—').join(' / ');
-  studyNote.textContent='트랩 속도 S1 / S2 / 결승선: '+trap(f)+' km/h'+(ref?'  ·  기준 '+trap(ref):'')+
-   (B?'':'  ·  같은 서킷의 다른 랩이 있으면 비교해요.');
+  studyNote.textContent=rvText('트랩 속도 S1 / S2 / 결승선: ')+trap(f)+' km/h'+(ref?rvText('  ·  기준 ')+trap(ref):'')+
+   (B?'':rvText('  ·  같은 서킷의 다른 랩이 있으면 비교해요.'));
  }
  function closeStudy(){studyRun++;study.hidden=true;days.hidden=false;if(saved)csv.hidden=false;Circuit.paint(null)}
  back.onclick=()=>closeStudy();
@@ -117,8 +119,8 @@ const Ranking=(()=>{
   const c=plot.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
   const strips=[['Δ s',delta?[[grid.map((s,i)=>[s,delta[i]]),'#ffd479']]:[],true],
    ['km/h',[[series(A,1),'#9addff']].concat(B?[[series(B,1),'#7f8fa0']]:[]),false],
-   ['스로틀 · 브레이크',[[series(A,2),'#5cf1c2'],[series(A,3).map(([s,v])=>[s,v*2]),'#ff687a']].concat(B?[[series(B,2),'#3d6f63'],[series(B,3).map(([s,v])=>[s,v*2]),'#7a3a44']]:[]),false],
-   ['횡G',[[series(A,4).map(([s,v])=>[s,Math.abs(v)]),'#c9a7ff']].concat(B?[[series(B,4).map(([s,v])=>[s,Math.abs(v)]),'#6b5a88']]:[]),false]];
+   [rvText('스로틀 · 브레이크'),[[series(A,2),'#5cf1c2'],[series(A,3).map(([s,v])=>[s,v*2]),'#ff687a']].concat(B?[[series(B,2),'#3d6f63'],[series(B,3).map(([s,v])=>[s,v*2]),'#7a3a44']]:[]),false],
+   [rvText('횡G'),[[series(A,4).map(([s,v])=>[s,Math.abs(v)]),'#c9a7ff']].concat(B?[[series(B,4).map(([s,v])=>[s,Math.abs(v)]),'#6b5a88']]:[]),false]];
   const sh=h/strips.length;
   c.font='10px system-ui';c.textBaseline='top';
   strips.forEach(([label,lines,zero],k)=>{

@@ -46,7 +46,10 @@ public final class Wake extends BroadcastReceiver {
         String action=i.getAction();
         if(BluetoothDevice.ACTION_ACL_CONNECTED.equals(action))
             AutoPan.wake((BluetoothDevice)i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE));
-        if("android.intent.action.QUICKBOOT_POWERON".equals(action)){AnalysisService.ensure(c);WebSession.ensure(c);}
+        if("android.intent.action.QUICKBOOT_POWERON".equals(action)){
+            AnalysisService.ensure(c);WebSession.ensure(c);
+            BootReceiver.restoreFloat(c);
+        }
         else if(BluetoothDevice.ACTION_ACL_CONNECTED.equals(action)
             ||(BluetoothAdapter.ACTION_STATE_CHANGED.equals(action)&&i.getIntExtra(BluetoothAdapter.EXTRA_STATE,-1)==BluetoothAdapter.STATE_ON))
             ensure(c);

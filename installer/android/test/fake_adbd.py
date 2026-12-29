@@ -2,7 +2,7 @@
 header magic, byte-sum checksum, 4 KB payloads, the RSA token signature and the public key struct.
 Connection n plays scenario n: 1 new key (pubkey + prompt), 2 known key (signature) and a signature
 clash on the dashboard, 3 uninstall (☆ points at '내 앱': read only, never changed), 4 a navi that is
-not jsn_kr, 5 jsn_kr on API 19 (no install), 6 install on another build number (warned), 7 the same install again (pm path + RECV
+not jsn_kr, 5 jsn_kr on API 19 (no install), 6 install without a build number, 7 the same install again (pm path + RECV
 return what is installed), 8 diagnostics (log lines with a MAC, a phone number, a mail address, the
 serial), 9 install from a cached APK. Installed packages carry over between connections.
 Adapted from sung9155/i30-pd-dashboard (i30pd_port/installer/android/test, MIT).
@@ -15,7 +15,6 @@ port, logpath, server = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 known = []
 installed = {}   # package -> APK bytes, across connections
 PKG = lambda p: 'io.reikop.revia.dashboard' if 'REVIA-API17' in p or 'dashboard' in p else 'io.reikop.revia.carplayhub'
-VERIFIED = 'eng.vmadmin.20250902.081552'
 SERIAL = 'FAKESERIAL42'
 LOGCAT = ('11-02 16:18:22.123 I/VehicleDash( 812): draw avg 9.1 ms\n'
           '11-02 16:18:23.000 I/VNCarPlayHub( 901): bt peer 00:1A:7D:DA:71:13 name Galaxy 010-1234-5678 kim@example.com\n'
@@ -61,6 +60,8 @@ def pubkey(d):
     return n, e
 
 def session(s, no):
+    if no == 11:  # Separate head unit with only the IVI message service.
+        installed.clear()
     cmd, a0, a1, d = recv(s)
     assert (cmd, a0, a1, d) == (CNXN, 0x01000000, 4096, b'host::\0'), 'cnxn'
     token = os.urandom(20)
@@ -88,13 +89,18 @@ def session(s, no):
         if svc.startswith('shell:'):
             c = svc[6:]; log('shell ' + c)
             out = ''
-            if c == 'getprop ro.product.name': out = 'jsn_kr2' if no == 4 else 'pd_kr' if no in (6,7) else 'jsn_kr'
+            if c == 'getprop ro.product.name': out = 'jsn_kr2' if no == 4 else 'pd_kr' if no in (6,7) else 'koecn' if no in (9,10,11) else 'jsn_kr'
             elif c == 'getprop ro.product.model' and no in (6,7): out = 'daudioplus'
             elif c == 'pm list libraries' and no in (6,7): out = 'library:android.test.runner\r\nlibrary:automotive'
-            elif c == 'getprop ro.product.device': out = 'jsn_kr'
+            elif c == 'getprop ro.product.device': out = 'koecn' if no in (9,10,11) else 'jsn_kr'
+            elif c == 'pm list libraries' and no in (9,10,11): out = 'library:com.lge.ivi'
+            elif c == 'service list' and no in (9,10,11):
+                out = 'Found 1 services:\r\n13\tcom.lge.ivi.server.carinfo: [' + ('com.lge.ivi.carinfo.ICarInfoManager' if no == 10 else '') + ']'
+                if no == 11:
+                    out = 'Found 2 services:\r\n13\tcom.lge.ivi.server.carinfo: []\r\n36\tcom.lge.ivi.server.Micom: [com.lge.ivi.IIVIMessageService]'
             elif c == 'getprop ro.build.version.sdk': out = '19' if no == 5 else '17'
             elif c == 'getprop ro.serialno': out = SERIAL
-            elif c == 'getprop ro.build.version.incremental': out = 'eng.vmadmin.20260114.084130' if no in (5, 6) else VERIFIED
+            elif c == 'getprop ro.build.version.incremental': out = 'diagnostic-only' if no == 8 else ''
             elif c == 'getprop persist.sys.key.custom': out = star
             elif c.startswith('pm install -r '):
                 p = c[14:]

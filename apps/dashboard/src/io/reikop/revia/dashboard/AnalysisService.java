@@ -36,7 +36,7 @@ public final class AnalysisService extends Service {
     private volatile boolean ignition=true;
 
     static void ensure(Context c){
-        if(!VehicleProduct.analysis(Build.PRODUCT)||busy||recording||checked)return;
+        if(!VehicleProduct.collect(Build.PRODUCT)||busy||recording||checked)return;
         if(data!=null){
             SharedPreferences prefs=c.getSharedPreferences(PREFS,0);
             if(data.failed||prefs.getBoolean("paused",false)||!prefs.getString("receipt","").isEmpty())return;
@@ -44,7 +44,7 @@ public final class AnalysisService extends Service {
         request(c,AUTO);
     }
     static void request(Context c,int command){
-        if(!VehicleProduct.analysis(Build.PRODUCT))return;
+        if(!VehicleProduct.collect(Build.PRODUCT))return;
         try{
             if(c.startService(new Intent(c,AnalysisService.class).putExtra("command",command))!=null)return;
         }catch(RuntimeException unavailable){}
@@ -58,7 +58,7 @@ public final class AnalysisService extends Service {
     }
     public int onStartCommand(Intent intent,int flags,int id){
         latest=id;
-        if(!VehicleProduct.analysis(Build.PRODUCT)){stopSelf(id);return START_NOT_STICKY;}
+        if(!VehicleProduct.collect(Build.PRODUCT)){stopSelf(id);return START_NOT_STICKY;}
         final int job=intent==null?AUTO:intent.getIntExtra("command",AUTO);
         if(running&&(job==AUTO||busy))return START_STICKY;
         if(job==SEND&&(!canSend()||Ota.address==null)){

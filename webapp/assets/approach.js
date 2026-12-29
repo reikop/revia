@@ -1,4 +1,6 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 // Use the overview's ODbL path and the original distance axis for every fix and
 // sector. Smooth only the drawing, including across the start/finish seam.
 const Approach=(()=>{
@@ -128,7 +130,7 @@ const Approach=(()=>{
   if(t!==track)index(t);
   direction=dir;active=!!fix;
   const next=fix?total*fix.position/100000:0;
-  $('viewHint').textContent=fix?'전체 보기':'출발선 미리보기 · 전체 보기';
+  $('viewHint').textContent=fix?rvText('전체 보기'):rvText('출발선 미리보기 · 전체 보기');
   // A resize or repeated fix must not restart motion toward the same point.
   if(!snap&&next===target){paint();return}
   target=next;

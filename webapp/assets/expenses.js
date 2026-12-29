@@ -1,4 +1,6 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 // Pure ledger calculations. Store source readings, never cached mileage or totals.
 const Expenses=(()=>{
  const kinds=['주유','정비','세차','주차','통행료','기타'];
@@ -26,23 +28,23 @@ const Expenses=(()=>{
  }
  function record(input){
   const {date,kind}=input,fuel=kind==='주유';
-  if(!day(date))throw Error('기록 날짜를 확인해 주세요.');
-  if(!kinds.includes(kind))throw Error('비용 항목을 선택해 주세요.');
+  if(!day(date))throw Error(rvText('기록 날짜를 확인해 주세요.'));
+  if(!kinds.includes(kind))throw Error(rvText('비용 항목을 선택해 주세요.'));
   const km=numeric(input.km,'km');
-  if(Number.isNaN(km)||(fuel&&km===null))throw Error('계기판의 누적 거리를 정수로 입력하세요.');
+  if(Number.isNaN(km)||(fuel&&km===null))throw Error(rvText('계기판의 누적 거리를 정수로 입력하세요.'));
   let won=numeric(input.won,'won'),liters=null;
   if(fuel){
    liters=numeric(input.liters,'liters');
    const price=numeric(input.price,'price');
-   if([won,liters,price].some(Number.isNaN))throw Error('금액과 단가는 양의 정수, 주유량은 소수 세 자리까지 입력하세요.');
-   if([won,liters,price].filter(Number.isFinite).length<2)throw Error('금액, 주유량, 단가 중 두 가지를 입력하세요.');
+   if([won,liters,price].some(Number.isNaN))throw Error(rvText('금액과 단가는 양의 정수, 주유량은 소수 세 자리까지 입력하세요.'));
+   if([won,liters,price].filter(Number.isFinite).length<2)throw Error(rvText('금액, 주유량, 단가 중 두 가지를 입력하세요.'));
    if(liters===null)liters=Math.round(won/price*1000)/1000;
    else if(won===null)won=Math.round(liters*price);
    else if(price!==null&&Math.abs(price*liters-won)>Math.max(2,liters/2+price*.005))
-    throw Error('금액과 단가가 맞지 않아요. 할인된 경우 단가를 비워 주세요.');
-   if(!numeric(liters,'liters'))throw Error('주유량을 확인해 주세요.');
+    throw Error(rvText('금액과 단가가 맞지 않아요. 할인된 경우 단가를 비워 주세요.'));
+   if(!numeric(liters,'liters'))throw Error(rvText('주유량을 확인해 주세요.'));
   }
-  if(!numeric(won,'won'))throw Error('결제 금액을 원 단위로 입력하세요.');
+  if(!numeric(won,'won'))throw Error(rvText('결제 금액을 원 단위로 입력하세요.'));
   return {date,kind,km,won,liters,full:fuel&&input.full===true,memo:String(input.memo||'').trim().slice(0,40)};
  }
  function ordered(rows){
@@ -54,7 +56,7 @@ const Expenses=(()=>{
   return ordered(rows).map(row=>{
    const stats={};
    if(row.km!=null){
-    if(row.km<lastKm)throw Error('다른 날짜의 누적 거리와 맞지 않아요. 날짜와 거리를 확인하세요.');
+    if(row.km<lastKm)throw Error(rvText('다른 날짜의 누적 거리와 맞지 않아요. 날짜와 거리를 확인하세요.'));
     lastKm=row.km;
    }
    if(row.kind==='주유'){

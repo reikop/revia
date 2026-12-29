@@ -71,10 +71,9 @@ These examples use bash/zsh syntax. On Windows PowerShell, substitute the serial
 VN_SERIAL='YOUR_DEVICE_SERIAL'
 adb -s "$VN_SERIAL" shell getprop ro.product.name
 adb -s "$VN_SERIAL" shell getprop ro.build.version.sdk
-adb -s "$VN_SERIAL" shell getprop ro.build.version.incremental
 ```
 
-The supported target returns `jsn_kr`, `17`, and `eng.vmadmin.20250902.081552`, respectively. Use ordinary `adb shell`: `adb shell -T` failed with this old adbd. Continue with [installation and first launch](INSTALL_EN.md), then configure [Quick entry](QUICK_ENTRY.md) so you can reopen My Apps without ADB.
+The supported target returns `jsn_kr` and `17`, respectively. Use ordinary `adb shell`: `adb shell -T` failed with this old adbd. Continue with [installation and first launch](INSTALL_EN.md), then configure [Quick entry](QUICK_ENTRY.md) so you can reopen My Apps without ADB.
 
 ## Cables and repeated connection failures
 

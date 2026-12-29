@@ -1,14 +1,16 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 // Responsive dashboard renderers for the live view and picker. Array order matches Readings.line.
 const Instruments=(()=>{
  const canvas=$('meters');
  const white='#e3eff6',ice='#a4d9ef',mint='#4de9c0',muted='#8fa9bb',line='#253d4c',red='#ff4552',gold='#ffb23e';
  // Signal order is pinned by the host checks in webapp/tests.
- const labels=['차량 속도','엔진 회전수','기어','부스트','오일 온도','냉각수 온도','스로틀',
-  '브레이크 압력','조향각','횡가속','종가속','외기 온도','흡기 온도','배터리 전압','배터리 SOC','조향 속도',
-  '출력','토크','앞 왼쪽 공기압','앞 오른쪽 공기압','뒤 왼쪽 공기압','뒤 오른쪽 공기압',
-  'TCS','ESC','ABS','앞 왼쪽 휠','앞 오른쪽 휠','뒤 왼쪽 휠','뒤 오른쪽 휠',
-  '앞 왼쪽 타이어 온도','앞 오른쪽 타이어 온도','뒤 왼쪽 타이어 온도','뒤 오른쪽 타이어 온도'];
+ const labels=[rvText('차량 속도'),rvText('엔진 회전수'),rvText('기어'),rvText('부스트'),rvText('오일 온도'),rvText('냉각수 온도'),rvText('스로틀'),
+  rvText('브레이크 압력'),rvText('조향각'),rvText('횡가속'),rvText('종가속'),rvText('외기 온도'),rvText('흡기 온도'),rvText('배터리 전압'),rvText('배터리 SOC'),rvText('조향 속도'),
+  rvText('출력'),rvText('토크'),rvText('앞 왼쪽 공기압'),rvText('앞 오른쪽 공기압'),rvText('뒤 왼쪽 공기압'),rvText('뒤 오른쪽 공기압'),
+  'TCS','ESC','ABS',rvText('앞 왼쪽 휠'),rvText('앞 오른쪽 휠'),rvText('뒤 왼쪽 휠'),rvText('뒤 오른쪽 휠'),
+  rvText('앞 왼쪽 타이어 온도'),rvText('앞 오른쪽 타이어 온도'),rvText('뒤 왼쪽 타이어 온도'),rvText('뒤 오른쪽 타이어 온도')];
  const units=['km/h','rpm','','bar','°C','°C','%','bar','°','G','G','°C','°C','V','%','°/s',
   'PS','N·m','psi','psi','psi','psi','','','','km/h','km/h','km/h','km/h','°C','°C','°C','°C'];
  const limits=[300,8000,6,2.5,160,160,100,100,540,2,2,160,160,18,100,1020,350,500,60,60,60,60,1,1,1,300,300,300,300,100,100,100,100];
@@ -41,10 +43,10 @@ const Instruments=(()=>{
  // 1 to 3 dials, stacked in portrait and side by side in landscape. No maker logo is drawn.
  const racerKey='revia.meters.racer',RACER=7;
  const products=[
-  {name:'ADVANCE BF',variants:[['화이트','#f3f6fb'],['레드','#ff3a2c'],['블루','#38b6ff']],face:'#050607',needle:'#ff3924',bezel:'bf'},
-  {name:'ADVANCE A1',variants:[['화이트','#f3f6fb']],face:'#060708',needle:'#f6f7f8',bezel:'a1'},
-  {name:'ADVANCE RS II',variants:[['블랙 · 그린','#58f08a'],['블랙 · 앰버','#ffb44a'],['화이트 · 그린','#58f08a'],['화이트 · 레드','#ff4038']],face:null,needle:'#e9e3d8',bezel:'rs2'},
-  {name:'Racer Gauge N2+',variants:[['블루 링','#2f7dff'],['레드 링','#e3262a']],face:'#060708',needle:'#f6f7f8',bezel:'n2'}];
+  {name:'ADVANCE BF',variants:[[rvText('화이트'),'#f3f6fb'],[rvText('레드'),'#ff3a2c'],[rvText('블루'),'#38b6ff']],face:'#050607',needle:'#ff3924',bezel:'bf'},
+  {name:'ADVANCE A1',variants:[[rvText('화이트'),'#f3f6fb']],face:'#060708',needle:'#f6f7f8',bezel:'a1'},
+  {name:'ADVANCE RS II',variants:[[rvText('블랙 · 그린'),'#58f08a'],[rvText('블랙 · 앰버'),'#ffb44a'],[rvText('화이트 · 그린'),'#58f08a'],[rvText('화이트 · 레드'),'#ff4038']],face:null,needle:'#e9e3d8',bezel:'rs2'},
+  {name:'Racer Gauge N2+',variants:[[rvText('블루 링'),'#2f7dff'],[rvText('레드 링'),'#e3262a']],face:'#060708',needle:'#f6f7f8',bezel:'n2'}];
  const racer={count:3,product:0,variant:0,night:false,ceremony:true,sequence:'A',choices:[3,4,5],ranges:[2,150,120]};
  try{
   const r=JSON.parse(localStorage.getItem(racerKey)||'{}');
@@ -61,12 +63,12 @@ const Instruments=(()=>{
  const saveRacer=()=>{try{localStorage.setItem(racerKey,JSON.stringify(racer))}catch{}};
  // Available scales follow the product, not the complete Readings array.
  // Readings supplies positive boost in bar (= 100 kPa), not manifold vacuum.
- const turbo=hi=>({i:3,name:'터보',print:'TURBO',unit:'×100kPa',lo:-1,hi,step:.1,detail:Math.round(hi*100)+' kPa'});
- const tach=hi=>({i:1,name:'회전계',print:'',unit:'×1000RPM',lo:0,hi,step:.2,detail:(hi*1000).toLocaleString('en-US')+' RPM'});
- const oil={i:4,name:'유온',print:'OIL TEMP',unit:'°C',lo:50,hi:150,step:2,detail:'50–150 °C'};
- const water={i:5,name:'수온',print:'WATER TEMP',unit:'°C',lo:20,hi:120,step:2,detail:'20–120 °C'};
+ const turbo=hi=>({i:3,name:rvText('터보'),print:'TURBO',unit:'×100kPa',lo:-1,hi,step:.1,detail:Math.round(hi*100)+' kPa'});
+ const tach=hi=>({i:1,name:rvText('회전계'),print:'',unit:'×1000RPM',lo:0,hi,step:.2,detail:(hi*1000).toLocaleString('en-US')+' RPM'});
+ const oil={i:4,name:rvText('유온'),print:'OIL TEMP',unit:'°C',lo:50,hi:150,step:2,detail:'50–150 °C'};
+ const water={i:5,name:rvText('수온'),print:'WATER TEMP',unit:'°C',lo:20,hi:120,step:2,detail:'20–120 °C'};
  const temp=m=>({...m,print:'TEMP.',lo:30,hi:150,step:4,detail:'30–150 °C'});
- const volts={i:13,name:'전압',print:'VOLT',unit:'V',lo:10,hi:15,step:.2,detail:'10–15 V'};
+ const volts={i:13,name:rvText('전압'),print:'VOLT',unit:'V',lo:10,hi:15,step:.2,detail:'10–15 V'};
  const catalog=[
   [turbo(2),turbo(1.2),turbo(3),oil,water,tach(9),tach(11)],
   [turbo(2),turbo(3),oil,water,tach(9),tach(11)],
@@ -166,7 +168,7 @@ const Instruments=(()=>{
  const power=$('dialPower');
  function setPower(off){
   poweredDown=off;
-  power.setAttribute('aria-label',off?'게이지 켜기':'게이지 끄기');
+  power.setAttribute('aria-label',off?rvText('게이지 켜기'):rvText('게이지 끄기'));
   power.setAttribute('aria-pressed',String(!off));
  }
  function ceremony(ending=false){
@@ -196,11 +198,12 @@ const Instruments=(()=>{
  const innerRadius=[.90,.89,.875,.815];
  const rims={bf:[14,15,1212,1218],a1:[16,19,1211,1216],rs2:[8,12,1231,1222],
   'n2-blue':[13,13,1219,1226],'n2-red':[11,12,1221,1225]};
- const faces=['전체 조망','F1','게이지','그래프','타코','나이트','레트로 VFD','DF게이지'];
+ const faceKeys=['전체 조망','F1','게이지','그래프','타코','나이트','레트로 VFD','DF게이지'];
+ const faces=faceKeys.map(rvText);
  const pref='revia.portrait.face';
  try{
   const saved=localStorage.getItem(pref);
-  current=saved==='레이서 게이지'?RACER:Math.max(0,faces.indexOf(saved));
+  current=saved==='레이서 게이지'?RACER:Math.max(0,faceKeys.indexOf(saved));
  }catch{}
  const grid=wide=>{
   const cols=(dense?3:2)+(wide?1:0),rows=(dense?4:3)-(wide?1:0);
@@ -297,7 +300,7 @@ const Instruments=(()=>{
   // Match OverviewLayout's two pedal bars and grouped pressure/indicator cells.
   [6,7].forEach((i,k)=>{
    const x=3+173*k;panel(x,275,165,52);
-   label(k?'브레이크':'스로틀',x+10,291,12,ice,'left');
+   label(k?rvText('브레이크'):rvText('스로틀'),x+10,291,12,ice,'left');
    label(fmt(i)+' '+units[i],x+154,291,16,white,'right');
    bars(x+9,306,150,10,26,fraction(i),k?red:mint);
   });
@@ -320,7 +323,7 @@ const Instruments=(()=>{
   [22,23,24].forEach((i,k)=>{
    const active=values[i]===1;
    label(labels[i],285,456+k*15,11,muted,'left');
-   label(values[i]==null?'—':active?'작동':'비작동',338,456+k*15,10,active?ice:muted,'right',30);
+   label(values[i]==null?'—':active?rvText('작동'):rvText('비작동'),338,456+k*15,10,active?ice:muted,'right',30);
   });
  }
  function pressures(x,y,dx,dy,size){
@@ -385,7 +388,7 @@ const Instruments=(()=>{
    }
    c.stroke();
    if(last&&now-last.t<1500){c.shadowBlur=7;c.shadowColor=color;dot(...last.pt,3,color);c.shadowBlur=0}
-   label('−'+minutes+'분',39,y+61+plot,10,muted,'left');label('지금',329,y+61+plot,10,muted,'right');c.restore();
+   label('−'+minutes+rvText('분'),39,y+61+plot,10,muted,'left');label(rvText('지금'),329,y+61+plot,10,muted,'right');c.restore();
   });
  }
  // PerformanceRenderer: same paired lenses, centre gear and clipped corners.
@@ -396,7 +399,7 @@ const Instruments=(()=>{
   c.shadowBlur=10;arc(x,y,r,134,272*f,tint,3);if(values[1]!=null)dot(...polar(x,y,r,134+272*f),3.2,tint);c.shadowBlur=0;
   ticks(x,y,r-6,134,272,48,6,'#213d4c',i=>f>0&&i/48<=f?tint:null);
   label(fmt(0),x,153,109,'#b1c4d0','center',235);label('km/h',x,218,16,muted);
-  const warning=values.slice(18,22).some(p=>p!=null&&p<30)?'타이어 공기압 낮음':values[5]>=110?'냉각수 과열':'';
+  const warning=values.slice(18,22).some(p=>p!=null&&p<30)?rvText('타이어 공기압 낮음'):values[5]>=110?rvText('냉각수 과열'):'';
   label(warning||fmt(13)+' V',172,252,16,warning?gold:muted);
   if(wide)c.translate(354,-245);
   [2,1].forEach((i,k)=>{
@@ -405,7 +408,7 @@ const Instruments=(()=>{
    label(fmt(i),a,333,k?36:55,ice);label(k?'RPM':'GEAR',a,371,12,muted);
   });
   [4,5].forEach((i,k)=>{
-   const a=9+k*176;label(k?'냉각수':'오일',a,460,13,muted,'left');label(fmt(i)+' °C',a+148,460,17,'#adcddd','right');
+   const a=9+k*176;label(k?rvText('냉각수'):rvText('오일'),a,460,13,muted,'left');label(fmt(i)+' °C',a+148,460,17,'#adcddd','right');
    fill(a,477,148,2,'#203742');fill(a,477,148*ratio(values[i],limits[i]),2,'#83b4ce');
   });
  }
@@ -791,7 +794,7 @@ const Instruments=(()=>{
    if(k>=racer.count){
     plus={x,y,r};c.save();c.setLineDash([r*.08,r*.06]);arc(x,y,r*.92,0,360,'#5d7385',r*.02);c.restore();
     stroke(x-r*.18,y,x+r*.18,y,'#9fc2da',r*.04);stroke(x,y-r*.18,x,y+r*.18,'#9fc2da',r*.04);
-    label('게이지 추가',x,y+r*.36,r*.09,'#9fc2da');continue;
+    label(rvText('게이지 추가'),x,y+r*.36,r*.09,'#9fc2da');continue;
    }
    const m=model(racer,k);
    if(frame)shown[k]=frame.needle*(poweredDown?closingFrom[k]:1);
@@ -808,15 +811,15 @@ const Instruments=(()=>{
    }
   }
   movedAt=now;
-  if(!alone())label('누르면 게이지만 크게 표시',w/2,h+13,12,'#8da9bc');
-  else if(poweredDown&&ceremonyAt<0)label('누르면 게이지 켜기',w/2,h+13,12,'#8da9bc');
-  else if(editing)label('게이지를 눌러 설정 · 빈 곳을 누르면 완료',w/2,h+13,12,'#8da9bc','center',w-86);
+  if(!alone())label(rvText('누르면 게이지만 크게 표시'),w/2,h+13,12,'#8da9bc');
+  else if(poweredDown&&ceremonyAt<0)label(rvText('누르면 게이지 켜기'),w/2,h+13,12,'#8da9bc');
+  else if(editing)label(rvText('게이지를 눌러 설정 · 빈 곳을 누르면 완료'),w/2,h+13,12,'#8da9bc','center',w-86);
  }
  // The editor owns its draft and example data. It never advances a live needle,
  // changes a saved field or touches the vehicle link while browsing.
  const picker=$('fieldPicker'),preview=$('meterPreview');
  const example=[108,4850,3,.76,98,86,62,12,-25,.41,.12,21,36,14.2,84,63,186,285,34,34,33,33,0,0,0,108,108,108,108,34,32,28,30,9,0,6000];
- const groups=[['주행',[0,1,2,3,6,7,16,17]],['온도·전압',[4,5,11,12,13,14]],['차체',[8,9,10,15,22,23,24]],['타이어',[18,19,20,21,29,30,31,32,25,26,27,28]]];
+ const groups=[[rvText('주행'),[0,1,2,3,6,7,16,17]],[rvText('온도·전압'),[4,5,11,12,13,14]],[rvText('차체'),[8,9,10,15,22,23,24]],[rvText('타이어'),[18,19,20,21,29,30,31,32,25,26,27,28]]];
  const productTitles=['BF','A1','RS II','N2+'];
  const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on));
  const highlight=(el,index)=>[...el.children].forEach((b,k)=>pressed(b,k===index));
@@ -920,7 +923,7 @@ const Instruments=(()=>{
    fields.append(b);
   });
   $('catalogNote').hidden=!racing;
-  if(racing)$('catalogNote').textContent=products[draft.product].name+' · 터보는 차량에서 계산한 양압만 표시합니다.';
+  if(racing)$('catalogNote').textContent=products[draft.product].name+rvText(' · 터보는 차량에서 계산한 양압만 표시합니다.');
  }
  function selectSlot(k){
   draft.slot=k;
@@ -934,7 +937,7 @@ const Instruments=(()=>{
   $('autoSweep').setAttribute('aria-checked',String(ceremony));
   const modes=$('sweepModes');
   modes.hidden=product===3;
-  $('sweepHint').textContent=product===3?'FLASH · 링과 눈금이 함께 빛나요':'게이지를 열 때 자동 재생';
+  $('sweepHint').textContent=product===3?rvText('FLASH · 링과 눈금이 함께 빛나요'):rvText('게이지를 열 때 자동 재생');
   modes.children[1].textContent=product===0?'B · HANABI':'B · SPECIAL';
   highlight(modes,draft.sequence==='B'?1:0);
   const colors=$('variants');colors.replaceChildren();
@@ -953,10 +956,10 @@ const Instruments=(()=>{
   const changes=[];
   for(let k=0;k<draft.count;k++){
    const m=model(draft,k);
-   if(m.i!==draft.choices[k]||m.hi!==draft.ranges[k]||m.lo!==model(racer,k).lo&&m.i===racer.choices[k])changes.push((k+1)+'번 → '+m.name+' '+m.detail);
+   if(m.i!==draft.choices[k]||m.hi!==draft.ranges[k]||m.lo!==model(racer,k).lo&&m.i===racer.choices[k])changes.push((k+1)+rvText('번 → ')+m.name+' '+m.detail);
   }
   $('scaleChange').hidden=!changes.length;
-  $('scaleChange').textContent='이 제품의 눈금으로 바뀝니다. '+changes.join(' · ');
+  $('scaleChange').textContent=rvText('이 제품의 눈금으로 바뀝니다. ')+changes.join(' · ');
  }
  function panelTab(style){
   highlight($('meterTabs'),style?0:1);
@@ -970,7 +973,7 @@ const Instruments=(()=>{
   draft={...racer,count,index:current,slot,choices:(gallery?racer.choices:choices[current]).slice(),
    ranges:racer.ranges.slice(),styles:styles.slice(),variants:[1,0,2,0]};
   draft.variants[draft.product]=draft.variant;
-  $('pickerHeading').textContent=gallery?'계기판 선택':racing?faces[RACER]:faces[current]+' 편집';
+  $('pickerHeading').textContent=gallery?rvText('계기판 선택'):racing?faces[RACER]:faces[current]+rvText(' 편집');
   $('faces').hidden=!gallery;
   $('meterTabs').hidden=$('playSweep').hidden=$('endSweep').hidden=!racing;
   $('stylePane').hidden=!racing;$('fieldPane').hidden=gallery||racing;
@@ -1029,7 +1032,7 @@ const Instruments=(()=>{
   previewAt=-1;draft.product=i;draft.variant=draft.variants[i];
   stylePanel();caption();previewAll();
  },i===3?'Racer Gauge':'ADVANCE'));
- ['바늘','막대','숫자'].forEach((name,i)=>card($('gaugeStyles'),name,()=>{
+ [rvText('바늘'),rvText('막대'),rvText('숫자')].forEach((name,i)=>card($('gaugeStyles'),name,()=>{
   draft.styles[draft.slot]=i;highlight($('gaugeStyles'),i);previewMain();
  }));
  groups.forEach(([name],i)=>{
@@ -1109,13 +1112,13 @@ const Instruments=(()=>{
  function choose(i){
   current=(i+faces.length)%faces.length;
   $('faceTitle').textContent=faces[current];$('faceNumber').textContent=pad(current+1)+' / '+pad(faces.length);
-  $('face').setAttribute('aria-label','계기판 선택 · '+faces[current]);
+  $('face').setAttribute('aria-label',rvText('계기판 선택 · ')+faces[current]);
   $('tuneFace').hidden=!choices[current];
   $('gaugeCount').hidden=current!==2;$('windowSize').hidden=current!==3;editing=false;
   document.body?.classList.toggle('racerFace',current===RACER);
   document.body?.classList.toggle('racerNight',current===RACER&&racer.night);
   if(current===RACER&&active)ceremony();else{ceremonyAt=-1;plates.length=0;setPower(false)}
-  try{localStorage.setItem(pref,faces[current])}catch{}
+  try{localStorage.setItem(pref,faceKeys[current])}catch{}
   draw();
  }
  const periods=[...$('windowSize').children];
@@ -1167,7 +1170,7 @@ const Instruments=(()=>{
   if(!samples.length||t-samples[samples.length-1].t>=240){
    samples.push({t,v});while(samples[0].t<t-300000)samples.shift();
   }
-  const msg=v.slice(0,labels.length).some(Number.isFinite)?transport+'  ·  부스트·출력·토크는 계산값입니다':'차량 신호 대기 중';
+  const msg=v.slice(0,labels.length).some(Number.isFinite)?transport+rvText('  ·  부스트·출력·토크는 계산값입니다'):rvText('차량 신호 대기 중');
   if($('signal').textContent!==msg)$('signal').textContent=msg;
   if(Circuit.visible()){if(changed)strip()}
   else if(changed||current===3)draw();
@@ -1181,12 +1184,12 @@ const Instruments=(()=>{
  }
  function start(){
   if(!active||document.hidden||connection)return;
-  const link=connection={};$('signal').textContent='차량 신호 대기 중';if(Circuit.visible())strip();else draw();
+  const link=connection={};$('signal').textContent=rvText('차량 신호 대기 중');if(Circuit.visible())strip();else draw();
   if(portable&&!CarLink.connected()){
    // PWA_BEGIN
-   if(CarLink.direct()){$('signal').textContent='상단 ‘차량 화면 열기’에서 실시간 게이지를 확인하세요.';return}
+   if(CarLink.direct()){$('signal').textContent=rvText('상단 ‘차량 화면 열기’에서 실시간 게이지를 확인하세요.');return}
    // PWA_END
-   $('signal').textContent=CarLink.enabled()?'차량 미연결 · 설정에서 다시 시도할 수 있어요.':'설정에서 차량을 연결하세요.';return;
+   $('signal').textContent=CarLink.enabled()?rvText('차량 미연결 · 설정에서 다시 시도할 수 있어요.'):rvText('설정에서 차량을 연결하세요.');return;
   }
   // PREVIEW_ONLY
   async function poll(){
@@ -1195,7 +1198,7 @@ const Instruments=(()=>{
    let data;
    try{data=JSON.parse(await gaugeSample(link.request))}catch{}
    if(connection!==link)return;
-   receive(data,'실시간 · HTTP');
+   receive(data,rvText('실시간 · HTTP'));
    link.timer=setTimeout(poll,data?250:1100);
   }
   function fallback(){
@@ -1208,7 +1211,7 @@ const Instruments=(()=>{
    ws.onmessage=event=>{
     if(connection!==link||link.request)return;
     clearTimeout(link.timer);link.timer=setTimeout(fallback,1500);
-    try{receive(JSON.parse(event.data),'실시간 · 블루투스')}catch{fallback()}
+    try{receive(JSON.parse(event.data),rvText('실시간 · 블루투스'))}catch{fallback()}
    };
    link.timer=setTimeout(fallback,2000);
   }catch{fallback()}

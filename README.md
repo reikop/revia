@@ -9,11 +9,11 @@
 
 REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계기판의 **전체 목록**에서 화면을 고르고 **설정 → 화면**에서 즐겨찾기를 정하세요. **REVIA 내 앱**에서 음장과 밝기를 조절하고 자주 쓰는 앱을 열 수 있습니다.
 
-**[REVIA 1.2.0 정식 릴리즈](https://github.com/reikop/revia/releases/tag/v1.2.0)** · [설치 방법과 삭제](INSTALL.md) · [USB·OTA 업데이트](docs/USB_UPDATE.md) · [소스 ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.2.0.zip)
+**[REVIA 1.3.0 정식 릴리즈](https://github.com/reikop/revia/releases/tag/v1.3.0)** · [설치 방법과 삭제](INSTALL.md) · [USB·OTA 업데이트](docs/USB_UPDATE.md) · [소스 ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.3.0.zip)
 
-**첫 설치**　[Windows](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-android.apk)
+**첫 설치**　[Windows](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-android.apk)
 
-설치할 PC나 휴대폰에 맞는 파일 하나만 받으세요. 계기판과 내 앱이 함께 설치됩니다. **실차 검증 전**이며 아래 화면은 예시 데이터입니다. 미확인 차량은 첫 실행부터 원본 신호를 내비에 저장하며 사용자가 확인해야 전송됩니다. [수집 중지와 삭제 방법](docs/VEHICLE_DATA.md)
+설치할 PC나 휴대폰에 맞는 파일 하나만 받으세요. 계기판과 내 앱이 함께 설치됩니다. **실차 검증 전**이며 아래 화면은 예시 데이터입니다. D-Audio Plus의 미확인 차량은 첫 실행부터 원본 신호를 내비에 저장하며 사용자가 확인해야 전송됩니다. [수집 중지와 삭제 방법](docs/VEHICLE_DATA.md)
 
 ### 내비에 처음 설치하시나요?
 
@@ -29,9 +29,9 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 [차종·내비 모델명 검색](https://reikop.github.io/revia/#support) · [내비 모델명 83개 전체 목록](docs/GEN5_MODELS.md) · [자동 판별 방식과 시험 결과](docs/GPS.md)
 
-**정식 REVIA 1.2.0**은 Android API 17과 호환되는 순정 차량 서비스가 필요합니다. 연결 전에 [설치 조건](INSTALL.md)을 확인하세요. 검색 목록은 국내 표준형 5세대 내비를 탑재한 현대 14개·기아 12개 차종군입니다. 목록에 있어도 설치 및 차량 신호 수신 여부는 따로 확인해야 합니다. 기아 LG 내비는 실차 검증 전입니다.
+**정식 REVIA 1.3.0**은 Android API 17과 호환되는 순정 차량 서비스가 필요합니다. 연결 전에 [설치 조건](INSTALL.md)을 확인하세요. 검색 목록은 국내 표준형 5세대 내비를 탑재한 현대 14개·기아 12개 차종군입니다. 목록에 있어도 설치 및 차량 신호 수신 여부는 따로 확인해야 합니다. 기아 LG 내비는 실차 검증 전입니다.
 
-### 1.2.0 자동 게이지
+### 1.3.0 자동 게이지
 
 벨로스터 N(`jsn_kr`) 외의 호환 기기에서 **전체 조망**을 열면 지금 받을 수 있는 값만 보입니다. 신호가 없으면 **GPS 계기판**으로 속도와 거리를 확인하세요. 직접 꺼 둔 계기판과 저장한 시작 화면은 그대로 유지합니다.
 
@@ -41,11 +41,11 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 두 화면은 800×480 에뮬레이터의 모의 입력입니다. 제품별 프로필이 없어도 C7 신호가 12가지 참조 형식 중 하나와 반복해서 맞으면 시험값을 표시합니다. 3가지 형식은 속도·공기압 등을 포함한 계기를, 9가지 형식은 회전수·냉각수 온도·전압을 지원합니다. [판별 기준과 한계](docs/VEHICLE_DATA.md#trial)
 
-### REVIA GPS 0.1.2와 자동 판별
+### REVIA GPS 0.1.3와 자동 판별
 
-REVIA 1.2.0은 **설정 → 정보**에서 차종과 내비 제조사를 따로 표시합니다. LG 공통 기기명만 확인되면 차종을 미확인으로 남깁니다. **차량 데이터 수집 → GPS 계기판**에서는 i30 PD처럼 후보가 여러 개일 때 직접 모델을 선택할 수 있습니다. 선택은 표시용입니다. [PC에서 판별하기](docs/GPS.md)
+REVIA 1.3.0은 **설정 → 정보**에서 차종과 내비 제조사를 따로 표시합니다. LG 공통 기기명만 확인되면 차종을 미확인으로 남깁니다. **차량 데이터 수집 → GPS 계기판**에서는 i30 PD처럼 후보가 여러 개일 때 직접 모델을 선택할 수 있습니다. 선택은 표시용입니다. [PC에서 판별하기](docs/GPS.md)
 
-[독립 GPS 시험 앱 0.1.2 다운로드](https://github.com/reikop/revia/releases/download/v1.2.0/REVIA-GPS-API17.apk) · 내비에서 일반 앱 설치와 실행이 허용된 경우에만 사용하세요. 위치 권한만 요청합니다. 전체 설치기와 USB·OTA에 별도 APK가 들어 있지는 않습니다.
+[독립 GPS 시험 앱 0.1.3 다운로드](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk) · 내비에서 일반 앱 설치와 실행이 허용된 경우에만 사용하세요. 위치 권한만 요청합니다. 전체 설치기와 USB·OTA에 별도 APK가 들어 있지는 않습니다.
 
 | 벨로스터 N · 실차 기기 정보 재생 | 기아 K5 · LG 기기 정보 모의 입력 |
 | --- | --- |
@@ -55,7 +55,7 @@ REVIA 1.2.0은 **설정 → 정보**에서 차종과 내비 제조사를 따로 
 
 ### 차량 신호 개발 현황
 
-아래 6개 차종은 차량 신호 해석을 개발 중입니다. 벨로스터 JS·아반떼 AD PE·투싼 TL FL·베뉴 QX의 내비 제품명은 추정값입니다.
+아래 차량은 차량 신호 해석을 개발 중입니다. 벨로스터 JS·아반떼 AD PE·투싼 TL FL·베뉴 QX의 내비 제품명은 추정값입니다.
 
 <!-- vehicles:start -->
 **REVIA 실차 확인 완료 · 0개 차종**
@@ -68,17 +68,31 @@ REVIA 1.2.0은 **설정 → 정보**에서 차종과 내비 제조사를 따로 
 | 현대 아반떼 2019 (AD PE) | `adpe_kr` | 개발 중 · 제품명 추정 |
 | 현대 투싼 2018 (TL FL) | `tlfl_kr` | 개발 중 · 제품명 추정 |
 | 현대 베뉴 (QX) | `qx_kr` | 개발 중 · 제품명 추정 |
+| 기아 K7 경제형 (2017) | `koecn` | 개발 중 |
+| 기아 K7 표준형 (2019) | `koecn` | 개발 중 |
 <!-- vehicles:end -->
 
 i30 PD는 공개 주행 기록을 재생했고 JS·AD PE·TL FL·QX는 모의 신호로 시험했습니다. 연식과 사양, 실제 수신 형식에 따라 표시값이 달라질 수 있습니다. [시험 범위와 한계](docs/VEHICLE_DATA.md#trial)
 
-**업데이트**　벨로스터 N 국내용은 1.0.0부터, 추가 5개 제품은 1.1.0부터 [USB·OTA](docs/USB_UPDATE.md)로 갱신할 수 있습니다. 기존 버전에서 업데이트 메뉴가 없던 호환 D-Audio Plus 기기는 **1.2.0 설치기**로 두 앱을 한 번 함께 설치하세요. 이후 호환 기기용 서명 업데이트를 받을 수 있습니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
+**업데이트**　벨로스터 N 국내용은 1.0.0부터, 추가 5개 제품은 1.1.0부터 [USB·OTA](docs/USB_UPDATE.md)로 갱신할 수 있습니다. 기존 버전에서 업데이트 메뉴가 없던 호환 D-Audio Plus 기기는 **1.3.0 설치기**로 두 앱을 한 번 함께 설치하세요. 이후 호환 기기용 서명 업데이트를 받을 수 있습니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
+
+### 1.3.0에서 차량 신호 시험하기
+
+내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다.
+
+호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 여세요. [국내 11개·해외 5개 차종의 시험표](docs/compatibility/signals/TRIAL.md)에서 지역과 내비 사양이 맞는 항목을 선택하면 **신호 상세**에서 수신값과 주소를 함께 볼 수 있습니다. 39개 분석 사양 중 38개에서 C7 속도 입력을 시험할 수 있습니다. 자동 게이지와 별개로 직접 선택한 입력을 우선합니다. [사용법](docs/VEHICLE_DATA.md) · [주소 비교](docs/compatibility/signals/README.md)
+
+![합성 입력으로 시험한 쏘나타 LF HEV의 신호 상세](docs/images/gen5-details-ko.png)
+
+**[K7 경제형·표준형](docs/compatibility/koecn.md)**은 LG 전용 화면에서 속도, 전압, 공조와 좌석 표시 등을 읽습니다. 계기판은 직접 켜며 LG 기기는 설치기를 사용하세요. 실차 수신과 정확도는 검증 전입니다.
+
+플로팅 창만 쓰는 동안에도 수신값을 바탕으로 주행을 측정합니다. 휴대폰 웹앱과 설치기의 한·영 표시를 보완했습니다. [이용 통계](docs/USAGE.md)는 기본으로 꺼져 있으며 설정에서 참여하거나 중단할 수 있습니다.
 
 ### 내 차가 목록에 없나요?
 
 새 차종을 등록하려면 속도·RPM 등 차량 신호가 어떤 값으로 전달되는지 확인할 데이터가 필요합니다. 보내주신 데이터를 분석해 해당 차량에서 계기판이 정상 작동하도록 최대한 빠르게 지원하겠습니다.
 
-1. `jsn_kr` 이외의 호환 내비에서 설치 후 **내 앱 또는 REVIA가 처음 열리면 자동 수집**이 시작됩니다. 화면을 닫아도 이어지며 자료는 내비에만 저장됩니다. 정차 후 **전체 목록 → 차량 데이터 수집**에서 남은 구간을 보거나 일시 정지·삭제할 수 있습니다. 차종과 연식은 선택 사항입니다.
+1. 벨로스터 N 외의 호환 D-Audio Plus 내비에서 설치 후 **내 앱 또는 REVIA가 처음 열리면 자동 수집**이 시작됩니다. 화면을 닫아도 이어지며 자료는 내비에만 저장됩니다. 정차 후 **전체 목록 → 차량 데이터 수집**에서 남은 구간을 보거나 일시 정지·삭제할 수 있습니다. 차종과 연식은 선택 사항입니다.
 2. 평소처럼 운전하세요. 정차 20초, 저속 20초, 일반 주행 40초, 가속과 감속 각 10초의 유효 표본을 확인합니다. 조건을 채우려고 별도로 운전할 필요는 없습니다. 순정 속도 또는 원본 신호를 받지 못하면 진행이 멈춥니다.
 3. **100%**가 되면 자동 수집이 멈추고 **분석 자료 전송**이 활성화됩니다. 정차 후 휴대폰 인터넷을 연결하고 내용을 확인해 한 번에 보내세요. 성공하면 접수번호가 표시됩니다. [수집 항목과 삭제 방법](docs/VEHICLE_DATA.md)
 
@@ -167,7 +181,7 @@ Winamp와 제트오디오는 **EQ**를 누르면 차량 게이지와 10밴드 �
 
 ## 개발과 문서
 
-[빌드·검사](docs/BUILD.md) · [설치 가이드](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [1.2.0 변경 내역](docs/releases/v1.2.0.md) · [외부 자료와 라이선스](NOTICE.md)
+[빌드·검사](docs/BUILD.md) · [설치 가이드](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [1.3.0 변경 내역](docs/releases/v1.3.0.md) · [외부 자료와 라이선스](NOTICE.md)
 
 ## 라이선스와 출처
 

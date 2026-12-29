@@ -4,15 +4,32 @@
 
 REVIA 전용 수신 서버가 운영 중입니다. 모의 보고서의 저장과 중복 접수를 확인했습니다. 실차에서 전송하는 과정은 검증 전입니다.
 
-계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설정을 유지합니다. 정차 중 **전체 목록 → 차량 데이터 수집**에서 계기판을 끄고 켤 수 있습니다. 비JSN의 **전체 조망**은 유효한 값만 표시합니다. 자료 수집과 전송은 별도입니다.
+D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설정을 유지합니다. 정차 중 **전체 목록 → 차량 데이터 수집**에서 계기판을 끄고 켤 수 있습니다. 비JSN의 **전체 조망**은 유효한 값만 표시합니다. 자료 수집과 전송은 별도입니다.
 
 ![자동 게이지의 신호 대기 화면, 에뮬레이터](images/auto-wait-ko.png)
 
+[K7 경제형·표준형](compatibility/koecn.md)는 LG 차량 신호를 화면에서 확인합니다. 아래의 100초 자동 수집과 분석 자료 전송은 이 경로에서 실행하지 않습니다.
+
+### 1.3.0에서 다른 차량의 신호 시험하기
+
+호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 엽니다. 처음에는 C7 사양을 선택하지 않은 상태입니다. 선택은 내비 제품별로 저장되며 계기판을 켜거나 보고서를 전송하지 않습니다. 벨로스터 N의 기존 전용 경로와 K7 LG 차량 신호는 그대로 유지됩니다.
+
+1. **차종이 목록에 없어도** 순정 속도 서비스가 있고 전달 단위를 확인했다면 **속도 입력 → 순정 속도 · km/h** 또는 **mph**를 선택합니다. mph 값은 km/h로 환산합니다. 단위를 모르면 임의로 선택하지 마세요.
+2. **C7**에서 [차종·지역·내비 사양](compatibility/signals/TRIAL.md)이 모두 일치하는 항목을 선택합니다. 국내 11개 차종과 해외 5개 차종을 구분했습니다. 국내 사양이 없을 때 해외형을 대신 선택하지 마세요.
+3. **속도 입력**에서 원하는 신호 한 가지를 고르고 **적용**을 누릅니다. 기본 C7 입력은 속도와 단위를 함께 읽는 **계기판 속도 · CLU11**입니다. 사양에 따라 **엔진 제어기 · EMS11** 또는 **변속기 제어기 · TCU12**를 선택할 수 있습니다. 두 제어기의 속도는 km/h입니다. 기존 선택이 새 사양에 없으면 자동으로 바뀌지 않습니다. 속도 입력을 다시 선택하세요.
+4. **신호 상세**에서 C7 하위 번호, CAN ID, 수신값과 단위를 순정 계기와 비교하세요. 사양에 따라 속도, RPM, 휠 속도, 페달, 스로틀 개도, 브레이크 압력, 횡·종가속, 조향각과 조향 속도, 요레이트, 변속 레버, 배터리 SOC·전압, 외기 온도가 표시됩니다. 순정 속도 서비스의 값은 시험 창에서만 비교하며 C7 상세 목록에 넣지 않습니다. 유효하지 않거나 1.5초 이상 지난 값은 시험 창에서 —로 표시합니다.
+5. **계기판 켜기**는 별도 선택입니다. 계기판과 플로팅 창은 같은 수신부를 사용합니다. 누적거리와 시동 스위치 코드는 시험 창에서만 확인합니다. 시동 코드를 엔진 가동이나 전기차 구동 가능 상태로 해석하지 않습니다. 시험을 중지하려면 두 입력을 **사용 안 함**으로 바꾸세요. 수집 일시 정지와 기록 삭제는 별도로 동작합니다.
+
+그랜저 IGBS에서 선택할 수 있는 속도 입력과 쏘나타 LF HEV에서 EMS11을 선택한 예시입니다. 39개 분석 사양 중 38개에 C7 속도 입력이 있습니다. 아이오닉 AE EV는 순정 속도 서비스와 단위를 별도로 확인해야 합니다. 아래 화면은 합성 입력을 사용한 에뮬레이터 예시로 실차 수신과 단위는 검증 전입니다.
+
+![그랜저 IGBS 속도 입력](images/gen5-ems-ko.png)
+![쏘나타 LF HEV 신호 상세](images/gen5-details-ko.png)
+
 ### 언제 어떻게 모으나요?
 
-1. `jsn_kr` 이외의 호환 내비에서는 **설치 후 첫 실행부터** 자동으로 모읍니다. 통합 설치기가 여는 **내 앱**이나 계기판에서 시작합니다. 별도 설치 시 처음 앱을 실행해야 합니다. 화면 이동, 재부팅과 재실행 후에도 저장한 구간을 이어서 수집합니다. 수집에 휴대폰 연결은 필요 없습니다.
+1. `jsn_kr` 이외의 호환 D-Audio Plus 내비에서는 **설치 후 첫 실행부터** 자동으로 모읍니다. 통합 설치기가 여는 **내 앱**이나 계기판에서 시작합니다. 별도 설치 시 처음 앱을 실행해야 합니다. 화면 이동, 재부팅과 재실행 후에도 저장한 구간을 이어서 수집합니다. 수집에 휴대폰 연결은 필요 없습니다.
 2. 정차 후 **전체 목록 → 차량 데이터 수집**에서 남은 구간을 확인합니다. **일시 정지**는 다시 시작할 때까지 유지됩니다. **기록 삭제**는 자동 수집을 멈추고 내비의 원본 표본과 접수 기록을 지웁니다. 서버에 보낸 자료는 지워지지 않습니다. 이전 개발판의 60초 표본은 새 보고서에 섞지 않으며 기록 삭제 시 함께 제거됩니다.
-3. REVIA 1.2.0은 제품명이 일치하면 해당 차종을 제안합니다. 예를 들어 `pd_kr`이면 i30 PD가 표시됩니다. 차종과 연식은 선택 사항입니다. 제품명만으로 연식·사양을 알 수 없으므로 가능하면 확인해 주세요. 차대번호와 연락처는 입력하지 마세요.
+3. REVIA 1.3.0은 제품명이 일치하면 해당 차종을 제안합니다. 예를 들어 `pd_kr`이면 i30 PD가 표시됩니다. 차종과 연식은 선택 사항입니다. 제품명만으로 연식·사양을 알 수 없으므로 가능하면 확인해 주세요. 차대번호와 연락처는 입력하지 마세요.
 4. 평소 주행 중 다음 구간을 채웁니다. 표본을 얻기 위해 운전 습관을 바꾸거나 주행 중 화면을 조작할 필요는 없습니다.
 
 | 구간 | 필요한 표본 | 순정 속도 원시값에 따른 분류 |
@@ -37,7 +54,7 @@ REVIA 전용 수신 서버가 운영 중입니다. 모의 보고서의 저장과
 
 <a id="trial"></a>
 
-## 1.2.0 자동 게이지
+## 1.3.0 자동 게이지
 
 [차종과 내비 제조사 자동 판별](GPS.md)은 표시 기능입니다. [내비 모델명 83개](GEN5_MODELS.md)가 모두 아래 신호 시험 대상에 해당하지는 않습니다. 기아 LG 내비의 실차 신호는 아직 확인되지 않았습니다.
 
@@ -64,6 +81,7 @@ REVIA 전용 수신 서버가 운영 중입니다. 모의 보고서의 저장과
 - 기본 시험 항목은 차량 속도, 엔진 회전수, 냉각수·흡기 온도, 가속 페달(기존 스로틀 항목), 브레이크 압력, 횡·종가속도, 조향각·조향 속도, 배터리 전압, 네 바퀴 공기압입니다. 공기압의 바퀴별 순서는 추정이며 순정 계기와 대조가 필요합니다. JFPE 계열은 휠 속도도 시험합니다. N 모드 전용 서비스는 `jsn_kr`에서만 사용합니다.
 - i30 PD의 **설정 → 주행 모드 → 타이어 온도**는 기본으로 꺼져 있습니다. 직접 켜고 유효한 공기압이 들어올 때만 BCM에 온도를 조회합니다. 확인한 23바이트 형식만 사용합니다. 온도는 [2026-11-18 후속 신호표](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/SIGNALS.md#L87-L88)의 앞좌·앞우·뒤우·뒤좌 순서로 해석합니다. 나머지 신규 4개 차종에는 온도 조회를 보내지 않습니다.
 - [i30 PD 공개 자료](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/HSCAN_DECODE.md)의 10분 기록을 재생해 C7 7,172개와 위 15개 항목별 3,582개 값을 읽었습니다. 같은 프레임의 계기판 차속(CLU11)에서 엔진 ECU 차속(EMS11 VS)을 뺀 값은 평균 +4.80km/h, 범위 −2.38~+9.25km/h입니다. 계기판 차속을 그대로 사용합니다. 파일에는 별도 순정 속도 콜백과 온도 조회 응답이 없습니다. [온도 응답](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/OBD_PROBE.md)은 별도 표본으로 시험했습니다. REVIA를 설치한 실차에서의 정확도는 미확인입니다.
+원본 수집은 순정 서비스가 제공하는 264바이트 C7 형식만 받습니다. 신호를 받을 수 없거나 형식이 다르면 진행률이 오르지 않습니다. 수집과 신호 시험은 ECU에 진단 요청이나 제어 명령을 보내지 않습니다. 선택한 C7 사양과 환산값은 원본 수집의 속도 기준이나 전송 항목에 추가하지 않습니다.
 
 ## English
 
@@ -71,7 +89,17 @@ To support a new model, we need samples to identify signals such as speed and RP
 
 The endpoint is live. Synthetic upload and duplicate handling have been tested. In-car delivery is unverified.
 
-On supported non-JSN units, choose **Vehicle data** in the main screen list or the settings sidebar. Park before operating the screen. The product code can suggest a model, for example i30 PD for `pd_kr`. Both model and year are optional. Do not enter personal identifiers.
+The [K7 Economy and Standard view](compatibility/koecn.md#english) shows live LG signals without starting the 100-second collection or uploading analysis reports.
+
+**Manual signal selection in 1.3.0.** While parked, open **Vehicle data → Test signals**. Choose a factory speed service only if you know its unit. It works independently of C7. For C7 readings, choose the exact model, market and head unit from the [trial table](compatibility/signals/TRIAL.md). No profile is preselected.
+
+- **Speed source** uses one input at a time. The default C7 input reads **Cluster speed · CLU11** with its unit. Where available, choose **Engine controller · EMS11** or **Transmission controller · TCU12** for a direct km/h reading. If your saved source is unavailable after a profile change, select another source manually. Of the 39 configurations, only the Ioniq AE EV lacks a documented C7 speed input.
+- **Signal details** shows each selected C7 reading with its slot and CAN ID. Compare it with the factory gauges. Depending on the profile, additional readings include accelerator and throttle position, lateral and longitudinal acceleration, steering rate, yaw rate, shift lever position, battery SOC and voltage, and ambient temperature. Unavailable readings and samples aged 1.5 seconds or more show a dash. Odometer and ignition switch codes are preview-only. A switch code does not indicate that the engine is running.
+- Select **Off** for both inputs to stop the trial. Settings are saved per product and are separate from dashboard activation, recording and upload. The screenshot shows synthetic Tucson TL readings on an emulator. In-car validation is pending.
+
+![Tucson TL signal details with TCU12 speed](images/gen5-details-en.png)
+
+On supported non-JSN D-Audio Plus units, choose **Vehicle data** in the main screen list or the settings sidebar. Park before operating the screen. The product code can suggest a model, for example i30 PD for `pd_kr`. Both model and year are optional. Do not enter personal identifiers.
 
 Local capture starts when My Apps or the dashboard first opens after installation. It runs in the background and resumes after reboot. Pause persists until you resume. Delete stops capture and removes local samples and receipt details. No phone is needed to collect.
 
@@ -83,11 +111,11 @@ At 100%, capture stops and **Send report** is enabled. Park, connect a phone and
 
 <a id="trial-en"></a>
 
-## Auto gauges in 1.2.0
+## Auto gauges in 1.3.0
 
 [Automatic identification](GPS.md#english) labels the vehicle and head unit. The [83 model names](GEN5_MODELS.md) cover a wider range than the signal profiles under test. Kia LG live data remains unverified.
 
-On non-JSN units, Overview shows available readings. Choose **Vehicle data → Use classic layout** or **Use auto gauges** to switch. Explicitly disabled dashboards stay off. Capture is independent. Missing ordinary signals expire after two seconds.
+On non-JSN D-Audio Plus units, Overview shows available readings. Choose **Vehicle data → Use classic layout** or **Use auto gauges** to switch. Explicitly disabled dashboards stay off. Capture is independent. Missing ordinary signals expire after two seconds.
 
 ![Simulated readings on an 800×480 emulator](images/auto-gauges-en.png)
 

@@ -1,0 +1,102 @@
+# K7 경제형과 표준형의 LG 차량 신호 연동
+
+2017 K7 경제형과 2019 K7 표준형의 순정 Android 4.2.2 시스템을 대상으로 개발 중입니다. 두 사양의 내비 제품명은 `koecn`으로 같습니다. 실제 서비스가 제공하는 메시지와 필드를 구분합니다. 두 사양 모두 실차 통신과 센서 정확도는 검증 전입니다.
+
+[차량별 신호 비교](signals/README.md) · [경제형 주소와 변환식](signals/k7-economy-2017.md) · [파일 위치와 시험 화면](signals/evidence/k7-economy-2017/README.md)
+
+[표준형 주소와 변환식](signals/k7-standard-2019.md) · [표준형 분석 기록](signals/evidence/k7-standard-2019/README.md)
+
+## 사양별 차이
+
+| 항목 | 2017 경제형 | 2019 표준형 |
+| --- | --- | --- |
+| 차량 속도 | 0x8610 B3 | 0x8610 B3 |
+| 운전석 문 | cDriverDoorSwitch | cDRVDRSW |
+| 연료 부족 | cfCluLowFuelWarning | cfCluLowfuelWarning |
+| 계기판 밝기 | cluRheostatLevel | cluRheostatLvl |
+| 주행 모드 | 표시 플래그 1일 때 0~5 | 별도 플래그 없이 1~4만 표시 |
+| 액티브 ECO, 계기판 전원 | 전용 필드에서 확인 | 해당 필드가 없어 —로 표시 |
+
+메시지 이름과 공개 정수 필드가 있으면 **추가 원시값** 탭을 표시합니다. 엔진 회전수, 페달, 냉각수·오일 온도, 휠 속도, TPMS 경고 등 최대 16개 코드가 있습니다. 장비가 실제로 보내는 항목만 표시하며 3초가 지나면 만료됩니다. 이 값은 계기판 물리량, 미터기 속도, 주행 통계, 웹 전송에 사용하지 않습니다. TPMS 경고 코드는 공기압 수치와 별개입니다.
+
+## 확인 방법
+
+1. 1.3.0에서 REVIA를 열면 **LG 차량 신호**가 먼저 나타납니다. 계기판을 이미 켰다면 **전체 목록 → 차량 데이터 수집**으로 돌아옵니다.
+2. **서비스 응답 대기 중**은 내비의 LG 서비스가 아직 응답하지 않는 상태입니다. **차량 신호 수신 대기 중**은 응답은 있으나 시동 신호를 확인하지 못한 상태입니다. 미수신 항목은 `—`입니다.
+3. 속도 단위는 km/h입니다. **속도 사용 중 · 끄기**를 누르면 계기판과 플로팅의 속도 입력이 중단됩니다. 원시값은 계속 확인할 수 있습니다. 끈 설정은 다시 실행해도 유지되며, 다시 켜면 다음 유효한 신호부터 측정합니다.
+4. **계기판 켜기**는 별도 선택입니다. 일반 계기판에 없는 LG 전용 신호는 아래 화면에서 확인합니다.
+
+| 화면 | 확인할 수 있는 정보 |
+| --- | --- |
+| 주요 신호 | 속도, 변속 레버, 배터리 전압, 외기 온도, 시동, ACC, 주차 브레이크, 후진, 도어, 운전석 문, 연료 부족, 조명, 오토 홀드, 주행 모드, 미등, 주야간 상태 |
+| 공조·센서 | 앞뒤 좌우 설정 온도, 조도 센서 장착 여부, 온도 센서 2개, 전원 상태 코드, 공조 표시 단위, 계기판 밝기 및 전원, 액티브 ECO, 주행 가능 거리 경고, 배터리 센서 오류·상태·무효 코드 |
+| 냉난방 | 에어컨, 난방, 자동 공조, 좌우 독립, 내기 순환, 운전석 전용, 동기화, 풍량, 앞뒤 유리 성에 제거, 자동 김서림 제거, 스마트 환기 |
+| 좌석·송풍 | 앞좌석 열선과 통풍 단계, 좌석별 풍향, 공기질 단계, CO₂ 감지 및 경고, 이온 클린 |
+| 원시값 | 속도, 엔진 상태 코드, 배터리 SOC 코드, 트립 단위, ODO, DTE, AFC, IFC, 네 바퀴 코드, 조명 PWM, 온도·전압 ADC |
+| 추가 원시값 | 엔진 회전수, 냉각수·오일 온도, 페달, 엔진 측 속도, 공회전, 연료 소비, 계기판 외기, 네 바퀴 속도, TPMS 경고, 누적 거리, 표시 속도와 단위 코드 |
+
+옵션에 따라 일부 메시지만 올 수 있습니다. 공조와 좌석 정보는 순정 표시 상태입니다. 실제 좌석 온도, CO₂ 농도, 실내 온도를 측정하는 기능은 없습니다. 초기 상태, 예약 코드, 유효 범위 밖의 값은 제외합니다. 송풍 꺼짐과 0단은 구분합니다.
+
+## 읽기 전용 데이터 경로
+
+PC와 Android 설치기는 제품명과 기기명 `koecn`, API 17, `com.lge.ivi` 라이브러리를 확인합니다. 서비스 목록에서 아래 두 쌍 중 하나의 이름과 인터페이스가 정확히 일치해야 합니다.
+
+- `com.lge.ivi.server.carinfo`와 `com.lge.ivi.carinfo.ICarInfoManager`
+- `com.lge.ivi.server.Micom`과 `com.lge.ivi.IIVIMessageService`
+
+서비스가 재시작하면 목록에 빈 인터페이스가 남을 수 있어 다시 확인합니다. 내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다.
+
+REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. 컴파일용 선언은 APK에 포함하지 않습니다. 차량으로 제어 명령이나 특정 프레임 요청을 보내지 않습니다.
+
+- `CarInfoManager`의 `getCarIF()` 결과는 키 2~17 순서의 이진 문자 16개일 때만 사용합니다. 키 16이 IGN입니다. ACC는 별도 콜백으로 표시합니다. 진입할 때 시동이 이미 켜져 있으면 주행을 다시 시작하지 않습니다.
+- `ICarIFListener`의 속도 콜백은 첫 인수가 속도, 둘째 인수가 조명 PWM입니다. 데이터가 없어도 0을 반환할 수 있는 속도 조회 함수는 쓰지 않습니다.
+- `IVIMessageManager`는 내비에 있는 메시지 이름만 구독합니다. 주기 상태가 정상적으로 들어오면 이 경로를 우선 사용해 두 콜백으로 같은 속도를 중복 측정하지 않습니다.
+
+| LG 메시지 | 해석 범위 |
+| --- | --- |
+| `PERIODIC_AVN_STATUS` | 전원 코드, 상태 비트, 속도, PWM, 배터리와 두 온도 채널의 ADC. 마이컴의 km/h 표시와 같은 값이 11바이트 상태의 네 번째 바이트로 전달됩니다. 속도는 0~254만 사용하며 1.5초가 지나면 속도와 전압, 전원 코드가 만료됩니다. |
+| `CAN_GW_CHASSIS_PE_1` | 레버 위치, 주차 브레이크, 오토 홀드, 엔진 상태 코드, 배터리 센서 코드 3개와 유효한 SOC 원시값 |
+| `CAN_GW_IPM_PE_1`, `CAN_CLU_PE_01` | 미등, 주차 브레이크, 운전석 문, 저연료 경고, 주행 모드, 계기판 표시 |
+| `CAN_CLU_P_05`, `DATC_P_B_01` | 트립과 바퀴별 코드, 주행 가능 거리 경고, 단일 위치가 명확한 레버 신호 |
+| `DATC_P_2`, `GW_DATC_P_5` | 외기 온도. 코드 2~253에 대해 0.5를 곱한 뒤 41을 뺀 섭씨 값입니다. |
+| `DATC_PE_02`부터 `DATC_PE_05`까지 | 설정 온도, 공조·좌석 표시 코드, 주차 브레이크와 연료 부족 신호 |
+| `GW_CLU_P` | 누적 거리, 계기판 속도와 단위의 원시 코드 |
+| `TMU_EVENT_C_CAN_DATA_`로 시작하는 `EMS1/2/3/6`, `WHL_SPD11`, `TPMS11` | 엔진, 페달, 온도, 휠 속도, TPMS 경고 등 원시 코드. 차량별 송신 여부와 환산식은 확인 전입니다. |
+
+공용 계기판에는 속도, 레버 위치, 전압, 외기 온도, 주차 브레이크, 운전석 문, 미등, 연료 부족 경고와 NORMAL·SPORT·ECO 주행 모드를 전달합니다. 나머지 유효 모드는 LG 화면에서 확인합니다. 공용 모드는 지원하는 값이 사라지거나 3초 동안 갱신되지 않으면 비웁니다.
+
+전원 상태 코드는 시동이나 ACC 판정에 쓰지 않습니다. 조도 센서가 장착된 경우에만 주야간을 표시합니다. 배터리 센서의 오류·상태·무효 코드가 같은 메시지에서 모두 0일 때만 SOC 원시값을 보여 줍니다. 센서 코드 3은 해석을 보류해 `—`로 표시합니다. [두 사양의 CarInfo 키별 조회 위치와 변경 알림](signals/evidence/k7-economy-2017/README.md)을 함께 기록했습니다.
+
+레버 위치로 실제 변속 단수를 추정하지 않습니다. 온도 센서 두 개는 위치 미상입니다. 표준형의 RPM, 냉각수·오일 온도와 페달은 환산식과 실차 송신이 미확인입니다. 조향각, 타이어 공기압과 연료 잔량의 계측 경로도 확인 전입니다. 휠과 트립 원시값으로 공기압, 거리 또는 연비를 계산하지 않습니다.
+
+시동이 꺼지거나 두 경로가 모두 끊어지면 이전 측정값을 지웁니다. 신호별 표시 유효 시간은 1.5초, 3초, 11초 또는 30초이며 실제 차의 송신 주기는 검증 전입니다. 벨로스터 N의 NMode 해석, HSCAN 수집, 100초 분석 자료 생성·전송은 이 경로에서 실행하지 않습니다. 기존 주행 기록, 웹앱 연결, 익명 통계 설정은 각각 유지됩니다.
+
+## 경제형 시험 범위
+
+경제형 순정 Android 4.2.2 시스템 이미지에 에뮬레이터 커널과 가상 장치를 조합해 시험했습니다. LG 라이브러리에서 12개 메시지에 사용한 필드 77개의 이름과 정수 자료형을 확인했습니다. 모의 콜백으로 시동 전환, 중복 수신, 연결 해제, 재연결, 무효값, 신호 만료 및 메시지별 표시 경로를 시험했습니다.
+
+최종 APK는 가상 내비에 직접 설치했으며 설치 전후의 SHA-256이 일치했습니다. 이때 CarInfo의 인터페이스는 비어 있었고 Micom 서비스가 IVI 메시지 12종을 등록했습니다. REVIA의 다섯 탭에서 미수신 항목은 모두 `—`로 표시됐습니다.
+
+가상 내비에는 실물 마이컴과 차량 네트워크가 없습니다. 순정 LG 서비스가 재시작하거나 시동 정보 없이 응답하기도 했습니다. 호스트 Rosetta가 부팅 도중 한 차례 종료되어 다시 실행했습니다. 순정 안내창은 그대로 두고 REVIA의 800×480 앱 화면을 캡처했습니다. 이 결과로 실차 신호 유무, 센서 정확도, 연속 주행 거리, 요금 계산, 장시간 안정성을 보장할 수 없습니다.
+
+## 표준형 시험 범위
+
+가상 내비에서 표준형의 순정 파서 19종에 시험 입력 1,374개를 넣었습니다. 주소표에 기록한 공개 정수 필드 90개의 예상값과 순정 파서의 출력을 6,324회 비교했고 모두 일치했습니다. [시험 조건과 여섯 탭 화면](signals/evidence/k7-standard-2019/README.md)을 함께 기록했습니다.
+
+첫 개발 APK는 일반 설치 후 원본과 대조했습니다. 실행 대기 명령은 시간 초과로 끝났지만 이후 앱 화면이 활성화됐습니다. 빈 콜백을 무시하도록 보완한 최종 APK는 별도 가상 사용자 디스크에 미리 넣어 시험했습니다. LG 서비스의 응답은 부팅 시점에 따라 달랐습니다. 기기에서 19종이 모두 구독 등록됐는지와 주행 중 수신 여부는 확인하지 못했습니다.
+
+## English
+
+REVIA 1.3.0 for the 2017 K7 Economy and 2019 K7 Standard reads the optional LG CarInfo and IVI services on API 17. The installers require the LG library and a matching CarInfo or Micom service interface. We recommend keeping your navigation firmware up to date. The product code alone cannot identify a vehicle or year. In-car validation is pending. This read-only path does not start Veloster N decoding or the 100-second analysis upload.
+
+Open **LG vehicle signals** for the vehicle, sensors, climate, seats and raw data tabs. The dashboard is a separate opt-in. Speed defaults to km/h. The app remembers a user opt-out and waits for the next fresh sample when enabled again. Speed and voltage expire after 1.5 seconds. A dash means a usable signal is unavailable.
+
+The shared dashboard receives speed, selector, battery voltage, outside temperature, parking brake, driver door, tail lamp, low fuel warning and the NORMAL, SPORT and ECO drive modes when available. Other valid modes appear on the LG screen only. A mode outside this shared set clears the dashboard mode immediately. The mode also expires after three seconds.
+
+The **Sensors** tab shows the power code separately from IGN and ACC, the light sensor’s presence and three battery sensor codes. All three codes must be zero in the same message for raw SOC to appear. Code 3 displays as a dash. Seat and climate values describe the factory display. The two temperature probes have no verified physical location. Wheel, battery SOC, engine and trip codes remain local raw values. RPM, oil and coolant temperatures, pedal position, steering angle, tire pressure and fuel level remain unverified.
+
+On the Standard system the cluster uses different door, low fuel, dimmer and drive mode fields. The **Extra codes** tab is available when the library exposes additional fields. These raw codes expire after three seconds and never drive the meter. See the [Standard signal map](signals/k7-standard-2019.md) for details.
+
+We compared 90 public integer fields against 19 factory parsers using 1,374 synthetic inputs on a virtual Standard unit. All 6,324 comparisons matched. We confirmed an ordinary installation of the first development APK and tested the final APK on a separate virtual user disk with the app preloaded. All six tabs opened. Service availability varied, and registration of all 19 subscriptions and in-car reception remain unverified. See the [test record and screenshots](signals/evidence/k7-standard-2019/README.md).
+
+For the Economy system we checked the field names and types against the installed LG library. Synthetic callbacks covered all 12 message families, duplicate delivery, stale readings and ignition changes. An emulator running the factory Android system with a test kernel has no physical car inputs. The LG service sometimes restarted, and one boot stopped in host Rosetta. Real driving, timing, sensor accuracy, fare and long-running stability still require a vehicle test.

@@ -22,11 +22,11 @@ The research vehicle also had separately modified **AllMenu** and **DownloadMenu
 | App installation was presented without a complete screen entry path | The primary route is now [v9 Quick entry](QUICK_ENTRY.md): first ADB launch, explicit opt-in, then screen-only reopening. Standard overlays/notifications require no OEM menu patch. [OEM-menu instructions](MENU_ENTRY.md) are an optional fallback for matching originals; OEM APKs are generated locally rather than bundled publicly. |
 | Repeated manual backups could overwrite fixed backup filenames | The basic installer creates a fresh backup directory each run; the advanced command rejects an existing destination. |
 | Fixed remote temporary filenames could leave stale APKs after failed uploads | The guarded command verifies uploaded and installed APKs instead of relying only on an ADB exit code or a prior staged filename. |
-| Target identity checks depended on manually reading properties | The guarded workflow checks the supported device/build; menu work additionally checks original APK/ODEX identities. |
+| Target identity checks depended on manually reading properties | The installer checks the product and Android API level. Menu changes also require matching original APK and ODEX files. |
 | English README linked only to Korean operational installation instructions | [English installation and recovery](INSTALL_EN.md) accompanies the [Korean guide](INSTALL.md); menu instructions are also bilingual. |
 | ADB launch success could be mistaken for a complete installation | Screen-only reopening is a separate acceptance step, followed by a separately observed normal reboot check on the actual vehicle. |
 
-The supported installation target remains **`jsn_kr`, API 17, `eng.vmadmin.20250902.081552`**. A matching Android version or a similar vehicle name is insufficient. These changes do not remove the additional HSCAN build guard. The shortcut has a standard Android design; this does not establish all-model compatibility or expand the guarded installer target.
+The Python installer in this audit checks **`jsn_kr` and API 17**. The test vehicle ran `eng.vmadmin.20250902.081552`. We recommend keeping your navigation firmware up to date. A matching Android version, a similar vehicle name or a working shortcut alone cannot establish vehicle data compatibility.
 
 ## Findings retained as limitations
 
@@ -34,7 +34,7 @@ The supported installation target remains **`jsn_kr`, API 17, `eng.vmadmin.20250
 - **PGS startup retry:** source review found that `VehicleDataClient` retries missing power/NMode/vehicle services, but not a failure limited to the PGS rear-view-status subscription. If only PGS is unavailable at startup, retry waits for the next Activity start. This is a static finding, not an observed vehicle failure. The installation/menu changes do not modify that APK behavior.
 - **Backup and downgrade:** APK backup does not preserve app preferences. v3 is an older version; automatic downgrade or preservation of v5 settings under v3 is not established. Uninstallation loses app settings.
 - **Signing:** distributed app APKs are already signed. Source builds are unsigned. The public AOSP test certificate is neither a private publisher identity nor an OTA signing key.
-- **No missing custom HSCAN service:** `hscan_mux` is part of the observed OEM `hscand` path. The dashboard does not require a separately distributed custom daemon. It still depends on the existing OEM service and exact supported build.
+- **No missing custom HSCAN service:** `hscan_mux` is part of the observed OEM `hscand` path. The dashboard does not require a separately distributed custom daemon. It depends on the OEM service and validates the incoming frames.
 - **Explicit shortcut restoration only:** v9 defaults to OFF. When enabled, boot/package replacement requests restoration of its shortcut service, not a full-screen app launch. Force-stop, permissions, and OEM policy can prevent access; this needs vehicle testing.
 
 ## Verification scope of the new work

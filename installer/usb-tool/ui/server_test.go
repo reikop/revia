@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
@@ -72,7 +74,7 @@ func newFixture(t *testing.T) *fixture {
 			return r, nil
 		},
 		Format: func(id string, size int64, p drives.Progress) error {
-			p(0.6, "FAT32로 포맷하는 중")
+			p(0.6, display.Text("FAT32로 포맷하는 중", "Formatting FAT32"))
 			f.formats = append(f.formats, id)
 			return nil
 		},
@@ -131,22 +133,22 @@ func TestGuards(t *testing.T) {
 	if w := f.do("POST", f.api("format"), `{"id":"disk9","size":8589934592}`, nil); w.Code != 409 || len(f.formats) != 0 {
 		t.Fatal("format without confirmation", w.Code)
 	}
-	if w := f.do("POST", f.api("format"), `{"id":"disk9","size":1,"confirm":"포맷"}`, nil); w.Code != 200 {
+	if w := f.do("POST", f.api("format"), strings.Replace(`{"id":"disk9","size":1,"confirm":"포맷"}`, "포맷", display.Text("포맷", "FORMAT"), 1), nil); w.Code != 200 {
 		t.Fatal(w.Code)
 	}
 	if j := f.wait(); j.Error == "" || len(f.formats) != 0 {
 		t.Fatal("format with a different size ran", j.Error)
 	}
-	if w := f.do("POST", f.api("format"), fmt.Sprintf(`{"id":"disk9","size":%d,"confirm":"포맷"}`, int64(8<<30)), nil); w.Code != 200 {
+	if w := f.do("POST", f.api("format"), fmt.Sprintf(strings.Replace(`{"id":"disk9","size":%d,"confirm":"포맷"}`, "포맷", display.Text("포맷", "FORMAT"), 1), int64(8<<30)), nil); w.Code != 200 {
 		t.Fatal(w.Code)
 	}
-	if j := f.wait(); j.Error != "" || len(f.formats) != 1 || j.Progress != 1 || !strings.Contains(strings.Join(j.Log, "\n"), "FAT32로 포맷하는 중") {
+	if j := f.wait(); j.Error != "" || len(f.formats) != 1 || j.Progress != 1 || !strings.Contains(strings.Join(j.Log, "\n"), display.Text("FAT32로 포맷하는 중", "Formatting FAT32")) {
 		t.Fatal("format", j.Error, f.formats, j.Progress, j.Log)
 	}
 	// A 1 TB USB disk is listed but never formatted.
 	f.s.opt.List = func() ([]drives.Drive, error) { return []drives.Drive{{ID: "disk9", Size: 1 << 40, FS: "APFS"}}, nil }
-	f.do("POST", f.api("format"), fmt.Sprintf(`{"id":"disk9","size":%d,"confirm":"포맷"}`, int64(1<<40)), nil)
-	if j := f.wait(); !strings.Contains(j.Error, "너무 큽니다") || len(f.formats) != 1 {
+	f.do("POST", f.api("format"), fmt.Sprintf(strings.Replace(`{"id":"disk9","size":%d,"confirm":"포맷"}`, "포맷", display.Text("포맷", "FORMAT"), 1), int64(1<<40)), nil)
+	if j := f.wait(); !strings.Contains(j.Error, display.Text("너무 큽니다", "Format limit")) || len(f.formats) != 1 {
 		t.Fatal("big disk formatted", j.Error)
 	}
 }
@@ -187,7 +189,7 @@ func TestWriteFlowAndState(t *testing.T) {
 	if w := f.do("POST", f.api("write"), `{"id":"nope"}`, nil); w.Code != 200 {
 		t.Fatal(w.Code)
 	}
-	if j := f.wait(); !strings.Contains(j.Error, "찾지 못했습니다") {
+	if j := f.wait(); !strings.Contains(j.Error, display.Text("찾지 못했습니다", "removed or changed")) {
 		t.Fatal(j.Error)
 	}
 }

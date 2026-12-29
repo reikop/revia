@@ -1,5 +1,8 @@
 package io.reikop.revia.dashboard;
 
+import static io.reikop.revia.i18n.UiText.t;
+import io.reikop.revia.i18n.UiText;
+
 import android.content.Context;
 import android.graphics.*;
 import android.os.SystemClock;
@@ -40,9 +43,9 @@ final class OtaFace extends View {
         if(changed||to!=next){
             from=changed?0:shown;to=next;start=SystemClock.uptimeMillis();
         }
-        setContentDescription(Ota.message+(Ota.file==null?"":"  "+Ota.file.bundle.release)
+        setContentDescription(UiText.status(Ota.message)+(Ota.file==null?"":"  "+Ota.file.bundle.release)
             +(s==State.FETCH||s==State.INSTALL?"  "+Ota.percent+"%":"")
-            +(showDataNotice(s)?"  "+DATA_NOTICE:""));
+            +(showDataNotice(s)?"  "+t(DATA_NOTICE):""));
         invalidate();
     }
     private void color(int value,float width){
@@ -79,7 +82,7 @@ final class OtaFace extends View {
     }
     private void header(Canvas c,State s){
         stripe(c,25,48,ICE);stripe(c,36,48,0xff4985b2);stripe(c,47,48,RED);
-        left(c,"앱 업데이트",76,36,23,WHITE,1,131);
+        left(c,t("앱 업데이트"),76,36,23,WHITE,1,131);
         line(c,213,26,213,47,EDGE,1);
         left(c,"OTA",230,37,17,SOFT,2,50);
         int phase=s==State.DONE?3:s==State.INSTALL||s==State.SYSTEM||s==State.READY?1:0;
@@ -89,7 +92,7 @@ final class OtaFace extends View {
             boolean past=i<phase,on=i==phase;
             color(past?MINT:on?accent:EDGE,0);c.drawCircle(x,36,13,paint);
             if(past)tick(c,x,36,6,BG);else mid(c,""+(i+1),x,36,15,on?BG:SOFT,2,18);
-            left(c,STAGES[i],x+21,36,17,past?MINT:on?WHITE:QUIET,on?1:0,73);
+            left(c,t(STAGES[i]),x+21,36,17,past?MINT:on?WHITE:QUIET,on?1:0,73);
         }
     }
     private void dial(Canvas c,State s){
@@ -117,7 +120,7 @@ final class OtaFace extends View {
             tick(c,x,y-16,17,accent);
             mid(c,"v"+Ota.file.bundle.release,x,y+36,24,WHITE,2,125);
         }else{
-            String caption=error?"확인 필요":running?(s==State.FETCH?"다운로드":"설치 진행"):"정식 버전";
+            String caption=error?t("확인 필요"):running?(s==State.FETCH?t("다운로드"):t("설치 진행")):t("정식 버전");
             mid(c,caption,x,y-37,16,SOFT,1,135);
             String value=error?"!":running?Ota.percent+"%":Ota.file==null?"—":Ota.file.bundle.release;
             mid(c,value,x,y+2,running?44:38,WHITE,2,146);
@@ -142,14 +145,14 @@ final class OtaFace extends View {
         icon(c,311,y,index==0);
         left(c,Ota.label(a),347,y,20,WHITE,1,95);
         String old=Ota.installedNames[index];
-        left(c,old,451,y,19,SOFT,"미설치".equals(old)?0:2,73);
+        left(c,t(old),451,y,19,SOFT,"미설치".equals(old)?0:2,73);
         if(update){
             line(c,535,y,552,y,QUIET,2);line(c,546,y-6,552,y,QUIET,2);line(c,546,y+6,552,y,QUIET,2);
             left(c,Ota.file.bundle.release,570,y,21,accent,2,82);
         }
         boolean checked=update&&(s==State.READY||s==State.DONE);
         if(checked)tick(c,691,y,7,MINT);
-        String stat=!update?"유지":checked?(s==State.DONE?"완료":"검증"):Ota.mb(Ota.file.cost(a));
+        String stat=!update?t("유지"):checked?(s==State.DONE?t("완료"):t("검증")):Ota.mb(Ota.file.cost(a));
         text(c,stat,747,y,17,checked?MINT:SOFT,0,Paint.Align.RIGHT,90);
     }
     private void status(Canvas c,State s){
@@ -163,20 +166,20 @@ final class OtaFace extends View {
             path.quadTo(51,360,42,364);path.quadTo(33,360,32,352);path.lineTo(32,345);path.close();c.drawPath(path,paint);
             tick(c,42,352,5,color);
         }
-        String note=s==State.READY?"설치가 끝날 때까지 시동을 켜 두세요.":
-            s==State.DONE?"설치된 버전과 파일을 확인했습니다.":
-            s==State.FETCH?"중단 시 이어받기 가능":
-            s==State.OFFER?"정식 서명 확인 완료":
-            s==State.CHECK||s==State.CURRENT?"버전 확인 및 다운로드 시":
-            Ota.busy()?"설치 후 버전과 파일을 다시 확인합니다.":Ota.message;
+        String note=s==State.READY?t("설치가 끝날 때까지 시동을 켜 두세요."):
+            s==State.DONE?t("설치된 버전과 파일을 확인했습니다."):
+            s==State.FETCH?t("중단 시 이어받기 가능"):
+            s==State.OFFER?t("정식 서명 확인 완료"):
+            s==State.CHECK||s==State.CURRENT?t("버전 확인 및 다운로드 시"):
+            Ota.busy()?t("설치 후 버전과 파일을 다시 확인합니다."):UiText.status(Ota.message);
         float room=s==State.FETCH||s==State.OFFER?520:679;
         left(c,note,68,353,17,caution?AMBER:SOFT,0,room);
         if(showDataNotice(s)){
             float offset=paint.measureText(note)+15;
-            left(c,DATA_NOTICE,68+offset,353,17,AMBER,1,room-offset);
+            left(c,t(DATA_NOTICE),68+offset,353,17,AMBER,1,room-offset);
         }
         if(s==State.OFFER||s==State.FETCH){
-            String amount=(s==State.FETCH||Ota.resume?"남은 용량  ":"전체 용량  ")+Ota.mb(Math.max(0,Ota.bytes-Ota.received));
+            String amount=(s==State.FETCH||Ota.resume?t("남은 용량  "):t("전체 용량  "))+Ota.mb(Math.max(0,Ota.bytes-Ota.received));
             text(c,amount,771,353,18,WHITE,1,Paint.Align.RIGHT,179);
         }
     }
@@ -191,9 +194,9 @@ final class OtaFace extends View {
         canvas.drawRoundRect(bounds,18,18,paint);paint.setShader(null);
         box(canvas,24,73,752,251,18,EDGE,1);
         dial(canvas,s);
-        String h=s==State.OFFER?(Ota.resume?"저장된 업데이트가 있습니다":"새 버전이 있습니다"):
-            s==State.READY?"설치 준비가 끝났습니다":s==State.DONE?"업데이트 완료":
-            s==State.ERROR?"업데이트를 진행할 수 없습니다":s==State.WAIT?"인터넷 연결 대기":Ota.message;
+        String h=s==State.OFFER?(Ota.resume?t("저장된 업데이트가 있습니다"):t("새 버전이 있습니다")):
+            s==State.READY?t("설치 준비가 끝났습니다"):s==State.DONE?t("업데이트 완료"):
+            s==State.ERROR?t("업데이트를 진행할 수 없습니다"):s==State.WAIT?t("인터넷 연결 대기"):UiText.status(Ota.message);
         boolean rows=Ota.offer!=null&&Ota.file!=null&&Ota.installedNames.length==2;
         left(canvas,h,290,rows?118:199,26,s==State.DONE?MINT:WHITE,1,461);
         if(rows){

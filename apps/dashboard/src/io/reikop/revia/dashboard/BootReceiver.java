@@ -21,11 +21,8 @@ public final class BootReceiver extends BroadcastReceiver {
             AnalysisService.ensure(context);
             WebSession.ensure(context);
             Ota.verifyRestart(context);
-            // Avoid initializing VehicleDash and its themes on boot when the overlay is off.
-            try{
-                int shape=context.getSharedPreferences("pit_vehicle_ui",0).getInt("float_shape",FloatPanel.OFF);
-                if(shape<=FloatPanel.OFF||shape>FloatPanel.LAST_SHAPE)return;
-            }catch(ClassCastException invalid){return;}   // same fallback as VehicleDash.loadFloat
+            restoreFloat(context);
+            return;
         }else if(FLOAT_START.equals(action)){
             if(intent.getBooleanExtra("reset_cells",false)){   // --ez reset_cells true: every cell back to 자동
                 android.content.SharedPreferences.Editor e=context.getSharedPreferences("pit_vehicle_ui",0).edit();
@@ -33,6 +30,15 @@ public final class BootReceiver extends BroadcastReceiver {
                 e.commit();
             }
         }else return;
+        FloatService.startIfOn(context);
+    }
+    /** Full boot, quick boot and updates share the same opt-in check. */
+    static void restoreFloat(Context context){
+        // Avoid initializing VehicleDash and its themes when the overlay is off.
+        try{
+            int shape=context.getSharedPreferences("pit_vehicle_ui",0).getInt("float_shape",FloatPanel.OFF);
+            if(shape<=FloatPanel.OFF||shape>FloatPanel.LAST_SHAPE)return;
+        }catch(ClassCastException invalid){return;}
         FloatService.startIfOn(context);
     }
 }

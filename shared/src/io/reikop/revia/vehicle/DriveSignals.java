@@ -70,7 +70,7 @@ public final class DriveSignals {
         cylinderAt = Long.MIN_VALUE, cgwAt = Long.MIN_VALUE, cgw2At = Long.MIN_VALUE, lastAt = Long.MIN_VALUE, steerAt = Long.MIN_VALUE;
     private long leftOnAt = Long.MIN_VALUE, rightOnAt = Long.MIN_VALUE;
     private float speedKmh, pedal, cylinder, steerRaw;
-    private boolean mph, speedValid, cylinderValid;
+    private boolean mph;
     private boolean driverOpen, passengerOpen, rearRightOpen, bonnetOpen, hatchOpen;
     private int brakeAct, lampLeft, lampRight, hazard, lowBeam, stalkLeft, stalkRight, lightSw, parkSw;
     private long records;
@@ -107,24 +107,18 @@ public final class DriveSignals {
         if ((function == CGW1 || function == CGW2) && allUnavailable(b)) return;
         records++; lastAt = now;
         if (function == CLU11) {
-            int raw = ((b[2] & 1) << 8) | (b[1] & 255);
-            mph = ((b[2] >> 1) & 1) == 1;
-            speedValid = raw != 511;
-            speedKmh = mph ? raw * 0.5f * 1.609344f : raw * 0.5f;
+            mph = Gen5Can.miles(b);
+            speedKmh = Gen5Can.speedKmh(b);
             speedAt = now;
         } else if (function == EMS12) {
             brakeAct = b[4] & 3;
             pedal = Math.min(100f, (b[6] & 255) * 0.3906f);
             brakeAt = pedalAt = now;
         } else if (function == SAS11) {
-            // Signed little-endian x0.1 deg (OEM parseSAS11); 0x7fff is the invalid marker.
-            int raw = (short) (((b[1] & 255) << 8) | (b[0] & 255));
-            steerRaw = raw == 0x7fff ? Float.NaN : raw * 0.1f;
+            steerRaw = Gen5Can.steeringDegrees(b);
             steerAt = now;
         } else if (function == ESP12) {
-            int raw = ((b[4] & 0x3f) << 6) | ((b[3] >> 2) & 0x3f);
-            cylinderValid = raw != 0xfff;
-            cylinder = raw * 0.1f;
+            cylinder = Gen5Can.brakeBar(b);
             cylinderAt = now;
         } else if (function == CGW2) {
             rearRightOpen = (b[2] & 0x80) != 0;
@@ -161,11 +155,11 @@ public final class DriveSignals {
     public synchronized Snapshot snapshot(long now, Snapshot s) {
         s.records = records;
         s.live = fresh(lastAt, now);
-        s.speedKmh = fresh(speedAt, now) && speedValid ? speedKmh : Float.NaN;
+        s.speedKmh = fresh(speedAt, now) ? speedKmh : Float.NaN;
         s.mph = mph;
         s.pedal = fresh(pedalAt, now) ? pedal : Float.NaN;
         s.brake = !fresh(brakeAt, now) ? -1 : brakeAct == 2 ? 1 : brakeAct == 1 ? 0 : -1;
-        s.brakeBar = fresh(cylinderAt, now) && cylinderValid ? cylinder : Float.NaN;
+        s.brakeBar = fresh(cylinderAt, now) ? cylinder : Float.NaN;
         s.steerDeg = fresh(steerAt, now) && !Float.isNaN(steerRaw) ? (steerRaw == 0 ? 0f : -steerRaw) : Float.NaN;
         boolean cgw = fresh(cgwAt, now);
         boolean leftBlink = cgw && leftOnAt != Long.MIN_VALUE && now - leftOnAt < BLINK_HOLD_MS;

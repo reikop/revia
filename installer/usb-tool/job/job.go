@@ -2,6 +2,8 @@
 package job
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"errors"
 	"fmt"
 	"io"
@@ -53,16 +55,16 @@ func Write(zipPath, mount string, log func(string), progress func(float64)) (*bu
 	defer z.Close()
 	m, err := bundle.Check(z.Open, Key)
 	if err != nil {
-		return nil, fmt.Errorf("받은 번들이 올바르지 않아 USB에 쓰지 않았습니다: %w", err)
+		return nil, fmt.Errorf(display.Text("받은 번들이 올바르지 않아 USB에 쓰지 않았습니다: %w", "Invalid bundle. No files written: %w"), err)
 	}
-	log(fmt.Sprintf("번들 %s 서명·해시 확인", m.Release))
+	log(fmt.Sprintf(display.Text("번들 %s 서명·해시 확인", "Bundle %s signature and hashes verified"), m.Release))
 	part := filepath.Join(mount, bundle.Folder+".part")
 	final := filepath.Join(mount, bundle.Folder)
 	if err := os.RemoveAll(part); err != nil {
 		return nil, err
 	}
 	if err := os.Mkdir(part, 0o755); err != nil {
-		return nil, fmt.Errorf("USB에 폴더를 만들 수 없습니다: %w", err)
+		return nil, fmt.Errorf(display.Text("USB에 폴더를 만들 수 없습니다: %w", "Cannot create USB folder: %w"), err)
 	}
 	var total, done int64
 	for _, a := range m.Apps {
@@ -77,22 +79,22 @@ func Write(zipPath, mount string, log func(string), progress func(float64)) (*bu
 	for _, name := range m.Files() {
 		if err := copyOut(z, name, filepath.Join(part, name), report); err != nil {
 			os.RemoveAll(part)
-			return nil, fmt.Errorf("USB에 %s를 쓰지 못했습니다: %w", name, err)
+			return nil, fmt.Errorf(display.Text("USB에 %s를 쓰지 못했습니다: %w", "Cannot write %s to USB: %w"), name, err)
 		}
-		log(name + " 씀")
+		log(name + display.Text(" 씀", " written"))
 	}
 	if err := os.RemoveAll(final); err != nil {
-		return nil, fmt.Errorf("USB의 이전 revia-update를 지우지 못했습니다: %w", err)
+		return nil, fmt.Errorf(display.Text("USB의 이전 revia-update를 지우지 못했습니다: %w", "Cannot remove old revia-update: %w"), err)
 	}
 	if err := os.Rename(part, final); err != nil {
-		return nil, fmt.Errorf("USB 폴더 이름을 바꾸지 못했습니다: %w", err)
+		return nil, fmt.Errorf(display.Text("USB 폴더 이름을 바꾸지 못했습니다: %w", "Cannot rename USB folder: %w"), err)
 	}
 	removeAppleDouble(mount, final)
 	got := ReadStick(mount)
 	if got.State != "ok" || got.Release != m.Release || strings.Join(got.Manifest.Targets, ",") != strings.Join(m.Targets, ",") {
-		return nil, errors.New("USB에서 다시 읽은 번들이 맞지 않습니다: " + got.Problem)
+		return nil, errors.New(display.Text("USB에서 다시 읽은 번들이 맞지 않습니다: ", "USB read-back failed: ") + got.Problem)
 	}
-	log("USB에서 다시 읽어 확인")
+	log(display.Text("USB에서 다시 읽어 확인", "Verified by reading from USB"))
 	return m, nil
 }
 

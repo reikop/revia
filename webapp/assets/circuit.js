@@ -1,8 +1,11 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 // CircuitData geometry © OpenStreetMap contributors, ODbL 1.0.
 // The vehicle sends progress along a known course. Never infer a position from speed.
 const Circuit=(()=>{
  const tracks=__TRACKS__;
+ for(const track of tracks)track.name=rvText(track.name);
  const board=$('trackBoard'),box=$('trackPlot'),svg=$('course'),key='revia.circuit';
  let selected=0,painted=null;
  try{selected=Math.max(0,tracks.findIndex(t=>t.id===localStorage.getItem(key)))}catch{}
@@ -34,7 +37,7 @@ const Circuit=(()=>{
   const known=tracks[data.index];
   if(known&&known.id===c.id&&known.meters===c.meters)return;
   const xy=[];for(let i=0;i+1<c.xy.length;i+=2)xy.push([+c.xy[i],-c.xy[i+1]]);
-  tracks[data.index]={bends:[],id:String(c.id),name:String(c.name||'내 코스').slice(0,30),meters:+c.meters||0,xy,estimate:false,
+  tracks[data.index]={bends:[],id:String(c.id),name:String(c.name||rvText('내 코스')).slice(0,30).replace(/^(내 코스|내 구간) (\d+)$/, (name,kind,n)=>c.id==='my'+n?rvText(kind)+' '+n:name),meters:+c.meters||0,xy,estimate:false,
    gates:[33333,66667],sprint:!!c.sprint};
  }
  // The server owns lap timing. Interpolate only the clock between snapshots.
@@ -76,7 +79,7 @@ const Circuit=(()=>{
   complete(best,data?.bestRow,true);
   rows.forEach((cells,i)=>complete(cells,data?.recent?.[i],false));
   // the optimal lap: this session's best of each sector, added up
-  set(personal[0],'옵티멀');
+  set(personal[0],rvText('옵티멀'));
   for(let i=0;i<3;i++)set(personal[i+1],split(pb?.[i]));
   // an older head unit sends no total: add up the sector bests here
   const optimal=data?.optimal>0?data.optimal:pb?.length===3&&pb.every(ms=>ms>0)?pb[0]+pb[1]+pb[2]:null;
@@ -84,7 +87,7 @@ const Circuit=(()=>{
  }
  function running(data){
   const a=data?.crossings?.[0],b=data?.crossings?.[1];
-  set(current[0],data?'L'+data.lap:'진행');
+  set(current[0],data?'L'+data.lap:rvText('진행'));
   set(current[1],a>0?split(a):'—');
   set(current[2],b>a&&a>0?split(b-a):'—');
   set(current[3],'—');
@@ -102,7 +105,7 @@ const Circuit=(()=>{
  function difference(label,value,ref,inside,short){
   const ready=measured(value)&&measured(ref),d=ready?value-ref:0;
   label.dataset.trend=inside?'inside':d>0?'up':d<0?'down':'';
-  set(label,inside?'측정 중':!ready?(measured(value)&&!short?'첫 기록':'—'):
+  set(label,inside?rvText('측정 중'):!ready?(measured(value)&&!short?rvText('첫 기록'):'—'):
    (d>0?'↑ +':d<0?'↓ −':'= ')+peak(Math.abs(d)));
  }
  function showSheet(open){
@@ -121,9 +124,9 @@ const Circuit=(()=>{
   const bends=tracks[selected].bends,rows=live.cornerG,n=live.lap-(older?1:0);
   const now=rows[older?1:0],prev=rows[older?2:1];
   $('olderG').disabled=live.lap<2;
-  set($('olderG'),older?'이번 랩':'지난 랩');
+  set($('olderG'),older?rvText('이번 랩'):rvText('지난 랩'));
   set($('gLap'),'L'+n);
-  set($('gRef'),n>1?'L'+(n-1):'직전');
+  set($('gRef'),n>1?'L'+(n-1):rvText('직전'));
   const list=$('gList'),size=Math.max(1,Math.floor(list.clientHeight/(sheet.clientHeight>=400?32:23)));
   const pages=Math.ceil(bends.length/size);
   if(center&&focus>=0)group=Math.floor((live.reverse?bends.length-1-focus:focus)/size);
@@ -165,8 +168,8 @@ const Circuit=(()=>{
   set($('cornerPeak'),peak(rows[0][i]));
   set($('cornerRef'),peak(rows[1][i]));
   difference($('cornerDiff'),rows[0][i],rows[1][i],i===active,false);
-  if(focus<0)set($('cornerDiff'),'진입 전');
-  strip.setAttribute('aria-label',idOf(i)+' 최대 횡G '+peak(rows[0][i])+', 직전 랩 '+peak(rows[1][i])+', '+$('cornerDiff').textContent+', 코너별 기록 열기');
+  if(focus<0)set($('cornerDiff'),rvText('진입 전'));
+  strip.setAttribute('aria-label',idOf(i)+rvText(' 최대 횡G ')+peak(rows[0][i])+rvText(', 직전 랩 ')+peak(rows[1][i])+', '+$('cornerDiff').textContent+rvText(', 코너별 기록 열기'));
   listPeaks(false);
  }
  strip.onclick=()=>showSheet(true);
@@ -180,13 +183,13 @@ const Circuit=(()=>{
   ahead=on;
   box.setAttribute('aria-pressed',String(on));
   $('ahead').hidden=!on;
-  $('viewHint').textContent=on?'전체 보기':'전방 보기';
+  $('viewHint').textContent=on?rvText('전체 보기'):rvText('전방 보기');
   mark();
  }
  box.onclick=()=>view(!ahead);
  function mark(){
   const fix=live?.index===selected?live:null;
-  const title=tracks[selected].name+(ahead?' 전방 코스, 전체 보기':' 전체 코스, 전방 보기');
+  const title=tracks[selected].name+(ahead?rvText(' 전방 코스, 전체 보기'):rvText(' 전체 코스, 전방 보기'));
   box.setAttribute('aria-label',title);
   if(ahead&&visible()&&!document.hidden)Approach.update(tracks[selected],fix);
   else Approach.stop();
@@ -229,13 +232,13 @@ const Circuit=(()=>{
   if(live&&!browsing&&selected!==live.index)pick(live.index);
   const different=live&&live.index!==selected,show=different?null:live,timing=show?.state==='timing';
   $('followTrack').hidden=!different;
-  $('lapStatus').textContent=different?'다른 코스':timing?'LAP '+live.lap:show?'출발선 대기':
-   ({map:'코스 보기',wait:'GPS 수신 대기',lost:'GPS 끊김',away:'서킷 밖',expired:'연결 만료'})[data?.state]||'연결 대기';
+  $('lapStatus').textContent=different?rvText('다른 코스'):timing?'LAP '+live.lap:show?rvText('출발선 대기'):
+   ({map:rvText('코스 보기'),wait:rvText('GPS 수신 대기'),lost:rvText('GPS 끊김'),away:rvText('서킷 밖'),expired:rvText('연결 만료')})[data?.state]||rvText('연결 대기');
   $('lapStatus').dataset.active=String(!!show);
   // Progress is relative to the start line in the direction of this lap.
   const position=$('lapPosition');
   position.hidden=!timing;
-  position.textContent=timing?'현위치 '+((live.reverse?100000-live.position:live.position)/1000).toFixed(1)+'%':'';
+  position.textContent=timing?rvText('현위치 ')+((live.reverse?100000-live.position:live.position)/1000).toFixed(1)+'%':'';
   if(!timing)$('lapTime').textContent='—';
   if(live)lastHistory=live;
   else if(data?.state!=='lost')lastHistory=null;
@@ -297,7 +300,7 @@ const Circuit=(()=>{
   const track=tracks[selected],r=Math.min(17,Math.min(w,h)*.045,Math.max(7,Math.min(w,h)*.029)),pad=r*2.25;
   const {pts,angle,scale}=fit(track,w-pad*2,h-pad*2);
   svg.setAttribute('viewBox','0 0 '+w+' '+h);
-  svg.setAttribute('aria-label',track.name+' 코스 · '+track.meters+' m');
+  svg.setAttribute('aria-label',track.name+rvText(' 코스 · ')+track.meters+' m');
   svg.replaceChildren();
   const g=shape(svg,'g',{transform:'translate('+pad+' '+pad+')','stroke-linejoin':'round','stroke-linecap':'round'});
   const d=pathOf(pts,track.sprint);
@@ -332,7 +335,7 @@ const Circuit=(()=>{
   shape(flag,'rect',{x:-r*.51,y:-r*1.35,width:r*1.02,height:r*2.7,rx:1.8,fill:'#ff405c'});
   const q=r*.46;
   for(let i=0;i<8;i++)shape(flag,'rect',{x:(i%2-1)*q,y:(Math.floor(i/2)-2)*q,width:q,height:q,fill:[0,3,4,7].includes(i)?'#081422':'#fff'});
-  const dot=shape(g,'g',{id:'carPosition','aria-label':'차량 위치'});
+  const dot=shape(g,'g',{id:'carPosition','aria-label':rvText('차량 위치')});
   const radius=Math.max(5,r*.94);
   shape(dot,'circle',{r:radius*2.05,fill:'#ff405c',opacity:.30});
   shape(dot,'circle',{r:radius,fill:'#ff354e',stroke:'#fff','stroke-width':Math.max(2,r*.24)});
@@ -354,8 +357,8 @@ const Circuit=(()=>{
  function pick(index){
   selected=index;
   const t=tracks[index];
-  $('sectorSource').textContent=t.id==='kic'?'KIC 구간 지도':t.id==='inje'?'AC 섹터':t.id==='taebaek'||t.id==='kic_permanent'?'코너 기준 구간':'가상 3분할';
-  $('trackMarks').textContent=(t.estimate?'출발선 추정':'출발선')+' · S3';
+  $('sectorSource').textContent=t.id==='kic'?rvText('KIC 구간 지도'):t.id==='inje'?rvText('AC 섹터'):t.id==='taebaek'||t.id==='kic_permanent'?rvText('코너 기준 구간'):rvText('가상 3분할');
+  $('trackMarks').textContent=(t.estimate?rvText('출발선 추정'):rvText('출발선'))+' · S3';
   $('trackName').textContent=t.name;$('trackLength').textContent=(t.meters/1000).toFixed(3);
   choices(false);
   [...$('trackChoices').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));

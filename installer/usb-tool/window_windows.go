@@ -1,6 +1,8 @@
 package main
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"os"
 	"path/filepath"
 	"syscall"
@@ -56,8 +58,8 @@ func runWindow(url, title string, ok func() bool) error {
 // wndProc keeps the window open while a format or write runs.
 func wndProc(h, msg, wp, lp uintptr) uintptr {
 	if msg == wmClose && canClose != nil && !canClose() {
-		t, _ := syscall.UTF16PtrFromString("작업 중입니다")
-		m, _ := syscall.UTF16PtrFromString("포맷이나 쓰기가 끝난 뒤에 닫으세요. 도중에 끝내면 USB가 망가질 수 있습니다.")
+		t, _ := syscall.UTF16PtrFromString(display.Text("작업 중입니다", "Job in progress"))
+		m, _ := syscall.UTF16PtrFromString(display.Text("포맷이나 쓰기가 끝난 뒤에 닫으세요. 도중에 끝내면 USB가 망가질 수 있습니다.", "Wait until formatting or writing finishes. Closing now can damage the USB drive."))
 		procMessageBox.Call(h, uintptr(unsafe.Pointer(m)), uintptr(unsafe.Pointer(t)), 0x30) // MB_ICONWARNING
 		return 0
 	}

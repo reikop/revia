@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- REVIA © 2026 reikop — https://github.com/reikop/revia
+     GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차량 신호 비교 · REVIA</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142943;--sub:#4c6078;--line:#dce4eb;--blue:#1451a1;--teal:#096759;margin:0;background:#f2f5f8;color:var(--ink);font:14px/1.52 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#10253e;color:white}main,.top{width:min(1550px,94%);margin:auto}.top,.toolbar,.row,.filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.row{justify-content:space-between}.top{padding:22px 0}h1{font-size:25px;margin:0;letter-spacing:-.6px}.brand{color:#72e3cb;letter-spacing:2px;font-weight:800;font-size:14px;margin-right:18px}#all{font-size:14px;color:#c5d5e9}
+main{padding:20px 0}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #bdcbd9;border-radius:7px;padding:8px 12px;min-height:39px}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#426c99}:focus-visible{outline:3px solid #4290d7;outline-offset:2px}
+#cars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+#cars button{text-align:left;padding:12px 14px;color:var(--sub);background:#f9fafb}
+#cars button[aria-pressed=true]{background:white;border-color:#268075;box-shadow:inset 0 0 0 1px #268075}
+#cars strong{display:block;font-size:16px;color:var(--ink);margin-bottom:3px}#cars strong:before{content:"＋";display:inline-grid;place-content:center;background:#e5ebf2;margin-right:8px;width:20px;height:20px;border-radius:5px;font-size:14px}
+#cars [aria-pressed=true] strong:before{content:"✓";background:var(--teal);color:white}
+#cars span,small{display:block;font-size:13px;color:var(--sub)}
+.toolbar{margin:12px 0;gap:9px}input{flex:1;min-width:235px}label{cursor:pointer}input[type=checkbox]{vertical-align:middle;min-width:auto;min-height:auto;width:16px;height:16px;accent-color:var(--teal);margin-right:6px}
+#count{font-weight:700}.row{margin:12px 0;color:var(--sub);font-size:13px}.guide{color:#4e6075;margin-bottom:12px}.guide summary{color:var(--blue);font-weight:600}.guide p{margin:6px 0}
+.viewport{max-height:calc(100vh - 340px);min-height:310px;overflow:auto;border-radius:10px;border:1px solid #cbd7e2;background:white}
+table{border-spacing:0;width:100%;table-layout:fixed;text-align:left}td,th{padding:12px 15px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top}
+th:last-child,td:last-child{border-right:none}thead th{position:sticky;top:0;z-index:2;background:#e7eef5;color:#233d5a;font-size:15px;vertical-align:middle}
+th:first-child{position:sticky;left:0;width:172px;z-index:1}thead th:first-child{z-index:3}tbody th{background:#f8fafc;font-weight:650;font-size:15px}tbody th small{font-size:12px;font-weight:500;margin-bottom:3px;color:var(--sub)}tbody tr:hover td{background:#f8fbfc}
+.path.micom summary,.path.micom code{color:#624198}.path.candidate summary,.path.candidate code{color:#914609}.path+.path{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}.path summary{list-style:none;color:var(--sub);font-size:13px}.path summary::-webkit-details-marker{display:none}.path summary:before{content:"＋";color:var(--blue);float:right;font-weight:700}.path[open] summary:before{content:"−"}
+code{font:600 13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:normal;color:var(--blue);overflow-wrap:anywhere;margin-left:6px}
+.unit{background:#e3f4ef;color:var(--teal);font-size:12px;padding:3px 7px;border-radius:4px;margin-left:7px;white-space:nowrap}.raw{background:#fff0d9;color:#8d4903}.desc{font-weight:600;color:var(--ink);margin-top:5px}.meta{font-size:13px;color:var(--sub);margin-top:4px;overflow-wrap:anywhere;word-break:normal}.muted{color:#728499;font-size:13px}#empty{text-align:center;padding:35px 8px}footer{margin-top:14px;color:var(--sub);font-size:12px}a{color:var(--blue)}
+@media(max-width:740px){.top{padding:14px 0;gap:4px}h1{font-size:21px}.brand{margin-right:8px}#cars{grid-template-columns:1fr 1fr;gap:7px}#cars button{padding:8px}#cars span{font-size:11px}#cars strong{font-size:14px}th:first-child{width:105px}td,th{padding:10px 8px}.viewport{max-height:68vh}.toolbar{gap:7px}input{flex-basis:100%}select,button{padding:6px 9px}.row{gap:4px}}
+@media screen and (max-width:740px){
+#all,#count{font-size:12px;text-wrap:balance}#cars button:last-child:nth-child(odd){grid-column:1/-1}
+table,tbody,tr,td,tbody th:first-child{display:block;min-width:0!important;width:100%;border-right:none}
+thead{display:none}tbody th:first-child{position:static;background:#e7eef5;padding:8px 10px}
+tbody th small{display:inline;margin-right:10px}td:before{content:attr(data-car);display:block;color:var(--teal);font-weight:700;margin-bottom:4px}
+.viewport{max-height:none;overflow:visible}.path code{margin-left:4px}.path summary{padding-right:4px}.toolbar label{margin-right:auto}
+}
+@media print{.toolbar,button,#cars,.guide,footer{display:none!important}.viewport{max-height:none;overflow:visible}table{min-width:0!important}th{position:static!important}tr{break-inside:avoid}.top,header{background:white;color:black}.unit{white-space:normal}}
+</style>
+</head>
+<body>
+<header><div class="top"><h1><span class="brand">REVIA</span>차량 신호 비교</h1><span id="all"></span></div></header>
+<main>
+<section id="cars" aria-label="비교할 차량 선택"></section>
+<div class="toolbar">
+<input id="search" type="search" placeholder="신호명, 메시지 ID, 필드, 파일 위치 검색" aria-label="신호 검색">
+<select id="group" aria-label="신호 분류"><option value="">모든 분류</option><option value="start">시동·출발</option></select>
+<select id="mode" aria-label="비교 범위"><option value="">전체 항목</option><option value="common">공통 항목명</option><option value="diff">일부 차량에만 기록</option><option value="micom">마이컴 기록만</option><option value="candidate">CAN 후보만</option><option value="rx">내비 경로만</option><option value="raw">원시값 포함</option></select>
+<label><input type="checkbox" id="expand">상세 펼치기</label>
+<button id="reset">초기화</button><button id="save">CSV 저장</button>
+</div>
+<details class="guide"><summary>주소 읽는 법과 차종별 확인 범위</summary>
+<p>LG IVI는 내비 메시지 ID, HSCAN은 CID / 하위 기능 번호입니다. 차량 CAN ID와 구분하세요. B0부터 세고 [0]은 최하위 비트입니다. +는 왼쪽 조각을 상위 비트로 붙이는 표시입니다. x는 조합한 값입니다.</p>
+<p>마이컴 기록은 메시지를 조립하는 명령을 파일별로 확인한 결과입니다. 길이는 조립하는 데이터 기준이며 LG UVO의 10 B에는 앞의 ID 두 바이트가 포함됩니다. 실제 내비 수신은 미확인입니다.</p>
+<p>CAN 후보의 연동 상태는 분석 당시의 기록입니다. 개발 빌드의 <a href="TRIAL.md">C7 시험 항목</a>도 내비 수신과 단위는 차량별로 확인하세요.</p>
+<p>ODEX와 MICO 위치는 시험 파일 시작 기준입니다. 표의 코드는 단위 미확정 값입니다. 미확인은 해당 차량의 자료가 없다는 뜻이며, 지원 여부를 단정할 수 없습니다.</p>
+<p><a href="priority.html">국내 5세대 분석 순서 및 내비 모델 검색</a> · <a href="SALES_SOURCES.md">판매량 집계 근거</a></p>
+<div id="about"></div></details>
+<div class="row"><span id="count" aria-live="polite"></span><span>차량 카드를 눌러 비교 대상을 바꾸고, 주소를 눌러 변환식과 조건을 확인하세요.</span></div>
+<div class="viewport" tabindex="0" aria-label="신호 비교표"><table><thead></thead><tbody></tbody></table><div id="empty" hidden>일치하는 항목이 없습니다. 검색어나 비교 차량을 변경하세요.</div></div>
+<footer>REVIA · 차량별 분석 기록 &nbsp; / &nbsp; 화면에 표시한 차량과 항목만 CSV로 저장합니다. 검색과 저장은 이 브라우저 안에서 처리됩니다.</footer>
+</main>
+<script>
+"use strict";
+const {cars,signals}=/*DATA*/;
+const $=s=>document.querySelector(s);
+const node=(tag,content,klass)=>{const e=document.createElement(tag);if(content!==undefined)e.textContent=content;if(klass)e.className=klass;return e};
+const normal=v=>v.toLowerCase().replace(/\s+/g,"");
+const map=new Map(cars.map(c=>[c.id,new Map()]));
+const chosen=new Set();
+const startup=new Set("acc ignition ign_key ign_sw ign1 ign2 starter_relay engine_state engine_run isg_state rpm rpm_flag idle_target standstill speed speed_unit selector tcu_gear odo pulse_ch3".split(" "));
+let exported=[];
+const source=r=>r.kind==="CAN 후보"?"candidate":r.kind.startsWith("마이컴 ")?"micom":"rx";
+function counts(rows){
+ const n={rx:0,micom:0,candidate:0};
+ for(const r of rows)n[source(r)]++;
+ return ["내비 경로 "+n.rx+"개",n.micom&&"마이컴 기록 "+n.micom+"개",n.candidate&&"CAN 후보 "+n.candidate+"개"].filter(Boolean).join("　·　");
+}
+for(const c of cars){
+ const by=map.get(c.id);
+ for(const r of c.rows){if(!by.has(r.key))by.set(r.key,[]);by.get(r.key).push(r)}
+ const button=node("button");
+ button.append(node("strong",c.name),node("span",c.variant+" · "+by.size+"개 항목"),node("span",c.state));
+ button.title=c.summary;
+ button.onclick=()=>{if(chosen.has(c.id)){if(chosen.size===1)return;chosen.delete(c.id)}else chosen.add(c.id);render()};
+ c.button=button;$("#cars").append(button);
+ const info=node("p",c.name+" · "+c.summary);
+ if(c.evidence){const link=node("a","대조 근거");link.href=c.evidence;info.append(" ",link)}
+ $("#about").append(info);
+}
+$("#all").textContent=cars.length+"개 차량 사양　/　"+signals.length+"개 항목　/　"+counts(cars.flatMap(c=>c.rows));
+for(const g of new Set(signals.map(s=>s.group))) $("#group").add(new Option(g,g));
+function path(r){
+ const el=node("details",undefined,"path "+source(r));el.open=$("#expand").checked;
+ const summary=node("summary",r.kind);
+ summary.append(node("code",r.address),node("code",r.position),node("span",r.unit,r.unit.endsWith("코드")||source(r)==="candidate"?"unit raw":"unit"));
+ if(r.odex||r.micom)summary.append(node("small",[r.odex?"ODEX "+r.odex:"",r.micom?"MICO "+r.micom:"",source(r)==="micom"?r.length+" B":""].filter(Boolean).join("　"),"meta"));
+ el.append(summary,node("div",r.formula,"desc"),node("div",r.valid,"meta"),node("div",[r.use,r.length?r.length+" B":"",r.field].filter(Boolean).join(" · "),"meta"));
+ if(r.detail)el.append(node("div",r.detail,"meta"));return el;
+}
+function render(){
+ for(const c of cars)c.button.setAttribute("aria-pressed",chosen.has(c.id));
+ const head=node("tr");head.append(node("th","신호 항목"));
+ const query=normal($("#search").value),mode=$("#mode").value,group=$("#group").value;
+ const restrictSource=["candidate","micom","rx"].includes(mode);
+ const bySource=r=>!restrictSource||source(r)===mode;
+ const byAddress=/^0x[\da-f]+$/.test(query);
+ function visible(r){
+  if(!bySource(r))return false;
+  if(byAddress&&mode==="micom")return [r.address,r.micom].some(v=>normal(v).startsWith(query));
+  if(byAddress&&mode==="candidate")return normal(r.address).startsWith(query)||normal(r.detail).includes(query);
+  return true;
+ }
+ const active=cars.filter(c=>chosen.has(c.id)&&(!restrictSource||c.rows.some(bySource)));
+ for(const c of active){const h=node("th",c.name);h.append(node("small",c.variant));head.append(h)}
+ $("thead").replaceChildren(head);$("table").style.minWidth=(165+active.length*318)+"px";
+ const body=document.createDocumentFragment();exported=[];
+ for(const s of signals){
+  if(group==="start"?!startup.has(s.key):group&&group!==s.group)continue;
+  const cells=active.map(c=>(map.get(c.id).get(s.key)||[]).filter(visible)),all=cells.flat();
+  if(!all.length||mode==="common"&&cells.some(v=>!v.length)||mode==="diff"&&cells.every(v=>v.length)||mode==="raw"&&!all.some(r=>r.use==="원시값"))continue;
+  if(query&&!all.some(r=>normal(Object.values(r).join(" ")).includes(query)))continue;
+  const tr=node("tr"),h=node("th");h.scope="row";h.append(node("small",s.group),document.createTextNode(s.label));tr.append(h);
+  cells.forEach((rows,i)=>{
+   const td=node("td");td.dataset.car=active[i].name+" · "+active[i].variant;if(!rows.length)td.append(node("span",map.get(active[i].id).has(s.key)?"필터 제외":"미확인","muted"));
+   for(const r of rows){td.append(path(r));exported.push({vehicle:active[i].name,variant:active[i].variant,...r})}
+   tr.append(td);
+  });
+  body.append(tr);
+ }
+ const scope=active.length===chosen.size?active.length+"개 사양 비교":chosen.size+"개 중 "+active.length+"개 사양 표시";
+ $("#count").textContent=scope+"　·　"+body.childElementCount+"개 항목　·　"+counts(exported);
+ $("tbody").replaceChildren(body);$("#empty").hidden=!!exported.length;$("#save").disabled=!exported.length;
+ $(".viewport").scrollTop=0;
+}
+$("#expand").onchange=()=>document.querySelectorAll(".path").forEach(d=>d.open=$("#expand").checked);
+$("#search").oninput=render;$("#group").onchange=render;$("#mode").onchange=render;
+$("#reset").onclick=()=>{chosen.clear();cars.filter(c=>c.rows.length).slice(0,3).forEach(c=>chosen.add(c.id));
+ for(const id of ["search","group","mode"])$("#"+id).value="";$("#expand").checked=false;render()};
+$("#save").onclick=()=>{
+ if(!exported.length)return;
+ const csv=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const data=[Object.keys(exported[0]),...exported.map(r=>Object.values(r))].map(row=>row.map(csv).join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\uFEFF"+data],{type:"text/csv;charset=utf-8"}));
+ const link=node("a");link.href=url;link.download="REVIA-signals.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$("#reset").click();
+</script>
+</body>
+</html>

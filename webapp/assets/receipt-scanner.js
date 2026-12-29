@@ -1,4 +1,6 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 const ReceiptScanner=(()=>{
  const live=()=>!!(window.isSecureContext&&navigator.mediaDevices?.getUserMedia);
  const canvas=(w,h)=>{
@@ -39,7 +41,7 @@ const ReceiptScanner=(()=>{
    return {file,source,quad:locate(source,source.width,source.height)||ReceiptImage.full(),automatic:true};
   }
   return new Promise((resolve,reject)=>{
-   const panel=node('dialog','scanPanel'),bar=node('div','scanBar'),title=node('h2','','영수증 스캔');
+   const panel=node('dialog','scanPanel'),bar=node('div','scanBar'),title=node('h2','',rvText('영수증 스캔'));
    panel.id='receiptScan';panel.setAttribute('aria-label',title.textContent);
    const stage=node('div','scanStage'),box=node('div','scanImage'),hint=node('p','scanHint'),controls=node('div','scanTools');
    hint.setAttribute('role','status');
@@ -65,20 +67,20 @@ const ReceiptScanner=(()=>{
    function action(id,label,fn){
     const b=node('button','',label);b.id=id;b.type='button';b.onclick=fn;return b;
    }
-   const ok=action('scanRead','완료',()=>finish({file,source,quad}));
-   const auto=action('scanAuto','자동 감지',()=>{
+   const ok=action('scanRead',rvText('완료'),()=>finish({file,source,quad}));
+   const auto=action('scanAuto',rvText('자동 감지'),()=>{
     quad=found||ReceiptImage.full();
-    hint.textContent=found?'자동 감지한 테두리예요. 네 점을 끌어 조정하세요.':'테두리가 불분명해요. 네 점을 끌어 맞춰 주세요.';
+    hint.textContent=found?rvText('자동 감지한 테두리예요. 네 점을 끌어 조정하세요.'):rvText('테두리가 불분명해요. 네 점을 끌어 맞춰 주세요.');
     render();
    });
-   const rotate=action('scanRotate','↻ 회전',()=>{
+   const rotate=action('scanRotate',rvText('↻ 회전'),()=>{
     const c=canvas(source.height,source.width),g=c.getContext('2d',{willReadFrequently:true});
     g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(source,0,0);
     const next=quad.map(([x,y])=>[1-y,x]);next.unshift(next.pop());
     source.width=1;source.replaceWith(c);source=c;quad=next;found=locate(c,c.width,c.height);fit();
    });
-   const reset=action('scanReset','전체',()=>{quad=ReceiptImage.full();hint.textContent='사진 전체를 읽어요.';render()});
-   const snap=action('scanShutter','촬영',()=>{
+   const reset=action('scanReset',rvText('전체'),()=>{quad=ReceiptImage.full();hint.textContent=rvText('사진 전체를 읽어요.');render()});
+   const snap=action('scanShutter',rvText('촬영'),()=>{
     if(!stream||video.readyState<2)return;
     try{
      const crop=locate(video,video.videoWidth,video.videoHeight)||ReceiptImage.full();
@@ -93,14 +95,14 @@ const ReceiptScanner=(()=>{
     }catch(e){finish(null,e)}
    });
    ok.className=snap.className='scanPrimary';
-   bar.append(action('scanCancel','취소',cancel),title);
+   bar.append(action('scanCancel',rvText('취소'),cancel),title);
    stage.append(box);panel.append(bar,stage,hint,controls);document.body.append(panel);
    const ns='http://www.w3.org/2000/svg';
    const overlay=document.createElementNS(ns,'svg'),shade=document.createElementNS(ns,'path'),line=document.createElementNS(ns,'polygon');
    shade.setAttribute('fill-rule','evenodd');overlay.setAttribute('aria-hidden','true');
    overlay.append(shade,line);box.append(overlay);
-   const handles=['왼쪽 위','오른쪽 위','오른쪽 아래','왼쪽 아래'].map((label,i)=>{
-    const b=node('button','scanHandle');b.type='button';b.setAttribute('aria-label',label+' 모서리');
+   const handles=[rvText('왼쪽 위'),rvText('오른쪽 위'),rvText('오른쪽 아래'),rvText('왼쪽 아래')].map((label,i)=>{
+    const b=node('button','scanHandle');b.type='button';b.setAttribute('aria-label',label+rvText(' 모서리'));
     function move(x,y){
      const clamp=t=>Math.max(0,Math.min(1,t));
      const next=quad.slice();next[i]=[clamp(x),clamp(y)];
@@ -145,12 +147,12 @@ const ReceiptScanner=(()=>{
     quad=found||ReceiptImage.full();panel.dataset.mode='edit';
     box.replaceChildren(c,overlay,...handles);bar.append(auto);
     controls.replaceChildren(rotate,reset,ok);
-    hint.textContent=found?'영수증을 찾았어요. 필요하면 네 점을 끌어 조정하세요.':'네 점을 끌어 영수증 모서리에 맞추세요.';
+    hint.textContent=found?rvText('영수증을 찾았어요. 필요하면 네 점을 끌어 조정하세요.'):rvText('네 점을 끌어 영수증 모서리에 맞추세요.');
     fit();
    }
    async function startCamera(){
     controls.append(snap);snap.disabled=true;
-    hint.textContent='카메라를 준비하고 있어요.';
+    hint.textContent=rvText('카메라를 준비하고 있어요.');
     const camera=await navigator.mediaDevices.getUserMedia({audio:false,video:{
      facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}
     }});
@@ -168,15 +170,15 @@ const ReceiptScanner=(()=>{
      quad=found||[[.13,.06],[.87,.06],[.87,.94],[.13,.94]];
      const inside=ReceiptImage.framed(found);
      panel.dataset.mode=inside?'found':'aim';render();
-     hint.textContent=inside?'잠시 그대로 두세요. 자동으로 촬영할게요.':'네 모서리를 화면에 맞추거나 촬영을 누르세요.';
+     hint.textContent=inside?rvText('잠시 그대로 두세요. 자동으로 촬영할게요.'):rvText('네 모서리를 화면에 맞추거나 촬영을 누르세요.');
      if(steady(found,performance.now()))snap.click();
     }
     guide();interval=setInterval(guide,220);
    }
    function cameraError(){
     if(closed)return;
-    stop();box.replaceChildren();hint.textContent='카메라를 열 수 없어요. 기본 카메라를 사용해 주세요.';
-    controls.replaceChildren(action('scanFallback','기본 카메라 열기',()=>finish({fallback:true})));
+    stop();box.replaceChildren();hint.textContent=rvText('카메라를 열 수 없어요. 기본 카메라를 사용해 주세요.');
+    controls.replaceChildren(action('scanFallback',rvText('기본 카메라 열기'),()=>finish({fallback:true})));
    }
    signal.addEventListener('abort',cancel,{once:true});
    document.addEventListener('visibilitychange',visibility);
@@ -184,7 +186,7 @@ const ReceiptScanner=(()=>{
    panel.showModal();
    if(signal.aborted){cancel();return}
    if(file){
-    hint.textContent='영수증 테두리를 찾고 있어요.';
+    hint.textContent=rvText('영수증 테두리를 찾고 있어요.');
     decode(file).then(edit).catch(e=>finish(null,e));
    }else startCamera().catch(cameraError);
   });

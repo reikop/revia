@@ -1,4 +1,6 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 // Location fixes live only for the current, visible measurement. Never send them to the car.
 const MyCar=(()=>{
  const read=k=>{try{return localStorage.getItem('revia.'+k)}catch{return null}};
@@ -8,7 +10,7 @@ const MyCar=(()=>{
   function set(on){
    $(tab).hidden=!on;
    control.setAttribute('aria-pressed',String(on));
-   control.querySelector('span').textContent=on?'켜짐':'꺼짐';
+   control.querySelector('span').textContent=on?rvText('켜짐'):rvText('꺼짐');
   }
   set(read(key)==='1');
   control.onclick=()=>{set($(tab).hidden);write(key,$(tab).hidden?'0':'1')};
@@ -41,13 +43,13 @@ const MyCar=(()=>{
   $('roadTime').textContent=(seconds>=3600?Math.floor(seconds/3600)+':':'')+pad(Math.floor(seconds/60)%60)+':'+pad(seconds%60);
   $('roadKm').textContent=(metres/1000).toFixed(2);
   $('roadMean').textContent=seconds&&metres?(metres*3.6/seconds).toFixed(1):'—';
-  if(clock!==null&&last&&Date.now()-last.at>8000){last=null;display(null,'GPS 신호 대기')}
+  if(clock!==null&&last&&Date.now()-last.at>8000){last=null;display(null,rvText('GPS 신호 대기'))}
  }
  function fix({coords:c,timestamp:at}){
   if(!Number.isFinite(at)||Math.abs(Date.now()-at)>8000||
      !Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)||Math.abs(c.latitude)>90||Math.abs(c.longitude)>180||
      !Number.isFinite(c.accuracy)||c.accuracy<0||c.accuracy>50){
-   last=null;display(null,'GPS 신호 약함');return;
+   last=null;display(null,rvText('GPS 신호 약함'));return;
   }
   const now={lat:c.latitude,lon:c.longitude,at};
   let speed=Number.isFinite(c.speed)&&c.speed>=0?c.speed:null;
@@ -57,14 +59,14 @@ const MyCar=(()=>{
    if(dt<=8){
     const rad=Math.PI/180;
     const distance=6371000*rad*Math.hypot(now.lat-last.lat,(now.lon-last.lon)*Math.cos(now.lat*rad));
-    if(distance/dt>95){last=null;display(null,'GPS 신호 대기');return}
+    if(distance/dt>95){last=null;display(null,rvText('GPS 신호 대기'));return}
     if(speed===null)speed=distance<Math.max(1,c.accuracy*.35)?0:distance/dt;
     if(speed>=.7&&speed<=95)metres+=distance;
    }
   }
   last=now;
-  display(speed===null||speed>95?null:speed*3.6,'정확도 ±'+Math.round(c.accuracy)+' m');
-  $('gpsNote').textContent='GPS 추정값입니다. 경로와 좌표는 저장하지 않습니다.';
+  display(speed===null||speed>95?null:speed*3.6,rvText('정확도 ±')+Math.round(c.accuracy)+' m');
+  $('gpsNote').textContent=rvText('GPS 추정값입니다. 경로와 좌표는 저장하지 않습니다.');
   stats();
  }
  function pause(note){
@@ -73,35 +75,35 @@ const MyCar=(()=>{
   if(watch!==null)navigator.geolocation.clearWatch(watch);
   clearInterval(clock);clock=null;watch=null;last=null;
   elapsed+=performance.now()-started;
-  display(null,'일시 정지');stats();
-  $('gpsStart').textContent='이어서 측정';
-  $('gpsNote').textContent=note||'측정을 멈췄습니다. 다시 시작하면 거리와 시간이 이어집니다.';
+  display(null,rvText('일시 정지'));stats();
+  $('gpsStart').textContent=rvText('이어서 측정');
+  $('gpsNote').textContent=note||rvText('측정을 멈췄습니다. 다시 시작하면 거리와 시간이 이어집니다.');
  }
  $('gpsStart').onclick=()=>{
   if(clock!==null){pause();return}
   if(!window.isSecureContext||!navigator.geolocation){
-   $('gpsNote').textContent='휴대폰에서 HTTPS 웹앱을 열고 위치 권한을 허용하세요.';return;
+   $('gpsNote').textContent=rvText('휴대폰에서 HTTPS 웹앱을 열고 위치 권한을 허용하세요.');return;
   }
   const id=++run;
   started=performance.now();clock=setInterval(stats,1000);
-  $('gpsStart').textContent='일시 정지';$('gpsReset').disabled=false;
-  $('gpsNote').textContent='이 화면에서만 측정합니다. 휴대폰의 위치 권한을 허용하세요.';
-  display(null,'GPS 연결 중');
+  $('gpsStart').textContent=rvText('일시 정지');$('gpsReset').disabled=false;
+  $('gpsNote').textContent=rvText('이 화면에서만 측정합니다. 휴대폰의 위치 권한을 허용하세요.');
+  display(null,rvText('GPS 연결 중'));
   try{
    watch=navigator.geolocation.watchPosition(p=>{if(run===id)fix(p)},e=>{
     if(run!==id)return;
-    if(e.code===1)pause('위치 권한이 꺼져 있습니다. 브라우저 설정에서 허용하세요.');
-    else{last=null;display(null,'GPS 신호 대기');$('gpsNote').textContent='위치를 확인할 수 없어 신호를 기다립니다.'}
+    if(e.code===1)pause(rvText('위치 권한이 꺼져 있습니다. 브라우저 설정에서 허용하세요.'));
+    else{last=null;display(null,rvText('GPS 신호 대기'));$('gpsNote').textContent=rvText('위치를 확인할 수 없어 신호를 기다립니다.')}
    },{enableHighAccuracy:true,maximumAge:0,timeout:12000});
-  }catch{pause('휴대폰의 위치 권한을 확인하세요.')}
+  }catch{pause(rvText('휴대폰의 위치 권한을 확인하세요.'))}
  };
  $('gpsReset').onclick=()=>{
-  pause();elapsed=metres=0;stats();display(null,'측정 대기');
-  $('gpsStart').textContent='측정 시작';$('gpsReset').disabled=true;
-  $('gpsNote').textContent='측정 기록을 초기화했습니다.';
+  pause();elapsed=metres=0;stats();display(null,rvText('측정 대기'));
+  $('gpsStart').textContent=rvText('측정 시작');$('gpsReset').disabled=true;
+  $('gpsNote').textContent=rvText('측정 기록을 초기화했습니다.');
  };
  document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)pause('화면이 꺼져 측정을 일시 정지했습니다.');
+  if(document.hidden)pause(rvText('화면이 꺼져 측정을 일시 정지했습니다.'));
   else if(!$('myCar').hidden)refresh();
  });
  window.addEventListener('pagehide',()=>pause());
@@ -119,7 +121,7 @@ const MyCar=(()=>{
  }
  function save(next){
   if(!write(key,JSON.stringify(next))){
-   $('careSummary').textContent='브라우저 저장 공간을 확인하세요.';return false;
+   $('careSummary').textContent=rvText('브라우저 저장 공간을 확인하세요.');return false;
   }
   care=next;return true;
  }
@@ -137,26 +139,26 @@ const MyCar=(()=>{
    if(level)due++;
    const row=node('article','careItem'),info=node('div','');
    row.dataset.due=String(level);
-   info.append(node('strong','',item.name),node('span','',level===2?'교체 시기':level?'교체 임박':'예정'));
+   info.append(node('strong','',item.name),node('span','',level===2?rvText('교체 시기'):level?rvText('교체 임박'):rvText('예정')));
    const detail=[];
-   if(item.km!=null)detail.push(item.km.toLocaleString()+' km'+(km==null?'':left<=0?' 도달':' · '+left.toLocaleString()+' km 남음'));
-   if(item.date)detail.push(item.date+(days<=0?' 도래':' · '+days+'일 남음'));
-   const edit=node('button','','수정'),remove=node('button','','삭제');
+   if(item.km!=null)detail.push(item.km.toLocaleString()+' km'+(km==null?'':left<=0?rvText(' 도달'):' · '+left.toLocaleString()+rvText(' km 남음')));
+   if(item.date)detail.push(item.date+(days<=0?rvText(' 도래'):' · '+days+rvText('일 남음')));
+   const edit=node('button','',rvText('수정')),remove=node('button','',rvText('삭제'));
    edit.onclick=()=>editItem(index);
    remove.onclick=()=>{
-    if(!confirm(item.name+' 일정을 삭제할까요?'))return;
+    if(!confirm(item.name+rvText(' 일정을 삭제할까요?')))return;
     if(save({...care,items:care.items.filter((_,i)=>i!==index)}))closeForm();
    };
    row.append(info,node('p','',detail.join(' / ')),edit,remove);list.append(row);
   }
   $('careBadge').hidden=!due;$('careBadge').textContent=due;
-  $('careSummary').textContent=!items.length?'교체할 소모품과 예정일 또는 거리를 등록하세요.':
-   due?'교체 시기가 다가온 항목이 '+due+'개 있습니다.':km==null?'거리 알림을 받으려면 현재 누적 거리를 입력하세요.':'등록한 교체 일정 '+items.length+'개';
+  $('careSummary').textContent=!items.length?rvText('교체할 소모품과 예정일 또는 거리를 등록하세요.'):
+   due?rvText('교체 시기가 다가온 항목이 ')+due+(due===1&&globalThis.rvLocale==='en-US'?' item':rvText('개 있습니다.')):km==null?rvText('거리 알림을 받으려면 현재 누적 거리를 입력하세요.'):rvText('등록한 교체 일정 ')+items.length+(items.length===1&&globalThis.rvLocale==='en-US'?' item':rvText('개'));
  }
  $('odoForm').onsubmit=e=>{
   e.preventDefault();
   const km=$('carKm').valueAsNumber;
-  if(km<(Records.savedKm()??0)){$('careSummary').textContent='차계부의 누적 거리보다 작습니다.';return}
+  if(km<(Records.savedKm()??0)){$('careSummary').textContent=rvText('차계부의 누적 거리보다 작습니다.');return}
   if(save({...care,km})){refresh();$('carKm').blur()}
  };
  function editItem(index){
@@ -177,7 +179,7 @@ const MyCar=(()=>{
   const name=$('partName').value.trim(),date=$('partDate').value,km=$('partKm').value===''?null:$('partKm').valueAsNumber;
   if(!name||(!date&&km==null)){
    const field=$(name?'partKm':'partName');
-   field.setCustomValidity(name?'거리 또는 날짜를 입력하세요.':'소모품명을 입력하세요.');
+   field.setCustomValidity(name?rvText('거리 또는 날짜를 입력하세요.'):rvText('소모품명을 입력하세요.'));
    field.reportValidity();return;
   }
   const items=care.items.slice();items[editing<0?items.length:editing]={name,km,date};

@@ -58,8 +58,8 @@ public final class PitRenderer {
     /** trim() releases drawings on every switch. Also drop the objects behind a removed or temporary tab. */
     public void activePages(int next){
         int removed=activePages&~next;
-        if(((activePages^next)&((1<<DashboardPage.RETRO)|(1<<DashboardPage.WARP)))!=0)distanceAt=0;
         activePages=next;
+        if(replay)distance.configure(active(DashboardPage.RETRO),active(DashboardPage.WARP));
         if(removed==0)return;
         if(!active(DashboardPage.OVERVIEW))overviewLayout=null;
         if(!active(DashboardPage.F1))formula=null;
@@ -73,12 +73,12 @@ public final class PitRenderer {
         if(!active(DashboardPage.NIGHT))night=null;
         if(!active(DashboardPage.HUD))hud=null;
         if(!active(DashboardPage.GCIRCLE))gcircle=null;
-        if(!active(DashboardPage.WARP)){warp=null;warpKm=0;}
+        if(!active(DashboardPage.WARP))warp=null;
         if(!active(DashboardPage.DRAG))drag=null;
         if(!active(DashboardPage.CASSETTE))cassette=null;
         if(!active(DashboardPage.SHOW))showRenderer=null;
         if(!active(DashboardPage.CIRCUIT))circuit=null;
-        if(!active(DashboardPage.RETRO)){retro=null;retroAssets=null;vfdKm=0;}
+        if(!active(DashboardPage.RETRO)){retro=null;retroAssets=null;}
         if(!active(DashboardPage.RACER))racer=null;
         if(!active(DashboardPage.ECO))eco=null;
         if(!active(DashboardPage.NAMP))amp=null;
@@ -272,27 +272,30 @@ public final class PitRenderer {
     public void setOverviewLayout(OverviewLayout value){if(value!=null)overviewLayout=value;}
     private static final String[] PREFIX={"엔진 RPM","오일 온도","냉각수 온도","앞 왼쪽 휠","앞 오른쪽 휠","뒤 왼쪽 휠","뒤 오른쪽 휠","속도 km/h","현재 기어","스로틀 %","브레이크 압력 bar","횡가속","종가속","조향각","외기 온도","출력","토크","부스트","앞 왼쪽 공기압","앞 오른쪽 공기압","뒤 왼쪽 공기압","뒤 오른쪽 공기압","TCS","ESC","ABS","배터리 SOC","배터리 전압","조향 속도","e-LSD 수치","흡기 온도"};
     private int index(String prefix){for(int i=0;i<PREFIX.length;i++)if(PREFIX[i].equals(prefix))return i;return -1;}
-    private String value(String prefix){int i=index(prefix);if(i<0||i>=samples.length||!samples[i].valid||Float.isNaN(samples[i].value)||Float.isInfinite(samples[i].value))return "—";
+    private String value(String prefix){int i=index(prefix);
+        if(i==8&&!samples[8].valid&&samples[Telemetry.GEAR_SELECTOR].valid)
+            return Telemetry.selectorLabel((int)samples[Telemetry.GEAR_SELECTOR].value);
+        if(i<0||i>=samples.length||!samples[i].valid||Float.isNaN(samples[i].value)||Float.isInfinite(samples[i].value))return "—";
         if(i==8)return Telemetry.gearLabel((int)samples[i].value);
         return Fmt.f(i==0||i==7||(i>=Telemetry.TPMS_FL&&i<=Telemetry.BAT_SOC)||i==Telemetry.STEERING_SPEED?"%.0f":i==11||i==12?"%+.2f":i==13?"%+.1f":i==17||i==Telemetry.BAT_VOLTAGE?"%.2f":"%.1f",Telemetry.displayValue(i,samples[i].value));}
     private boolean changed(String prefix){int i=index(prefix);return i>=0&&i<samples.length&&samples[i].changed;}
-    // VFD and Warp use slightly different two-second gap rules. Preserve both across page switches.
-    private long distanceAt;
-    private float vfdKm,warpKm;
+    // Replays drive their own counters. The car's renderer only reads the process-wide trip.
+    private final DriveMeasurements.Distance distance;
+    private final boolean replay;
+    public PitRenderer(){this(null);}
+    PitRenderer(DriveMeasurements.Distance trip){
+        replay=trip==null;
+        distance=replay?new DriveMeasurements.Distance():trip;
+    }
     /** These totals continue while the opaque startup badge covers the gauges. */
     void advanceReadings(Telemetry model,long now){
         model.displaySnapshot(now,samples);
         Telemetry.Sample speed=samples[7];
         float v=speed.valid&&!speed.stale&&!Float.isInfinite(speed.value)?speed.value:Float.NaN;
-        boolean vfd=active(DashboardPage.RETRO)||page==DashboardPage.RETRO;
-        boolean space=active(DashboardPage.WARP)||page==DashboardPage.WARP;
-        if(vfd||space){
-            long dt=now-distanceAt;
-            if(distanceAt!=0&&dt>0&&!Float.isNaN(v)){
-                if(vfd&&dt<2000)vfdKm+=v*dt/3600000f;
-                if(space&&dt<=2000)warpKm+=v*(dt/1000f)/3600;
-            }
-            distanceAt=now;
+        if(replay){
+            distance.configure(active(DashboardPage.RETRO)||page==DashboardPage.RETRO,
+                    active(DashboardPage.WARP)||page==DashboardPage.WARP);
+            if(distance.enabled())distance.advance(v,now);
         }
         if(!active(DashboardPage.CIRCUIT)&&page!=DashboardPage.CIRCUIT)return;
         CircuitSession session=CircuitSession.LIVE;
@@ -394,12 +397,12 @@ public final class PitRenderer {
                 drag.entryPhase=entering?motion.phase():1;
                 drag.shift=cue;
             }
-            if(page==DashboardPage.WARP)warp.dist=warpKm;
+            if(page==DashboardPage.WARP)warp.dist=distance.warpKm;
             if(page==DashboardPage.RETRO){
                 retro.entryPhase=entering?motion.phase():1;
                 retro.shiftNow=cue.shift;
                 retro.assets=retroAssets;retro.turnL=turnL;retro.turnR=turnR;
-                retro.vfd.tripKm=vfdKm;
+                retro.vfd.tripKm=distance.vfdKm;
             }
             if(page==DashboardPage.CASSETTE)cassette.entryPhase=entering?motion.phase():1;
             active.frame(c,samples,model,stats,model.profile(),now,(page==DashboardPage.CASSETTE||page==DashboardPage.NAMP)?music:null);
@@ -785,7 +788,7 @@ public final class PitRenderer {
         centered(c,gear?"GEAR":"SPEED",x,t+30,14,gear?BLUE:MUTED,true);
         if(style==0)dial(c,i,x,t+87,gear?38:50,BLUE);
         int size=style==0?(gear?36:46):gear?78:86;
-        fittedCentered(c,number,x,t+86+size*.35f,size,style==0?(gear?52:78):w-16,gear&&samples[i].valid?BLUE:ink,true);
+        fittedCentered(c,number,x,t+86+size*.35f,size,style==0?(gear?52:78):w-16,gear&&!"—".equals(number)?BLUE:ink,true);
         if(!gear)centered(c,"km/h",x,t+142,14,MUTED,true);
         if(style==1)bar(c,i,l+13,t+(gear?134:149),w-26,4,BLUE);
     }

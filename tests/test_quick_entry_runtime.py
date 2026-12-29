@@ -43,6 +43,8 @@ public class Intent {
  public static final String ACTION_MAIN="android.intent.action.MAIN",ACTION_MY_PACKAGE_REPLACED="android.intent.action.MY_PACKAGE_REPLACED";
  public static final int FLAG_ACTIVITY_NEW_TASK=0x10000000,FLAG_ACTIVITY_CLEAR_TOP=0x4000000,FLAG_ACTIVITY_SINGLE_TOP=0x20000000;
  public boolean shortcut,visible,resetCells;
+ public Object getParcelableExtra(String key){return null;}
+ public int getIntExtra(String key,int fallback){return fallback;}
  public boolean getBooleanExtra(String key,boolean fallback){return "visible".equals(key)?visible:"reset_cells".equals(key)?resetCells:fallback;}
  public Intent putExtra(String key,boolean value){if("io.reikop.revia.dashboard.FROM_FLOAT".equals(key))shortcut=value;if("visible".equals(key))visible=value;return this;}
  public String packageName,className;public Intent setClassName(String p,String c){packageName=p;className=c;return this;}
@@ -52,6 +54,15 @@ public class Intent {
  public Intent addFlags(int f){flags|=f;return this;}
 }''',
 "android/content/IntentFilter.java": '''package android.content;public class IntentFilter {public IntentFilter(){}public IntentFilter(String a){addAction(a);}public final java.util.Set<String> actions=new java.util.HashSet<String>();public void addAction(String a){actions.add(a);}}''',
+"android/bluetooth/BluetoothAdapter.java": '''package android.bluetooth;public class BluetoothAdapter {
+ public static final String ACTION_STATE_CHANGED="bt",EXTRA_STATE="state";public static final int STATE_ON=12;
+ public static BluetoothAdapter getDefaultAdapter(){return null;}public static boolean checkBluetoothAddress(String a){return false;}
+ public BluetoothDevice getRemoteDevice(String a){return null;}
+}''',
+"android/bluetooth/BluetoothDevice.java": '''package android.bluetooth;public class BluetoothDevice {
+ public static final String ACTION_ACL_CONNECTED="acl",EXTRA_DEVICE="device";public static final int BOND_BONDED=12;
+ public String getName(){return "";}public int getBondState(){return 0;}public String getAddress(){return "";}
+}''',
 "android/content/BroadcastReceiver.java": '''package android.content;public abstract class BroadcastReceiver {public abstract void onReceive(Context c,Intent i);}''',
 "android/content/ComponentName.java": '''package android.content;public class ComponentName {}''',
 "android/content/Context.java": '''package android.content;
@@ -124,7 +135,7 @@ public class PendingIntent {public static final int FLAG_UPDATE_CURRENT=0x800000
 "android/os/IBinder.java": '''package android.os;public interface IBinder {}''',
 "android/os/PowerManager.java": '''package android.os;public class PowerManager {public boolean on=true;public boolean isScreenOn(){return on;}}''',
 "android/util/DisplayMetrics.java": '''package android.util;public class DisplayMetrics {public int widthPixels,heightPixels;public float density;}''',
-"android/util/Log.java": '''package android.util;public class Log {public static int e(String a,String b,Throwable e){return 0;}public static int w(String a,String b,Throwable e){return 0;}}''',
+"android/util/Log.java": '''package android.util;public class Log {public static int w(String a,String b){return 0;}public static int e(String a,String b,Throwable e){return 0;}public static int w(String a,String b,Throwable e){return 0;}}''',
 "android/view/Gravity.java": '''package android.view;public class Gravity {public static final int TOP=48,LEFT=3;}''',
 "android/view/MotionEvent.java": '''package android.view;public class MotionEvent {
  public static final int ACTION_DOWN=0,ACTION_UP=1,ACTION_MOVE=2,ACTION_CANCEL=3;
@@ -194,6 +205,7 @@ import io.reikop.revia.vehicle.FloatPanel;
 class FloatService {static int loads;static void startIfOn(Context c){loads++;}}
 class AnalysisService {static int starts;static void ensure(Context c){starts++;}}
 class WebSession {static int starts;static void ensure(Context c){starts++;}}
+class AutoPan {static boolean online;static void wake(android.bluetooth.BluetoothDevice d){}}
 class Ota {static int checks;static void verifyRestart(Context c){checks++;}}
 public class BootHarness {
  public static void main(String[] args){
@@ -224,6 +236,13 @@ public class BootHarness {
   receiver.onReceive(c,reset);
   for(int i=0;i<FloatPanel.MAX_CELLS;i++)assert prefs.getInt("float_cell_"+i,0)==-1;
   assert FloatService.loads==loads+1 && WebSession.starts==calls && Ota.checks==calls;
+  Wake wake=new Wake();
+  Intent quick=new Intent("android.intent.action.QUICKBOOT_POWERON");
+  prefs.values.clear();wake.onReceive(c,quick);
+  assert FloatService.loads==loads+1;
+  prefs.values.put("float_shape",1);wake.onReceive(c,quick);
+  assert FloatService.loads==loads+2 && WebSession.starts==calls+2 && Ota.checks==calls;
+  assert Context.env.activities==0;
  }
 }''',
 }
@@ -483,6 +502,7 @@ class QuickEntryRuntimeTests(unittest.TestCase):
             sources.append(harness)
             production = ROOT / "apps/hub/src/io/reikop/revia/carplayhub"
             sources.append(ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/BootReceiver.java")
+            sources.append(ROOT / "pan/src/Wake.java")
             sources.append(ROOT / "compile-stubs/src/com/hkmc/setup/VideoSetupListener.java")
             sources.append(ROOT / "shared/src/io/reikop/revia/vehicle/DayPhase.java")
             sources.append(ROOT / "tests/BrightnessRuntimeHarness.java")

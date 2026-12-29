@@ -13,6 +13,7 @@ final class HscanFrameDecoder {
     private final byte[][] payloads = new byte[9][];
     // Borrowed only during the callback. Analysis needs unknown slots too, after full validation.
     interface Frames { void valid(byte[] frame,long time); }
+    interface ContinuousFrames extends Frames { void gap(); }
     private final Frames frames;
     private final Sink sink;
     private int used;
@@ -21,7 +22,10 @@ final class HscanFrameDecoder {
     private HscanFrameDecoder(Frames frames) { this.frames = frames; sink = null; }
     static HscanFrameDecoder analysis(Frames frames) { return new HscanFrameDecoder(frames); }
     void setDriveActive(boolean active) { driveActive = active; }
-    void reset() { used = 0; }
+    void reset() { used = 0; gap(); }
+    private void gap() {
+        if (frames instanceof ContinuousFrames) ((ContinuousFrames) frames).gap();
+    }
 
     void accept(byte[] data, int offset, int length, long receivedAt) {
         if (offset < 0 || length < 0 || offset > data.length - length) throw new IndexOutOfBoundsException();
@@ -33,7 +37,7 @@ final class HscanFrameDecoder {
             int checksum = 0;
             for (byte b : frame) checksum ^= b & 255;
             if (checksum == 0) {
-                batch(receivedAt);
+                if (!batch(receivedAt)) gap();
                 used = 0;
             } else {
                 discardFirst();
@@ -47,24 +51,24 @@ final class HscanFrameDecoder {
             if ((frame[i] & 255) != HEADER[i]) return false;
         return true;
     }
-    private void discardFirst() { used--; System.arraycopy(frame, 1, frame, 0, used); }
+    private void discardFirst() { gap(); used--; System.arraycopy(frame, 1, frame, 0, used); }
 
-    private void batch(long receivedAt) {
-        if ((frame[8] & 255) != 0xc7) return;
+    private boolean batch(long receivedAt) {
+        if ((frame[8] & 255) != 0xc7) return false;
         int count = (frame[9] & 255) | ((frame[10] & 255) << 8);
-        if (count > 84) return;
+        if (count == 0 || count > 84) return false;
         int offset = 11;
         // Validate the complete batch before publishing any values.
         for (int i = 0; i < count; i++) {
-            if (offset + 2 > 263) return;
+            if (offset + 2 > 263) return false;
             int size = frame[offset + 1] & 255;
-            if (size < 1 || size > 8 || offset + 2 + size > 263) return;
+            if (size < 1 || size > 8 || offset + 2 + size > 263) return false;
             offset += 2 + size;
         }
-        for (int i = offset; i < 263; i++) if (frame[i] != 0) return;
+        for (int i = offset; i < 263; i++) if (frame[i] != 0) return false;
         if (frames != null) {
-            if (count > 0) frames.valid(frame, receivedAt);
-            return;
+            frames.valid(frame, receivedAt);
+            return true;
         }
         offset = 11;
         for (int i = 0; i < count; i++) {
@@ -82,5 +86,6 @@ final class HscanFrameDecoder {
             }
             offset += size;
         }
+        return true;
     }
 }

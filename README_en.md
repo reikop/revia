@@ -9,11 +9,11 @@
 
 REVIA displays driving data and music on the factory navigation screen. Open the screen list to choose a view, then use **Settings → Screens** to arrange your favourites. **REVIA My Apps** provides shortcuts, EQ and brightness controls.
 
-**[REVIA 1.2.0 release](https://github.com/reikop/revia/releases/tag/v1.2.0)** · [Install or remove](INSTALL.md#english) · [USB and OTA](docs/USB_UPDATE.md#english) · [Source ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.2.0.zip)
+**[REVIA 1.3.0 release](https://github.com/reikop/revia/releases/tag/v1.3.0)** · [Install or remove](INSTALL.md#english) · [USB and OTA](docs/USB_UPDATE.md#english) · [Source ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.3.0.zip)
 
-**First installation**　[Windows](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-android.apk)
+**First installation**　[Windows](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-android.apk)
 
-Choose one installer for your PC or phone. Both apps are bundled. In-car validation is pending. Screens use sample data. Compatible non-JSN units collect raw signals locally from first launch. Upload requires confirmation. [Pause or delete samples](docs/VEHICLE_DATA.md#english)
+Choose one installer for your PC or phone. Both apps are bundled. In-car validation is pending. Screens use sample data. Compatible non-JSN D-Audio Plus units collect raw signals locally from first launch. Upload requires confirmation. [Pause or delete samples](docs/VEHICLE_DATA.md#english)
 
 ### First time installing?
 
@@ -29,11 +29,11 @@ Before connecting the USB cable, enable USB debugging on the head unit. For the 
 
 [Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [All 83 models](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
-**REVIA 1.2.0** requires Android API 17 and compatible factory services. Check the [installation requirements](INSTALL.md#english) before connecting. The catalogue covers 14 Hyundai and 12 Kia families with Korean Standard Gen5 units. A listing does not establish installation compatibility or live data support. Kia LG units still need in-car testing.
+**REVIA 1.3.0** requires Android API 17 and compatible factory services. Check the [installation requirements](INSTALL.md#english) before connecting. The catalogue covers 14 Hyundai and 12 Kia families with Korean Standard Gen5 units. A listing does not establish installation compatibility or live data support. Kia LG units still need in-car testing.
 
-### Auto gauges in 1.2.0
+### Auto gauges in 1.3.0
 
-On compatible non-JSN units, open **Overview** to see the readings currently available. If no signals arrive, open **GPS dash** for speed and distance. The app remembers your startup screen and any explicit choice to disable the dashboard.
+On compatible non-JSN D-Audio Plus units, open **Overview** to see the readings currently available. If no signals arrive, open **GPS dash** for speed and distance. The app remembers your startup screen and any explicit choice to disable the dashboard.
 
 | Live readings | After signal loss |
 | --- | --- |
@@ -41,11 +41,11 @@ On compatible non-JSN units, open **Overview** to see the readings currently ava
 
 Screenshots use simulated inputs on an 800×480 emulator. Without a product profile, the app checks for a repeated, unique match among 12 reference layouts. Three layouts support additional gauges such as speed and tyre pressure. The other nine support engine speed, coolant temperature and voltage estimates. [Detection limits](docs/VEHICLE_DATA.md#trial-en)
 
-### REVIA GPS 0.1.2 and automatic identification
+### REVIA GPS 0.1.3 and automatic identification
 
-REVIA 1.2.0 shows the car and head unit maker separately under **Settings → Info**. A shared LG device name can leave the vehicle unknown. Open **Vehicle data → GPS dash** to choose between matching models, such as the two i30 PD variants. Choices affect display only. [Identify a unit from a PC](docs/GPS.md#english)
+REVIA 1.3.0 shows the car and head unit maker separately under **Settings → Info**. A shared LG device name can leave the vehicle unknown. Open **Vehicle data → GPS dash** to choose between matching models, such as the two i30 PD variants. Choices affect display only. [Identify a unit from a PC](docs/GPS.md#english)
 
-[Download the standalone GPS 0.1.2 trial](https://github.com/reikop/revia/releases/download/v1.2.0/REVIA-GPS-API17.apk). Use it only on units that allow app installation and launch. It requests location access only. This APK is separate from the installers and USB/OTA packages.
+[Download the standalone GPS 0.1.3 trial](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk). Use it only on units that allow app installation and launch. It requests location access only. This APK is separate from the installers and USB/OTA packages.
 
 | Recorded Veloster N device fields | Simulated Kia K5 and LG device fields |
 | --- | --- |
@@ -55,7 +55,7 @@ Both images show simulated GPS on an emulator.
 
 ### Vehicle data under development
 
-The product names for JS, AD PE, TL FL and QX are provisional. The catalogue above serves a different purpose from this six-vehicle signal table.
+The product names for JS, AD PE, TL FL and QX are provisional. The catalogue above serves a different purpose from this signal table.
 
 <!-- vehicles:start -->
 **REVIA in-car verifications · 0**
@@ -68,17 +68,31 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 | Hyundai Avante 2019 (AD PE) | `adpe_kr` | In development · Product unconfirmed |
 | Hyundai Tucson 2018 (TL FL) | `tlfl_kr` | In development · Product unconfirmed |
 | Hyundai Venue (QX) | `qx_kr` | In development · Product unconfirmed |
+| Kia K7 Economy (2017) | `koecn` | In development |
+| Kia K7 Standard (2019) | `koecn` | In development |
 <!-- vehicles:end -->
 
 The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used simulated inputs. On-device readings depend on the model year, equipment and actual signal format. [Trial scope and limitations](docs/VEHICLE_DATA.md#trial-en)
 
-**Updating**　Korean Veloster N units on 1.0.0 or later and the five additional products on 1.1.0 or later can use [USB or OTA](docs/USB_UPDATE.md#english). If the previous apps had no update menu, install both apps once using a **1.2.0 installer**. Future signed updates can target compatible D-Audio Plus units. [Requirements](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
+**Updating**　Korean Veloster N units on 1.0.0 or later and the five additional products on 1.1.0 or later can use [USB or OTA](docs/USB_UPDATE.md#english). If the previous apps had no update menu, install both apps once using a **1.3.0 installer**. Future signed updates can target compatible D-Audio Plus units. [Requirements](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
+
+### Test vehicle signals in 1.3.0
+
+We recommend keeping your navigation firmware up to date.
+
+While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus units. Select the exact market and head unit from the [trial table for 11 Korean and 5 export models](docs/compatibility/signals/TRIAL.md). **Signal details** pairs each live reading with its address. Of 39 configurations, 38 have a C7 speed input to try. Manual selections take precedence over automatic detection. [Instructions](docs/VEHICLE_DATA.md#english) · [Compare addresses](docs/compatibility/signals/README.md)
+
+![Tucson TL signal details with synthetic data](docs/images/gen5-details-en.png)
+
+**[K7 Economy and Standard](docs/compatibility/koecn.md#english)** have a separate read-only LG screen for speed, voltage, climate and seat indicators. Enable the dashboard separately and use the installer for LG units. In-car reception and accuracy remain unverified.
+
+Drive measurements continue with fresh signals while only the floating window is visible. This release also improves Korean and English in the phone web app and installers. [Usage statistics](docs/USAGE.md) are off by default and can be enabled or disabled in Settings.
 
 ### Don’t see your car?
 
 To support a new model, we need samples to identify signals such as speed and RPM. We’ll analyze the data you send and work to get the dashboard running properly in your vehicle as soon as possible.
 
-1. On compatible units other than `jsn_kr`, local collection starts when **My Apps or REVIA first opens after installation**. It continues in the background. While parked, open **Vehicle data** to check remaining samples, pause or delete. Model and year are optional.
+1. On compatible D-Audio Plus units other than `jsn_kr`, local collection starts when **My Apps or REVIA first opens after installation**. It continues in the background. While parked, open **Vehicle data** to check remaining samples, pause or delete. Model and year are optional.
 2. Drive normally. REVIA collects usable intervals covering stops (20 s), low speeds (20 s), cruising (40 s), acceleration (10 s) and deceleration (10 s). No special maneuvers are needed. Progress requires both the factory speed signal and raw vehicle data.
 3. At **100%**, capture stops and **Send report** becomes available. While parked, connect your phone’s internet, review the contents and confirm a single upload. Successful uploads return a receipt ID. [Collection and deletion](docs/VEHICLE_DATA.md#english)
 
@@ -167,7 +181,7 @@ My Apps screenshots come from an emulator. Playback effects and brightness contr
 
 ## Development
 
-[Build and test](docs/BUILD.md) · [Installation status](INSTALL.md#english) · [Security and data use](SECURITY.md) · [1.2.0 release notes](docs/releases/v1.2.0.md) · [Third-party notices](NOTICE.md)
+[Build and test](docs/BUILD.md) · [Installation status](INSTALL.md#english) · [Security and data use](SECURITY.md) · [1.3.0 release notes](docs/releases/v1.3.0.md) · [Third-party notices](NOTICE.md)
 
 ## License and attribution
 

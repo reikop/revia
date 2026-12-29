@@ -49,5 +49,17 @@
     "provisional": true,
     "layout": "JFPE",
     "suggest": "Venue QX"
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 K7 경제형 (2017)",
+    "en": "Kia K7 Economy (2017)",
+    "status": "development"
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 K7 표준형 (2019)",
+    "en": "Kia K7 Standard (2019)",
+    "status": "development"
   }
 ]

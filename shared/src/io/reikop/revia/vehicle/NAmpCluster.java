@@ -781,7 +781,7 @@ final class NAmpCluster extends RetroAudioFace {
     private int status=-1;
     private boolean temperatures;
     private void statusKeys(Canvas c){
-        int lamps=model==null?0:model.displayWarningLamps();
+        int lamps=model==null?0:model.displayWarningLamps(android.os.SystemClock.elapsedRealtime());
         for(int i=0;i<KEYS.length;i++){
             int x=500+58*i;
             boolean chosen=status==i;

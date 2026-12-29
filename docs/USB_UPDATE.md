@@ -1,24 +1,26 @@
 # REVIA USB·OTA 업데이트
 
-[처음 설치](../INSTALL.md) · [1.2.0 파일과 해시](https://github.com/reikop/revia/releases/tag/v1.2.0)
+[처음 설치](../INSTALL.md) · [1.3.0 파일과 해시](https://github.com/reikop/revia/releases/tag/v1.3.0)
 
-| 현재 설치 상태 | 1.2.0으로 갱신하는 방법 |
+| 현재 설치 상태 | 1.3.0으로 갱신하는 방법 |
 | --- | --- |
 | 벨로스터 N 국내용 `jsn_kr` 1.0.0 또는 1.1.0 | USB 또는 OTA |
 | `pd_kr`, `js_kr`, `adpe_kr`, `tlfl_kr`, `qx_kr` 두 앱 모두 1.1.0 | USB 또는 OTA |
-| 첫 설치, 업데이트 메뉴가 없던 호환 기기, 두 앱의 버전이 다른 기기 | [1.2.0 설치기](../INSTALL.md)로 두 앱을 한 번 함께 설치 |
+| 호환 D-Audio Plus 두 앱 모두 1.2.0 | USB 또는 OTA |
+| K7 LG 제품 koecn | 1.3.0 설치기 |
+| 첫 설치, 업데이트 메뉴가 없던 호환 기기, 두 앱의 버전이 다른 기기 | [1.3.0 설치기](../INSTALL.md)로 두 앱을 한 번 함께 설치 |
 
 같은 버전은 다시 설치하지 않습니다. 설치와 갱신은 정차 중에만 하세요. 실차 업데이트는 검증 전입니다. 독립 GPS는 별도 APK로 갱신합니다.
 
 ## 휴대폰 인터넷으로 업데이트
 
 1. 정차 후 휴대폰의 블루투스 인터넷 공유를 켜고 계기판에서 **휴대폰 연결**을 엽니다.
-2. 인터넷 연결 상태를 확인한 뒤 **앱 업데이트**에서 현재 버전과 정식 버전을 비교합니다. 1.2.0을 처음 설치한 직후에는 같은 버전이므로 새로 받을 내용이 없습니다.
+2. 인터넷 연결 상태를 확인한 뒤 **앱 업데이트**에서 현재 버전과 정식 버전을 비교합니다. 1.3.0을 처음 설치한 직후에는 같은 버전이므로 새로 받을 내용이 없습니다.
 3. 새 버전이 있으면 변경 내역을 확인한 뒤 다운로드하고 설치합니다. 완료 메시지와 설치된 앱 버전을 확인할 때까지 내비 전원을 유지하세요.
 
 ## USB 메모리로 업데이트
 
-1. [revia-usb-update.zip](https://github.com/reikop/revia/releases/download/v1.2.0/revia-usb-update.zip)을 받고 같은 배포 페이지의 SHA256SUMS.txt와 대조합니다.
+1. [revia-usb-update.zip](https://github.com/reikop/revia/releases/download/v1.3.0/revia-usb-update.zip)을 받고 같은 배포 페이지의 SHA256SUMS.txt와 대조합니다.
 2. 압축을 풀고 USB 메모리 최상위에 `revia-update/` 폴더를 그대로 복사합니다. 파일명이나 내부 구조를 바꾸지 마세요.
 3. 내비에서 **내 앱 → USB 업데이트**를 열어 대상과 버전을 확인합니다. 서명·제품·API·버전 검사에 실패하면 설치하지 말고 파일을 다시 확인하세요. 완료 전에는 USB를 분리하지 마세요.
 
@@ -32,6 +34,6 @@
 
 ## English
 
-Use USB or OTA on jsn_kr from 1.0.0 and the five other listed products with both 1.1.0 apps. If the previous apps had no update menu, install both apps once with a [1.2.0 installer](../INSTALL.md#english). Park and keep power on. Connect Bluetooth tethering and open Phone connection → App update. For USB, extract the entire revia-update folder to the drive root and open My Apps → USB update.
+Use the installer for LG koecn. Compatible D-Audio Plus units running both 1.2.0 apps can update by USB or OTA. Use USB or OTA on jsn_kr from 1.0.0 and the five other listed products with both 1.1.0 apps. If the previous apps had no update menu, install both apps once with a [1.3.0 installer](../INSTALL.md#english). Park and keep power on. Connect Bluetooth tethering and open Phone connection → App update. For USB, extract the entire revia-update folder to the drive root and open My Apps → USB update.
 
 Future updates for additional units require an API 17 D-Audio Plus device with a valid product, automotive library and a signed scope in targets.bin tied to the exact manifest. Vehicle labels do not grant access. The standalone GPS trial is updated separately. In-car validation is pending.

@@ -1376,3 +1376,9 @@ body[data-tab=car] #hero{display:none}
  #myCar #gpsNote{font-size:12px;margin:8px auto}
  .carViews button{min-height:35px}
 }
+
+.languageRow{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#b7cce3;padding:10px 0;font-size:14px}
+.languageRow select{font:inherit;color:#f2f7ff;background:#172736;border:1px solid #415972;border-radius:10px;padding:10px}
+html:lang(en) #gaugeCount:before{content:'Tap a cell to edit'}
+html:lang(en) #lapTop:not(:empty):before{content:'Best  '}
+html:lang(en) #nav button,html:lang(en) #storage button{white-space:normal;line-height:1.25}

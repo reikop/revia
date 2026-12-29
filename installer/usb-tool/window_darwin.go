@@ -12,6 +12,8 @@ void vnQuit(void);
 import "C"
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"runtime"
 	"unsafe"
 )
@@ -45,3 +47,11 @@ func runWindow(url, title string, ok func() bool) error {
 
 // closeWindow ends the window from another goroutine (the page's [종료]).
 func closeWindow() { C.vnQuit() }
+
+//export goIsKorean
+func goIsKorean() C.int {
+	if display.Korean {
+		return 1
+	}
+	return 0
+}

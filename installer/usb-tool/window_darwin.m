@@ -6,6 +6,7 @@
 #import <WebKit/WebKit.h>
 
 extern int goCanQuit(void);
+extern int goIsKorean(void);
 
 @interface VNDelegate : NSObject <NSApplicationDelegate, NSWindowDelegate>
 @property(strong) NSWindow *window;
@@ -15,8 +16,8 @@ extern int goCanQuit(void);
 @implementation VNDelegate
 - (void)busy {
     NSAlert *a = [NSAlert new];
-    a.messageText = @"작업 중입니다";
-    a.informativeText = @"포맷이나 쓰기가 끝난 뒤에 닫으세요. 도중에 끝내면 USB가 망가질 수 있습니다.";
+    a.messageText = (goIsKorean() ? @"작업 중입니다" : @"Job in progress");
+    a.informativeText = (goIsKorean() ? @"포맷이나 쓰기가 끝난 뒤에 닫으세요. 도중에 끝내면 USB가 망가질 수 있습니다." : @"Wait for formatting or writing to finish. Closing now may damage the USB drive.");
     [a beginSheetModalForWindow:self.window completionHandler:nil];
 }
 - (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)app { return YES; }
@@ -39,25 +40,25 @@ static void addMenu(NSApplication *app) {
     NSMenuItem *appItem = [NSMenuItem new];
     [bar addItem:appItem];
     NSMenu *appMenu = [NSMenu new];
-    [appMenu addItemWithTitle:@"REVIA USB 가리기" action:@selector(hide:) keyEquivalent:@"h"];
+    [appMenu addItemWithTitle:(goIsKorean() ? @"REVIA USB 가리기" : @"Hide REVIA USB") action:@selector(hide:) keyEquivalent:@"h"];
     [appMenu addItem:[NSMenuItem separatorItem]];
-    [appMenu addItemWithTitle:@"REVIA USB 종료" action:@selector(terminate:) keyEquivalent:@"q"];
+    [appMenu addItemWithTitle:(goIsKorean() ? @"REVIA USB 종료" : @"Quit REVIA USB") action:@selector(terminate:) keyEquivalent:@"q"];
     appItem.submenu = appMenu;
     NSMenuItem *editItem = [NSMenuItem new];
     [bar addItem:editItem];
-    NSMenu *edit = [[NSMenu alloc] initWithTitle:@"편집"];
-    [edit addItemWithTitle:@"실행 취소" action:@selector(undo:) keyEquivalent:@"z"];
+    NSMenu *edit = [[NSMenu alloc] initWithTitle:(goIsKorean() ? @"편집" : @"Edit")];
+    [edit addItemWithTitle:(goIsKorean() ? @"실행 취소" : @"Undo") action:@selector(undo:) keyEquivalent:@"z"];
     [edit addItem:[NSMenuItem separatorItem]];
-    [edit addItemWithTitle:@"오려두기" action:@selector(cut:) keyEquivalent:@"x"];
-    [edit addItemWithTitle:@"복사하기" action:@selector(copy:) keyEquivalent:@"c"];
-    [edit addItemWithTitle:@"붙여넣기" action:@selector(paste:) keyEquivalent:@"v"];
-    [edit addItemWithTitle:@"전체 선택" action:@selector(selectAll:) keyEquivalent:@"a"];
+    [edit addItemWithTitle:(goIsKorean() ? @"오려두기" : @"Cut") action:@selector(cut:) keyEquivalent:@"x"];
+    [edit addItemWithTitle:(goIsKorean() ? @"복사하기" : @"Copy") action:@selector(copy:) keyEquivalent:@"c"];
+    [edit addItemWithTitle:(goIsKorean() ? @"붙여넣기" : @"Paste") action:@selector(paste:) keyEquivalent:@"v"];
+    [edit addItemWithTitle:(goIsKorean() ? @"전체 선택" : @"Select All") action:@selector(selectAll:) keyEquivalent:@"a"];
     editItem.submenu = edit;
     NSMenuItem *winItem = [NSMenuItem new];
     [bar addItem:winItem];
-    NSMenu *win = [[NSMenu alloc] initWithTitle:@"윈도우"];
-    [win addItemWithTitle:@"최소화" action:@selector(performMiniaturize:) keyEquivalent:@"m"];
-    [win addItemWithTitle:@"닫기" action:@selector(performClose:) keyEquivalent:@"w"];
+    NSMenu *win = [[NSMenu alloc] initWithTitle:(goIsKorean() ? @"윈도우" : @"Window")];
+    [win addItemWithTitle:(goIsKorean() ? @"최소화" : @"Minimize") action:@selector(performMiniaturize:) keyEquivalent:@"m"];
+    [win addItemWithTitle:(goIsKorean() ? @"닫기" : @"Close") action:@selector(performClose:) keyEquivalent:@"w"];
     winItem.submenu = win;
     app.mainMenu = bar;
 }

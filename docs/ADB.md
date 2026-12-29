@@ -69,10 +69,9 @@ ioreg -p IOUSB -l -w 0
 VN_SERIAL='YOUR_DEVICE_SERIAL'
 adb -s "$VN_SERIAL" shell getprop ro.product.name
 adb -s "$VN_SERIAL" shell getprop ro.build.version.sdk
-adb -s "$VN_SERIAL" shell getprop ro.build.version.incremental
 ```
 
-확인 대상은 순서대로 `jsn_kr`, `17`, `eng.vmadmin.20250902.081552`입니다. 구형 adbd에서 `adb shell -T`는 실패했으므로 일반 `adb shell`을 사용합니다.
+확인 대상은 순서대로 `jsn_kr`, `17`입니다. 구형 adbd에서 `adb shell -T`는 실패했으므로 일반 `adb shell`을 사용합니다.
 
 ## 케이블과 되풀이되는 연결 문제
 

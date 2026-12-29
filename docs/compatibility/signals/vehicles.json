@@ -1,0 +1,689 @@
+[
+  {
+    "id": "grandeur-ig-standard",
+    "name": "현대 그랜저 IG",
+    "variant": "일반형 · 표준형 5세대",
+    "state": "마이컴 2종 대조 · 내비 수신 미확인",
+    "summary": "두 마이컴에서 메시지 4종의 필드 8개를 각각 확인했다. 공개 CAN 후보는 별도로 집계했다. IGAS.S5AMN.KR의 실제 장착 파일과 내비 수신은 미확인이며 REVIA에 연동하지 않았다. 하이브리드와 부분변경 모델은 제외했다.",
+    "source": "grandeur-ig-standard.csv",
+    "evidence": "evidence/grandeur-ig-standard/README.md"
+  },
+  {
+    "id": "santafe-tm-2018",
+    "name": "현대 싼타페 TM",
+    "variant": "2018 · 5세대 블루링크",
+    "state": "마이컴 2종 대조 · 내비 수신 미확인",
+    "summary": "국내 TMAS.S5AMC.KR 배포본의 두 마이컴에서 메시지 4종의 필드 8개를 확인했다. CAN 후보는 수신표와 공개 DBC의 ID와 길이를 대조했다. 참고한 TM 목록의 연식은 2019~2020이다. 실차와 내비 수신은 미확인이다.",
+    "source": "santafe-tm-2018.csv",
+    "evidence": "evidence/santafe-tm-2018/README.md"
+  },
+  {
+    "id": "sonata-lf-new-rise",
+    "name": "현대 쏘나타 LF",
+    "variant": "뉴라이즈 · 표준형 5세대",
+    "state": "마이컴 2종 대조 · 내비 수신 미확인",
+    "summary": "LFAS.S5AMN.KR 일반형 배포본. 2종의 마이컴에서 각각 469개 읽기 항목을 검산했다. RPM·누적 거리의 내부 추출과 내비 메시지를 구분했다. 두 내비 사양의 마이컴 내용이 같아 기록이 겹친다.",
+    "source": "sonata-lf-new-rise.csv",
+    "evidence": "evidence/sonata-lf-new-rise/README.md"
+  },
+  {
+    "id": "grandeur-ig-bluelink",
+    "name": "현대 그랜저 IG",
+    "variant": "일반형 · 5세대 블루링크",
+    "state": "마이컴 2종 대조 · 내비 미검증",
+    "summary": "IGAS.S5AMC.KR · 35개 원문 복사 경로에서 RPM과 시동 후보를 확인했다. 내비 수신과 실차는 미확인이다.",
+    "source": "grandeur-ig-bluelink.csv",
+    "evidence": "evidence/grandeur-ig-bluelink/README.md",
+    "hscan": "evidence/grandeur-ig-bluelink/all-buffers.csv"
+  },
+  {
+    "id": "grandeur-ig19-standard",
+    "name": "현대 그랜저 IG",
+    "variant": "2019 · 표준형 5세대",
+    "state": "마이컴 2종 대조 · 내비 미검증",
+    "summary": "IGBS.S5AMN.KR · 내부 읽기 함수와 수신 버퍼를 대조했다. 264 B 원문 복사 경로는 미확인이다. 내비 수신과 실차는 미확인이다.",
+    "source": "grandeur-ig19-standard.csv",
+    "evidence": "evidence/grandeur-ig19-standard/README.md"
+  },
+  {
+    "id": "grandeur-ig19-bluelink",
+    "name": "현대 그랜저 IG",
+    "variant": "2019 · 5세대 블루링크",
+    "state": "마이컴 2종 대조 · 내비 미검증",
+    "summary": "IGBS.S5AMC.KR · 125개 원문 복사 경로에서 회전수·속도·누적 거리·시동 후보를 확인했다. 내비 수신과 실차는 미확인이다.",
+    "source": "grandeur-ig19-bluelink.csv",
+    "evidence": "evidence/grandeur-ig19-bluelink/README.md",
+    "hscan": "evidence/grandeur-ig19-bluelink/all-buffers.csv"
+  },
+  {
+    "id": "sonata-lf-new-rise-bluelink",
+    "name": "현대 쏘나타 LF",
+    "variant": "뉴라이즈 · 5세대 블루링크",
+    "state": "마이컴 2종 대조 · 내비 수신 미확인",
+    "summary": "LFAS.S5AMC.KR 일반형 배포본. 2종의 마이컴에서 각각 469개 읽기 항목을 검산했다. RPM·누적 거리의 내부 추출과 내비 메시지를 구분했다. 두 내비 사양의 마이컴 내용이 같아 기록이 겹친다.",
+    "source": "sonata-lf-new-rise-bluelink.csv",
+    "evidence": "evidence/sonata-lf-new-rise-bluelink/README.md"
+  },
+  {
+    "id": "carnival-yp-2017",
+    "name": "기아 카니발 YP",
+    "variant": "국내 · 2017 경제형 5세대",
+    "state": "배포 목록 대조 · 마이컴 미확인",
+    "summary": "국내 YPAS.S5ALN.KR의 독립 마이컴 파일이 필요하다. 북미·중동용 YP PE의 신호는 국내형에 적용하지 않았다."
+  },
+  {
+    "id": "carnival-yp-pe-na",
+    "name": "기아 카니발 YP PE",
+    "variant": "북미 세도나 · 미국·캐나다",
+    "state": "해외 마이컴 2종 · 합성 프레임 검산",
+    "summary": "북미 세도나 전용 비교 자료다. 0x8BC7의 하위 번호 35개와 CAN 버퍼를 연결했다. RPM·누적 거리·시동 등은 공통 DBC 후보로 실차 및 내비 수신은 미확인이다.",
+    "source": "carnival-yp-pe-na.csv",
+    "evidence": "evidence/carnival-yp-pe-na/README.md",
+    "hscan": "evidence/carnival-yp-pe-na/can-buffers.csv"
+  },
+  {
+    "id": "carnival-yp-pe-mes",
+    "name": "기아 카니발 YP PE",
+    "variant": "중동 · 2018~2020",
+    "state": "해외 마이컴 대조 · 내비 수신 미확인",
+    "summary": "중동용 수신 버퍼 60개와 읽기 항목 193개를 확인했다. 북미 원시 데이터 복사표는 확인되지 않아 위치와 폭까지 일치하는 CAN 후보만 담았다.",
+    "source": "carnival-yp-pe-mes.csv",
+    "evidence": "evidence/carnival-yp-pe-mes/README.md"
+  },
+  {
+    "id": "avante-ad-2017",
+    "name": "현대 아반떼 AD",
+    "variant": "2017 · 표준형 5세대",
+    "state": "마이컴 2종 대조 · 합성 프레임 검산",
+    "summary": "ADAS.S5AMN.KR · 표준형과 블루링크의 같은 계열 파일은 동일하다. 두 마이컴에서 하위 번호 35개와 읽기 항목 465개를 확인했다. 실차·내비 수신은 미확인이다.",
+    "source": "avante-ad-2017.csv",
+    "evidence": "evidence/avante-ad-2017/README.md",
+    "hscan": "evidence/avante-ad-2017/can-buffers.csv"
+  },
+  {
+    "id": "avante-ad-2017-bluelink",
+    "name": "현대 아반떼 AD",
+    "variant": "2017 · 5세대 블루링크",
+    "state": "마이컴 2종 대조 · 합성 프레임 검산",
+    "summary": "ADAS.S5AMC.KR · 표준형과 같은 원문 복사표다. RPM·누적 거리·시동 후보는 개별 추출도 확인했다. 경제형은 별도 사양이다. 실차·내비 수신은 미확인이다.",
+    "source": "avante-ad-2017-bluelink.csv",
+    "evidence": "evidence/avante-ad-2017-bluelink/README.md",
+    "hscan": "evidence/avante-ad-2017/can-buffers.csv"
+  },
+  {
+    "id": "avante-adpe-2019",
+    "name": "현대 아반떼 AD PE",
+    "variant": "2019 · 5세대 블루링크",
+    "state": "마이컴 2종 대조 · 합성 프레임 검산",
+    "summary": "ADBS.S5AMC.KR · 두 마이컴에서 하위 번호 120개와 읽기 항목 291개를 확인했다. RPM과 누적 거리 후보의 원문 복사 경로는 2017년형과 번호가 다르다. 실차·내비 수신은 미확인이다.",
+    "source": "avante-adpe-2019.csv",
+    "evidence": "evidence/avante-adpe-2019/README.md",
+    "hscan": "evidence/avante-adpe-2019/can-buffers.csv"
+  },
+  {
+    "id": "sorento-um",
+    "name": "기아 더 뉴 쏘렌토 UM",
+    "variant": "국내 · 표준형 5세대 · UVO 포함",
+    "state": "배포 목록 대조 · 마이컴 미확인",
+    "summary": "국내 4개 내비 모델의 배포 목록에는 독립 마이컴 파일이 없다. 해외형의 주소를 국내형에 적용하지 않았다.",
+    "source": "",
+    "evidence": "evidence/sorento-um/README.md"
+  },
+  {
+    "id": "sorento-um-2019-na",
+    "name": "기아 쏘렌토 UM",
+    "variant": "북미 · 2019 · 미국·캐나다",
+    "state": "해외 마이컴 대조 · 내비 미검증",
+    "summary": "원문 35개에서 RPM과 시동 후보를 확인했다. 국내형과 별도이며 내비 수신과 실차는 미확인이다.",
+    "source": "sorento-um-2019-na.csv",
+    "evidence": "evidence/sorento-um/README.md",
+    "hscan": "evidence/sorento-um/2019-na-buffers.csv"
+  },
+  {
+    "id": "sorento-um-2020-na",
+    "name": "기아 쏘렌토 UM",
+    "variant": "북미 · 2020 · 미국·캐나다",
+    "state": "해외 마이컴 대조 · 내비 미검증",
+    "summary": "원문 125개에서 속도·누적 거리·RPM과 시동 후보를 확인했다. 국내형과 별도이며 내비 수신과 실차는 미확인이다.",
+    "source": "sorento-um-2020-na.csv",
+    "evidence": "evidence/sorento-um/README.md",
+    "hscan": "evidence/sorento-um/2020-na-buffers.csv"
+  },
+  {
+    "id": "sorento-um-2017-mes",
+    "name": "기아 쏘렌토 UM",
+    "variant": "중동 · 2017",
+    "state": "해외 마이컴 대조 · 내비 미검증",
+    "summary": "내부 읽기 248개와 차체 메시지 18 B를 확인했다. 국내형과 별도이며 내비 수신과 실차는 미확인이다.",
+    "source": "sorento-um-2017-mes.csv",
+    "evidence": "evidence/sorento-um/README.md"
+  },
+  {
+    "id": "sorento-um-2018-mes",
+    "name": "기아 쏘렌토 UM",
+    "variant": "중동 · 2018~2020",
+    "state": "해외 마이컴 대조 · 내비 미검증",
+    "summary": "내부 읽기 234개와 차체 메시지 18 B를 확인했다. 국내형과 별도이며 내비 수신과 실차는 미확인이다.",
+    "source": "sorento-um-2018-mes.csv",
+    "evidence": "evidence/sorento-um/README.md"
+  },
+  {
+    "id": "morning-ja-2017-economy",
+    "name": "기아 모닝 JA",
+    "variant": "2017 경제형 · JAAS.S5ALN.KR",
+    "state": "마이컴 대조 · 내비 미검증",
+    "summary": "차속과 점화 상태 등 LG 메시지 2종의 조립을 확인했다. UVO와 같은 회전수·누적 거리 경로는 미확인이다.",
+    "source": "morning-ja-2017-economy.csv",
+    "evidence": "evidence/morning-ja/README.md"
+  },
+  {
+    "id": "morning-ja-2019-standard",
+    "name": "기아 모닝 JA",
+    "variant": "2019 표준형 · JABS.S5ALN.KR",
+    "state": "마이컴 대조 · 내비 미검증",
+    "summary": "차속과 점화 상태 등 LG 메시지 2종의 조립을 확인했다. UVO와 같은 회전수·누적 거리 경로는 미확인이다.",
+    "source": "morning-ja-2019-standard.csv",
+    "evidence": "evidence/morning-ja/README.md"
+  },
+  {
+    "id": "morning-ja-2019-uvo",
+    "name": "기아 모닝 JA",
+    "variant": "2019 UVO · JACS.S5ALC.KR",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "차속과 점화 상태 등 LG 메시지 2종의 조립을 확인했다. 채널 2에서 회전수·누적 거리 후보의 전달 경로를 추적했다.",
+    "source": "morning-ja-2019-uvo.csv",
+    "evidence": "evidence/morning-ja/README.md"
+  },
+  {
+    "id": "k7-economy-2017",
+    "name": "기아 K7 경제형",
+    "variant": "2017 · koecn",
+    "state": "순정 코드 대조 · 가상 내비 구독",
+    "summary": "LG IVI 12종의 ID, 필드 77개의 위치, CarInfo 콜백을 대조했다. 주행 중 수신과 센서 정확도는 실차 확인 전이다.",
+    "source": "k7-economy-2017.csv",
+    "evidence": "evidence/k7-economy-2017/README.md"
+  },
+  {
+    "id": "k7-standard-2019",
+    "name": "기아 K7 표준형",
+    "variant": "2019 · koecn",
+    "state": "순정 코드 대조 · 가상 내비 실행",
+    "summary": "LG 계기판의 대체 필드·주행 모드와 추가 원시값을 독립적으로 대조했다. 추가 코드는 단위와 실차 송신 여부가 미확인이다.",
+    "source": "k7-standard-2019.csv",
+    "evidence": "evidence/k7-standard-2019/README.md"
+  },
+  {
+    "id": "kona-os-standard",
+    "name": "현대 코나 OS",
+    "variant": "표준형 · OSAS.S5AMN.KR",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "RPM과 두 차속 후보의 개별 읽기를 확인했다. 누적거리 미확인. 0x8BC7 복사표 미확인. 실제 장착과 내비 수신은 미검증이다.",
+    "source": "kona-os-standard.csv",
+    "evidence": "evidence/kona-os/README.md"
+  },
+  {
+    "id": "kona-os-bluelink",
+    "name": "현대 코나 OS",
+    "variant": "블루링크 · OSAS.S5AMC.KR",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "RPM과 두 차속 후보의 개별 읽기를 확인했다. 누적거리 미확인. 0x8BC7 복사표 35개. 실제 장착과 내비 수신은 미검증이다.",
+    "source": "kona-os-bluelink.csv",
+    "evidence": "evidence/kona-os/README.md",
+    "hscan": "evidence/kona-os/os-h-buffers.csv"
+  },
+  {
+    "id": "kona-os19-standard",
+    "name": "현대 코나 OS19",
+    "variant": "표준형 · OSBS.S5AMN.KR",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "RPM과 두 차속 후보의 개별 읽기를 확인했다. 누적거리 미확인. 0x8BC7 복사표 미확인. 실제 장착과 내비 수신은 미검증이다.",
+    "source": "kona-os19-standard.csv",
+    "evidence": "evidence/kona-os/README.md"
+  },
+  {
+    "id": "kona-os19-bluelink",
+    "name": "현대 코나 OS19",
+    "variant": "블루링크 · OSBS.S5AMC.KR",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "RPM과 두 차속 후보의 개별 읽기를 확인했다. 누적거리 미확인. 0x8BC7 복사표 35개. 실제 장착과 내비 수신은 미검증이다.",
+    "source": "kona-os19-bluelink.csv",
+    "evidence": "evidence/kona-os/README.md",
+    "hscan": "evidence/kona-os/os19-h-buffers.csv"
+  },
+  {
+    "id": "kona-osev-std",
+    "name": "현대 코나 EV",
+    "variant": "블루링크 · STDGEN5 · OSAE.S5AMC.KR",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "계기판 차속과 누적거리 후보는 4 B 원문 복사만 확인했다. 0x8BC7 복사표 118개. 실제 장착과 내비 수신은 미검증이다.",
+    "source": "kona-osev-std.csv",
+    "evidence": "evidence/kona-os/README.md",
+    "hscan": "evidence/kona-os/osev-h-std-buffers.csv"
+  },
+  {
+    "id": "kona-osev-da",
+    "name": "현대 코나 EV",
+    "variant": "블루링크 · DAUDIOPLUS · OSAE.S5AMC.KR",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "계기판 차속과 누적거리 후보는 4 B 원문 복사만 확인했다. 0x8BC7 복사표 82개. 실제 장착과 내비 수신은 미검증이다.",
+    "source": "kona-osev-da.csv",
+    "evidence": "evidence/kona-os/README.md",
+    "hscan": "evidence/kona-os/osev-h-da-buffers.csv"
+  },
+  {
+    "id": "kona-osse",
+    "name": "현대 코나 아이언맨",
+    "variant": "OSSE · 블루링크 · OSCS.S5AMC.KR",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "DAUDIOPLUS가 OS19 블루링크 STDGEN5와 전체 일치한다. RPM과 두 차속 후보의 개별 읽기를 확인했다. 누적거리 미확인. 0x8BC7 복사표 35개. 실제 장착과 내비 수신은 미검증이다.",
+    "source": "kona-osse.csv",
+    "evidence": "evidence/kona-os/README.md",
+    "hscan": "evidence/kona-os/os19-h-buffers.csv"
+  },
+  {
+    "id": "starex-tq-2018",
+    "name": "현대 그랜드 스타렉스",
+    "variant": "2018 · tq",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "경로명으로 구분한 파일 대조다. 개별 읽기에서 우후륜 속도 후보를 확인했다. RPM·차속·누적거리·시동, 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "starex-tq-2018.csv",
+    "evidence": "evidence/starex-tq/README.md"
+  },
+  {
+    "id": "starex-tq-2018-2d",
+    "name": "현대 그랜드 스타렉스",
+    "variant": "2018 · tq_2dr / tq_2d",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "경로명으로 구분한 파일 대조다. 개별 읽기에서 우후륜 속도 후보를 확인했다. RPM·차속·누적거리·시동, 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "starex-tq-2018-2d.csv",
+    "evidence": "evidence/starex-tq/README.md"
+  },
+  {
+    "id": "starex-tq-2018-sd-wg",
+    "name": "현대 그랜드 스타렉스",
+    "variant": "2018 · tq_sd / tq_wg",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "경로명으로 구분한 파일 대조다. 개별 읽기에서 우후륜 속도 후보를 확인했다. RPM·차속·누적거리·시동, 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "starex-tq-2018-sd-wg.csv",
+    "evidence": "evidence/starex-tq/README.md"
+  },
+  {
+    "id": "starex-tq-2020",
+    "name": "현대 그랜드 스타렉스",
+    "variant": "2020 블루링크 · tq / tq_2d",
+    "state": "마이컴 대조 · CAN 후보 · 내비 미검증",
+    "summary": "경로명으로 구분한 파일 대조다. 개별 읽기에서 우후륜 속도 후보를 확인했다. RPM·차속·누적거리·시동, 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "starex-tq-2020.csv",
+    "evidence": "evidence/starex-tq/README.md"
+  },
+  {
+    "id": "k3-bd-2019-us",
+    "name": "기아 K3 BD",
+    "variant": "미국 포르테 2019~2021 · 4도어",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 18개 · 원문만 확인한 후보 98개. 하위 0x37의 CAN ID 미확인. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k3-bd-2019-us.csv",
+    "evidence": "evidence/k3-bd/README.md",
+    "hscan": "evidence/k3-bd/2019-us-records.csv"
+  },
+  {
+    "id": "k3-bd-4d-me",
+    "name": "기아 K3 BD",
+    "variant": "중동 포르테 2018~2020 · 4도어",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 18개 · 원문만 확인한 후보 98개. 하위 0x37의 CAN ID 미확인. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k3-bd-4d-me.csv",
+    "evidence": "evidence/k3-bd/README.md",
+    "hscan": "evidence/k3-bd/4d-me-records.csv"
+  },
+  {
+    "id": "k3-bd-5d-me",
+    "name": "기아 K3 BD",
+    "variant": "중동 포르테 2018~2020 · 5도어",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 18개 · 원문만 확인한 후보 98개. 하위 0x37의 CAN ID 미확인. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k3-bd-5d-me.csv",
+    "evidence": "evidence/k3-bd/README.md",
+    "hscan": "evidence/k3-bd/5d-me-records.csv"
+  },
+  {
+    "id": "k5-jf-2018-us",
+    "name": "기아 K5 JF",
+    "variant": "미국 옵티마 2018",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 35개 · 개별 읽기 후보 80개 · 원문만 확인한 후보 25개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k5-jf-2018-us.csv",
+    "evidence": "evidence/k5-jf/README.md",
+    "hscan": "evidence/k5-jf/2018-us-records.csv"
+  },
+  {
+    "id": "k5-jf-2019-us",
+    "name": "기아 K5 JF",
+    "variant": "미국 옵티마 2019~2020",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 18개 · 원문만 확인한 후보 101개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k5-jf-2019-us.csv",
+    "evidence": "evidence/k5-jf/README.md",
+    "hscan": "evidence/k5-jf/2019-us-records.csv"
+  },
+  {
+    "id": "k5-jf-2018-hev-us",
+    "name": "기아 K5 JF",
+    "variant": "미국 옵티마 하이브리드 2018",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 40개 · 개별 읽기 후보 2개 · 원문만 확인한 후보 50개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k5-jf-2018-hev-us.csv",
+    "evidence": "evidence/k5-jf/README.md",
+    "hscan": "evidence/k5-jf/2018-hev-us-records.csv"
+  },
+  {
+    "id": "k5-jf-2019-hev-us",
+    "name": "기아 K5 JF",
+    "variant": "미국 옵티마 하이브리드 2019~2020",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 40개 · 개별 읽기 후보 2개 · 원문만 확인한 후보 40개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k5-jf-2019-hev-us.csv",
+    "evidence": "evidence/k5-jf/README.md",
+    "hscan": "evidence/k5-jf/2019-hev-us-records.csv"
+  },
+  {
+    "id": "k5-jf-2017-me",
+    "name": "기아 K5 JF",
+    "variant": "중동 옵티마 2017",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 복사표 미확인 · 개별 읽기 후보 80개 · 원문만 확인한 후보 0개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k5-jf-2017-me.csv",
+    "evidence": "evidence/k5-jf/README.md"
+  },
+  {
+    "id": "k5-jf-2018-me",
+    "name": "기아 K5 JF",
+    "variant": "중동 옵티마 2018",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 복사표 미확인 · 개별 읽기 후보 18개 · 원문만 확인한 후보 0개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k5-jf-2018-me.csv",
+    "evidence": "evidence/k5-jf/README.md"
+  },
+  {
+    "id": "k5-jf-2018-hev-me",
+    "name": "기아 K5 JF",
+    "variant": "중동 옵티마 하이브리드 2018",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 40개 · 개별 읽기 후보 2개 · 원문만 확인한 후보 50개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "k5-jf-2018-hev-me.csv",
+    "evidence": "evidence/k5-jf/README.md",
+    "hscan": "evidence/k5-jf/2018-hev-me-records.csv"
+  },
+  {
+    "id": "tucson-tl-2018",
+    "name": "현대 투싼 TL",
+    "variant": "국내 2018 블루링크 · TLAS.S5AMC.KR",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 18개 · 원문만 확인한 후보 101개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "tucson-tl-2018.csv",
+    "evidence": "evidence/tucson-tl/README.md",
+    "hscan": "evidence/tucson-tl/2018-records.csv"
+  },
+  {
+    "id": "sportage-ql-2018-us",
+    "name": "기아 스포티지 QL",
+    "variant": "미국 2018",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 33개 · 개별 읽기 후보 80개 · 원문만 확인한 후보 25개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "sportage-ql-2018-us.csv",
+    "evidence": "evidence/sportage-ql/README.md",
+    "hscan": "evidence/sportage-ql/2018-us-records.csv"
+  },
+  {
+    "id": "sportage-ql-2019-us",
+    "name": "기아 스포티지 QL",
+    "variant": "미국 2019~2020",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 20개 · 원문만 확인한 후보 99개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "sportage-ql-2019-us.csv",
+    "evidence": "evidence/sportage-ql/README.md",
+    "hscan": "evidence/sportage-ql/2019-us-records.csv"
+  },
+  {
+    "id": "sportage-ql-2021-us",
+    "name": "기아 스포티지 QL",
+    "variant": "미국 2021~2022",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 20개 · 원문만 확인한 후보 99개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "sportage-ql-2021-us.csv",
+    "evidence": "evidence/sportage-ql/README.md",
+    "hscan": "evidence/sportage-ql/2021-us-records.csv"
+  },
+  {
+    "id": "sportage-ql-2017-me",
+    "name": "기아 스포티지 QL",
+    "variant": "중동 2017",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 복사표 미확인 · 개별 읽기 후보 80개 · 원문만 확인한 후보 0개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "sportage-ql-2017-me.csv",
+    "evidence": "evidence/sportage-ql/README.md"
+  },
+  {
+    "id": "sportage-ql-2018-me",
+    "name": "기아 스포티지 QL",
+    "variant": "중동 2018~2021",
+    "state": "해외형 · 국내 미확인",
+    "summary": "0x8BC7 복사표 미확인 · 개별 읽기 후보 20개 · 원문만 확인한 후보 0개. 국내형과의 대응 및 실제 내비 수신은 미확인이다.",
+    "source": "sportage-ql-2018-me.csv",
+    "evidence": "evidence/sportage-ql/README.md"
+  },
+  {
+    "id": "venue-qx-bluelink",
+    "name": "현대 베뉴 QX",
+    "variant": "블루링크 · QXAS.S5AMC.KR",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 18개 · 원문만 확인한 후보 103개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "venue-qx-bluelink.csv",
+    "evidence": "evidence/venue-qx/README.md",
+    "hscan": "evidence/venue-qx/bluelink-records.csv"
+  },
+  {
+    "id": "ioniq-ae-ev",
+    "name": "현대 아이오닉 AE",
+    "variant": "2018 전기 · 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 40개 · 개별 읽기 후보 27개 · 원문만 확인한 후보 3개. 하위 0x20의 CAN ID 미확인. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "ioniq-ae-ev.csv",
+    "evidence": "evidence/ioniq-ae/README.md",
+    "hscan": "evidence/ioniq-ae/ev-records.csv"
+  },
+  {
+    "id": "ioniq-ae-hev",
+    "name": "현대 아이오닉 AE",
+    "variant": "2018 하이브리드 · 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 38개 · 개별 읽기 후보 2개 · 원문만 확인한 후보 47개. 하위 0x23의 CAN ID 미확인. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "ioniq-ae-hev.csv",
+    "evidence": "evidence/ioniq-ae/README.md",
+    "hscan": "evidence/ioniq-ae/hev-records.csv"
+  },
+  {
+    "id": "ioniq-ae-phev",
+    "name": "현대 아이오닉 AE",
+    "variant": "2018 플러그인 · 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 39개 · 개별 읽기 후보 26개 · 원문만 확인한 후보 23개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "ioniq-ae-phev.csv",
+    "evidence": "evidence/ioniq-ae/README.md",
+    "hscan": "evidence/ioniq-ae/phev-records.csv"
+  },
+  {
+    "id": "accent-rb-rb",
+    "name": "현대 엑센트 RB",
+    "variant": "2018 · RB · D4AKR",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 복사표 미확인 · 개별 읽기 후보 16개 · 원문만 확인한 후보 0개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "accent-rb-rb.csv",
+    "evidence": "evidence/accent-rb/README.md"
+  },
+  {
+    "id": "accent-rb-rb4i",
+    "name": "현대 엑센트 RB",
+    "variant": "2018 · RB4I · D4KR",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 복사표 미확인 · 개별 읽기 후보 16개 · 원문만 확인한 후보 0개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "accent-rb-rb4i.csv",
+    "evidence": "evidence/accent-rb/README.md"
+  },
+  {
+    "id": "accent-rb-rb5a",
+    "name": "현대 엑센트 RB",
+    "variant": "2018 · RB5A · D5AKR",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 복사표 미확인 · 개별 읽기 후보 16개 · 원문만 확인한 후보 0개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "accent-rb-rb5a.csv",
+    "evidence": "evidence/accent-rb/README.md"
+  },
+  {
+    "id": "accent-rb-rb5i",
+    "name": "현대 엑센트 RB",
+    "variant": "2018 · RB5I · D5KR",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 복사표 미확인 · 개별 읽기 후보 16개 · 원문만 확인한 후보 0개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "accent-rb-rb5i.csv",
+    "evidence": "evidence/accent-rb/README.md"
+  },
+  {
+    "id": "veloster-js-2018",
+    "name": "현대 벨로스터 JS",
+    "variant": "일반형 2018 · 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 36개 · 개별 읽기 후보 17개 · 원문만 확인한 후보 85개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "veloster-js-2018.csv",
+    "evidence": "evidence/veloster-js/README.md",
+    "hscan": "evidence/veloster-js/2018-records.csv"
+  },
+  {
+    "id": "veloster-js-n-std",
+    "name": "현대 벨로스터 JS",
+    "variant": "N · JSN · STDGEN5",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 33개 · 원문만 확인한 후보 86개. 하위 0x3B의 CAN ID 미확인. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "veloster-js-n-std.csv",
+    "evidence": "evidence/veloster-js/README.md",
+    "hscan": "evidence/veloster-js/n-std-records.csv"
+  },
+  {
+    "id": "veloster-js-n-da",
+    "name": "현대 벨로스터 JS",
+    "variant": "N · JSN · DAUDIOPLUS",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 120개 · 개별 읽기 후보 18개 · 원문만 확인한 후보 101개. 하위 0x3B의 CAN ID 미확인. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "veloster-js-n-da.csv",
+    "evidence": "evidence/veloster-js/README.md",
+    "hscan": "evidence/veloster-js/n-da-records.csv"
+  },
+  {
+    "id": "i30-pd",
+    "name": "현대 i30 PD",
+    "variant": "2016 · 표준형 및 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 35개 · 개별 읽기 후보 80개 · 원문만 확인한 후보 25개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "i30-pd.csv",
+    "evidence": "evidence/i30-pd/README.md",
+    "hscan": "evidence/i30-pd/2016-records.csv"
+  },
+  {
+    "id": "maxcruz-nc-2018",
+    "name": "현대 맥스크루즈 NC",
+    "variant": "2018 표준형",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 복사표 미확인 · 개별 읽기 후보 26개 · 원문만 확인한 후보 0개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "maxcruz-nc-2018.csv",
+    "evidence": "evidence/maxcruz-nc/README.md"
+  },
+  {
+    "id": "maxcruz-nc-2018-bluelink",
+    "name": "현대 맥스크루즈 NC",
+    "variant": "2018 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 32개 · 개별 읽기 후보 26개 · 원문만 확인한 후보 14개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "maxcruz-nc-2018-bluelink.csv",
+    "evidence": "evidence/maxcruz-nc/README.md",
+    "hscan": "evidence/maxcruz-nc/2018-bluelink-records.csv"
+  },
+  {
+    "id": "i40-vf-2017",
+    "name": "현대 i40 VF",
+    "variant": "2017 VF · 표준형 및 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 36개 · 개별 읽기 후보 26개 · 원문만 확인한 후보 14개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "i40-vf-2017.csv",
+    "evidence": "evidence/i40-vf/README.md",
+    "hscan": "evidence/i40-vf/2017-records.csv"
+  },
+  {
+    "id": "i40-vf-2017-saloon",
+    "name": "현대 i40 VF",
+    "variant": "2017 VFSD · 표준형 및 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 36개 · 개별 읽기 후보 26개 · 원문만 확인한 후보 14개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "i40-vf-2017-saloon.csv",
+    "evidence": "evidence/i40-vf/README.md",
+    "hscan": "evidence/i40-vf/2017-saloon-records.csv"
+  },
+  {
+    "id": "i40-vf-2018",
+    "name": "현대 i40 VF",
+    "variant": "2018 VFPE2 · 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 36개 · 개별 읽기 후보 26개 · 원문만 확인한 후보 14개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "i40-vf-2018.csv",
+    "evidence": "evidence/i40-vf/README.md",
+    "hscan": "evidence/i40-vf/2018-records.csv"
+  },
+  {
+    "id": "i40-vf-2018-saloon",
+    "name": "현대 i40 VF",
+    "variant": "2018 VFPE2SD · 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 36개 · 개별 읽기 후보 26개 · 원문만 확인한 후보 14개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "i40-vf-2018-saloon.csv",
+    "evidence": "evidence/i40-vf/README.md",
+    "hscan": "evidence/i40-vf/2018-saloon-records.csv"
+  },
+  {
+    "id": "sonata-lf-hybrid-hev",
+    "name": "현대 쏘나타 LF 뉴라이즈",
+    "variant": "하이브리드 표준형",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 40개 · 개별 읽기 후보 2개 · 원문만 확인한 후보 40개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "sonata-lf-hybrid-hev.csv",
+    "evidence": "evidence/sonata-lf-hybrid/README.md",
+    "hscan": "evidence/sonata-lf-hybrid/hev-records.csv"
+  },
+  {
+    "id": "sonata-lf-hybrid-hev-bluelink",
+    "name": "현대 쏘나타 LF 뉴라이즈",
+    "variant": "하이브리드 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 40개 · 개별 읽기 후보 2개 · 원문만 확인한 후보 40개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "sonata-lf-hybrid-hev-bluelink.csv",
+    "evidence": "evidence/sonata-lf-hybrid/README.md",
+    "hscan": "evidence/sonata-lf-hybrid/hev-bluelink-records.csv"
+  },
+  {
+    "id": "sonata-lf-hybrid-phev",
+    "name": "현대 쏘나타 LF 뉴라이즈",
+    "variant": "플러그인 블루링크",
+    "state": "국내형 · 내비 미검증",
+    "summary": "0x8BC7 원문 40개 · 개별 읽기 후보 2개 · 원문만 확인한 후보 40개. 실제 장착 파일과 내비 수신은 미확인이다.",
+    "source": "sonata-lf-hybrid-phev.csv",
+    "evidence": "evidence/sonata-lf-hybrid/README.md",
+    "hscan": "evidence/sonata-lf-hybrid/phev-records.csv"
+  },
+  {
+    "id": "veloster-n-jsn",
+    "name": "현대 벨로스터 N",
+    "variant": "JSN · jsn_kr",
+    "state": "기존 코드 · 일부 과거 실차 기록",
+    "summary": "REVIA에 남아 있는 JSN 수신 코드 기준이다. 과거 실차 기록은 분리 전 프로젝트에 한정되며 REVIA의 새 검증으로 취급하지 않는다.",
+    "source": "veloster-n-jsn.csv",
+    "evidence": "evidence/veloster-n-jsn.md"
+  }
+]

@@ -2,6 +2,8 @@
 // GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
 package io.reikop.revia.dashboard;
 
+import static io.reikop.revia.i18n.UiText.t;
+
 import android.app.*;
 import android.content.*;
 import android.content.pm.*;
@@ -83,6 +85,26 @@ final class Ota {
     private static String beaconBody;
     private static long beaconAt;
     /** Lets the web app find this navi on the phone link; failures only skip a lookup. */
+    private static long nextUsage;
+    private static void syncUsage(final PanAddress pan,final InternetUsage meter){
+        final Context app=context;
+        long now=SystemClock.elapsedRealtime();
+        if(app==null||busy()||now<nextUsage||!Usage.enabled(app))return;
+        nextUsage=now+30000;
+        final int id=pathEpoch;
+        // The same guarded phone route and serialized worker as the updater. A reporting
+        // failure never changes the OTA, connection health or recovery state.
+        worker.execute(new Runnable(){public void run(){
+            if(id!=pathEpoch)return;
+            if(DashboardActivity.resumed||FloatService.wanted||WebSession.inUse())Usage.record(app,Usage.ACTIVE);
+            final Stop stop=new Stop(){public boolean stopped(){return id!=pathEpoch||!Usage.enabled(app);}};
+            Usage.flush(app,new Usage.Sender(){
+                public boolean send(String body)throws Exception{
+                    return !stop.stopped()&&client(pan,meter).usage(body,stop);
+                }
+            });
+        }});
+    }
     private static void beacon(ReleaseHttp http,PanAddress pan,Stop stop){
         String body="v2 "+pan.local.getHostAddress()+" "+prefix64(pan.name)+" "+WhereToken.get(context);
         long now=SystemClock.elapsedRealtime();
@@ -117,7 +139,7 @@ final class Ota {
             if(s==State.OFFER||s==State.READY){
                 PendingIntent show=PendingIntent.getActivity(context,0,new Intent(context,OtaScreen.class),0);
                 notifications().notify(ID,new Notification.Builder(context).setSmallIcon(android.R.drawable.stat_sys_download_done)
-                    .setContentTitle("REVIA  ·  앱 업데이트   v"+file.bundle.release)
+                    .setContentTitle(t("REVIA  ·  앱 업데이트   v")+file.bundle.release)
                     .setContentText(text).setContentIntent(show).setAutoCancel(true).build());
             }else notifications().cancel(ID);
         }catch(RuntimeException ignored){}
@@ -127,10 +149,12 @@ final class Ota {
     }
     // This record is never an instruction to install. Replacing our APK ends the
     // process, so verify both copies at boot, package replacement or app launch, even in manual mode.
+    private static String usageAttempt="";
     private static void remember(UsbInstaller.Offer plan)throws Failure{
         SharedPreferences.Editor record=pending(context).edit().clear();
         for(UsbBundle.App a:plan.apps)
             record.putString(a.packageName,a.sha256).putInt(a.packageName+".version",a.version);
+        if(!usageAttempt.isEmpty())record.putString("usage_attempt",usageAttempt);
         need(record.putString("release",plan.bundle.release).commit(),"SPACE");
     }
     static void verifyRestart(Context c){
@@ -156,13 +180,14 @@ final class Ota {
                 UsbInstaller.clean(app);
                 UsbInstaller.takePendingSelf(app);
             }catch(Exception e){ok=false;}
+            Usage.result(app,record.getString("usage_attempt",""),ok);
             record.edit().clear().commit();
             try{
                 PendingIntent show=PendingIntent.getActivity(app,0,new Intent(app,OtaScreen.class),0);
                 ((NotificationManager)app.getSystemService(Context.NOTIFICATION_SERVICE)).notify(905,
                     new Notification.Builder(app).setSmallIcon(android.R.drawable.stat_sys_download_done)
                     .setContentTitle("N  ·  v"+release)
-                    .setContentText(ok?"업데이트 완료 · 눌러서 바뀐 내용 보기":"업데이트가 완료되지 않았습니다. 다시 확인하세요.")
+                    .setContentText(ok?t("업데이트 완료 · 눌러서 바뀐 내용 보기"):t("업데이트가 완료되지 않았습니다. 다시 확인하세요."))
                     .setContentIntent(show).setAutoCancel(true).build());
             }catch(RuntimeException ignored){}
         }});
@@ -224,10 +249,11 @@ final class Ota {
         readRanks();
         if(!busy()&&state!=State.READY&&state!=State.FETCH&&state!=State.CHECK
             &&SystemClock.elapsedRealtime()>=next)check();
+        syncUsage(p,meter);
     }
     static void offline(){
         if(address==null)return;
-        usage=null;
+        usage=null;nextUsage=0;
         RankingRefresh.connected(null);
         recovery.pathLost();address=null;next=verifiedUntil=0;netError="";probing=false;pathEpoch++;probeAfter=probeFailures=0;
         if(busy()||state==State.READY)return;
@@ -260,6 +286,7 @@ final class Ota {
         if(state!=State.READY||offer==null||!powered())return;
         percent=0;
         report(State.INSTALL,"설치 파일 재확인 중");
+        usageAttempt=Usage.attempt(context);
         execute(new Task(State.INSTALL));
     }
     static void returned(){
@@ -320,6 +347,8 @@ final class Ota {
         return "업데이트 파일을 확인할 수 없습니다. 다시 확인하세요.";
     }
     static void systemError(String code){
+        Usage.result(context,usageAttempt,false);
+        usageAttempt="";
         handoff=null;pending(context).edit().clear().apply();
         report(State.ERROR,error(code));
     }
@@ -488,7 +517,11 @@ final class Ota {
             if(current!=this||cancelled)return;
             current=null;
             if(action==State.INSTALL||action==State.SYSTEM){
-                if(code!=null||fallback==null)pending(context).edit().clear().apply();
+                if(code!=null||fallback==null){
+                    Usage.result(context,usageAttempt,code==null);
+                    usageAttempt="";
+                    pending(context).edit().clear().apply();
+                }
             }
             if(code!=null){
                 Log.i("N-PAN","ota="+code);
@@ -524,6 +557,6 @@ final class Ota {
         }
     }
     private static String prompted;
-    static String label(UsbBundle.App a){return UsbBundle.DASHBOARD.equals(a.packageName)?"REVIA":"내 앱";}
+    static String label(UsbBundle.App a){return UsbBundle.DASHBOARD.equals(a.packageName)?"REVIA":t("내 앱");}
     static String mb(long bytes){return String.format(Locale.US,"%.1f MB",bytes/1000000.0);}
 }

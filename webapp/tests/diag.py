@@ -105,7 +105,8 @@ def run():
             sim = r'''
 const store={},sess={},posted=[],shown={};
 const el=id=>shown[id]||(shown[id]={id,hidden:true,textContent:'',append(){},onclick:null,className:''});
-global.document={getElementById:el,createElement:()=>({})};
+Object.defineProperty(global,'navigator',{value:{language:'ko-KR'},configurable:true});
+global.document={documentElement:{},querySelector:el,getElementById:el,createElement:()=>({})};
 global.localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]},
   key:i=>Object.keys(store)[i],get length(){return Object.keys(store).length}};
 global.sessionStorage={getItem:k=>k in sess?sess[k]:null,setItem:(k,v)=>{sess[k]=String(v)}};
@@ -119,6 +120,10 @@ setTimeout(()=>{
   if(posted.length!==1||posted[0]!=='v1 abcd2345\n'+PARTS.join(''))throw new Error('post '+posted.length);
   if(el('id').textContent!=='abcd2345'||Object.keys(store).length)throw new Error('done');
   run('');if(!/찍어 주세요/.test(el('state').textContent))throw new Error('empty');
+  navigator.language='en-US';
+  el('done').firstElementChild={};el('done').lastElementChild={};
+  run('');
+  if(document.documentElement.lang!=='en'||!/Scan/.test(el('state').textContent)||el('retry').textContent!=='Retry')throw new Error('English report page');
   console.log('page ok');
 },50);
 '''.replace('SCRIPT', json.dumps(script)).replace('PARTS', json.dumps(parts))

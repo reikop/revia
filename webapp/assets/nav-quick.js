@@ -1,7 +1,9 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 const Quick=(()=>{
  const historyKey='revia.recent.v1', liveKey='revia.liveSuggestions.v1';
- const pins={home:'집',office:'사무실',often:'자주 가는 곳'};
+ const pins={home:rvText('집'),office:rvText('사무실'),often:rvText('자주 가는 곳')};
  const editor=$('placeEditor'),body=$('editorBody'),matches=$('matches'),panel=$('suggestions');
  const toggle=$('liveSuggest');
  let live=false,lookupId=0,controller,timer,active=-1;
@@ -76,10 +78,10 @@ const Quick=(()=>{
    btn.innerHTML=icon(id==='often'?'pin':id);
    btn.append(node('b','',label));
    const tag=node('span');
-   if(!p||editing){tag.className='pinHint';tag.innerHTML=icon(p?'pen':'plus')+(p?'수정':'등록')}
+   if(!p||editing){tag.className='pinHint';tag.innerHTML=icon(p?'pen':'plus')+(p?rvText('수정'):rvText('등록'))}
    else tag.textContent=title(p);
    btn.append(tag);
-   btn.setAttribute('aria-label',label+(p?' · '+title(p)+(editing?' 수정':' 열기'):' 등록'));
+   btn.setAttribute('aria-label',label+(p?' · '+title(p)+(editing?rvText(' 수정'):rvText(' 열기')):rvText(' 등록')));
    btn.onclick=()=>p&&!editing?open(p):manage(id,p);
    wrap.append(btn);
   }
@@ -96,23 +98,23 @@ const Quick=(()=>{
   b.type='button';b.id=id;b.onclick=action;return b;
  }
  function askNear(query,accept,cancel){
-  dialog('내 위치에서 가까운 순');
+  dialog(rvText('내 위치에서 가까운 순'));
   if(query)body.append(node('strong','nearQuery',query));
-  body.append(node('p','pinNotice','검색할 때 검색어와 대략적인 휴대폰 위치를 카카오맵에 보내요. '+
-   (query?'차량 화면에 검색 결과와 직선거리만 표시해요.':'입력 중인 자동완성에는 위치를 쓰지 않아요.')));
+  body.append(node('p','pinNotice',rvText('검색할 때 검색어와 대략적인 휴대폰 위치를 카카오맵에 보내요. ')+
+   (query?rvText('차량 화면에 검색 결과와 직선거리만 표시해요.'):rvText('입력 중인 자동완성에는 위치를 쓰지 않아요.'))));
   let accepted=false;
   editor.addEventListener('close',()=>{if(!accepted)cancel()},{once:true});
   const actions=node('div','pinActions');
-  actions.append(button('nearCancel','취소',()=>editor.close()),button('nearAccept','위치 사용',()=>{
+  actions.append(button('nearCancel',rvText('취소'),()=>editor.close()),button('nearAccept',rvText('위치 사용'),()=>{
    accepted=true;editor.close();accept();
   }));
   body.append(actions);
  }
  function manage(pin='',previous=null){
-  const label=pins[pin]||'즐겨찾기';
-  dialog(label+(previous?' 수정':' 등록'));
+  const label=pins[pin]||rvText('즐겨찾기');
+  dialog(label+(previous?rvText(' 수정'):rvText(' 등록')));
   const alias=node('input'),destination=node('input');
-  for(const [input,id,placeholder,length] of [[alias,'pinAlias','별명 (선택)',16],[destination,'pinQuery','장소명, 주소 또는 좌표',100]]){
+  for(const [input,id,placeholder,length] of [[alias,'pinAlias',rvText('별명 (선택)'),16],[destination,'pinQuery',rvText('장소명, 주소 또는 좌표'),100]]){
    input.id=id;input.placeholder=placeholder;input.setAttribute('aria-label',placeholder);
    input.autocomplete='off';input.spellcheck=false;input.maxLength=length;
   }
@@ -131,7 +133,7 @@ const Quick=(()=>{
     e.preventDefault();destination.value=cleanPaste(data).slice(0,100);picked=null;
    }
   };
-  const warning=node('p','pinNotice','저장한 검색어는 다시 검색하고, 좌표는 바로 열어요.');
+  const warning=node('p','pinNotice',rvText('저장한 검색어는 다시 검색하고, 좌표는 바로 열어요.'));
   warning.setAttribute('role','status');
   const form=node('form','pinForm');
   form.append(destination,alias,warning);
@@ -143,20 +145,20 @@ const Quick=(()=>{
     const b=node('button');b.type='button';
     b.innerHTML=icon(starred(p)?'star':'clock');
     b.append(node('span','',p.type==='route'&&!p.alias&&p.name==='입력한 좌표'?p.lat+', '+p.lon:title(p)));
-    b.onclick=()=>{fill(p);destination.blur();warning.textContent='선택한 장소를 확인한 뒤 저장하세요.'};
+    b.onclick=()=>{fill(p);destination.blur();warning.textContent=rvText('선택한 장소를 확인한 뒤 저장하세요.')};
     list.append(b);
    }
-   form.append(node('b','pickCaption','즐겨찾기 · 최근 검색'),list);
+   form.append(node('b','pickCaption',rvText('즐겨찾기 · 최근 검색')),list);
   }
   const actions=node('div','pinActions');
-  const submit=button('pinSave','저장');submit.type='submit';
+  const submit=button('pinSave',rvText('저장'));submit.type='submit';
   function commit(place){
    const items=stars.map(favorite);
    if(pin)for(const item of items)if(item.pins)item.pins=item.pins.filter(k=>k!==pin);
    if(place){
     let entry=items.find(p=>match(p,place));
     if(!entry){
-     if(items.length>=30){warning.textContent='즐겨찾기가 30개예요. 먼저 하나를 지워 주세요.';return}
+     if(items.length>=30){warning.textContent=rvText('즐겨찾기가 30개예요. 먼저 하나를 지워 주세요.');return}
      entry=plain(place);items.unshift(entry);
     }
     if(pin)(entry.pins??=[]).push(pin);
@@ -164,25 +166,25 @@ const Quick=(()=>{
     if(nickname)entry.alias=nickname;
     else if(picked)delete entry.alias;
    }
-   if(!storePlaces(items.map(favorite))){warning.textContent='저장 공간을 확인해 주세요.';return}
+   if(!storePlaces(items.map(favorite))){warning.textContent=rvText('저장 공간을 확인해 주세요.');return}
    editing=false;page=0;editor.close();draw();
-   hint(place?label+'에 저장했어요.':'바로가기를 해제했어요. 즐겨찾기는 유지돼요.');
+   hint(place?label+rvText('에 저장했어요.'):rvText('바로가기를 해제했어요. 즐겨찾기는 유지돼요.'));
   }
-  if(previous)actions.append(button('unpin','바로가기 해제',()=>commit(null)));
+  if(previous)actions.append(button('unpin',rvText('바로가기 해제'),()=>commit(null)));
   actions.append(submit);
   form.onsubmit=e=>{
    e.preventDefault();
    const place=picked||parsed(text(destination.value,100));
-   if(!place||!valid(place)){warning.textContent='장소명, 주소 또는 국내 좌표를 입력하세요.';return}
+   if(!place||!valid(place)){warning.textContent=rvText('장소명, 주소 또는 국내 좌표를 입력하세요.');return}
    commit(place);
   };
   form.append(actions);body.append(form);
  }
  function removePinned(p,remove){
-  dialog('즐겨찾기 해제');
-  body.append(node('p','pinNotice','이 장소를 지우면 '+tagged(p)+' 바로가기도 사라져요.'));
+  dialog(rvText('즐겨찾기 해제'));
+  body.append(node('p','pinNotice',rvText('이 장소를 지우면 ')+tagged(p)+rvText(' 바로가기도 사라져요.')));
   const actions=node('div','pinActions');
-  actions.append(button('keepPlace','취소',()=>editor.close()),button('removePlace','해제',()=>{editor.close();remove()}));
+  actions.append(button('keepPlace',rvText('취소'),()=>editor.close()),button('removePlace',rvText('해제'),()=>{editor.close();remove()}));
   body.append(actions);
  }
  function clearHistory(p){
@@ -224,14 +226,14 @@ const Quick=(()=>{
    row.setAttribute('role','option');row.setAttribute('aria-selected','false');
    const mark=node('span','mark'),copy=node('span','copy');
    mark.innerHTML=icon(p.kakaoQuery?'pin':starred(p)?'star':'clock');
-   copy.append(node('strong','',title(p)),node('span','',p.kakaoQuery?p.addr||'카카오맵':
-    tagged(p)||(starred(p)?'즐겨찾기':'최근 검색')+(p.alias?' · '+p.name:'')));
+   copy.append(node('strong','',title(p)),node('span','',p.kakaoQuery?p.addr||rvText('카카오맵'):
+    tagged(p)||(starred(p)?rvText('즐겨찾기'):rvText('최근 검색'))+(p.alias?' · '+p.name:'')));
    row.append(mark,copy);row.insertAdjacentHTML('beforeend',icon('next'));
    row.onmousedown=e=>e.preventDefault();
    row.onclick=()=>open(p);matches.append(row);
   }
-  $('suggestNote').textContent=remote.length&&Nearby.active()?'거리순은 검색 버튼을 눌러 확인하세요.':note;
-  $('suggestTitle').textContent=remote.length?'자동완성 · 카카오맵':'자동완성';
+  $('suggestNote').textContent=remote.length&&Nearby.active()?rvText('거리순은 검색 버튼을 눌러 확인하세요.'):note;
+  $('suggestTitle').textContent=remote.length?rvText('자동완성 · 카카오맵'):rvText('자동완성');
  }
  function suggest(){
   stop();
@@ -243,16 +245,16 @@ const Quick=(()=>{
   if(!q&&!local.length){close();return}
   panel.hidden=false;document.body.classList.add('suggesting');
   field.setAttribute('aria-expanded','true');
-  render(local,[],local.length?'':eligible?'추천 장소를 찾고 있어요.':'저장한 장소와 최근 검색에서 일치하는 항목이 없어요.');
+  render(local,[],local.length?'':eligible?rvText('추천 장소를 찾고 있어요.'):rvText('저장한 장소와 최근 검색에서 일치하는 항목이 없어요.'));
   if(!eligible)return;
   const ticket=lookupId;
   timer=setTimeout(async()=>{
    const ctl=controller=new AbortController();
    try{
     const remote=await requestPlaces(q,ctl);
-    if(ticket===lookupId)render(local,remote,remote.length?'카카오맵 오픈 API':local.length?'':'다른 지역명이나 주소를 입력해 보세요.');
+    if(ticket===lookupId)render(local,remote,remote.length?rvText('카카오맵 오픈 API'):local.length?'':rvText('다른 지역명이나 주소를 입력해 보세요.'));
    }catch{
-    if(ticket===lookupId)render(local,[],'실시간 추천을 불러오지 못했어요. 저장한 장소는 계속 쓸 수 있어요.');
+    if(ticket===lookupId)render(local,[],rvText('실시간 추천을 불러오지 못했어요. 저장한 장소는 계속 쓸 수 있어요.'));
    }finally{if(controller===ctl)controller=null}
   },550);
  }
@@ -260,14 +262,14 @@ const Quick=(()=>{
   if(live){
    close();setLive(false);
    try{localStorage.removeItem(liveKey)}catch{}
-   hint('실시간 추천을 껐어요. 저장한 장소만 추천해요.');return;
+   hint(rvText('실시간 추천을 껐어요. 저장한 장소만 추천해요.'));return;
   }
-  dialog('카카오맵 실시간 추천');
-  body.append(node('p','pinNotice','두 글자 이상 입력하고 잠시 멈추면 입력 중인 검색어가 카카오맵에 전달돼요. 이 브라우저에서 언제든 끌 수 있어요.'));
+  dialog(rvText('카카오맵 실시간 추천'));
+  body.append(node('p','pinNotice',rvText('두 글자 이상 입력하고 잠시 멈추면 입력 중인 검색어가 카카오맵에 전달돼요. 이 브라우저에서 언제든 끌 수 있어요.')));
   const actions=node('div','pinActions');
-  actions.append(button('liveCancel','취소',()=>editor.close()),button('liveAccept','추천 켜기',()=>{
+  actions.append(button('liveCancel',rvText('취소'),()=>editor.close()),button('liveAccept',rvText('추천 켜기'),()=>{
    setLive(true);try{localStorage.setItem(liveKey,'yes')}catch{}
-   editor.close();hint('두 글자부터 카카오맵에서 장소를 추천해요.');
+   editor.close();hint(rvText('두 글자부터 카카오맵에서 장소를 추천해요.'));
    field.focus();
   }));
   body.append(actions);

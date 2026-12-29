@@ -199,12 +199,21 @@ final class ReleaseHttp implements Source {
             }finally{child.destroy();}
         }finally{if(scope!=null)scope.end();}
     }
+    private static final String USAGE="https://reikop.io/revia/usage.php";
+    boolean usage(String body,Stop stop)throws Exception{
+        need(body!=null&&body.length()<=256,"PROTOCOL");
+        String[] reply=json(null,body,null,stop,true);
+        return "200".equals(reply[0])&&"{\"ok\":true}".equals(reply[1]);
+    }
     static final String LAPS="https://reikop.io/revia/laps.php";
     /** Fixed ranking endpoint: a JSON POST. Credentials and the opt-in VIN travel over stdin, never in process arguments. */
     String[] laps(String body,Stop stop)throws Exception{return laps(null,body,null,stop);}
     /** A JSON POST (body) or a ranking GET (query, with this car's token for its rank). The token goes to curl as a
      *  header on stdin, so it never appears in process arguments either. Status and body. */
     String[] laps(String query,String body,String token,Stop stop)throws Exception{
+        return json(query,body,token,stop,false);
+    }
+    private String[] json(String query,String body,String token,Stop stop,boolean statistics)throws Exception{
         byte[] data=(query==null?body:token==null?"":"X-N-Token: "+token+"\n").getBytes("UTF-8");
         need(query==null?body!=null&&token==null&&data.length<=2048
             :body==null&&(query.matches("\\?track=[a-z_]{2,20}(&layout=[a-z0-9]{2,4}:[0-9,]{1,60})?")
@@ -221,11 +230,16 @@ final class ReleaseHttp implements Source {
             if(query==null){command.add("--header");command.add("Content-Type: application/json");command.add("--data-binary");command.add("@-");}
             else if(token!=null){command.add("--header");command.add("@-");}
             command.addAll(route.binding());
-            command.add("--url");command.add(query==null?LAPS:LAPS+query);
+            if(statistics){
+                command.add("--header");command.add("X-REVIA-Usage: 1");
+                command.add("--url");command.add(USAGE);
+            }else{
+                command.add("--url");command.add(query==null?LAPS:LAPS+query);
+            }
             Process child=new ProcessBuilder(command).start();
             try{
                 child.getOutputStream().write(data);child.getOutputStream().close();
-                InputStream in=usage.count(child.getInputStream(),data.length+LAPS.length()+200);
+                InputStream in=usage.count(child.getInputStream(),data.length+(statistics?USAGE.length()+20:LAPS.length())+200);
                 ByteArrayOutputStream out=new ByteArrayOutputStream();
                 byte[] buffer=new byte[4096];
                 for(int n;(n=in.read(buffer))!=-1;){active(stop);out.write(buffer,0,n);need(out.size()<=70000,"SIZE");}

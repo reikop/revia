@@ -10,6 +10,8 @@
 package main
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"context"
 	"errors"
 	"flag"
@@ -33,19 +35,19 @@ var version = "dev"
 func main() {
 	attachConsole()
 	if err := run(os.Args[1:]); err != nil {
-		fmt.Fprintln(os.Stderr, "오류:", err)
+		fmt.Fprintln(os.Stderr, display.Text("오류:", "Error:"), err)
 		os.Exit(1)
 	}
 }
 
 func run(args []string) error {
 	fs := flag.NewFlagSet("revia-usb-tool", flag.ContinueOnError)
-	noUpdate := fs.Bool("no-update", false, "시작할 때 자기 업데이트를 하지 않음")
-	browser := fs.Bool("browser", false, "자체 창 대신 기본 브라우저에서 열기")
-	noBrowser := fs.Bool("no-browser", false, "창도 브라우저도 열지 않고 주소만 출력")
-	zipFile := fs.String("zip", "", "write: 받아 둔 revia-usb-update.zip을 사용")
-	yes := fs.Bool("yes", false, "format: 확인 없이 포맷")
-	size := fs.Int64("size", 0, "format: list가 보여 준 그 디스크의 바이트 크기 (디스크 번호는 다시 꽂으면 다른 USB에 붙을 수 있음)")
+	noUpdate := fs.Bool("no-update", false, display.Text("시작할 때 자기 업데이트를 하지 않음", "Skip tool updates on startup"))
+	browser := fs.Bool("browser", false, display.Text("자체 창 대신 기본 브라우저에서 열기", "Open in default browser"))
+	noBrowser := fs.Bool("no-browser", false, display.Text("창도 브라우저도 열지 않고 주소만 출력", "Print URL without opening a window"))
+	zipFile := fs.String("zip", "", display.Text("write: 받아 둔 revia-usb-update.zip을 사용", "write: use a local revia-usb-update.zip"))
+	yes := fs.Bool("yes", false, display.Text("format: 확인 없이 포맷", "format: skip confirmation"))
+	size := fs.Int64("size", 0, display.Text("format: list가 보여 준 그 디스크의 바이트 크기 (디스크 번호는 다시 꽂으면 다른 USB에 붙을 수 있음)", "format: exact byte size from list (disk numbers may be reused)"))
 	cmd := ""
 	if len(args) > 0 && args[0] != "" && args[0][0] != '-' {
 		cmd, args = args[0], args[1:]
@@ -68,7 +70,7 @@ func run(args []string) error {
 		}
 		for _, d := range list {
 			st := job.ReadStick(d.Mount)
-			fmt.Printf("%s\t%s\t%s\t%s\t%s\tUSB의 업데이트: %s %s\tsize=%d\n", d.ID, d.Mount, d.FS, drives.Bytes(d.Size), d.Model, st.State, st.Release+st.Problem, d.Size)
+			fmt.Printf(display.Text("%s\t%s\t%s\t%s\t%s\tUSB의 업데이트: %s %s\tsize=%d\n", "%s\t%s\t%s\t%s\t%s\tUSB update: %s %s\tsize=%d\n"), d.ID, d.Mount, d.FS, drives.Bytes(d.Size), d.Model, st.State, st.Release+st.Problem, d.Size)
 		}
 		return nil
 	case "check":
@@ -82,9 +84,9 @@ func run(args []string) error {
 			fail = fail || f.Status == drives.Fail
 		}
 		st := job.ReadStick(d.Mount)
-		fmt.Printf("업데이트 파일: %s %s%s\n", st.State, st.Release, st.Problem)
+		fmt.Printf(display.Text("업데이트 파일: %s %s%s\n", "Update: %s %s%s\n"), st.State, st.Release, st.Problem)
 		if fail {
-			return fmt.Errorf("문제가 있습니다")
+			return fmt.Errorf("%s", display.Text("문제가 있습니다", "Check failed"))
 		}
 		return nil
 	case "write":
@@ -93,7 +95,7 @@ func run(args []string) error {
 			return err
 		}
 		if d.Mount == "" || d.FS != "FAT32" {
-			return fmt.Errorf("FAT32로 마운트된 USB가 아닙니다 (%s)", d.FS)
+			return fmt.Errorf(display.Text("FAT32로 마운트된 USB가 아닙니다 (%s)", "USB not mounted as FAT32 (%s)"), d.FS)
 		}
 		z := *zipFile
 		if z == "" {
@@ -111,18 +113,18 @@ func run(args []string) error {
 		return err
 	case "format":
 		if !*yes || *size <= 0 {
-			return fmt.Errorf("포맷은 USB의 모든 파일을 지웁니다. list로 디스크를 확인하고 그 크기를 --size로, 그리고 --yes를 붙이세요")
+			return fmt.Errorf("%s", display.Text("포맷은 USB의 모든 파일을 지웁니다. list로 디스크를 확인하고 그 크기를 --size로, 그리고 --yes를 붙이세요", "Formatting erases all USB files. Verify with list, then provide --size and --yes."))
 		}
 		d, err := drives.Find(id)
 		if err != nil {
 			return err
 		}
-		fmt.Printf("포맷: %s %s %s (%s)\n", d.ID, d.Model, d.Name, drives.Bytes(d.Size))
+		fmt.Printf(display.Text("포맷: %s %s %s (%s)\n", "Format: %s %s %s (%s)\n"), d.ID, d.Model, d.Name, drives.Bytes(d.Size))
 		// FormatWithProgress refuses unless the disk still has the size the caller saw (a re-plugged stick can take the id)
 		if err := drives.FormatWithProgress(d.ID, *size, func(_ float64, step string) { fmt.Println(step) }); err != nil {
 			return err
 		}
-		fmt.Println("FAT32 포맷 완료:", d.ID)
+		fmt.Println(display.Text("FAT32 포맷 완료:", "FAT32 format complete:"), d.ID)
 		return nil
 	case "eject":
 		d, err := drives.Find(id)
@@ -132,7 +134,7 @@ func run(args []string) error {
 		return drives.Eject(d)
 	case "":
 	default:
-		return fmt.Errorf("모르는 명령: %s", cmd)
+		return fmt.Errorf(display.Text("모르는 명령: %s", "Unknown command: %s"), cmd)
 	}
 
 	if !elevated() {
@@ -162,7 +164,7 @@ func run(args []string) error {
 		return err
 	}
 	go func() { <-srv.Quit(); closeWindow() }()
-	if err := runWindow(url, "REVIA USB 업데이트", func() bool { return !srv.Busy() }); err == errNoWindow {
+	if err := runWindow(url, display.Text("REVIA USB 업데이트", "REVIA USB Update"), func() bool { return !srv.Busy() }); err == errNoWindow {
 		return srv.Browse(url) // Windows without the WebView2 runtime
 	} else if err != nil {
 		return err
@@ -171,7 +173,7 @@ func run(args []string) error {
 	return nil
 }
 
-var errNoWindow = errors.New("이 컴퓨터에서는 자체 창을 열 수 없습니다 (WebView2 런타임 없음)")
+var errNoWindow = errors.New(display.Text("이 컴퓨터에서는 자체 창을 열 수 없습니다 (WebView2 런타임 없음)", "Cannot open window (WebView2 runtime missing)"))
 
 // selfUpdate replaces the program with a newer release build; restart says to start the new one.
 func selfUpdate(exe string) (string, bool) {
@@ -179,14 +181,14 @@ func selfUpdate(exe string) (string, bool) {
 	defer cancel()
 	rel, err := selfupdate.Newer(ctx, version)
 	if err != nil {
-		return "자기 업데이트 확인 실패: " + err.Error(), false
+		return display.Text("자기 업데이트 확인 실패: ", "Tool update check failed: ") + err.Error(), false
 	}
 	if rel == nil {
 		return "", false
 	}
-	fmt.Println("새 버전", rel.Version, "으로 업데이트합니다…")
+	fmt.Println(display.Text("새 버전", "Version"), rel.Version, display.Text("으로 업데이트합니다…", " — updating…"))
 	if _, err := selfupdate.Apply(ctx, rel, exe); err != nil {
-		return "새 버전 " + rel.Version + " 업데이트 실패: " + err.Error(), false
+		return display.Text("새 버전 ", "Version ") + rel.Version + display.Text(" 업데이트 실패: ", " update failed: ") + err.Error(), false
 	}
 	return "", true
 }

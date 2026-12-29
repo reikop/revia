@@ -31,7 +31,7 @@ public final class SettingsPanel {
         D_COLOR_ON=1000,D_COLOR_OFF=1001,D_SCREEN_ON=1002,D_SCREEN_OFF=1003,D_TYRE_ON=1004,D_TYRE_OFF=1005,D_TARGET=1010,
         S_ENGINE_ON=1100,S_ENGINE_OFF=1101,S_ENGINE=1102,S_VOL=1110,S_BEEP_ON=1120,S_BEEP_OFF=1121,S_BEEP_SOUND=1122,S_BEEP_VOL=1130,
         S_CHIME_KMH=1140,S_CHIME_SOUND=1141,S_FX_VOL=1150,S_FLOAT_ENGINE=1160,S_FLOAT_BEEP=1161,S_TEST_BEEP=1170,S_TEST_CHIME=1171,S_YIELD=1172,S_BOOST=1173,S_PACK=1174,
-        U_ON=1200,U_OFF=1201,LICENSES=1202,FONT_UP=1300,FONT_DOWN=1301,FONT_SCAN=1302,FONT_APPLY=1303,FONT_REBOOT=1304,FONT_PICK=1310,
+        U_ON=1200,U_OFF=1201,LICENSES=1202,USAGE=1203,FONT_UP=1300,FONT_DOWN=1301,FONT_SCAN=1302,FONT_APPLY=1303,FONT_REBOOT=1304,FONT_PICK=1310,
         N_OSD_ON=1400,N_OSD_OFF=1401,N_TURN_ON=1402,N_TURN_OFF=1403,N_MINI_ON=1404,N_MINI_OFF=1405,N_SAFE_ON=1430,N_SAFE_OFF=1431,N_ALPHA=1410,N_PATCH_INSTALL=1420,N_PATCH_REMOVE=1421,LANGUAGE_PICK=1500;
     /** 내비 → 내비 패치 states (NaviPatchStatus order): no navigation, not installed, installed, older patch (still
      *  working, update offered), another update, factory navigation changed (must patch again). */
@@ -68,6 +68,7 @@ public final class SettingsPanel {
     /** 사운드: the 양보 and 속도 buttons at the top of the right column. */
     static final float YIELD_T=PREVIEW_T,BOOST_T=PREVIEW_T+F_ROW_STEP,PACK_T=BOOST_T+F_ROW_STEP+8;
     /** 정보: the USB debugging ON / OFF buttons (the same OEM request as My Apps → USB 디버깅). */
+    static final float USAGE_L=PANE_R-326;
     static final float LICENSE_L=PANE_R-162,LICENSE_T=TOP+12,LICENSE_W=148,LICENSE_H=44;
     static final float USB_T=402,USB_H=44,USB_W=170,USB_OFF_L=PANE_R-USB_W,USB_ON_L=USB_OFF_L-8-USB_W;
     /** 글꼴: the list (six rows a page) on the left, the preview and the state on the right, apply / reboot below. */
@@ -169,6 +170,7 @@ public final class SettingsPanel {
                 if((a=chips(x,y,7,2,N_PATCH_INSTALL))!=NONE)return a;
                 return NONE;}
             case INFO:
+                if(in(x,y,USAGE_L,LICENSE_T,USAGE_L+LICENSE_W,LICENSE_T+LICENSE_H))return USAGE;
                 if(in(x,y,LICENSE_L,LICENSE_T,LICENSE_L+LICENSE_W,LICENSE_T+LICENSE_H))return LICENSES;
                 if(in(x,y,USB_ON_L,USB_T,USB_ON_L+USB_W,USB_T+USB_H))return U_ON;
                 if(in(x,y,USB_OFF_L,USB_T,USB_OFF_L+USB_W,USB_T+USB_H))return U_OFF;
@@ -349,7 +351,7 @@ public final class SettingsPanel {
                 p.setStyle(Paint.Style.FILL);p.setColor(OFFCELL);c.drawRect(bl,bt,bl+bw,bt+bh,p);
                 p.setColor(BLUE);c.drawRect(bl,bt,bl+bw*pc/100f,bt+bh,p);
             }
-            if(s.naviDetail.length()>0)fitted(c,s.naviDetail,PANE_L+4,y8+(s.naviBusy?28:16),11,full,MUTED);
+            if(s.naviDetail.length()>0)fitted(c,UiText.status(s.naviDetail),PANE_L+4,y8+(s.naviBusy?28:16),11,full,MUTED);
         }else if(st==3){   // still patched and working: the update only adds the newer patch's parts
             fitted(c,UiText.t("지금 패치로 알림·회전 안내는 그대로 동작합니다 · 업데이트하면 새 기능(앞길 지도 등)이 켜집니다"),PANE_L+4,y8,12,full,MUTED);
             fitted(c,UiText.t("설치 위치")+": "+s.naviPatchPath,PANE_L+4,y8+16,12,full,MUTED);
@@ -563,6 +565,7 @@ public final class SettingsPanel {
         panel(c,PANE_L,TOP+2,PANE_R-PANE_L,328,PANEL,LINE);
         float y=TOP+34;
         text(c,UiText.t("REVIA")+"  "+s.version,PANE_L+16,y,18,WHITE,true,Paint.Align.LEFT);y+=34;
+        button(c,UiText.t("익명 통계"),USAGE_L,LICENSE_T,LICENSE_W,LICENSE_H,false,15);
         button(c,UiText.t("라이선스"),LICENSE_L,LICENSE_T,LICENSE_W,LICENSE_H,false,15);
         fitted(c,s.identity,PANE_L+16,y,15,PANE_R-PANE_L-32,BLUE);y+=24;
         String[] lines={

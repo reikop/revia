@@ -1,5 +1,7 @@
 package io.reikop.revia.dashboard;
 
+import static io.reikop.revia.i18n.UiText.t;
+
 import android.content.Context;
 import android.graphics.*;
 import android.os.SystemClock;
@@ -82,7 +84,7 @@ final class BtPatchFace extends View {
     private boolean steps(){return mode==Mode.BUSY||mode==Mode.ERROR||mode==Mode.DONE||mode==Mode.REMOVED||mode==Mode.OFFER;}
     private void header(Canvas c){
         stripe(c,25,48,OtaFace.ICE);stripe(c,36,48,0xff4985b2);stripe(c,47,48,RED);
-        left(c,"블루투스 패치",76,36,23,OtaFace.WHITE,1,150);
+        left(c,t("블루투스 패치"),76,36,23,OtaFace.WHITE,1,150);
         line(c,236,26,236,47,EDGE,1);
         left(c,"PAN",253,37,17,SOFT,2,50);
         if(!steps())return;
@@ -96,7 +98,7 @@ final class BtPatchFace extends View {
             color(fill,0);c.drawCircle(x,36,13,paint);
             if(past)tick(c,x,36,6,OtaFace.BG);
             else mid(c,on&&mode==Mode.ERROR?"!":""+(i+1),x,36,15,on?OtaFace.BG:SOFT,2,18);
-            left(c,names[i],x+20,36,17,past?OtaFace.MINT:on?OtaFace.WHITE:QUIET,on?1:0,58);
+            left(c,t(names[i]),x+20,36,17,past?OtaFace.MINT:on?OtaFace.WHITE:QUIET,on?1:0,58);
         }
     }
     private String clock(){
@@ -123,20 +125,20 @@ final class BtPatchFace extends View {
             float turn=(SystemClock.uptimeMillis()%1600)/1600f*360;
             bounds.set(x-80,y-80,x+80,y+80);color(0x669adaff,3);c.drawArc(bounds,turn,46,false,paint);
             String[] names=removing?BACK:STEPS;
-            mid(c,phase>=1&&phase<=4?names[phase-1]+" 중":"준비 중",x,y-37,16,SOFT,1,135);
+            mid(c,phase>=1&&phase<=4?t(names[phase-1])+t(" 중"):t("준비 중"),x,y-37,16,SOFT,1,135);
             mid(c,Math.max(0,percent)+"%",x,y+2,44,OtaFace.WHITE,2,146);
-            mid(c,"경과 "+clock(),x,y+41,15,accent,2,130);
+            mid(c,t("경과 ")+clock(),x,y+41,15,accent,2,130);
         }else if(mode==Mode.DONE||mode==Mode.REMOVED||mode==Mode.ACTIVE){
             color(0xff153e3c,0);c.drawCircle(x,y-16,34,paint);
             color(accent,2);c.drawCircle(x,y-16,34,paint);
             tick(c,x,y-16,17,accent);
-            mid(c,mode==Mode.REMOVED?"순정":"v"+version,x,y+36,24,OtaFace.WHITE,2,125);
+            mid(c,mode==Mode.REMOVED?t("순정"):"v"+version,x,y+36,24,OtaFace.WHITE,2,125);
         }else if(mode==Mode.OFFER){
-            mid(c,"인터넷 공유",x,y-37,16,SOFT,1,135);
+            mid(c,t("인터넷 공유"),x,y-37,16,SOFT,1,135);
             mid(c,"OFF",x,y+2,40,OtaFace.WHITE,2,146);
-            mid(c,"순정 블루투스",x,y+41,15,accent,1,130);
+            mid(c,t("순정 블루투스"),x,y+41,15,accent,1,130);
         }else{
-            mid(c,mode==Mode.ERROR?"확인 필요":"인터넷 공유",x,y-37,16,SOFT,1,135);
+            mid(c,mode==Mode.ERROR?t("확인 필요"):t("인터넷 공유"),x,y-37,16,SOFT,1,135);
             mid(c,"!",x,y+2,44,OtaFace.AMBER,2,146);
             mid(c,"PAN",x,y+41,15,accent,2,130);
         }
@@ -157,8 +159,8 @@ final class BtPatchFace extends View {
                 bounds.set(295,y-10,315,y+10);color(OtaFace.ICE,2.5f);c.drawArc(bounds,spin,100,false,paint);
             }else if(on){color(OtaFace.AMBER,2);c.drawCircle(305,y,10,paint);mid(c,"!",305,y,14,OtaFace.AMBER,2,8);}
             else{color(EDGE,2);c.drawCircle(305,y,10,paint);}
-            left(c,titles[i],328,y,19,past||on?OtaFace.WHITE:SOFT,on?1:0,290);
-            right(c,past?"완료":on&&mode==Mode.BUSY?"진행 중":on?"멈춤":notes[i],748,y,16,tone,past||on?1:0,120);
+            left(c,t(titles[i]),328,y,19,past||on?OtaFace.WHITE:SOFT,on?1:0,290);
+            right(c,past?t("완료"):on&&mode==Mode.BUSY?t("진행 중"):on?t("멈춤"):t(notes[i]),748,y,16,tone,past||on?1:0,120);
         }
     }
     private void factRows(Canvas c){

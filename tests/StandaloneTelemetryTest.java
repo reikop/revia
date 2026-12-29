@@ -7,6 +7,12 @@ public class StandaloneTelemetryTest {
     static byte[] pt(int rpm){int raw=rpm*4;return new byte[]{(byte)128,(byte)(raw>>8),(byte)raw,(byte)128,83,89,(byte)204,(byte)128};}
     static final byte[] GF={(byte)128,0,0,64,(byte)128,0,0,0};
     public static void main(String[] args){
+        Telemetry lg=new Telemetry();
+        lg.lgSpeed(47,10);lg.units(new byte[]{1,0,0},35);
+        check(lg.sample(7,40).valid&&lg.sample(7,40).value==47&&lg.sample(7,40).ageMs==30,"LG does not inherit N-mode units");
+        check(!lg.sample(7,10+Telemetry.LG_SPEED_MS).valid&&lg.sample(7,10+Telemetry.LG_SPEED_MS).stale,"LG periodic speed expires");
+        lg.lgSpeed(255,1600);check(!lg.sample(7,1600).valid,"invalid LG speed");
+        lg.clear();lg.speed(30,1700);check(!lg.sample(7,1700).valid,"LG scale does not leak");
         Telemetry t=new Telemetry();t.rpm(pt(4000),1000);t.calculateObserved(1000);
         check(!t.sample(Telemetry.POWER,1000).valid,"missing friction cannot invent power");
         t.gforce(GF,1000);t.calculateObserved(1000);

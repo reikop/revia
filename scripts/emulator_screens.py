@@ -2,7 +2,7 @@
 """README screenshots from the real dashboard on an Android emulator (800x480, mdpi), fed a synthetic drive.
 
 The dashboard needs the head unit's car data, so this builds a separate SCREENSHOT-ONLY APK from a temporary copy of the
-sources: the 'automotive' library is made optional, and tests/emulator-screens/DemoFeed.java replays a one-minute drive
+sources: tests/emulator-screens/DemoFeed.java replays a one-minute drive
 (launch, bends, braking, a pull, then cruising) through the same public VehicleDash entry points the car data client
 uses, and switches pages and language on a broadcast. Nothing of it enters the release sources or APKs.
 
@@ -25,17 +25,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SLUGS = ["overview", "f1", "gauges", "graphs", None, "taxi", "records", "race", "lambda", "tacho", None,
          "night", None, "hud", "gcircle", "warp", "drag", "cassette", "show", "circuit", None, "retro", None, "racer", "eco", "namp"]
 PATCHES = [
-    ("apps/dashboard/AndroidManifest.xml",
-     '<uses-library android:name="automotive" android:required="true" />',
-     '<uses-library android:name="automotive" android:required="false" />'),
     ("apps/dashboard/src/io/reikop/revia/dashboard/DashboardActivity.java",
      "client=VehicleDataClient.shared(this);",
      "client=VehicleDataClient.shared(this);\n        DemoFeed.start(this);   // SCREENSHOT BUILD ONLY"),
     ("shared/src/io/reikop/revia/vehicle/VehicleDash.java",
-     "    public static void resetSamples(){DATA.restartSamples();DriveFeed.signals().clear();}",
+     "    public static void resetSamples(){",
      "    /** SCREENSHOT BUILD ONLY: show a page (and redraw after a language change). */\n"
      "    public static void demoPage(final int p){final VehicleDash d=current.get();if(d==null)return;d.post(new Runnable(){public void run(){if(d.settings)d.closeSettings();d.setPage(p,true);d.invalidate();}});}\n"
-     "    public static void resetSamples(){DATA.restartSamples();DriveFeed.signals().clear();}"),
+     "    public static void resetSamples(){"),
 ]
 
 

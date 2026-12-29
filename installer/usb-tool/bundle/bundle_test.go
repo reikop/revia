@@ -1,6 +1,8 @@
 package bundle
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"crypto/sha256"
 	"encoding/hex"
 	"os"
@@ -54,22 +56,22 @@ func TestCheckAcceptsAndOrders(t *testing.T) {
 func TestCheckRefuses(t *testing.T) {
 	key := &testbundle.Key().PublicKey
 	cases := map[string]func(f map[string][]byte){
-		"서명":   func(f map[string][]byte) { f["manifest.sig"][0] ^= 1 },
-		"손상":   func(f map[string][]byte) { f["hub.apk"] = append(f["hub.apk"], 'x') },
-		"없습니다": func(f map[string][]byte) { delete(f, "dashboard.apk") },
-		"다른 기기": func(f map[string][]byte) {
+		display.Text("서명", "signature"): func(f map[string][]byte) { f["manifest.sig"][0] ^= 1 },
+		display.Text("손상", "damaged"):   func(f map[string][]byte) { f["hub.apk"] = append(f["hub.apk"], 'x') },
+		display.Text("없습니다", "Missing"): func(f map[string][]byte) { delete(f, "dashboard.apk") },
+		display.Text("다른 기기", "another device"): func(f map[string][]byte) {
 			m := strings.Replace(string(f["manifest.txt"]), "jsn_kr", "other", 1)
 			f["manifest.txt"], f["manifest.sig"] = []byte(m), testbundle.Sign([]byte(m))
 		},
-		"형식": func(f map[string][]byte) {
+		display.Text("형식", "Invalid manifest.txt"): func(f map[string][]byte) {
 			m := strings.Replace(string(f["manifest.txt"]), "VNUSB1", "VNUSB2", 1)
 			f["manifest.txt"], f["manifest.sig"] = []byte(m), testbundle.Sign([]byte(m))
 		},
-		"모르는 앱": func(f map[string][]byte) {
+		display.Text("모르는 앱", "Unknown app"): func(f map[string][]byte) {
 			m := strings.Replace(string(f["manifest.txt"]), "io.reikop.revia.carplayhub", "com.evil.app", 1)
 			f["manifest.txt"], f["manifest.sig"] = []byte(m), testbundle.Sign([]byte(m))
 		},
-		"app 항목 값": func(f map[string][]byte) {
+		display.Text("app 항목 값", "Invalid app value"): func(f map[string][]byte) {
 			m := strings.Replace(string(f["manifest.txt"]), "hub.apk", "../hub.apk", 1)
 			f["manifest.txt"], f["manifest.sig"] = []byte(m), testbundle.Sign([]byte(m))
 		},

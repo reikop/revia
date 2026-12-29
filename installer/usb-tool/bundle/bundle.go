@@ -17,6 +17,8 @@
 package bundle
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"archive/zip"
 	"crypto"
 	"crypto/rsa"
@@ -101,23 +103,23 @@ func PublicKey() *rsa.PublicKey {
 // Parse checks the signature and the format, as UsbBundle.verify does.
 func Parse(data, sig []byte, key *rsa.PublicKey) (*Manifest, error) {
 	if len(data) == 0 || len(data) > MaxManifest {
-		return nil, refuse("manifest.txt 크기가 맞지 않습니다")
+		return nil, refuse("%s", display.Text("manifest.txt 크기가 맞지 않습니다", "Invalid manifest.txt size"))
 	}
 	if len(sig) != 256 {
-		return nil, refuse("manifest.sig 크기가 맞지 않습니다")
+		return nil, refuse("%s", display.Text("manifest.sig 크기가 맞지 않습니다", "Invalid manifest.sig size"))
 	}
 	digest := sha256.Sum256(data)
 	if rsa.VerifyPKCS1v15(key, crypto.SHA256, digest[:], sig) != nil {
-		return nil, refuse("서명이 맞지 않습니다 (우리 업데이트 키로 만든 파일이 아닙니다)")
+		return nil, refuse("%s", display.Text("서명이 맞지 않습니다 (우리 업데이트 키로 만든 파일이 아닙니다)", "Invalid signature (wrong update key)"))
 	}
 	for _, b := range data {
 		if b != '\n' && (b < 32 || b > 126) {
-			return nil, refuse("manifest.txt 형식 오류 (ASCII 아님)")
+			return nil, refuse("%s", display.Text("manifest.txt 형식 오류 (ASCII 아님)", "Non-ASCII manifest.txt"))
 		}
 	}
 	lines := strings.Split(string(data), "\n")
 	if len(lines) < 7 || len(lines) > 8 || lines[len(lines)-1] != "" || lines[0] != "VNUSB1" {
-		return nil, refuse("manifest.txt 형식 오류")
+		return nil, refuse("%s", display.Text("manifest.txt 형식 오류", "Invalid manifest.txt"))
 	}
 	var m Manifest
 	var err error
@@ -126,7 +128,7 @@ func Parse(data, sig []byte, key *rsa.PublicKey) (*Manifest, error) {
 			return ""
 		}
 		if !strings.HasPrefix(line, name+"=") {
-			err = refuse("manifest.txt 항목 %s 없음", name)
+			err = refuse(display.Text("manifest.txt 항목 %s 없음", "Missing manifest.txt entry %s"), name)
 			return ""
 		}
 		return line[len(name)+1:]
@@ -137,7 +139,7 @@ func Parse(data, sig []byte, key *rsa.PublicKey) (*Manifest, error) {
 		return nil, err
 	}
 	if !releaseRE.MatchString(m.Release) || !productRE.MatchString(m.Product) || !hexRE.MatchString(signer) {
-		return nil, refuse("manifest.txt 값 오류")
+		return nil, refuse("%s", display.Text("manifest.txt 값 오류", "Invalid manifest.txt value"))
 	}
 	if m.SDK, err = number(sdk); err != nil {
 		return nil, err
@@ -151,24 +153,24 @@ func Parse(data, sig []byte, key *rsa.PublicKey) (*Manifest, error) {
 		}
 		f := strings.Split(v, ",")
 		if len(f) != 5 {
-			return nil, refuse("app 항목 형식 오류")
+			return nil, refuse("%s", display.Text("app 항목 형식 오류", "Invalid app entry"))
 		}
 		if f[0] != Dashboard && f[0] != Hub {
-			return nil, refuse("모르는 앱: %s", f[0])
+			return nil, refuse(display.Text("모르는 앱: %s", "Unknown app: %s"), f[0])
 		}
 		if seen[f[0]] {
-			return nil, refuse("같은 앱이 두 번 있습니다")
+			return nil, refuse("%s", display.Text("같은 앱이 두 번 있습니다", "Duplicate app"))
 		}
 		seen[f[0]] = true
 		code, e1 := number(f[1])
 		size, e2 := number(f[2])
 		if e1 != nil || e2 != nil || size > MaxAPK || !hexRE.MatchString(f[3]) || !fileRE.MatchString(f[4]) {
-			return nil, refuse("app 항목 값 오류")
+			return nil, refuse("%s", display.Text("app 항목 값 오류", "Invalid app value"))
 		}
 		m.Apps = append(m.Apps, App{f[0], code, int64(size), f[3], f[4]})
 	}
 	if len(m.Apps) == 0 {
-		return nil, refuse("앱이 없습니다")
+		return nil, refuse("%s", display.Text("앱이 없습니다", "No apps"))
 	}
 	if len(m.Apps) == 2 && m.Apps[0].Package == Hub {
 		m.Apps[0], m.Apps[1] = m.Apps[1], m.Apps[0]
@@ -178,7 +180,7 @@ func Parse(data, sig []byte, key *rsa.PublicKey) (*Manifest, error) {
 
 func number(s string) (int, error) {
 	if !numberRE.MatchString(s) {
-		return 0, refuse("숫자 형식 오류")
+		return 0, refuse("%s", display.Text("숫자 형식 오류", "Invalid number"))
 	}
 	return strconv.Atoi(s)
 }
@@ -186,7 +188,7 @@ func number(s string) (int, error) {
 // ForThisCar refuses a bundle made for another head unit.
 func (m *Manifest) ForThisCar() error {
 	if m.Product != Product || m.SDK != SDK {
-		return refuse("다른 기기용 번들입니다 (%s / API %d)", m.Product, m.SDK)
+		return refuse(display.Text("다른 기기용 번들입니다 (%s / API %d)", "Bundle targets another device (%s / API %d)"), m.Product, m.SDK)
 	}
 	return nil
 }
@@ -215,7 +217,7 @@ func readSmall(open Opener, name string, limit int64) ([]byte, error) {
 		return nil, err
 	}
 	if int64(len(b)) > limit {
-		return nil, refuse("%s가 너무 큽니다", name)
+		return nil, refuse(display.Text("%s가 너무 큽니다", "%s too large"), name)
 	}
 	return b, nil
 }
@@ -281,10 +283,10 @@ func Check(open Opener, key *rsa.PublicKey) (*Manifest, error) {
 		n, err := io.Copy(h, io.LimitReader(r, MaxAPK+1))
 		r.Close()
 		if err != nil {
-			return nil, refuse("%s를 읽지 못했습니다: %v", a.File, err)
+			return nil, refuse(display.Text("%s를 읽지 못했습니다: %v", "Cannot read %s: %v"), a.File, err)
 		}
 		if n != a.Bytes || hex.EncodeToString(h.Sum(nil)) != a.SHA256 {
-			return nil, refuse("%s가 손상됐거나 바뀌었습니다", a.File)
+			return nil, refuse(display.Text("%s가 손상됐거나 바뀌었습니다", "%s is damaged or modified"), a.File)
 		}
 	}
 	return m, nil
@@ -292,13 +294,13 @@ func Check(open Opener, key *rsa.PublicKey) (*Manifest, error) {
 
 func missing(err error, name string) error {
 	if errors.Is(err, os.ErrNotExist) {
-		return refuse("%s 파일이 없습니다", name)
+		return refuse(display.Text("%s 파일이 없습니다", "Missing %s"), name)
 	}
 	var be *Error
 	if errors.As(err, &be) {
 		return err
 	}
-	return refuse("%s를 읽지 못했습니다: %v", name, err)
+	return refuse(display.Text("%s를 읽지 못했습니다: %v", "Cannot read %s: %v"), name, err)
 }
 
 // DirOpener opens files in a revia-update folder on disk.
@@ -315,7 +317,7 @@ type Zip struct {
 func OpenZip(file string) (*Zip, error) {
 	z, err := zip.OpenReader(file)
 	if err != nil {
-		return nil, refuse("ZIP을 열지 못했습니다: %v", err)
+		return nil, refuse(display.Text("ZIP을 열지 못했습니다: %v", "Cannot open ZIP: %v"), err)
 	}
 	return &Zip{z}, nil
 }

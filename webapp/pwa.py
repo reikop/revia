@@ -31,6 +31,7 @@ def build(output):
     # An explicit manifest id would resolve against the host root. Use start_url as the id.
     del manifest['id']
     manifest['description'] = '차량용 실시간 게이지, 서킷 지도, 오프라인 차계부와 영수증 인식'
+    manifest['description_localized']['en'] = 'Live gauges, circuit maps, an offline logbook and receipt scanning.'
     for field in ('start_url', 'scope'):
         manifest[field] = './'
     for icon in manifest['icons']:

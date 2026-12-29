@@ -29,6 +29,10 @@ REVIA의 내비게이션 화살표와 도로 심벌은 OpenAI 이미지 생성 �
 
 선택형 `menu-entry/`에는 직접 작성한 메뉴 연결 helper, 컴파일 선언, 원본 식별 해시만 제공합니다. 빌드 스크립트는 사용자가 제공한 정확한 OEM 원본을 로컬에서 재구성합니다. 생성 APK와 디컴파일 트리는 제조사 코드를 포함하므로 이 프로젝트 산출물로 재배포하지 않습니다. `prepare_menu_tools.py`가 받는 외부 JAR·공개 AOSP 테스트 키·인증서는 출처별 권리가 적용되며 저장소/릴리스에 번들하지 않습니다.
 
+## 차량 신호 자료
+
+[차종별 기록](docs/compatibility/signals/README.md)과 연결된 근거 문서에 공개 DBC, 비교 자료, 원저자와 참조 버전을 기록합니다. 외부 자료의 고유 권리는 각 권리자에게 있습니다. 차량별 분석표와 재구현한 해석기는 시험용이며 순정 펌웨어, ECU 이미지, 개인 진단 기록을 포함하지 않습니다.
+
 ## i30 PD 포팅에서 가져온 부분
 
 REVIA 1.1.0의 i30 PD 신호 해석과 오프라인 재생 시험에는 sung9155의 [HSCAN 해석 기록](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/HSCAN_DECODE.md), [타이어 온도 응답 기록](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/OBD_PROBE.md), [뒤 두 바퀴 온도 순서 정정](https://github.com/sung9155/i30-pd-dashboard/blob/aa371f30e503e04a8329d33fd20cce7ac0549bec/i30pd_port/SIGNALS.md#L87-L88)과 해당 버전의 공개 주행 표본을 참고했습니다. 원본 주행 기록은 REVIA에 포함하지 않습니다.

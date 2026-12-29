@@ -109,7 +109,7 @@ def main():
         sources.append(shared / "io/reikop/revia/LegalNotices.java")
         if args.app == "common":
             sources += sorted((shared / "io/reikop/revia/common").glob("*.java"))
-            sources += [shared / "io/reikop/revia/vehicle" / name for name in ("ReviaBrand.java", "DriveSignals.java")]
+            sources += [shared / "io/reikop/revia/vehicle" / name for name in ("ReviaBrand.java", "DriveSignals.java", "Gen5Can.java")]
             sources += [ROOT / "apps/dashboard/src/io/reikop/revia/dashboard" / name for name in
                         ("HscanFrameDecoder.java", "CommonSignals.java")]
         else:

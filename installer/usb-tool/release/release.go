@@ -3,6 +3,8 @@
 package release
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"bufio"
 	"context"
 	"crypto/sha256"
@@ -56,7 +58,7 @@ func get(ctx context.Context, url string) (*http.Response, error) {
 func Latest(ctx context.Context) (*Release, error) {
 	resp, err := get(ctx, API+"/repos/"+Repo+"/releases/latest")
 	if err != nil {
-		return nil, fmt.Errorf("최신 릴리스 확인 실패 (인터넷 연결을 확인하세요): %w", err)
+		return nil, fmt.Errorf(display.Text("최신 릴리스 확인 실패 (인터넷 연결을 확인하세요): %w", "Cannot check latest release. Check connection: %w"), err)
 	}
 	defer resp.Body.Close()
 	var body struct {
@@ -67,7 +69,7 @@ func Latest(ctx context.Context) (*Release, error) {
 		} `json:"assets"`
 	}
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&body); err != nil {
-		return nil, fmt.Errorf("릴리스 정보 해석: %w", err)
+		return nil, fmt.Errorf(display.Text("릴리스 정보 해석: %w", "Parse release: %w"), err)
 	}
 	r := &Release{Tag: body.Tag, Version: strings.TrimPrefix(body.Tag, "v"), Assets: map[string]string{}}
 	for _, a := range body.Assets {
@@ -82,7 +84,7 @@ func (r *Release) Has(name string) bool { return r.Assets[name] != "" }
 // sums reads the release's SHA256SUMS.txt.
 func (r *Release) sums(ctx context.Context) (map[string]string, error) {
 	if !r.Has(Sums) {
-		return nil, fmt.Errorf("릴리스 %s에 %s가 없습니다", r.Tag, Sums)
+		return nil, fmt.Errorf(display.Text("릴리스 %s에 %s가 없습니다", "Release %s lacks %s"), r.Tag, Sums)
 	}
 	resp, err := get(ctx, r.Assets[Sums])
 	if err != nil {
@@ -103,7 +105,7 @@ func (r *Release) sums(ctx context.Context) (map[string]string, error) {
 // Fetch downloads one release file into dir and checks it against SHA256SUMS.txt; progress gets bytes so far.
 func (r *Release) Fetch(ctx context.Context, name, dir string, progress func(done, total int64)) (string, error) {
 	if !r.Has(name) {
-		return "", fmt.Errorf("릴리스 %s에 %s가 없습니다", r.Tag, name)
+		return "", fmt.Errorf(display.Text("릴리스 %s에 %s가 없습니다", "Release %s lacks %s"), r.Tag, name)
 	}
 	sums, err := r.sums(ctx)
 	if err != nil {
@@ -111,11 +113,11 @@ func (r *Release) Fetch(ctx context.Context, name, dir string, progress func(don
 	}
 	want := sums[name]
 	if want == "" {
-		return "", fmt.Errorf("%s에 %s가 없습니다", Sums, name)
+		return "", fmt.Errorf(display.Text("%s에 %s가 없습니다", "%s lacks %s"), Sums, name)
 	}
 	resp, err := get(ctx, r.Assets[name])
 	if err != nil {
-		return "", fmt.Errorf("%s 받기 실패: %w", name, err)
+		return "", fmt.Errorf(display.Text("%s 받기 실패: %w", "Download %s failed: %w"), name, err)
 	}
 	defer resp.Body.Close()
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -134,11 +136,11 @@ func (r *Release) Fetch(ctx context.Context, name, dir string, progress func(don
 	}
 	if err != nil {
 		os.Remove(dst + ".part")
-		return "", fmt.Errorf("%s 받기 실패: %w", name, err)
+		return "", fmt.Errorf(display.Text("%s 받기 실패: %w", "Download %s failed: %w"), name, err)
 	}
 	if got := hex.EncodeToString(h.Sum(nil)); got != want {
 		os.Remove(dst + ".part")
-		return "", fmt.Errorf("%s의 SHA-256이 %s와 다릅니다", name, Sums)
+		return "", fmt.Errorf(display.Text("%s의 SHA-256이 %s와 다릅니다", "SHA-256 of %s differs from %s"), name, Sums)
 	}
 	return dst, os.Rename(dst+".part", dst)
 }

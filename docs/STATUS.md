@@ -18,7 +18,7 @@ Reviewed **2026-12-22**. Both car apps and all installers use **1.20.6**. The la
 | Incremental build | `eng.vmadmin.20250902.081552` |
 | Platform | Telechips `tcc893x`, factory `automotive` library |
 
-The installer checks the live product, SDK and incremental build. A generic firmware `build.prop`, matching Android version, or a Gen5W label does not establish compatibility. Other models/regions/builds are unverified; this project does not install NEMESIS.
+The installer checks the product and Android API level. We recommend keeping your navigation firmware up to date. A generic firmware `build.prop`, matching Android version, or a Gen5W label does not establish compatibility. Other models/regions/builds are unverified; this project does not install NEMESIS.
 
 ## Current release
 
@@ -149,7 +149,7 @@ OTA 다운로드와 검증은 확인했고 설치는 정차 판정 문제로 막
 
 - 2026-12-10에 이전 빌드에서 내비 패치가 재부팅 후에도 유지되는 것을 실차에서 확인했습니다.
 
-- 대상은 국내 벨로스터 N JSN의 `250902 / STD_H`, Android 4.2.2/API17, `tcc893x`입니다. 설치기는 실차의 `jsn_kr`, API17을 확인하고, 빌드가 `eng.vmadmin.20250902.081552`와 다르면 경고 후 설치합니다(1.11.5).
+- 대상은 국내 벨로스터 N JSN의 `250902 / STD_H`, Android 4.2.2/API17, `tcc893x`입니다. 실차 시험 환경은 `jsn_kr`, API 17, `eng.vmadmin.20250902.081552`입니다. 내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다.
 - **실차 확인:** GPS 택시 요금 지역(대전), 주행 모드 값 N/N CUSTOM/NORMAL(6/4/0)과 글자, 경고 채널 소리, F1 칸 바꾸기 저장, 네온 드라이브 화면과 나가기, 중립 위치. 11/25 태블릿(폰 설치 앱, OTG)으로 v25·v11 설치, ☆ 버튼 → 계기판과 N CUSTOM 보라색 동작 확인(차주). 1.11.0은 계기판 설정 → 정보에 '내 앱'의 USB 디버깅 ON/OFF를 넣었습니다. 설정 → 글꼴([글꼴 관리](FONTS.md))은 1.11.1부터 배포했고, 1.11.4에서 앱 포함 글꼴을 10종(Asta Sans·프리텐다드·나눔스퀘어 네오·부산단디고딕/명조/손글씨·이서윤체·나눔손글씨 펜/붓·서툰이야기)으로 바꿨습니다. 호스트 시험만 했습니다. amossu 루트는 차주가 확인했고 이 화면에서의 적용·재부팅 후 표시는 실차 미확인입니다.
 - **미확인:** 1.11.0 실차 설치와 계기판의 USB 디버깅 버튼, 플로팅 창, 레이스·람다·타코 화면, 다운시프트 학습 목표, 백업 복원, SPORT/ECO 값, DCT 추정, ABS/TCS/ESC 실제 개입, 배기온·e-LSD. JSN에는 클러치 신호가 없습니다.
 - Windows·맥·리눅스·안드로이드 설치기는 각각 두 앱을 포함합니다. [USB 업데이트](USB_UPDATE.md#한국어) 파일, Windows·맥용 USB 도구와 SHA-256 목록도 제공합니다.

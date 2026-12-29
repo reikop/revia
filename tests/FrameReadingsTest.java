@@ -46,18 +46,18 @@ public final class FrameReadingsTest {
         Telemetry t=new Telemetry();
         t.hscanJsn(0xc7,0x5d,new byte[]{3,0,0,0},1000);
         t.hscanJsn(0xc7,0x22,new byte[]{2,0,0,0,0,0,0,0},1500);
-        assert t.warningLamps(2999)==t.displayWarningLamps();
+        assert t.warningLamps(2999)==t.displayWarningLamps(3600000);
         assert t.warningLamps(3000)==Telemetry.ENGINE_LAMP;
-        assert t.displayWarningLamps()==(Telemetry.ABS_WARN|Telemetry.TCS_OFF|Telemetry.ENGINE_LAMP);
+        assert t.displayWarningLamps(3600000)==(Telemetry.ABS_WARN|Telemetry.TCS_OFF|Telemetry.ENGINE_LAMP);
         t.hscanJsn(0xc7,0x5d,new byte[4],3010);
-        assert t.displayWarningLamps()==Telemetry.ENGINE_LAMP;
-        assert t.displayWarningLamps()==Telemetry.ENGINE_LAMP&&t.warningLamps(3600000)==0;
+        assert t.displayWarningLamps(3600000)==Telemetry.ENGINE_LAMP;
+        assert t.displayWarningLamps(3600000)==Telemetry.ENGINE_LAMP&&t.warningLamps(3600000)==0;
         t.hscanJsn(0xc7,0x22,new byte[]{-1,-1,-1,-1,-1,-1,-1,-1},3600010);
-        assert t.displayWarningLamps()==0;
+        assert t.displayWarningLamps(3600000)==0;
         t.hscanJsn(0xc7,0x12,new byte[]{1,0,0,0,0,0,0,0},3600020);
-        assert t.displayWarningLamps()==Telemetry.LOW_FUEL;
+        assert t.displayWarningLamps(3600000)==Telemetry.LOW_FUEL;
         t.restartSamples();
-        assert t.displayWarningLamps()==0;
+        assert t.displayWarningLamps(3600000)==0;
     }
 
     private static void checkHeldReadings() throws Exception {

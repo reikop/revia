@@ -33,7 +33,7 @@ public final class HubEntryHelper {
             Bitmap icon = Bitmap.createBitmap(128, 128, Bitmap.Config.ARGB_8888);
             drawable.setBounds(0, 0, 128, 128);
             drawable.draw(new Canvas(icon));
-            cachedItem = new Item(0x10000, PACKAGE, ACTIVITY, "내 앱", icon, icon);
+            cachedItem = new Item(0x10000, PACKAGE, ACTIVITY, "ko".equals(java.util.Locale.getDefault().getLanguage()) ? "내 앱" : "My Apps", icon, icon);
         } catch (Exception unavailable) {
             // Missing, disabled or inaccessible Hub preserves the original OEM list.
             cachedItem = null;

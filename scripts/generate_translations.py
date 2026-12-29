@@ -56,6 +56,50 @@ public final class UiText {
     }
     /** The English text whatever the language (layouts that label in English, like the floating window's skins). */
     public static String en(String key){if(key==null)return "";String value=English.EN.get(key);return value==null?key:value;}
+
+    // Only REVIA service status strings. Leave IDs, diagnostic data and user text untouched.
+    private static final String[] STATUS_PARTS={
+        " MB 필요)",
+        "예상보다 커졌습니다",
+        "1분 동안 진행이 없습니다",
+        "초 후 다시 연결",
+        "초 후 재시도",
+        "초 남음",
+        "인터넷 자동 복구 · ",
+        "블루투스 테더링 확인 · ",
+        "인터넷 재검사 중 · 다시 연결하기까지 ",
+        "새 버전  v",
+        "업데이트 완료  ·  v",
+        " 다운로드 중",
+        " 서명 확인 중",
+        " 설치 중",
+        "순정 블루투스 파일이 없습니다 (",
+        "설치 뒤 확인 실패 (",
+        "백업 폴더를 만들지 못했습니다: ",
+        "블루투스 데이터 폴더를 읽지 못했습니다: ",
+        "블루투스 데이터 이름을 읽지 못했습니다: ",
+        "저장 공간이 부족해 블루투스 데이터를 백업하지 못했습니다 (",
+        "블루투스 데이터를 백업하지 못했습니다 (",
+        "응답 없음 (",
+        "순정 내비 파일이 없습니다 (",
+        "백업 "
+    };
+    public static String status(String raw){
+        if(raw==null||raw.isEmpty()||"ko".equals(language))return raw==null?"":raw;
+        String exact=English.EN.get(raw);
+        if(exact!=null)return exact;
+        String step="단계: ",retry=" · 재시도 대기";
+        if(raw.startsWith(step))return en(step)+en(raw.substring(step.length()));
+        if(raw.endsWith(retry))return en(raw.substring(0,raw.length()-retry.length()))+en(retry);
+        String text=raw;
+        for(String part:STATUS_PARTS){
+            if(text.contains(part))text=text.replace(part,en(part));
+        }
+        int wait=raw.indexOf("  ·  ");
+        if(wait>0&&raw.endsWith("초 남음"))return en(raw.substring(0,wait))+text.substring(wait);
+        if(raw.endsWith("초"))text=text.substring(0,text.length()-1)+en("초");
+        return text;
+    }
     public static String[] list(String[] keys){String[] result=new String[keys.length];for(int i=0;i<keys.length;i++)result[i]=t(keys[i]);return result;}
 }
 '''

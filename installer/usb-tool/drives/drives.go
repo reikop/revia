@@ -6,6 +6,8 @@
 package drives
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"errors"
 	"fmt"
 	"os"
@@ -62,38 +64,38 @@ func Check(d Drive) []Finding {
 	}
 	switch d.FS {
 	case "FAT32":
-		add("파일 시스템", OK, "FAT32")
+		add(display.Text("파일 시스템", "File system"), OK, "FAT32")
 	case "":
-		add("파일 시스템", Fail, "읽을 수 있는 파일 시스템이 없습니다. FAT32로 포맷하세요.")
+		add(display.Text("파일 시스템", "File system"), Fail, "%s", display.Text("읽을 수 있는 파일 시스템이 없습니다. FAT32로 포맷하세요.", "No readable file system. Format as FAT32."))
 	default:
-		add("파일 시스템", Fail, "%s입니다. 헤드유닛은 FAT32만 확실히 읽습니다. FAT32로 포맷하세요.", d.FS)
+		add(display.Text("파일 시스템", "File system"), Fail, display.Text("%s입니다. 헤드유닛은 FAT32만 확실히 읽습니다. FAT32로 포맷하세요.", "Detected %s. Use FAT32 for reliable compatibility."), d.FS)
 	}
 	switch d.Scheme {
 	case "MBR":
-		add("파티션 방식", OK, "MBR")
+		add(display.Text("파티션 방식", "Partition scheme"), OK, "MBR")
 	case "GPT":
-		add("파티션 방식", Warn, "GPT입니다. Android 4.2 헤드유닛은 MBR만 읽을 수 있습니다. 포맷하면 MBR로 바뀝니다.")
+		add(display.Text("파티션 방식", "Partition scheme"), Warn, "%s", display.Text("GPT입니다. Android 4.2 헤드유닛은 MBR만 읽을 수 있습니다. 포맷하면 MBR로 바뀝니다.", "GPT detected. The Android 4.2 unit reads MBR. Formatting creates MBR."))
 	default:
-		add("파티션 방식", Warn, "파티션 표가 없습니다(%s). 포맷하면 MBR로 바뀝니다.", d.Scheme)
+		add(display.Text("파티션 방식", "Partition scheme"), Warn, display.Text("파티션 표가 없습니다(%s). 포맷하면 MBR로 바뀝니다.", "No partition table (%s). Formatting creates MBR."), d.Scheme)
 	}
 	if d.Partitions > 1 {
-		add("파티션 수", Warn, "파티션이 %d개입니다. 헤드유닛은 첫 번째만 읽을 수 있습니다.", d.Partitions)
+		add(display.Text("파티션 수", "Partition count"), Warn, display.Text("파티션이 %d개입니다. 헤드유닛은 첫 번째만 읽을 수 있습니다.", "%d partitions. The car may only read the first."), d.Partitions)
 	} else {
-		add("파티션 수", OK, "%d개", d.Partitions)
+		add(display.Text("파티션 수", "Partition count"), OK, display.Text("%d개", "%d"), d.Partitions)
 	}
 	if d.Mount == "" {
-		add("연결", Fail, "볼륨이 마운트되지 않았습니다.")
+		add(display.Text("연결", "Connection"), Fail, "%s", display.Text("볼륨이 마운트되지 않았습니다.", "Volume not mounted."))
 		return out
 	}
 	if d.Free < Need {
-		add("남은 공간", Fail, "%s 남음. 최소 %s가 필요합니다.", Bytes(d.Free), Bytes(Need))
+		add(display.Text("남은 공간", "Free space"), Fail, display.Text("%s 남음. 최소 %s가 필요합니다.", "%s free. At least %s required."), Bytes(d.Free), Bytes(Need))
 	} else {
-		add("남은 공간", OK, "%s 남음", Bytes(d.Free))
+		add(display.Text("남은 공간", "Free space"), OK, display.Text("%s 남음", "%s free"), Bytes(d.Free))
 	}
 	if err := writeTest(d.Mount); err != nil {
-		add("쓰기·읽기", Fail, "실패: %v (쓰기 금지 스위치나 손상을 확인하세요)", err)
+		add(display.Text("쓰기·읽기", "Write/read"), Fail, display.Text("실패: %v (쓰기 금지 스위치나 손상을 확인하세요)", "Failed: %v (check write protection and damage)"), err)
 	} else {
-		add("쓰기·읽기", OK, "시험 파일을 쓰고 읽고 지웠습니다")
+		add(display.Text("쓰기·읽기", "Write/read"), OK, "%s", display.Text("시험 파일을 쓰고 읽고 지웠습니다", "Test file written, read and deleted"))
 	}
 	return out
 }
@@ -110,7 +112,7 @@ func writeTest(mount string) error {
 		return err
 	}
 	if string(got) != string(want) {
-		return errors.New("읽은 내용이 다릅니다")
+		return errors.New(display.Text("읽은 내용이 다릅니다", "Read-back mismatch"))
 	}
 	return os.Remove(p)
 }
@@ -126,7 +128,7 @@ func Find(id string) (Drive, error) {
 			return d, nil
 		}
 	}
-	return Drive{}, fmt.Errorf("USB %s를 찾지 못했습니다 (빠졌거나 바뀌었습니다)", id)
+	return Drive{}, fmt.Errorf(display.Text("USB %s를 찾지 못했습니다 (빠졌거나 바뀌었습니다)", "USB %s removed or changed"), id)
 }
 
 // MaxFormat is the largest disk the tool formats: USB hard disks and SSDs are on the USB bus too, and a stick for the
@@ -136,7 +138,7 @@ const MaxFormat = 256 << 30
 // Formattable says why a listed disk may not be formatted ("" when it may).
 func Formattable(d Drive) string {
 	if d.Size > MaxFormat {
-		return fmt.Sprintf("%s는 USB 메모리로 보기에 너무 큽니다(외장 하드·SSD일 수 있음). %s 이하만 포맷합니다.", Bytes(d.Size), Bytes(MaxFormat))
+		return fmt.Sprintf(display.Text("%s는 USB 메모리로 보기에 너무 큽니다(외장 하드·SSD일 수 있음). %s 이하만 포맷합니다.", "%s may be an external disk. Format limit is %s."), Bytes(d.Size), Bytes(MaxFormat))
 	}
 	return ""
 }
@@ -151,19 +153,19 @@ var formatSteps = []struct {
 	fraction float64
 	step     string
 }{
-	{"Started erase", 0.05, "포맷 시작"},
-	{"Unmounting", 0.15, "USB 연결 해제"},
-	{"Creating the partition map", 0.30, "MBR 파티션 표 만드는 중"},
-	{"Waiting for partitions", 0.45, "파티션 준비 중"},
-	{"Formatting", 0.60, "FAT32로 포맷하는 중"},
-	{"Mounting", 0.90, "다시 연결하는 중"},
-	{"Finished erase", 1, "포맷 완료"},
-	{"VNSTEP clear", 0.10, "기존 파티션 지우는 중"},
-	{"VNSTEP init", 0.25, "MBR 파티션 표 만드는 중"},
-	{"VNSTEP partition", 0.40, "파티션 만드는 중"},
-	{"VNSTEP format", 0.55, "FAT32로 포맷하는 중"},
-	{"VNSTEP letter", 0.90, "드라이브 문자 붙이는 중"},
-	{"VNSTEP done", 1, "포맷 완료"},
+	{"Started erase", 0.05, display.Text("포맷 시작", "Starting format")},
+	{"Unmounting", 0.15, display.Text("USB 연결 해제", "Unmounting USB")},
+	{"Creating the partition map", 0.30, display.Text("MBR 파티션 표 만드는 중", "Creating MBR")},
+	{"Waiting for partitions", 0.45, display.Text("파티션 준비 중", "Preparing partition")},
+	{"Formatting", 0.60, display.Text("FAT32로 포맷하는 중", "Formatting FAT32")},
+	{"Mounting", 0.90, display.Text("다시 연결하는 중", "Remounting")},
+	{"Finished erase", 1, display.Text("포맷 완료", "Format complete")},
+	{"VNSTEP clear", 0.10, display.Text("기존 파티션 지우는 중", "Clearing partitions")},
+	{"VNSTEP init", 0.25, display.Text("MBR 파티션 표 만드는 중", "Creating MBR")},
+	{"VNSTEP partition", 0.40, display.Text("파티션 만드는 중", "Creating partition")},
+	{"VNSTEP format", 0.55, display.Text("FAT32로 포맷하는 중", "Formatting FAT32")},
+	{"VNSTEP letter", 0.90, display.Text("드라이브 문자 붙이는 중", "Assigning drive letter")},
+	{"VNSTEP done", 1, display.Text("포맷 완료", "Format complete")},
 }
 
 // formatLine reports the step a formatter output line marks, if any.
@@ -189,7 +191,7 @@ func FormatWithProgress(id string, size int64, p Progress) error {
 		return err
 	}
 	if d.Size != size {
-		return fmt.Errorf("USB %s의 크기가 확인할 때와 다릅니다. 다시 선택하세요", id)
+		return fmt.Errorf(display.Text("USB %s의 크기가 확인할 때와 다릅니다. 다시 선택하세요", "Size of USB %s changed. Select again"), id)
 	}
 	if why := Formattable(d); why != "" {
 		return errors.New(why)

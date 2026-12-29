@@ -1,0 +1,118 @@
+﻿brand,model,name,package,version,unit,state,record
+현대,그랜저,"IG 그랜저 / 2019, Hybrid 포함 [표준형 5세대]",IG_Grandeur_2019_Hybrid_Standard_Gen5,IG.KOR.SOP.V141.260114.STD_M,IGAS.S5AMN.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/grandeur-ig-standard/README.md
+현대,그랜저,"IG 그랜저 / 2019, Hybrid 포함 [표준형 5세대 블루링크]",IG_Grandeur_2019_Hybrid_Standard_Gen5_Bluelink,IGHEV.KOR.SOP.V141.260114.STD_H,IGAH.S5AMC.KR,배포 목록 대조,evidence/grandeur-ig-standard/README.md
+현대,그랜저,"IG 그랜저 / 2019, Hybrid 포함 [표준형 5세대]",IG_Grandeur_2019_Hybrid_Standard_Gen5,IGHEV.KOR.SOP.V141.260114.STD_M,IGAH.S5AMN.KR,배포 목록 대조,evidence/grandeur-ig-standard/README.md
+현대,그랜저,"IG 그랜저 / 2019, Hybrid 포함 [표준형 5세대 블루링크]",IG_Grandeur_2019_Hybrid_Standard_Gen5_Bluelink,IG.KOR.SOP.V141.260114.STD_H,IGAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/grandeur-ig-bluelink/README.md
+현대,그랜저,"IG 그랜저 / 2019, Hybrid 포함 [표준형 5세대 블루링크]",IG_Grandeur_2019_Hybrid_Standard_Gen5_Bluelink,IGHEV19.KOR.SOP.V141.260114.STD_H,IGBH.S5AMC.KR,배포 목록 대조,evidence/grandeur-ig-standard/README.md
+현대,그랜저,"IG 그랜저 / 2019, Hybrid 포함 [표준형 5세대 블루링크]",IG_Grandeur_2019_Hybrid_Standard_Gen5_Bluelink,IG19.KOR.SOP.V141.260114.STD_H,IGBS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/grandeur-ig19-bluelink/README.md
+현대,그랜저,"IG 그랜저 / 2019, Hybrid 포함 [표준형 5세대]",IG_Grandeur_2019_Hybrid_Standard_Gen5,IG19.KOR.SOP.V141.260114.STD_M,IGBS.S5AMN.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/grandeur-ig19-standard/README.md
+현대,싼타페,싼타페 2018 [표준형 5세대 블루링크],SantaFe_2018_BlueLink,TM.KOR.SOP.V141.260114.STD_H,TMAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/santafe-tm-2018/README.md
+현대,쏘나타,LF 쏘나타 뉴라이즈 Hybrid [표준형 5세대 블루링크],LFSONATA_NewRise_Hybrid_Bluelink,LFFLHEV.KOR.SOP.V141.260114.STD_H,LFAH.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/sonata-lf-hybrid/README.md
+현대,쏘나타,LF 쏘나타 뉴라이즈 / Hybrid 포함 [표준형 5세대],LF_Sonata_New_Rise_Hybrid_Standard_Gen5,LFFLHEV.KOR.SOP.V141.260114.STD_M,LFAH.S5AMN.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/sonata-lf-hybrid/README.md
+현대,쏘나타,LF 쏘나타 뉴라이즈 Plug-in [표준형 5세대 블루링크],LFSONATA_NewRise_PHEV,LFFLPHEV.KOR.SOP.V141.260114.STD_H,LFAP.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/sonata-lf-hybrid/README.md
+현대,쏘나타,LF 쏘나타 뉴라이즈 [표준형 5세대 블루링크],LFSONATA_NewRise_Bluelink,LFFL.KOR.SOP.V141.260114.STD_H,LFAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/sonata-lf-new-rise-bluelink/README.md
+현대,쏘나타,LF 쏘나타 뉴라이즈 / Hybrid 포함 [표준형 5세대],LF_Sonata_New_Rise_Hybrid_Standard_Gen5,LFFL.KOR.SOP.V141.260114.STD_M,LFAS.S5AMN.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/sonata-lf-new-rise/README.md
+기아,카니발,All New 카니발 2017 [경제형 5세대],All_New_Carnival_2017_Navigation,YP.KOR.SOP.049.241120,YPAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/carnival-yp-2017/README.md
+기아,카니발,카니발 2018 [경제형 5세대],Carnival_2018_Navigation,YP_18MY.KOR.SOP.049.241120,YPBS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/carnival-yp-2017/README.md
+기아,카니발,The New 카니발 [표준형 5세대 UVO],The_New_Carnival_UVO,YP_PE.KOR.SOP.061.250114.STD_H,YPCS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/carnival-yp-2017/README.md
+기아,카니발,The New 카니발 [표준형 5세대 UVO],The_New_Carnival_UVO,YP_PE.KOR.SOP.061.250114.STD_H,YPDS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/carnival-yp-2017/README.md
+현대,아반떼,아반떼 AD [경제형 5세대],AVANTE_AD,AD.KOR.SOP.049.241120,ADAS.S5ALN.KR,경제형 배포 목록 대조 · 마이컴 미확인,evidence/avante-ad-2017/README.md
+현대,아반떼,아반떼 AD 2017 [표준형 5세대 블루링크],AVANTE_AD_2017_Bluelink,AD.KOR.SOP.V141.260114.STD_H,ADAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/avante-ad-2017-bluelink/README.md
+현대,아반떼,아반떼 AD 2017 [표준형 5세대],AVANTE_AD_2017,AD.KOR.SOP.V141.260114.STD_M,ADAS.S5AMN.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/avante-ad-2017/README.md
+현대,아반떼,아반떼 2019 [표준형 5세대 블루링크],AVANTE_2019_Bluelink,ADPE.KOR.SOP.V141.260114.STD_H,ADBS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/avante-adpe-2019/README.md
+기아,쏘렌토,The New 쏘렌토 / 2018 포함 [표준형 5세대 UVO],The_New_Sorento_2018_Standard_Gen5_UVO,UM_PE.KOR.SOP.061.250114.STD_H,UMAS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sorento-um/README.md
+기아,쏘렌토,The New 쏘렌토 [표준형 5세대],The_New_SORENTO,UM_PE.KOR.SOP.061.250114.STD_M,UMAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sorento-um/README.md
+기아,쏘렌토,The New 쏘렌토 / 2018 포함 [표준형 5세대 UVO],The_New_Sorento_2018_Standard_Gen5_UVO,UM_19MY.KOR.SOP.061.250114.STD_H,UMBS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sorento-um/README.md
+기아,쏘렌토,The New 쏘렌토 / 2018 포함 [표준형 5세대 UVO],The_New_Sorento_2018_Standard_Gen5_UVO,UM_19MY.KOR.SOP.061.250114.STD_H,UMCS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sorento-um/README.md
+기아,모닝,All New 모닝 2017 [경제형 5세대],All_New_Morning_2017,JA.KOR.SOP.049.241120,JAAS.S5ALN.KR,국내 마이컴 대조 · 내비 미검증,evidence/morning-ja/README.md
+기아,모닝,모닝 2019 [표준형 5세대],Morning_2019,JA.KOR.SOP.061.250114.STD_M,JABS.S5ALN.KR,국내 마이컴 대조 · 내비 미검증,evidence/morning-ja/README.md
+기아,모닝,모닝 2019 [표준형 5세대 UVO],Morning_2019_UVO,JA_20MY.KOR.SOP.061.250114.STD_H,JACS.S5ALC.KR,국내 마이컴 대조 · CAN 후보 · 내비 미검증,evidence/morning-ja/README.md
+기아,K7,All New K7 Hybrid [표준형 5세대 UVO],All_New_K7_Hybrid_UVO,YG_HEV.KOR.SOP.061.250114.STD_H,YGAH.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k7-yg/README.md
+기아,K7,All New K7 Hybrid [표준형 5세대],All_New_K7_Hybrid_Navigation,YG_HEV.KOR.SOP.061.250114.STD_M,YGAH.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k7-yg/README.md
+기아,K7,All New K7 [경제형 5세대],All_New_K7_Navigation,YG.KOR.SOP.049.241120,YGAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k7-yg/README.md
+기아,K7,K7 Hybrid 2018 [표준형 5세대 UVO],K7_Hybrid_2018_UVO,YG_HEV_18MY.KOR.SOP.061.250114.STD_H,YGBH.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k7-yg/README.md
+기아,K7,K7 Hybrid 2018 [표준형 5세대],K7_Hybrid_2018_Navigation,YG_HEV_18MY.KOR.SOP.061.250114.STD_M,YGBH.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k7-yg/README.md
+기아,K7,K7 2017 [경제형 5세대],K7_2017,YG_17MY.KOR.SOP.049.241120,YGBS.S5ALN.KR,가상 내비 구독,evidence/k7-economy-2017/README.md
+기아,K7,K7 2018 [표준형 5세대],K7_2018,YG_18MY.KOR.SOP.061.250114.STD_M,YGCS.S5ALN.KR,2019 표준형 패키지 일치 · 탑재 미확인,evidence/k7-yg/README.md
+기아,K7,K7 2019 [표준형 5세대],K7_2019,YG_18MY.KOR.SOP.061.250114.STD_M,YGCS.S5ALN.KR,순정 파서 검산,evidence/k7-standard-2019/README.md
+기아,K7,K7 2019 [표준형 5세대 UVO],K7_2019_UVO,YG_18MY.KOR.SOP.061.250114.STD_H,YGDS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k7-yg/README.md
+현대,코나,"코나 / 2019, Electric 포함 [표준형 5세대 블루링크]",Kona_2019_Electric_Standard_Gen5_Bluelink,OSEV.KOR.SOP.V141.260114.STD_H,OSAE.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/kona-os/README.md
+현대,코나,"코나 / 2019, Electric 포함 [표준형 5세대 블루링크]",Kona_2019_Electric_Standard_Gen5_Bluelink,OS.KOR.SOP.V141.260114.STD_H,OSAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/kona-os/README.md
+현대,코나,코나 / 2019 포함 [표준형 5세대],Kona_2019_Standard_Gen5,OS.KOR.SOP.V141.260114.STD_M,OSAS.S5AMN.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/kona-os/README.md
+현대,코나,"코나 / 2019, Electric 포함 [표준형 5세대 블루링크]",Kona_2019_Electric_Standard_Gen5_Bluelink,OS19.KOR.SOP.V141.260114.STD_H,OSBS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/kona-os/README.md
+현대,코나,코나 / 2019 포함 [표준형 5세대],Kona_2019_Standard_Gen5,OS19.KOR.SOP.V141.260114.STD_M,OSBS.S5AMN.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/kona-os/README.md
+현대,코나,코나 아이언맨 에디션 [표준형 5세대 블루링크],KONA_IronManEdition_Bluelink,OSSE.KOR.SOP.V141.260114.STD_H,OSCS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/kona-os/README.md
+현대,그랜드 스타렉스,"그랜드 스타렉스 / 2016, 2018 포함 [경제형 5세대]",Grand_Starex_2016_2018_Compact_Gen5,TQ.KOR.SOP.049.241120,TQAS.S5ALN.KR,배포 목록 대조 · 독립 마이컴 미확인,evidence/starex-tq/README.md
+현대,그랜드 스타렉스,그랜드 스타렉스 2018 [표준형 5세대],Grand_Starex_2018_Standard_Gen5,TQ.KOR.SOP.V141.260114.STD_M,TQAS.S5AMN.D5KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/starex-tq/README.md
+현대,그랜드 스타렉스,그랜드 스타렉스 2018 [표준형 5세대],Grand_Starex_2018_Standard_Gen5,TQL.KOR.SOP.V141.260114.STD_M,TQAS.S5AMN.D5KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/starex-tq/README.md
+현대,그랜드 스타렉스,그랜드 스타렉스 2018 [표준형 5세대],Grand_Starex_2018_Standard_Gen5,TQV.KOR.SOP.V141.260114.STD_M,TQAS.S5AMN.D5KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/starex-tq/README.md
+현대,그랜드 스타렉스,그랜드 스타렉스 2018 [표준형 5세대],Grand_Starex_2018_Standard_Gen5,TQW.KOR.SOP.V141.260114.STD_M,TQAS.S5AMN.D5KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/starex-tq/README.md
+현대,그랜드 스타렉스,"그랜드 스타렉스 / 2016, 2018 포함 [경제형 5세대]",Grand_Starex_2016_2018_Compact_Gen5,TQ_PE2.KOR.SOP.049.241120,TQBS.S5ALN.KR,배포 목록 대조 · 독립 마이컴 미확인,evidence/starex-tq/README.md
+현대,그랜드 스타렉스,2020 그랜드 스타렉스 [표준형 5세대 블루링크],2020_Grand_Starex_Standard_Gen5_Bluelink,TQ.KOR.SOP.V141.260114.STD_H,TQBS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/starex-tq/README.md
+현대,그랜드 스타렉스,2020 그랜드 스타렉스 [표준형 5세대 블루링크],2020_Grand_Starex_Standard_Gen5_Bluelink,TQL.KOR.SOP.V141.260114.STD_H,TQBS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/starex-tq/README.md
+기아,K3,ALL New K3 / 2019 포함 [표준형 5세대 UVO],All_New_K3_2019_Standard_Gen5_UVO,BD.KOR.SOP.061.250114.STD_H,BDAS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k3-bd/README.md
+기아,K3,ALL New K3 [표준형 5세대],ALL_New_K3,BD.KOR.SOP.061.250114.STD_M,BDAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k3-bd/README.md
+기아,K3,ALL New K3 / 2019 포함 [표준형 5세대 UVO],All_New_K3_2019_Standard_Gen5_UVO,BD_19MY.KOR.SOP.061.250114.STD_H,BDBS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k3-bd/README.md
+기아,K3,"The New K3 / 유로, 쿱 포함 [경제형 5세대]",The_New_K3_Euro_KOUP_Compact_Gen5,YD.KOR.SOP.049.241120,YDAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k3-bd/README.md
+기아,K5,K5 Hybrid 2016 [경제형 5세대],K5_Hybrid_2016,JF_HEV.KOR.SOP.049.241120,JFAH.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k5-jf/README.md
+기아,K5,K5 2015 [경제형 5세대],K5_2015,JF.KOR.SOP.049.241120,JFAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k5-jf/README.md
+기아,K5,K5 Hybrid 2018 [경제형 5세대],K5_Hybrid_2018,JF_HEV_18MY.KOR.SOP.049.241120,JFBH.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k5-jf/README.md
+기아,K5,K5 2017 [경제형 5세대],K5_2017,JF_17MY.KOR.SOP.049.241120,JFBS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k5-jf/README.md
+기아,K5,The New K5 2018 / Hybrid 포함 [표준형 5세대 UVO],The_New_K5_2018_Hybrid_Standard_Gen5_UVO,JF_HEV_PE.KOR.SOP.061.250114.STD_H,JFCH.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k5-jf/README.md
+기아,K5,K5 2018 [경제형 5세대],K5_2018,JF_18MY.KOR.SOP.049.241120,JFCS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k5-jf/README.md
+기아,K5,The New K5 2018 [경제형 5세대],The_New_K5_2018,JF_18MY.KOR.SOP.049.241120,JFCS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k5-jf/README.md
+기아,K5,The New K5 2018 / Hybrid 포함 [표준형 5세대 UVO],The_New_K5_2018_Hybrid_Standard_Gen5_UVO,JF_PE.KOR.SOP.061.250114.STD_H,JFDS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/k5-jf/README.md
+현대,투싼,투싼 2018 [표준형 5세대 블루링크],TUCSON_2018_BlueLink,TLFL.KOR.SOP.V141.260114.STD_H,TLAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/tucson-tl/README.md
+기아,스포티지,스포티지 2015 [경제형 5세대],The_SUV_SPORTAGE_2015,QL.KOR.SOP.049.241120,QLAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sportage-ql/README.md
+기아,스포티지,스포티지 2017 [경제형 5세대],The_SUV_SPORTAGE_2017,QL_17MY.KOR.SOP.049.241120,QLBS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sportage-ql/README.md
+기아,스포티지,"스포티지 2017 / 2018, 2020 포함 [표준형 5세대 UVO]",Sportage_2017_2018_2020_Standard_Gen5_UVO,QL_17MY2.KOR.SOP.061.250114.STD_H,QLCS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sportage-ql/README.md
+기아,스포티지,스포티지 2017 [표준형 5세대],The_SUV_SPORTAGE2_2017,QL_17MY2.KOR.SOP.061.250114.STD_M,QLCS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sportage-ql/README.md
+기아,스포티지,"스포티지 2017 / 2018, 2020 포함 [표준형 5세대 UVO]",Sportage_2017_2018_2020_Standard_Gen5_UVO,QL_PE.KOR.SOP.061.250114.STD_H,QLDS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sportage-ql/README.md
+기아,스포티지,"스포티지 2017 / 2018, 2020 포함 [표준형 5세대 UVO]",Sportage_2017_2018_2020_Standard_Gen5_UVO,QL_PE.KOR.SOP.061.250114.STD_H,QLES.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sportage-ql/README.md
+기아,스포티지,"스포티지 2017 / 2018, 2020 포함 [표준형 5세대 UVO]",Sportage_2017_2018_2020_Standard_Gen5_UVO,QL_20MY.KOR.SOP.061.250114.STD_H,QLFS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/sportage-ql/README.md
+기아,레이,The New 레이 [표준형 5세대],The_New_RAY,TAM_PE.KOR.SOP.061.250114.STD_M,TAMAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/ray-tam/README.md
+기아,레이,The New 레이 [표준형 5세대],The_New_RAY,TAM_PE.KOR.SOP.061.250114.STD_M,TAMBS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/ray-tam/README.md
+기아,니로,니로 Electric [표준형 5세대 UVO],NIRO_EV_UVO,DE_EV.KOR.SOP.061.250114.STD_H,DEAE.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/niro-de/README.md
+기아,니로,니로 / 2018 포함 [경제형 5세대],Niro_2018_Compact_Gen5,DE_HEV.KOR.SOP.049.241120,DEAH.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/niro-de/README.md
+기아,니로,니로 2019 / Plug-in Hybrid 포함 [표준형 5세대 UVO],Niro_2019_Plug_In_Hybrid_Standard_Gen5_UVO,DE_PHEV.KOR.SOP.061.250114.STD_H,DEAP.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/niro-de/README.md
+기아,니로,니로 Electric [표준형 5세대 UVO],NIRO_EV_UVO,DE_EV.KOR.SOP.061.250114.STD_H,DEBE.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/niro-de/README.md
+기아,니로,니로 / 2018 포함 [경제형 5세대],Niro_2018_Compact_Gen5,DE_HEV_17MY.KOR.SOP.049.241120,DEBH.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/niro-de/README.md
+기아,니로,니로 2019 / Plug-in Hybrid 포함 [표준형 5세대 UVO],Niro_2019_Plug_In_Hybrid_Standard_Gen5_UVO,DE_HEV_19MY.KOR.SOP.061.250114.STD_H,DECH.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/niro-de/README.md
+기아,니로,니로 2019 [표준형 5세대],NIRO_2019_Navigation,DE_HEV_19MY.KOR.SOP.061.250114.STD_M,DECH.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/niro-de/README.md
+기아,스토닉,스토닉 [경제형 5세대],STONIC,YB.KOR.SOP.049.241120,YBAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/stonic-yb/README.md
+기아,스토닉,스토닉 2019 [표준형 5세대],STONIC_2019,YB.KOR.SOP.061.250114.STD_M,YBBS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/stonic-yb/README.md
+기아,스토닉,2020 스토닉 [표준형 5세대 UVO],STONIC_2020_UVO,YB_CUV_20MY.KOR.SOP.061.250114.STD_H,YBCS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/stonic-yb/README.md
+기아,K9,"The K9 / 2020, 2021 포함 [고급형 5세대 Kia Connect]",The_K9_2020_2021_Premium_Gen5_Kia_Connect,RJ.KOR.P5.001.039.260821,RJAS.P5BLC.KR,국내 P5 파일 대조 · 마이컴 미확인,evidence/k9-rj/README.md
+기아,K9,"The K9 / 2020, 2021 포함 [고급형 5세대 Kia Connect]",The_K9_2020_2021_Premium_Gen5_Kia_Connect,RJ.KOR.P5.001.039.260821,RJBS.P5BLC.KR,국내 P5 파일 대조 · 마이컴 미확인,evidence/k9-rj/README.md
+기아,K9,"The K9 / 2020, 2021 포함 [고급형 5세대 Kia Connect]",The_K9_2020_2021_Premium_Gen5_Kia_Connect,RJ.KOR.P5.001.039.260821,RJCS.P5BLC.KR,국내 P5 파일 대조 · 마이컴 미확인,evidence/k9-rj/README.md
+기아,모하비,모하비 2019 [표준형 5세대 UVO],MOHAVE_2019_UVO,HM.KOR.SOP.061.250114.STD_H,HMAS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/mohave-hm/README.md
+기아,모하비,모하비 2019 [표준형 5세대 UVO],MOHAVE_2019_UVO,HM.KOR.SOP.061.250114.STD_H,HMBS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/mohave-hm/README.md
+현대,베뉴,베뉴 [표준형 5세대 블루링크],VENUE_Bluelink,QX.KOR.SOP.V141.260114.STD_H,QXAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/venue-qx/README.md
+현대,아이오닉,아이오닉 Electric 2018 [표준형 5세대 블루링크],IONIQ_Electric_2018_BlueLink,AEEV.KOR.SOP.V141.260114.STD_H,AEAE.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/ioniq-ae/README.md
+현대,아이오닉,아이오닉 [경제형 5세대],IONIQ_Navigation,AE_HEV.KOR.SOP.049.241120,AEAH.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/ioniq-ae/README.md
+현대,아이오닉,"아이오닉 / 2018, Plug-in Hybrid 포함 [표준형 5세대 블루링크]",Ioniq_2018_Hybrid_Plug_in_Standard_Gen5_Bluelink,AEHEV.KOR.SOP.V141.260114.STD_H,AEAH.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/ioniq-ae/README.md
+현대,아이오닉,"아이오닉 / 2018, Plug-in Hybrid 포함 [표준형 5세대 블루링크]",Ioniq_2018_Hybrid_Plug_in_Standard_Gen5_Bluelink,AEPHEV.KOR.SOP.V141.260114.STD_H,AEAP.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/ioniq-ae/README.md
+현대,엑센트,엑센트 2018 / WIT 포함 [표준형 5세대],Accent_2018_WIT_Standard_Gen5,RB.KOR.SOP.V141.260114.STD_M,RBAS.S5AMN.D4AKR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/accent-rb/README.md
+현대,엑센트,엑센트 2018 / WIT 포함 [표준형 5세대],Accent_2018_WIT_Standard_Gen5,RB4I.KOR.SOP.V141.260114.STD_M,RBAS.S5AMN.D4KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/accent-rb/README.md
+현대,엑센트,엑센트 2018 / WIT 포함 [표준형 5세대],Accent_2018_WIT_Standard_Gen5,RB5A.KOR.SOP.V141.260114.STD_M,RBAS.S5AMN.D5AKR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/accent-rb/README.md
+현대,엑센트,엑센트 2018 / WIT 포함 [표준형 5세대],Accent_2018_WIT_Standard_Gen5,RB5I.KOR.SOP.V141.260114.STD_M,RBAS.S5AMN.D5KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/accent-rb/README.md
+기아,스팅어,"스팅어 / 2019, 2020 포함 [표준형 5세대 UVO]",Stinger_2019_2020_Standard_Gen5_UVO,CK.KOR.SOP.061.250114.STD_H,CKAS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/stinger-ck/README.md
+기아,스팅어,스팅어 [표준형 5세대],Stinger_Navigation,CK.KOR.SOP.061.250114.STD_M,CKAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/stinger-ck/README.md
+기아,스팅어,"스팅어 / 2019, 2020 포함 [표준형 5세대 UVO]",Stinger_2019_2020_Standard_Gen5_UVO,CK_19MY.KOR.SOP.061.250114.STD_H,CKBS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/stinger-ck/README.md
+기아,스팅어,"스팅어 / 2019, 2020 포함 [표준형 5세대 UVO]",Stinger_2019_2020_Standard_Gen5_UVO,CK_20MY.KOR.SOP.061.250114.STD_H,CKCS.S5ALC.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/stinger-ck/README.md
+기아,쏘울,The New 쏘울 [경제형 5세대],The_New_SOUL_Navigation,PS.KOR.SOP.049.241120,PSAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/soul-ps/README.md
+현대,벨로스터,벨로스터 2018 [표준형 5세대 블루링크],Veloster_2018_BlueLink,JS.KOR.SOP.V141.260114.STD_H,JSAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/veloster-js/README.md
+현대,벨로스터,벨로스터 N [표준형 5세대 블루링크],Veloster_N_BlueLink,JSN.KOR.SOP.V141.260114.STD_H,JSNAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/veloster-js/README.md
+현대,넥쏘,"넥쏘 / 2021, 2024 포함 [고급형 5세대 블루링크]",Nexo_2021_Premium_Gen5_Bluelink,FE.KOR.P5.001.039.260821,FEAF.P5BLC.KR,국내 P5 파일 대조 · 마이컴 미확인,evidence/nexo-fe/README.md
+현대,넥쏘,"넥쏘 / 2021, 2024 포함 [고급형 5세대 블루링크]",Nexo_2021_Premium_Gen5_Bluelink,FE.KOR.P5.001.039.260821,FECF.P5BLC.KR,국내 P5 파일 대조 · 마이컴 미확인,evidence/nexo-fe/README.md
+현대,i30,i30 2016 [표준형 5세대 블루링크],i30_2016_Bluelink,PD.KOR.SOP.V141.260114.STD_H,PDAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/i30-pd/README.md
+현대,i30,i30 2016 [표준형 5세대],i30_2016,PD.KOR.SOP.V141.260114.STD_M,PDAS.S5AMN.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/i30-pd/README.md
+현대,맥스크루즈,맥스크루즈 2018 [표준형 5세대 블루링크],MAXCRUZ_2018_BlueLink,NC18.KOR.SOP.V141.260114.STD_H,NCAS.S5AMC.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/maxcruz-nc/README.md
+현대,맥스크루즈,맥스크루즈 2018 [표준형 5세대],MAXCRUZ_2018_Navigation,NC18.KOR.SOP.V141.260114.STD_M,NCAS.S5AMN.KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/maxcruz-nc/README.md
+기아,카렌스,The New 카렌스 [경제형 5세대],The_New_CARENS,RP.KOR.SOP.049.241120,RPAS.S5ALN.KR,국내 배포 목록 대조 · 마이컴 미확인,evidence/carens-rp/README.md
+현대,i40,i40 2017 / 살룬 포함 [표준형 5세대 블루링크],i40_2017_Saloon_Standard_Gen5_Bluelink,VFSD.KOR.SOP.V141.260114.STD_H,VFAS.S5AMC.D4KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/i40-vf/README.md
+현대,i40,i40 2017 / 살룬 포함 [표준형 5세대 블루링크],i40_2017_Saloon_Standard_Gen5_Bluelink,VF.KOR.SOP.V141.260114.STD_H,VFAS.S5AMC.D5KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/i40-vf/README.md
+현대,i40,i40 2017 / 살룬 포함 [표준형 5세대],i40_2017_Saloon_Standard_Gen5,VFSD.KOR.SOP.V141.260114.STD_M,VFAS.S5AMN.D4KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/i40-vf/README.md
+현대,i40,i40 2017 / 살룬 포함 [표준형 5세대],i40_2017_Saloon_Standard_Gen5,VF.KOR.SOP.V141.260114.STD_M,VFAS.S5AMN.D5KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/i40-vf/README.md
+현대,i40,i40 2018 / 살룬 포함 [표준형 5세대 블루링크],i40_2018_Saloon_Standard_Gen5_Bluelink,VFPE2.KOR.SOP.V141.260114.STD_H,VFBS.S5AMC.D5KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/i40-vf/README.md
+현대,i40,i40 2018 / 살룬 포함 [표준형 5세대 블루링크],i40_2018_Saloon_Standard_Gen5_Bluelink,VFPE2SD.KOR.SOP.V141.260114.STD_H,VFBS.S5AMC.D5KR,마이컴 대조 · CAN 후보 · 내비 미검증,evidence/i40-vf/README.md

@@ -1,5 +1,7 @@
 package io.reikop.revia.dashboard;
 
+import static io.reikop.revia.i18n.UiText.t;
+
 import android.content.Context;
 import android.graphics.*;
 import android.os.SystemClock;
@@ -146,7 +148,7 @@ final class PhoneFace extends View {
         shown=from+(Math.max(0,target)-from)*(1-(1-t)*(1-t));
         canvas.save();canvas.scale(getWidth()/800f,getHeight()/480f);
         stripe(canvas,25,48,OtaFace.ICE);stripe(canvas,36,48,0xff4985b2);stripe(canvas,47,48,RED);
-        text(canvas,"휴대폰 연결",76,36,23,OtaFace.WHITE,1,Paint.Align.LEFT,150);
+        text(canvas,t("휴대폰 연결"),76,36,23,OtaFace.WHITE,1,Paint.Align.LEFT,150);
         line(canvas,220,26,220,47,EDGE,1);
         text(canvas,"PAN",237,37,17,SOFT,2,Paint.Align.LEFT,50);
         color(OtaFace.WHITE,0);paint.setShader(shade);bounds.set(24,73,776,324);

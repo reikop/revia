@@ -13,7 +13,7 @@ async function phoneLink(){
  const window={opener:source,addEventListener:(event,fn)=>{listeners[event]=fn}};
  const Records={panel:{open:false,showModal(){this.open=true}},start(){},note(){}};
  const dashboardAction=async cmd=>{requests.push(cmd);return 'PHONE'};
- vm.runInNewContext(bridge[0],{preview:false,location:{hash:'#vehicle-link'},window,Records,dashboardAction});
+ vm.runInNewContext(bridge[0],{rvText:key=>key,preview:false,location:{hash:'#vehicle-link'},window,Records,dashboardAction});
  listeners.load();
  assert.equal(messages[0].ready,true);
  const data={channel:'nweb-pair-2',modulus:'d'.repeat(512)};

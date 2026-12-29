@@ -1,4 +1,6 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 // The search centre belongs to this lookup only. It must not follow a place into
 // a bookmark, a vehicle message or a CSV export.
 const PlaceOrder=(()=>{
@@ -32,7 +34,7 @@ const PlaceOrder=(()=>{
   return 12742000*Math.asin(Math.sqrt(h));
  }
  function label(m){
-  if(m<10)return '10 m 이내';
+  if(m<10)return rvText('10 m 이내');
   return m<995?Math.round(m/10)*10+' m':(m/1000).toFixed(m<10000?1:0)+' km';
  }
  function rank(items,q,position){

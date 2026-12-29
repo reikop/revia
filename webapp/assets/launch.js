@@ -1,3 +1,4 @@
+var rvText = globalThis.rvText || (key => key);
 // The vehicle selects the exact hashes. Verify all bytes before parsing a
 // template, even if it came from IndexedDB or the installed HTTPS window.
 const parts=__PARTS__,names=Object.keys(parts);
@@ -17,7 +18,7 @@ if(/^#km-[a-f0-9]{24}$/.test(fragment)&&location.origin==='http://revia.local:87
  window.addEventListener('message',receive);
  async function measure(){
   retry.hidden=true;reply=null;
-  note.textContent='누적 주행거리를 확인하고 있어요.';
+  note.textContent=rvText('누적 주행거리를 확인하고 있어요.');
   try{
    for(let n=0;n<4;n++){
     reply=await local('/odometer');
@@ -28,12 +29,12 @@ if(/^#km-[a-f0-9]{24}$/.test(fragment)&&location.origin==='http://revia.local:87
   document.querySelector('i').hidden=true;
   if(/^[1-9][0-9]{0,5}$/.test(reply)){
    const km=document.querySelector('strong');km.hidden=false;
-   km.textContent=Number(reply).toLocaleString('ko-KR')+' km';
-   note.textContent='차량 누적 주행거리입니다. 차계부로 돌아가서 값이 비어 있으면 위 거리를 입력하세요.';
+   km.textContent=Number(reply).toLocaleString((globalThis.rvLocale||'ko-KR'))+' km';
+   note.textContent=rvText('차량 누적 주행거리입니다. 차계부로 돌아가서 값이 비어 있으면 위 거리를 입력하세요.');
    if(source)source.postMessage({channel,nonce,km:reply},site);
   }else{
-   note.textContent=reply==='CAMERA'?'후방 화면을 닫고 다시 조회하세요.':'거리를 읽지 못했어요. 내비 계기판과 블루투스 연결을 확인하세요.';
-   retry.textContent='거리 다시 조회';retry.hidden=false;
+   note.textContent=reply==='CAMERA'?rvText('후방 화면을 닫고 다시 조회하세요.'):rvText('거리를 읽지 못했어요. 내비 계기판과 블루투스 연결을 확인하세요.');
+   retry.textContent=rvText('거리 다시 조회');retry.hidden=false;
   }
  }
  retry.onclick=measure;measure();return;
@@ -123,9 +124,9 @@ async function start(){
  await storage(false);
  await phone();
  if(missing().length){
-  note.textContent='처음 한 번만 차량에서 화면 파일을 받아요. 다음부터는 저장된 화면으로 바로 열려요.';
+  note.textContent=rvText('처음 한 번만 차량에서 화면 파일을 받아요. 다음부터는 저장된 화면으로 바로 열려요.');
   await Promise.all(missing().map(download));
-  note.textContent='화면을 여는 중이에요.';
+  note.textContent=rvText('화면을 여는 중이에요.');
  }
  if(changed.size)await storage(true);
  const decode=name=>new TextDecoder('utf-8',{fatal:true}).decode(values.get(name));
@@ -141,7 +142,7 @@ async function start(){
  document.close();
 }
 start().catch(()=>{
- note.textContent='화면을 받지 못했어요. 차량 연결을 확인하고 다시 시도해 주세요.';
+ note.textContent=rvText('화면을 받지 못했어요. 차량 연결을 확인하고 다시 시도해 주세요.');
  document.querySelector('i').hidden=true;
  retry.hidden=false;retry.onclick=()=>location.reload();
 });

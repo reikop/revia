@@ -1,5 +1,7 @@
 package io.reikop.revia.dashboard;
 
+import static io.reikop.revia.i18n.UiText.t;
+
 import android.app.*;
 import android.content.*;
 import android.os.*;
@@ -47,9 +49,10 @@ public final class WebSession extends Service implements Stream.Source,Runnable 
     public IBinder onBind(Intent i){return null;}
     public void onCreate(){
         super.onCreate();
+        io.reikop.revia.i18n.LanguageSettings.init(this);
         DriveSync.attach(this);
         Notification notice=new Notification.Builder(this).setSmallIcon(android.R.drawable.stat_notify_sync)
-            .setContentTitle("REVIA").setContentText("휴대폰 연결")
+            .setContentTitle("REVIA").setContentText(t("휴대폰 연결"))
             .setContentIntent(PendingIntent.getActivity(this,0,new Intent(this,DashboardActivity.class),0))
             .setOngoing(true).setPriority(Notification.PRIORITY_MIN).build();
         startForeground(8797,notice);
@@ -176,6 +179,7 @@ public final class WebSession extends Service implements Stream.Source,Runnable 
     private void viewer(final boolean active){
         if(active==viewer)return;
         viewer=active;
+        Usage.viewer(this,active);
         ui.post(new Runnable(){public void run(){
             if(!closed)vehicle.webViewer(active,DashboardActivity.resumed||FloatService.wanted);
         }});

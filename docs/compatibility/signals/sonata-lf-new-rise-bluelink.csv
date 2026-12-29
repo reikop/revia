@@ -1,0 +1,92 @@
+﻿key,group,label,kind,address,length,position,field,unit,formula,valid,use,odex,micom,detail
+speed,주행,차량 속도,CAN 후보,0x4F1,4,B2[0]+B1,CLU11.CF_Clu_Vanz,km/h 또는 mph,x × 0.5,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L104 · LF 5/5 · 슬롯 44 · RAM 0x400119A6 / 0x40011842 · 내부 0x118 · 읽기 0x0A16CE / 0x09F75E · 분기 0 (처리 함수 없음)
+speed_frac,주행,계기판 속도 소수부,CAN 후보,0x4F1,4,B0[7:6],CLU11.CF_Clu_VanzDecimal,코드,x × 0.125,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L103 · LF 5/5 · 슬롯 44 · RAM 0x400119A6 / 0x40011842 · 같은 위치·폭의 읽기 함수 미확인 · 계기판 속도에 더하는지 미확인
+speed_unit,주행,속도 단위,CAN 후보,0x4F1,4,B2[1],CLU11.CF_Clu_SPEED_UNIT,단위,0 km/h · 1 mph,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L105 · LF 5/5 · 슬롯 44 · RAM 0x400119A6 / 0x40011842 · 내부 0x119 · 읽기 0x0A6144 / 0x0A41D4 · 분기 0 (처리 함수 없음)
+dimmer,차체,계기판 밝기,CAN 후보,0x4F1,4,B2[7:3],CLU11.CF_Clu_RheostatLevel,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L107 · LF 5/5 · 슬롯 44 · RAM 0x400119A6 / 0x40011842 · 같은 위치·폭의 읽기 함수 미확인
+wheel_fl,바퀴,앞 왼쪽 휠,CAN 후보,0x386,8,B1[5:0]+B0,WHL_SPD11.WHL_SPD_FL,km/h,x × 0.03125,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L355 · LF 5/5 · 슬롯 49 · RAM 0x40011B58 / 0x400119F4 · 내부 0x130 · 읽기 0x0A1772 / 0x09F802 · 분기 0 (처리 함수 없음)
+wheel_fr,바퀴,앞 오른쪽 휠,CAN 후보,0x386,8,B3[5:0]+B2,WHL_SPD11.WHL_SPD_FR,km/h,x × 0.03125,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L356 · LF 5/5 · 슬롯 49 · RAM 0x40011B58 / 0x400119F4 · 내부 0x131 · 읽기 0x0A17A8 / 0x09F838 · 분기 0 (처리 함수 없음)
+wheel_rl,바퀴,뒤 왼쪽 휠,CAN 후보,0x386,8,B5[5:0]+B4,WHL_SPD11.WHL_SPD_RL,km/h,x × 0.03125,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L357 · LF 5/5 · 슬롯 49 · RAM 0x40011B58 / 0x400119F4 · 내부 0x132 · 읽기 0x0A17DE / 0x09F86E · 분기 0 (처리 함수 없음)
+wheel_rr,바퀴,뒤 오른쪽 휠,CAN 후보,0x386,8,B7[5:0]+B6,WHL_SPD11.WHL_SPD_RR,km/h,x × 0.03125,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L358 · LF 5/5 · 슬롯 49 · RAM 0x40011B58 / 0x400119F4 · 내부 0x133 · 읽기 0x0A1814 / 0x09F8A4 · 분기 0 (처리 함수 없음)
+steer,주행,조향각,CAN 후보,0x2B0,5,B1+B0,SAS11.SAS_Angle,°,int16(x) × 0.1,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L152 · LF 5/5 · 슬롯 55 · RAM 0x40011A3A / 0x400118D6 · 내부 0x168 · 읽기 0x0A187E / 0x09F90E · 분기 0 (처리 함수 없음)
+steer_rate,주행,조향 속도,CAN 후보,0x2B0,5,B2,SAS11.SAS_Speed,°/s,x × 4,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L153 · LF 5/5 · 슬롯 55 · RAM 0x40011A3A / 0x400118D6 · 내부 0x169 · 읽기 0x0A6514 / 0x0A45A4 · 분기 0 (처리 함수 없음)
+sas_status,주행,조향 센서 상태,CAN 후보,0x2B0,5,B3,SAS11.SAS_Stat,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L154 · LF 5/5 · 슬롯 55 · RAM 0x40011A3A / 0x400118D6 · 내부 0x16A · 읽기 0x0A651E / 0x0A45AE · 분기 0 (처리 함수 없음)
+pedal,주행,가속 페달,CAN 후보,0x329,8,B6,EMS12.PV_AV_CAN,%,x × 0.3906,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1076 · LF 5/5 · 슬롯 53 · RAM 0x400119D2 / 0x4001186E · 내부 0x159 · 읽기 0x0A6464 / 0x0A44F4 · 분기 0 (처리 함수 없음)
+throttle,주행,스로틀,CAN 후보,0x329,8,B5,EMS12.TPS,%,x × 0.4694836 − 15.0234742,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1075 · LF 5/5 · 슬롯 53 · RAM 0x400119D2 / 0x4001186E · 내부 0x158 · 읽기 0x0A645A / 0x0A44EA · 분기 0 (처리 함수 없음)
+engine_temp,엔진,엔진 온도,CAN 후보,0x329,8,B1,EMS12.TEMP_ENG,온도 코드,x × 0.75 − 48,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1064 · LF 5/5 · 슬롯 53 · RAM 0x400119D2 / 0x4001186E · 내부 0x14D · 읽기 0x0A63C8 / 0x0A4458 · 분기 0 (처리 함수 없음) · 센서 위치와 단위 미확인
+oil,엔진,오일 온도,CAN 후보,0x492,8,B4,EMS19.CR_Ems_EngOilTemp,온도 코드,x × 0.75 − 40,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L242 · LF 5/5 · 슬롯 45 · RAM 0x400119F2 / 0x4001188E · 내부 0x121 · 읽기 0x0A61A0 / 0x0A4230 · 분기 0 (처리 함수 없음) · 실제 단위 미확인
+engine_state,엔진,엔진 상태 코드,CAN 후보,0x260,8,B3[6:4],EMS16.ENG_STAT,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L621 · LF 5/5 · 슬롯 56 · RAM 0x400119EA / 0x40011886 · 내부 0x174 · 읽기 0x0A659A / 0x0A462A · 분기 0 (처리 함수 없음) · 엔진 가동 코드 미확인
+driver_door,차체,운전석 문,CAN 후보,0x541,8,B1[1:0],CGW1.CF_Gway_DrvDrSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L917 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0DA · 읽기 0x0A5DF0 / 0x0A3E80 · 분기 0 (처리 함수 없음)
+passenger_door,차체,동승석 문,CAN 후보,0x541,8,B4[3],CGW1.CF_Gway_AstDrSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L933 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0EA · 읽기 0x0A5ED0 / 0x0A3F60 · 분기 0 (처리 함수 없음)
+driver_belt,차체,운전석 안전벨트,CAN 후보,0x541,8,B1[3:2],CGW1.CF_Gway_DrvSeatBeltSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L918 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0DB · 읽기 0x0A5DFE / 0x0A3E8E · 분기 0 (처리 함수 없음)
+turn_left,차체,좌측 방향지시등,CAN 후보,0x541,8,B2[4:3],CGW1.CF_Gway_TurnSigLh,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L923 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0E0 · 읽기 0x0A5E44 / 0x0A3ED4 · 분기 0 (처리 함수 없음)
+turn_right,차체,우측 방향지시등,CAN 후보,0x541,8,B7[7:6],CGW1.CF_Gway_TurnSigRh,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L955 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0FD · 읽기 0x0A5FDA / 0x0A406A · 분기 0 (처리 함수 없음)
+ign1,전원,시동 IGN1,CAN 후보,0x541,8,B7[2],CGW1.CF_Gway_Ign1,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L952 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 같은 위치·폭의 읽기 함수 미확인
+ign2,전원,시동 IGN2,CAN 후보,0x541,8,B7[3],CGW1.CF_Gway_Ign2,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L953 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 같은 위치·폭의 읽기 함수 미확인
+parking_brake,차체,주차 브레이크,CAN 후보,0x541,8,B7[5:4],CGW1.CF_Gway_ParkBrakeSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L954 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0FC · 읽기 0x0A5FCC / 0x0A405C · 분기 0 (처리 함수 없음)
+low_fuel,트립,연료 부족 경고,CAN 후보,0x50C,8,B0[1:0],CLU13.CF_Clu_LowfuelWarn,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1356 · LF 5/5 · 슬롯 40 · RAM 0x400119AE / 0x4001184A · 내부 0x103 · 읽기 0x0A602E / 0x0A40BE · 분기 0 (처리 함수 없음)
+dte,트립,주행 가능 거리,CAN 후보,0x50C,8,B4[1:0]+B3,CLU13.CF_Clu_DTE,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1364 · LF 5/5 · 슬롯 40 · RAM 0x400119AE / 0x4001184A · 내부 0x108 · 읽기 0x0A1696 / 0x09F726 · 분기 0 (처리 함수 없음)
+trip_unit,트립,트립 단위,CAN 후보,0x50C,8,B4[3:2],CLU13.CF_Clu_TripUnit,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1365 · LF 5/5 · 슬롯 40 · RAM 0x400119AE / 0x4001184A · 내부 0x109 · 읽기 0x0A606E / 0x0A40FE · 분기 0 (처리 함수 없음)
+fuel_display,트립,계기판 연료 표시,CAN 후보,0x50C,8,B2[6:2],CLU13.CF_Clu_FuelDispLvl,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1362 · LF 5/5 · 슬롯 40 · RAM 0x400119AE / 0x4001184A · 내부 0x107 · 읽기 0x0A605C / 0x0A40EC · 분기 0 (처리 함수 없음)
+climate_unit,공조,공조 표시 단위,CAN 후보,0x043,8,B0[1:0],DATC13.CF_Datc_TempDispUnit,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L878 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 내부 0x1CB · 읽기 0x0A69C6 / 0x0A4A56 · 분기 0 (처리 함수 없음)
+ion,좌석·공기,이온 클린,CAN 후보,0x043,8,B0[7:6],DATC13.CF_Datc_IonClean,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L880 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 같은 위치·폭의 읽기 함수 미확인
+recirc,공조,내기 순환,CAN 후보,0x043,8,B1[3:2],DATC13.CF_Datc_IntakeDisp,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L882 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 같은 위치·폭의 읽기 함수 미확인
+auto,공조,자동 공조,CAN 후보,0x043,8,B1[5:4],DATC13.CF_Datc_AutoDisp,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L883 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 같은 위치·폭의 읽기 함수 미확인
+def_front,공조,앞유리 성에 제거,CAN 후보,0x043,8,B1[7:6],DATC13.CF_Datc_FrDefLed,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L884 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 내부 0x1CC · 읽기 0x0A69D4 / 0x0A4A64 · 분기 0 (처리 함수 없음)
+aqs,좌석·공기,공기질 센서 표시,CAN 후보,0x043,8,B2[5:4],DATC13.CF_Datc_AqsDisp,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L887 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 같은 위치·폭의 읽기 함수 미확인
+ac,공조,에어컨,CAN 후보,0x043,8,B2[7:6],DATC13.CF_Datc_AcDisp,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L888 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 같은 위치·폭의 읽기 함수 미확인
+dual,공조,좌우 독립,CAN 후보,0x043,8,B3[7:6],DATC13.CF_Datc_DualDisp,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L891 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 같은 위치·폭의 읽기 함수 미확인
+auto_rear,공조,후석 자동,CAN 후보,0x043,8,B5[1:0],DATC13.CF_Datc_RearAutoDisp,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L894 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 같은 위치·폭의 읽기 함수 미확인
+fan_rear,공조,후석 송풍,CAN 후보,0x043,8,B6[7:4],DATC13.CF_Datc_RearBlwDisp,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L899 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 같은 위치·폭의 읽기 함수 미확인
+fan_main,공조,주 송풍,CAN 후보,0x043,8,B7[7:4],DATC13.CF_Datc_FrontBlwDisp,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L901 · LF 5/5 · 슬롯 64 · RAM 0x400119BE / 0x4001185A · 내부 0x1CD · 읽기 0x0A69E2 / 0x0A4A72 · 분기 0 (처리 함수 없음)
+brake_light,차체,제동등,CAN 후보,0x394,8,B1[3],TCS13.BrakeLight,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L191 · LF 5/5 · 슬롯 48 · RAM 0x40011A48 / 0x400118E4 · 같은 위치·폭의 읽기 함수 미확인
+brake_switch,주행,운전자 제동,CAN 후보,0x394,8,B6[7],TCS13.DriverBraking,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L208 · LF 5/5 · 슬롯 48 · RAM 0x40011A48 / 0x400118E4 · 같은 위치·폭의 읽기 함수 미확인
+parking_brake,차체,주차 브레이크,CAN 후보,0x394,8,B6[5],TCS13.PBRAKE_ACT,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L206 · LF 5/5 · 슬롯 48 · RAM 0x40011A48 / 0x400118E4 · 내부 0x12E · 읽기 0x0A624E / 0x0A42DE · 분기 0 (처리 함수 없음)
+auto_hold,차체,오토 홀드,CAN 후보,0x507,4,B3[7:5],TCS15.AVH_LAMP,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1391 · LF 5/5 · 슬롯 41 · RAM 0x40011A50 / 0x400118EC · 같은 위치·폭의 읽기 함수 미확인
+abs_warn,차체,ABS 경고등,CAN 후보,0x507,4,B0[0],TCS15.ABS_W_LAMP,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1381 · LF 5/5 · 슬롯 41 · RAM 0x40011A50 / 0x400118EC · 내부 0x10D · 읽기 0x0A60A6 / 0x0A4136 · 분기 0 (처리 함수 없음)
+tcs_off,차체,TCS OFF 표시,CAN 후보,0x507,4,B0[2:1],TCS15.TCS_OFF_LAMP,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1382 · LF 5/5 · 슬롯 41 · RAM 0x40011A50 / 0x400118EC · 같은 위치·폭의 읽기 함수 미확인
+odo,트립,누적 거리,CAN 후보,0x5B0,4,B2+B1+B0,CLU12.CF_Clu_Odometer,km,x × 0.1,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L149 · LF 5/5 · 슬롯 31 · RAM 0x400119AA / 0x40011846 · 내부 0x0A5 · 읽기 0x0A14AC / 0x09F53C · 분기 0 (처리 함수 없음) · 0xFFFFFF는 DBC 범위 밖. 계기판 대조 전
+ign_sw,전원,시동 스위치,CAN 후보,0x541,8,B0[2:0],CGW1.CF_Gway_IGNSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L913 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0D6 · 읽기 0x0A5DB8 / 0x0A3E48 · 분기 0 (처리 함수 없음) · ACC 및 엔진 가동과 구분
+trunk,차체,트렁크 스위치,CAN 후보,0x541,8,B1[5:4],CGW1.CF_Gway_TrunkTgSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L919 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0DC · 읽기 0x0A5E0C / 0x0A3E9C · 분기 0 (처리 함수 없음)
+hood,차체,후드 스위치,CAN 후보,0x541,8,B2[2:1],CGW1.CF_Gway_HoodSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L922 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0DF · 읽기 0x0A5E36 / 0x0A3EC6 · 분기 0 (처리 함수 없음)
+passenger_belt,차체,동승석 안전벨트,CAN 후보,0x541,8,B1[7:6],CGW1.CF_Gway_AstSeatBeltSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L920 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0DD · 읽기 0x0A5E1A / 0x0A3EAA · 분기 0 (처리 함수 없음)
+rain_sensor,센서,빗물 센서 상태,CAN 후보,0x541,8,B3[6:4],CGW1.CF_Gway_RainSnsState,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L929 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0E6 · 읽기 0x0A5E98 / 0x0A3F28 · 분기 0 (처리 함수 없음)
+lo_beam,차체,하향등,CAN 후보,0x541,8,B3[7],CGW1.CF_Gway_HeadLampLow,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L930 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0E7 · 읽기 0x0A5EA6 / 0x0A3F36 · 분기 0 (처리 함수 없음)
+hi_beam,차체,상향등,CAN 후보,0x541,8,B4[0],CGW1.CF_Gway_HeadLampHigh,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L931 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0E8 · 읽기 0x0A5EB4 / 0x0A3F44 · 분기 0 (처리 함수 없음)
+hazard,차체,비상등 스위치,CAN 후보,0x541,8,B4[2:1],CGW1.CF_Gway_HazardSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L932 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0E9 · 읽기 0x0A5EC2 / 0x0A3F52 · 분기 0 (처리 함수 없음)
+auto_wiper,차체,자동 와이퍼 스위치,CAN 후보,0x541,8,B3[3],CGW1.CF_Gway_WiperAutoSw,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L928 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0E5 · 읽기 0x0A5E8A / 0x0A3F1A · 분기 0 (처리 함수 없음)
+standstill,주행,정차 상태,CAN 후보,0x394,8,B5[7],TCS13.StandStill,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L203 · LF 5/5 · 슬롯 48 · RAM 0x40011A48 / 0x400118E4 · 같은 위치·폭의 읽기 함수 미확인
+battery_lamp,전원,배터리 경고등,CAN 후보,0x492,8,B5[2],EMS19.BAT_LAMP_STAT,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L244 · LF 5/5 · 슬롯 45 · RAM 0x400119F2 / 0x4001188E · 내부 0x123 · 읽기 0x0A61B8 / 0x0A4248 · 분기 0 (처리 함수 없음)
+active_eco,주행,액티브 ECO,CAN 후보,0x50C,8,B4[7],CLU13.CF_Clu_ActiveEcoSW,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1367 · LF 5/5 · 슬롯 40 · RAM 0x400119AE / 0x4001184A · 같은 위치·폭의 읽기 함수 미확인
+drive_switch,주행,주행 모드 스위치,CAN 후보,0x50C,8,B2[1:0],CLU13.CF_Clu_DrivingModeSwi,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1361 · LF 5/5 · 슬롯 40 · RAM 0x400119AE / 0x4001184A · 같은 위치·폭의 읽기 함수 미확인
+rpm,엔진,엔진 회전수,CAN 후보,0x316,8,B3+B2,EMS11.N,rpm,x × 0.25,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1250 · LF 5/5 · 슬롯 54 · RAM 0x400119CA / 0x40011866 · 내부 0x163 · 읽기 0x0A184A / 0x09F8DA · 분기 0 (처리 함수 없음) · 실차 배율과 F_N_ENG 의미 미확인
+ign_key,전원,엔진 제어기 시동 키,CAN 후보,0x316,8,B0[0],EMS11.SWI_IGK,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1242 · LF 5/5 · 슬롯 54 · RAM 0x400119CA / 0x40011866 · 내부 0x15B · 읽기 0x0A6478 / 0x0A4508 · 분기 0 (처리 함수 없음) · 시동 스위치·엔진 가동과 구분
+rpm_flag,엔진,엔진 회전수 플래그,CAN 후보,0x316,8,B0[1],EMS11.F_N_ENG,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1243 · LF 5/5 · 슬롯 54 · RAM 0x400119CA / 0x40011866 · 내부 0x15C · 읽기 0x0A6486 / 0x0A4516 · 분기 0 (처리 함수 없음) · 유효·무효 극성 미확인. RPM 수치와 분리
+speed,주행,차량 속도,CAN 후보,0x316,8,B6,EMS11.VS,km/h,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1253 · LF 5/5 · 슬롯 54 · RAM 0x400119CA / 0x40011866 · 내부 0x166 · 읽기 0x0A64FC / 0x0A458C · 분기 0 (처리 함수 없음) · DBC 상한 254 km/h. 계기판 속도와 별도
+starter_relay,전원,스타터 릴레이,CAN 후보,0x541,8,B5[4],CGW1.CF_Gway_StarterRlyState,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L941 · LF 5/5 · 슬롯 38 · RAM 0x4001199E / 0x4001183A · 내부 0x0F2 · 읽기 0x0A5F40 / 0x0A3FD0 · 분기 0 (처리 함수 없음) · 릴레이 상태만으로 시동 완료 판정 불가
+engine_run,엔진,엔진 정상 가동 신호,CAN 후보,0x18F,8,B7[5],EMS_H12.CF_Ems_EngRunNorm,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L301 · LF 5/5 · 슬롯 59 · RAM 0x400119FA / 0x40011896 · 내부 0x19D · 읽기 0x0A6782 / 0x0A4812 · 분기 0 (처리 함수 없음) · 정상 가동의 실제 상태값·극성 미확인
+isg_state,엔진,ISG 상태,CAN 후보,0x18F,8,B4[5:3],EMS_H12.CF_Ems_IsgStat,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L287 · LF 5/5 · 슬롯 59 · RAM 0x400119FA / 0x40011896 · 내부 0x18F · 읽기 0x0A66C2 / 0x0A4752 · 분기 0 (처리 함수 없음) · 공회전 정지·재시동 코드 미확인
+idle_target,엔진,목표 공회전 회전수,CAN 후보,0x18F,8,B5,EMS_H12.R_NEngIdlTgC,rpm,x × 10,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L290 · LF 5/5 · 슬롯 59 · RAM 0x400119FA / 0x40011896 · 내부 0x192 · 읽기 0x0A66EC / 0x0A477C · 분기 0 (처리 함수 없음) · 목표값. 현재 RPM과 분리
+tcu_gear,주행,변속기 현재 기어 코드,CAN 후보,0x112,8,B1[3:0],TCU12.CUR_GR,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1306 · LF 5/5 · 슬롯 61 · RAM 0x40011A5C / 0x400118F8 · 내부 0x1B2 · 읽기 0x0A6898 / 0x0A4928 · 분기 0 (처리 함수 없음) · 공개 표는 0 P · 1~8 D · 14 R. N은 정의되지 않음. 실차 단수 미확인
+speed,주행,차량 속도,CAN 후보,0x112,8,B2,TCU12.VS_TCU,km/h,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L1309 · LF 5/5 · 슬롯 61 · RAM 0x40011A5C / 0x400118F8 · 내부 0x1B5 · 읽기 0x0A68C2 / 0x0A4952 · 분기 0 (처리 함수 없음) · DBC 상한 254 km/h. 계기판 속도와 별도
+battery_v,전원,배터리 전압,CAN 후보,0x549,8,B4[5:0]+B3,BAT11.BAT_SNSR_V,V,x × 0.001 + 6,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L824 · LF 5/5 · 슬롯 35 · RAM 0x40011996 / 0x40011832 · 내부 0x0BD · 읽기 0x0A1586 / 0x09F616 · 분기 0 (처리 함수 없음)
+soc,전원,배터리 SOC,CAN 후보,0x549,8,B2,BAT11.BAT_SOC,%,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L823 · LF 5/5 · 슬롯 35 · RAM 0x40011996 / 0x40011832 · 내부 0x0BC · 읽기 0x0A5C88 / 0x0A3D18 · 분기 0 (처리 함수 없음)
+battery_i,전원,배터리 전류,CAN 후보,0x549,8,B1+B0,BAT11.BAT_SNSR_I,A,x × 0.01 − 327,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L822 · LF 5/5 · 슬롯 35 · RAM 0x40011996 / 0x40011832 · 내부 0x0BB · 읽기 0x0A1552 / 0x09F5E2 · 분기 0 (처리 함수 없음)
+battery_temp,전원,배터리 센서 온도,CAN 후보,0x549,8,B5[6:0]+B4[7:6],BAT11.BAT_SNSR_Temp,온도 코드,int9(x) × 0.5 − 40,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L825 · LF 5/5 · 슬롯 35 · RAM 0x40011996 / 0x40011832 · 내부 0x0BE · 읽기 0x0A15BE / 0x09F64E · 분기 0 (처리 함수 없음) · 9비트 부호 처리와 단위는 실차 미확인
+battery_soh,전원,배터리 SOH,CAN 후보,0x549,8,B6[6:0],BAT11.BAT_SOH,%,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L827 · LF 5/5 · 슬롯 35 · RAM 0x40011996 / 0x40011832 · 내부 0x0C0 · 읽기 0x0A5CA8 / 0x0A3D38 · 분기 0 (처리 함수 없음)
+battery_invalid,전원,배터리 센서 무효 표시,CAN 후보,0x549,8,B6[7],BAT11.BAT_SNSR_Invalid,코드,x,실차·내비 수신과 무효값 미확인,미연동,,,OPKR DBC L828 · LF 5/5 · 슬롯 35 · RAM 0x40011996 / 0x40011832 · 내부 0x0C1 · 읽기 0x0A5CB6 / 0x0A3D46 · 분기 0 (처리 함수 없음)
+acc,전원,ACC,마이컴 STDGEN5,0x8133,1,B0,ACC 상태 변경,상태,1 꺼짐 · 2 켜짐,실차·내비 수신 미확인,미연동,,0x05618A,ACC 모드 변경 인수. 엔진 가동과 별도
+acc,전원,ACC,마이컴 DAUDIOPLUS,0x8133,1,B0,ACC 상태 변경,상태,1 꺼짐 · 2 켜짐,실차·내비 수신 미확인,미연동,,0x0560E8,ACC 모드 변경 인수. 엔진 가동과 별도
+acc,전원,ACC,마이컴 STDGEN5,0x813D,25,B0,ACC 주기 상태,상태,0 꺼짐 · 1 켜짐,실차·내비 수신 미확인,미연동,,0x058BCA,상태 워드 최상위 비트. IGN1·IGN2와 별도
+acc,전원,ACC,마이컴 DAUDIOPLUS,0x813D,25,B0,ACC 주기 상태,상태,0 꺼짐 · 1 켜짐,실차·내비 수신 미확인,미연동,,0x058AA0,상태 워드 최상위 비트. IGN1·IGN2와 별도
+pulse_ch3,주행,채널 3 펄스 환산값,마이컴 STDGEN5,0x8131,2,B0+B1,채널 3 · 변경 시,코드,x,실차·내비 수신 미확인,미연동,,0x057690,직전 값과 다를 때 조립. 펄스의 물리 단위 미확인
+pulse_ch3,주행,채널 3 펄스 환산값,마이컴 DAUDIOPLUS,0x8131,2,B0+B1,채널 3 · 변경 시,코드,x,실차·내비 수신 미확인,미연동,,0x0575B0,직전 값과 다를 때 조립. 펄스의 물리 단위 미확인
+pulse_ch3,주행,채널 3 펄스 환산값,마이컴 STDGEN5,0x813D,25,B6+B7,채널 3 · 주기 상태,코드,x,실차·내비 수신 미확인,미연동,,0x058BE4,0x8131과 같은 환산값. 계기판 속도와 구분
+pulse_ch3,주행,채널 3 펄스 환산값,마이컴 DAUDIOPLUS,0x813D,25,B6+B7,채널 3 · 주기 상태,코드,x,실차·내비 수신 미확인,미연동,,0x058ABA,0x8131과 같은 환산값. 계기판 속도와 구분
+rheo_duty,차체,조명 펄스 보정값,마이컴 STDGEN5,0x813D,25,B3+B4,채널 4 · PULSE DUTY,코드,x,실차·내비 수신 미확인,미연동,,0x058BDC,"입력 0이면 0, 아니면 5를 더한 값. 실제 밝기 단계 미확인"
+rheo_duty,차체,조명 펄스 보정값,마이컴 DAUDIOPLUS,0x813D,25,B3+B4,채널 4 · PULSE DUTY,코드,x,실차·내비 수신 미확인,미연동,,0x058AB2,"입력 0이면 0, 아니면 5를 더한 값. 실제 밝기 단계 미확인"
+unlock_input,차체,잠금 해제 관련 입력,마이컴 STDGEN5,0xC40C,17,B2,복합 이벤트 입력 비트,0 또는 1,x,실차·내비 수신 미확인,미연동,,0x0489C2,0x168 B2[2] 복사. 복합 판정의 입력 중 하나로 단독 의미 미확인
+unlock_input,차체,잠금 해제 관련 입력,마이컴 DAUDIOPLUS,0xC40C,17,B2,복합 이벤트 입력 비트,0 또는 1,x,실차·내비 수신 미확인,미연동,,0x0489C2,0x168 B2[2] 복사. 복합 판정의 입력 중 하나로 단독 의미 미확인
+door_input,차체,문 열림 조건,마이컴 STDGEN5,0x813D,25,B15,문 열림 상태 비트,0 또는 1,x,실차·내비 수신 미확인,미연동,,0x058C1C,0x1DF B5[1:0]이 1인 조건과 상태 워드 비트 11. 문 위치 미확인
+door_input,차체,문 열림 조건,마이컴 DAUDIOPLUS,0x813D,25,B15,문 열림 상태 비트,0 또는 1,x,실차·내비 수신 미확인,미연동,,0x058AF2,0x1DF B5[1:0]이 1인 조건과 상태 워드 비트 11. 문 위치 미확인
+unlock_event,차체,문 잠금 해제 관련 표시,마이컴 STDGEN5,0x813D,25,B14,잠금 해제 등 복합 조건,0 또는 1,x,실차·내비 수신 미확인,미연동,,0x058C18,"0x16A, 0x168 및 내부 상태가 관여. 잠금 해제 단독 판정 불가"
+unlock_event,차체,문 잠금 해제 관련 표시,마이컴 DAUDIOPLUS,0x813D,25,B14,잠금 해제 등 복합 조건,0 또는 1,x,실차·내비 수신 미확인,미연동,,0x058AEE,"0x16A, 0x168 및 내부 상태가 관여. 잠금 해제 단독 판정 불가"

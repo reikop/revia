@@ -6,6 +6,8 @@
 package ui
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"context"
 	"crypto/rand"
 	_ "embed"
@@ -186,10 +188,10 @@ func (s *Server) Serve() error {
 // Browse opens an already started page in the browser and waits like Serve.
 func (s *Server) Browse(url string) error {
 	s.ping()
-	fmt.Println("REVIA USB 도구:", url)
+	fmt.Println(display.Text("REVIA USB 도구:", "REVIA USB tool:"), url)
 	if s.opt.Open != nil {
 		if err := s.opt.Open(url); err != nil {
-			fmt.Println("브라우저를 열지 못했습니다. 위 주소를 브라우저에 붙여 넣으세요.")
+			fmt.Println(display.Text("브라우저를 열지 못했습니다. 위 주소를 브라우저에 붙여 넣으세요.", "Cannot open browser. Paste the address above into your browser."))
 		}
 	}
 	tick := time.NewTicker(2 * time.Second)
@@ -218,7 +220,7 @@ func (s *Server) Handler(host string) http.Handler {
 	mux.HandleFunc("GET "+p+"{$}", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Content-Security-Policy", "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'")
-		w.Write(page)
+		w.Write(localPage)
 	})
 	mux.HandleFunc("GET "+p+"api/state", s.state)
 	mux.HandleFunc("POST "+p+"api/ping", func(w http.ResponseWriter, r *http.Request) { s.ping(); reply(w, nil, nil) })
@@ -227,7 +229,7 @@ func (s *Server) Handler(host string) http.Handler {
 		busy := s.job != nil && s.job.Running
 		s.mu.Unlock()
 		if busy {
-			reply(w, nil, fmt.Errorf("작업 중에는 끝낼 수 없습니다"))
+			reply(w, nil, fmt.Errorf("%s", display.Text("작업 중에는 끝낼 수 없습니다", "Cannot exit during a job")))
 			return
 		}
 		reply(w, nil, nil)
@@ -373,7 +375,7 @@ type request struct {
 func (s *Server) action(w http.ResponseWriter, r *http.Request) {
 	var req request
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&req); err != nil {
-		reply(w, nil, fmt.Errorf("잘못된 요청"))
+		reply(w, nil, fmt.Errorf("%s", display.Text("잘못된 요청", "Invalid request")))
 		return
 	}
 	kind := r.PathValue("action")
@@ -384,8 +386,8 @@ func (s *Server) action(w http.ResponseWriter, r *http.Request) {
 	case "write":
 		run = s.write
 	case "format":
-		if req.Confirm != "포맷" {
-			reply(w, nil, fmt.Errorf("확인 문구가 맞지 않습니다"))
+		if req.Confirm != display.Text("포맷", "FORMAT") {
+			reply(w, nil, fmt.Errorf("%s", display.Text("확인 문구가 맞지 않습니다", "Confirmation does not match")))
 			return
 		}
 		run = func(j *Job, d drives.Drive) error { return s.format(j, d, req.Size) }
@@ -394,7 +396,7 @@ func (s *Server) action(w http.ResponseWriter, r *http.Request) {
 			if err := s.opt.Eject(d); err != nil {
 				return err
 			}
-			j.add("USB를 꺼냈습니다. 이제 뽑아도 됩니다.")
+			j.add(display.Text("USB를 꺼냈습니다. 이제 뽑아도 됩니다.", "USB ejected. Safe to remove."))
 			return nil
 		}
 	default:
@@ -404,7 +406,7 @@ func (s *Server) action(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
 	if s.job != nil && s.job.Running {
 		s.mu.Unlock()
-		reply(w, nil, fmt.Errorf("다른 작업이 진행 중입니다"))
+		reply(w, nil, fmt.Errorf("%s", display.Text("다른 작업이 진행 중입니다", "Another job is running")))
 		return
 	}
 	j := &Job{Kind: kind, Drive: req.ID, Running: true, Started: time.Now(), Log: []string{}}
@@ -441,7 +443,7 @@ func (s *Server) find(id string) (drives.Drive, error) {
 			return d, nil
 		}
 	}
-	return drives.Drive{}, fmt.Errorf("USB를 찾지 못했습니다 (빠졌거나 바뀌었습니다)")
+	return drives.Drive{}, fmt.Errorf("%s", display.Text("USB를 찾지 못했습니다 (빠졌거나 바뀌었습니다)", "USB removed or changed"))
 }
 
 func (s *Server) check(j *Job, d drives.Drive, deep bool) error {
@@ -449,26 +451,26 @@ func (s *Server) check(j *Job, d drives.Drive, deep bool) error {
 	st := s.stick(d.Mount)
 	switch st.State {
 	case "ok":
-		f = append(f, drives.Finding{Item: "업데이트 파일", Status: drives.OK, Message: "버전 " + st.Release + ", 서명·해시 정상"})
+		f = append(f, drives.Finding{Item: display.Text("업데이트 파일", "Update file"), Status: drives.OK, Message: display.Text("버전 ", "Version ") + st.Release + display.Text(", 서명·해시 정상", ", signature and hashes valid")})
 	case "bad":
-		f = append(f, drives.Finding{Item: "업데이트 파일", Status: drives.Fail, Message: st.Problem})
+		f = append(f, drives.Finding{Item: display.Text("업데이트 파일", "Update file"), Status: drives.Fail, Message: st.Problem})
 	default:
-		f = append(f, drives.Finding{Item: "업데이트 파일", Status: drives.Warn, Message: "아직 없습니다"})
+		f = append(f, drives.Finding{Item: display.Text("업데이트 파일", "Update file"), Status: drives.Warn, Message: display.Text("아직 없습니다", "None yet")})
 	}
 	s.mu.Lock()
 	j.Findings = f
 	s.mu.Unlock()
 	if deep && d.Mount != "" {
-		j.add("디스크 오류 검사 중… (몇 분 걸릴 수 있습니다)")
-		j.set(0, "디스크 오류 검사 중")
+		j.add(display.Text("디스크 오류 검사 중… (몇 분 걸릴 수 있습니다)", "Checking disk for errors (may take minutes)…"))
+		j.set(0, display.Text("디스크 오류 검사 중", "Checking disk"))
 		out, err := s.opt.Verify(d)
 		if out != "" {
 			j.add(tail(out, 12))
 		}
 		if err != nil {
-			return fmt.Errorf("디스크 오류 검사에서 문제가 나왔습니다: %v", err)
+			return fmt.Errorf(display.Text("디스크 오류 검사에서 문제가 나왔습니다: %v", "Disk check found problems: %v"), err)
 		}
-		j.add("디스크 오류 검사: 이상 없음")
+		j.add(display.Text("디스크 오류 검사: 이상 없음", "Disk check passed"))
 	}
 	return nil
 }
@@ -483,12 +485,12 @@ func tail(s string, n int) string {
 
 func (s *Server) write(j *Job, d drives.Drive) error {
 	if d.Mount == "" {
-		return fmt.Errorf("USB가 마운트되지 않았습니다")
+		return fmt.Errorf("%s", display.Text("USB가 마운트되지 않았습니다", "USB not mounted"))
 	}
 	if d.FS != "FAT32" {
-		return fmt.Errorf("USB가 %s입니다. 먼저 FAT32로 포맷하세요", d.FS)
+		return fmt.Errorf(display.Text("USB가 %s입니다. 먼저 FAT32로 포맷하세요", "USB uses %s. Format as FAT32 first."), d.FS)
 	}
-	j.add("최신 릴리스 확인")
+	j.add(display.Text("최신 릴리스 확인", "Checking latest release"))
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
 	defer cancel()
 	rel, err := s.opt.Latest(ctx)
@@ -496,52 +498,52 @@ func (s *Server) write(j *Job, d drives.Drive) error {
 		return err
 	}
 	if !rel.Has("revia-usb-update.zip") {
-		return fmt.Errorf("릴리스 %s에 USB 업데이트 파일이 없습니다", rel.Tag)
+		return fmt.Errorf(display.Text("릴리스 %s에 USB 업데이트 파일이 없습니다", "Release %s has no USB update"), rel.Tag)
 	}
-	j.add("릴리스 " + rel.Version + " 받는 중")
+	j.add(display.Text("릴리스 ", "Release ") + rel.Version + display.Text(" 받는 중", " downloading"))
 	zip, err := rel.Fetch(ctx, "revia-usb-update.zip", filepath.Join(s.opt.Cache, rel.Version), func(done, total int64) {
 		if total > 0 {
 			s.mu.Lock()
-			j.Progress, j.Step = float64(done)/float64(total), "받는 중"
+			j.Progress, j.Step = float64(done)/float64(total), display.Text("받는 중", "Downloading")
 			s.mu.Unlock()
 		}
 	})
 	if err != nil {
 		return err
 	}
-	j.add("SHA256SUMS.txt와 일치")
-	j.set(0, "USB에 쓰는 중")
-	m, err := job.Write(zip, d.Mount, j.add, func(f float64) { j.set(f, "USB에 쓰는 중") })
+	j.add(display.Text("SHA256SUMS.txt와 일치", "Matches SHA256SUMS.txt"))
+	j.set(0, display.Text("USB에 쓰는 중", "Writing to USB"))
+	m, err := job.Write(zip, d.Mount, j.add, func(f float64) { j.set(f, display.Text("USB에 쓰는 중", "Writing to USB")) })
 	if err != nil {
 		return err
 	}
-	j.add(fmt.Sprintf("완료: USB에 버전 %s 파일을 넣었습니다. [꺼내기]를 누른 뒤 차에 꽂으세요.", m.Release))
+	j.add(fmt.Sprintf(display.Text("완료: USB에 버전 %s 파일을 넣었습니다. [꺼내기]를 누른 뒤 차에 꽂으세요.", "Version %s written. Select Eject before plugging into the car."), m.Release))
 	return nil
 }
 
 func (s *Server) format(j *Job, d drives.Drive, size int64) error {
 	if size != d.Size {
-		return fmt.Errorf("USB 크기가 확인할 때와 다릅니다. 다시 선택하세요")
+		return fmt.Errorf("%s", display.Text("USB 크기가 확인할 때와 다릅니다. 다시 선택하세요", "USB size changed. Select again"))
 	}
 	if why := drives.Formattable(d); why != "" {
 		return errors.New(why)
 	}
-	j.add("포맷 중… USB의 모든 파일이 지워집니다")
-	j.set(0, "포맷 준비")
+	j.add(display.Text("포맷 중… USB의 모든 파일이 지워집니다", "Formatting… All USB files will be erased"))
+	j.set(0, display.Text("포맷 준비", "Preparing format"))
 	if err := s.opt.Format(d.ID, size, func(f float64, step string) { j.set(f, step); j.add(step) }); err != nil {
-		return fmt.Errorf("포맷 실패: %v", err)
+		return fmt.Errorf(display.Text("포맷 실패: %v", "Format failed: %v"), err)
 	}
-	j.add("FAT32(MBR) 포맷 완료, 이름 " + drives.Label)
+	j.add(display.Text("FAT32(MBR) 포맷 완료, 이름 ", "FAT32 (MBR) formatted, label ") + drives.Label)
 	// The new volume mounts a moment later.
-	j.set(1, "새 볼륨 확인")
+	j.set(1, display.Text("새 볼륨 확인", "Checking new volume"))
 	for i := 0; i < 20; i++ {
 		if nd, err := s.find(d.ID); err == nil && nd.Mount != "" {
-			j.add("마운트됨: " + nd.Mount)
+			j.add(display.Text("마운트됨: ", "Mounted: ") + nd.Mount)
 			return nil
 		}
 		time.Sleep(500 * time.Millisecond)
 	}
-	j.add("새 볼륨이 아직 보이지 않습니다. 잠시 뒤 목록을 확인하세요.")
+	j.add(display.Text("새 볼륨이 아직 보이지 않습니다. 잠시 뒤 목록을 확인하세요.", "New volume not visible yet. Check the list again shortly."))
 	return nil
 }
 

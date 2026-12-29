@@ -33,6 +33,8 @@ My Apps hides the edge button while you use its menus or USB update screen. The 
 
 Open **Settings → Floating** in REVIA. Selecting a preset turns the window on. Choose **Default** for four readings in a square, **Wide** for four in a row or **Mini** for a single compact capsule. The preview shows sample readings and the actual window dimensions in pixels.
 
+To measure from startup with just the floating window, open **Settings → Screens**. Move Taxi, Records, ECO or any other screens you need **above the favourites line** and keep them visible. When the floating window starts, each counter begins as soon as it receives the required vehicle signals. The taxi meter includes time stopped at a reported speed of zero. Measurements continue while the reversing camera hides the window and when you open the dashboard later. REVIA cannot reconstruct time or distance before the head unit starts receiving data.
+
 Choose **Look → REVIA style** for a REVIA badge and blue instruments on Default, Wide and Mini. New setups start with this look. Existing saved looks are preserved. Round gauges keep their own appearance.
 
 Select a set under **Readings**, or use the lower row that appears after you drag and release the window.

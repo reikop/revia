@@ -1,6 +1,6 @@
 import sys,os,shutil
 # Fake adb for the PC installers (see run.sh). State next to this file: inst/<pkg>.apk (installed), tmp/ (pushed).
-# FAKE_ABSENT=n: the first n 'devices' calls see no car. FAKE_BUILD: the head unit's build (default the verified one). FAKE_SDK: its API level (default 17).
+# FAKE_ABSENT=n: the first n 'devices' calls see no car. FAKE_BUILD: optional diagnostic build. FAKE_SDK: its API level (default 17).
 # FAKE_GONE=1: the cable comes out before the uninstall (uninstall and pm path answer with adb's error).
 # FAKE_CLASH=1: the first dashboard 'pm install' fails with a signature clash (state: clash.done).
 d=os.path.dirname(os.path.abspath(__file__));a=sys.argv[1:]
@@ -28,7 +28,10 @@ elif a[0]=='shell':
     c=a[1:]
     if c[:1]==['getprop']:
         k=c[1] if len(c)>1 else ''
-        print({'ro.product.name':product,'ro.product.device':product,'ro.product.model':model,'ro.build.version.sdk':os.environ.get('FAKE_SDK','17'),'ro.build.version.incremental':os.environ.get('FAKE_BUILD','eng.vmadmin.20250902.081552'),'sys.usb.state':'adb'}.get(k,''))
+        print({'ro.product.name':product,'ro.product.device':os.environ.get('FAKE_DEVICE',product),'ro.product.model':model,'ro.build.version.sdk':os.environ.get('FAKE_SDK','17'),'ro.build.version.incremental':os.environ.get('FAKE_BUILD',''),'sys.usb.state':'adb'}.get(k,''))
+    elif c==['service','list']:
+        attempt=open(os.path.join(d,'calls.log'),encoding='utf-8').read().count('service list')
+        print('13  com.lge.ivi.server.carinfo: []' if attempt<=int(os.environ.get('FAKE_LG_WAIT','0')) else os.environ.get('FAKE_CARINFO',''))
     elif c==['pm','list','libraries']:print(os.environ.get('FAKE_LIBRARY','library:automotive'))
     elif c[:2]==['pm','path']:
         if os.path.exists(os.path.join(inst,c[2]+'.apk')):print('package:/data/app/%s-1.apk\r'%c[2])

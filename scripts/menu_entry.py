@@ -18,6 +18,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "menu-entry" / "profile.json"
+FIRMWARE_ADVICE = "We recommend keeping your navigation firmware up to date."
 MENU_ORDER = ("downloadmenu", "allmenu")
 COMPANIONS = ("io.reikop.revia.dashboard", "io.reikop.revia.carplayhub")
 REMOTE_PATH = re.compile(r"/(?:system|data)/(?:[A-Za-z0-9_+.\-]+/)*[A-Za-z0-9_+.\-]+\.apk")
@@ -193,11 +194,6 @@ def check_identity(adb, profile):
     for prop, expected in props.items():
         observed[prop] = adb.shell("getprop", prop).strip()
         require(observed[prop] == expected, "Unsupported target: " + prop + " = " + observed[prop])
-    # Another build number only warns: the factory APK/ODEX/framework hashes below still have to match exactly.
-    build = observed["ro.build.version.incremental"] = adb.shell("getprop", "ro.build.version.incremental").strip()
-    if build != profile["incremental"]:
-        print("WARNING: build " + build + " is not the verified " + profile["incremental"]
-              + "; continuing (the factory file hashes are still checked).", file=sys.stderr)
     require(adb.shell("getprop", "ro.kernel.qemu").strip() != "1", "Emulator target is not supported")
     return observed
 
@@ -411,6 +407,8 @@ def main(argv=None):
         else:
             journal = change(adb, profile, args.action, args.backup, bundle, apps, args.check)
         print(journal.data["status"] + ": " + str(journal.path))
+        if args.action in ("install", "install-apps") and not args.check:
+            print(FIRMWARE_ADVICE)
         if args.action == "install" and not args.check:
             print("Now leave the menus, return HOME, then All menus > page 2 > Information > My Apps.")
             print("Check that both My Apps and REVIA open; also verify reopening after a normal reboot while parked.")

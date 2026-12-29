@@ -69,7 +69,7 @@ public final class DashboardActivity extends Activity {
             .setPackage(FloatService.HUB).putExtra("visible",visible));}
         catch(RuntimeException ignored){/* the shortcut is optional */}
     }
-    protected void onResume(){super.onResume();if(client==null||!enabled(this)){finish();return;}resumed=true;dashboardVisible(true);FloatService.stop(this);LanguageSettings.init(this);VehicleDash.resumeStandalone(this);client.start();naviOsd.start();naviTurn.start();logs.resume();}
+    protected void onResume(){super.onResume();if(client==null||!enabled(this)){finish();return;}resumed=true;Usage.record(this,Usage.ACTIVE);dashboardVisible(true);FloatService.stop(this);LanguageSettings.init(this);VehicleDash.resumeStandalone(this);client.start();naviOsd.start();naviTurn.start();logs.resume();}
     protected void onPause(){if(client==null||!resumed){super.onPause();return;}resumed=false;dashboardVisible(false);logs.pause();naviOsd.stop();naviTurn.stop();VehicleDash.pauseStandalone(this);FloatService.startIfOn(this);if(!FloatService.wanted)client.stop();super.onPause();}
     @Override protected void onStop(){if(client!=null)VehicleDash.stopStandalone(this);super.onStop();}
     /** The back key closes the settings first; otherwise the activity goes back as before. */

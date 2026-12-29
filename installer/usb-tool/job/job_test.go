@@ -3,6 +3,8 @@ package job
 import (
 	"crypto/sha256"
 	"fmt"
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"os"
 	"path/filepath"
 	"strings"
@@ -50,7 +52,7 @@ func TestWriteReplacesOldBundle(t *testing.T) {
 	if last != 1 {
 		t.Fatalf("copy progress ended at %v", last)
 	}
-	if !strings.Contains(strings.Join(log, "\n"), "다시 읽어 확인") {
+	if !strings.Contains(strings.Join(log, "\n"), display.Text("다시 읽어 확인", "Verified by reading")) {
 		t.Fatal(log)
 	}
 }
@@ -61,7 +63,7 @@ func TestWriteRefusesBadZipWithoutTouchingStick(t *testing.T) {
 	files := testbundle.Files("1.16.0", 36, 22)
 	files["dashboard.apk"] = append(files["dashboard.apk"], 'x')
 	zip := testbundle.WriteZip(t.TempDir(), files)
-	if _, err := Write(zip, mount, func(string) {}, nil); err == nil || !strings.Contains(err.Error(), "쓰지 않았습니다") {
+	if _, err := Write(zip, mount, func(string) {}, nil); err == nil || !strings.Contains(err.Error(), display.Text("쓰지 않았습니다", "No files written")) {
 		t.Fatal(err)
 	}
 	if st := ReadStick(mount); st.Release != "1.15.0" {

@@ -39,7 +39,7 @@ class FakeAdb:
     serial = "TEST-SERIAL"
 
     def __init__(self, profile, files, packages, artifacts):
-        self.props = {"ro.product.name": profile["product"], "ro.build.version.incremental": profile["incremental"],
+        self.props = {"ro.product.name": profile["product"],
                       "ro.build.version.sdk": profile["sdk"], "ro.kernel.qemu": ""}
         self.files = dict(files)
         self.packages = dict(packages)
@@ -104,7 +104,7 @@ class DeployTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.profile = {"product": "jsn_kr", "incremental": "supported-build", "sdk": "17", "menus": {},
+        self.profile = {"product": "jsn_kr", "sdk": "17", "menus": {},
                         "framework_sha256": {"core.jar": digest(b"core")}}
         self.bundle = {}
         files = {"/system/framework/core.jar": b"core"}
@@ -191,12 +191,17 @@ class DeployTests(unittest.TestCase):
         self.no_mutations()
         self.assertEqual(json.loads((self.backup / "receipt.json").read_text())["status"], "stopped")
 
-    def test_other_build_number_only_warns(self):
-        self.adb.props["ro.build.version.incremental"] = "other-build"
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err):
-            self.assertEqual(m.check_identity(self.adb, self.profile)["ro.build.version.incremental"], "other-build")
-        self.assertIn("WARNING: build other-build", err.getvalue())
+    def test_identity_does_not_query_firmware(self):
+        for build in (None, "", "other-build"):
+            with self.subTest(build=build):
+                if build is not None:
+                    self.adb.props["ro.build.version.incremental"] = build
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    self.assertEqual(m.check_identity(self.adb, self.profile),
+                                     {"ro.product.name": "jsn_kr", "ro.build.version.sdk": "17"})
+                self.assertEqual(err.getvalue(), "")
+                self.assertNotIn(("getprop", "ro.build.version.incremental"), self.adb.calls)
 
     def test_wrong_sdk_stops_before_backup_or_mutation(self):
         self.adb.props["ro.build.version.sdk"] = "19"

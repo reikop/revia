@@ -1,0 +1,3 @@
+﻿package,version,unit,manifest,manifest_version,manifest_bytes,manifest_sha256,rows,micom_total,micom_model,micom_model_ids,upgrade_id,upgrade_bytes,upgrade_crc32
+Veloster_2018_BlueLink,JS.KOR.SOP.V141.260114.STD_H,JSAS.S5AMC.KR,Veloster_2018_BlueLink.ver,JS.KOR.SOP.V141.260114.STD_H,39874,856d76de74d0ce0ae824d1d447145ca3d93a48b26305365488627d5900b258f5,425,7,2,348384 348423,,,
+Veloster_N_BlueLink,JSN.KOR.SOP.V141.260114.STD_H,JSNAS.S5AMC.KR,Veloster_N_BlueLink.ver,JSN.KOR.SOP.V141.260114.STD_H,37576,5ddd469161739830e76f66ba2d1cc142a6342380f21e2eeeee7d09a6a0a20b79,415,4,2,348455 348486,,,

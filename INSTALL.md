@@ -1,25 +1,25 @@
-# REVIA 1.2.0 설치 가이드
+# REVIA 1.3.0 설치 가이드
 
-[내비에서 엔지니어링 모드 열기](#first-install) · [USB 연결 확인](#connect) · [English](#english) · [지원 차종](README.md#지원-차량-목록) · [변경 내역](docs/releases/v1.2.0.md) · [소스에서 빌드](docs/BUILD.md)
+[내비에서 엔지니어링 모드 열기](#first-install) · [USB 연결 확인](#connect) · [English](#english) · [지원 차종](README.md#지원-차량-목록) · [변경 내역](docs/releases/v1.3.0.md) · [소스에서 빌드](docs/BUILD.md)
 
-현대·기아 순정 5세대 내비용 비공식 앱입니다. **REVIA 실차 검증은 아직 끝나지 않았습니다.** Android 4.2.2(API 17)와 지원 서비스가 필요합니다. 설치기는 국내 벨로스터 N(`jsn_kr`) 외에 D-Audio Plus 제품 정보와 `automotive` 라이브러리가 모두 확인되는 내비를 대상으로 합니다. 펌웨어 빌드 번호 차이는 경고만 표시합니다. 차종에 따라 수신 가능한 값이 다릅니다.
+현대·기아 순정 5세대 내비용 비공식 앱입니다. **REVIA 실차 검증은 아직 끝나지 않았습니다.** Android 4.2.2(API 17)와 지원 서비스가 필요합니다. 설치기는 국내 벨로스터 N(`jsn_kr`) 외에 D-Audio Plus 제품 정보와 `automotive` 라이브러리가 모두 확인되는 내비를 대상으로 합니다. [K7 경제형·표준형](docs/compatibility/koecn.md)은 제품과 기기명 모두 koecn이고 com.lge.ivi 라이브러리와 LG CarInfo 또는 Micom 메시지 서비스 중 하나가 확인돼야 합니다. 내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다. 차종에 따라 수신 가능한 값이 다릅니다.
 
-[국내 표준형 5세대 차종과 모델명 검색](https://reikop.github.io/revia/#support)은 판별 목록입니다. 설치 가능 여부는 위 조건을 확인하세요. 1.2.0은 **설정 → 정보**에 차종과 내비 제조사를 표시합니다. **차량 데이터 수집 → GPS 계기판**도 제공합니다. 기아 LG 내비는 설치와 실차 신호 모두 확인 전입니다.
+[국내 표준형 5세대 차종과 모델명 검색](https://reikop.github.io/revia/#support)은 판별 목록입니다. 설치 가능 여부는 위 조건을 확인하세요. 1.3.0은 **설정 → 정보**에 차종과 내비 제조사를 표시합니다. **차량 데이터 수집 → GPS 계기판**도 제공합니다. 기아 LG 내비는 설치와 실차 신호 모두 확인 전입니다.
 
-**GPS만 시험하려면** 일반 앱 설치·실행이 허용된 Android API 17 이상 기기에서 [REVIA-GPS-API17.apk](https://github.com/reikop/revia/releases/download/v1.2.0/REVIA-GPS-API17.apk)를 설치하세요. 내비용 독립 앱으로 위치 권한만 요청합니다. 휴대폰용 설치기와 구분하세요. [시험 범위와 제한](docs/GPS.md)
+**GPS만 시험하려면** 일반 앱 설치·실행이 허용된 Android API 17 이상 기기에서 [REVIA-GPS-API17.apk](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk)를 설치하세요. 내비용 독립 앱으로 위치 권한만 요청합니다. 휴대폰용 설치기와 구분하세요. [시험 범위와 제한](docs/GPS.md)
 
 ## 1. 설치기 하나만 받으세요
 
-[REVIA v1.2.0 배포 파일](https://github.com/reikop/revia/releases/tag/v1.2.0)에서 **설치에 사용할 기기**에 맞춰 선택합니다. 설치기마다 계기판과 내 앱 두 개가 들어 있습니다. 처음 설치할 때 USB 업데이트 ZIP이나 Source code는 필요하지 않습니다.
+[REVIA v1.3.0 배포 파일](https://github.com/reikop/revia/releases/tag/v1.3.0)에서 **설치에 사용할 기기**에 맞춰 선택합니다. 설치기마다 계기판과 내 앱 두 개가 들어 있습니다. 처음 설치할 때 USB 업데이트 ZIP이나 Source code는 필요하지 않습니다.
 
 | 설치에 사용할 기기 | 받을 파일 | 실행 방법 |
 |---|---|---|
-| Windows | [Windows ZIP](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-windows.zip) | 모두 압축 풀기 후 `REVIA설치.cmd` |
-| macOS | [Mac ZIP](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-mac.zip) | 압축을 풀고 `REVIA 설치.app` 또는 `설치.command` |
-| Linux | [Linux ZIP](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-linux.zip) | 압축을 푼 폴더에서 `bash install.sh` |
-| Android 8.0 이상 휴대폰 | [휴대폰 APK](https://github.com/reikop/revia/releases/download/v1.2.0/revia-installer-android.apk) | 휴대폰에 **REVIA 설치** 앱 설치. USB 호스트(OTG) 지원 필요 |
+| Windows | [Windows ZIP](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-windows.zip) | 모두 압축 풀기 후 `REVIA설치.cmd` |
+| macOS | [Mac ZIP](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-mac.zip) | 압축을 풀고 `REVIA 설치.app` 또는 `설치.command` |
+| Linux | [Linux ZIP](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-linux.zip) | 압축을 푼 폴더에서 `bash install.sh` |
+| Android 8.0 이상 휴대폰 | [휴대폰 APK](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-android.apk) | 휴대폰에 **REVIA 설치** 앱 설치. USB 호스트(OTG) 지원 필요 |
 
-[SHA256SUMS.txt](https://github.com/reikop/revia/releases/download/v1.2.0/SHA256SUMS.txt)와 파일 해시를 대조하세요. Windows는 PowerShell에서 `Get-FileHash 파일명`, Mac은 `shasum -a 256 파일명`, Linux는 `sha256sum 파일명`을 실행합니다. 값이 다르면 실행하지 마세요. Mac 앱은 임시 서명이며 Apple 공증은 받지 않았습니다. PC에 ADB가 없으면 처음에 인터넷이 필요할 수 있습니다.
+[SHA256SUMS.txt](https://github.com/reikop/revia/releases/download/v1.3.0/SHA256SUMS.txt)와 파일 해시를 대조하세요. Windows는 PowerShell에서 `Get-FileHash 파일명`, Mac은 `shasum -a 256 파일명`, Linux는 `sha256sum 파일명`을 실행합니다. 값이 다르면 실행하지 마세요. Mac 앱은 임시 서명이며 Apple 공증은 받지 않았습니다. PC에 ADB가 없으면 처음에 인터넷이 필요할 수 있습니다.
 
 <a id="first-install"></a>
 
@@ -78,29 +78,29 @@
 | `unauthorized` | 내비 화면에 디버깅 허용 요청이 있는지 확인하세요. |
 | `offline` | 케이블을 다시 연결하고 설치기를 다시 여세요. |
 | 연결된 장치가 여러 대임 | 설치 대상 내비 외에 PC에 연결한 휴대폰이나 다른 ADB 장치를 분리하세요. |
-| 지원하지 않는 제품 또는 API | 설치를 멈추고 제품명과 Android API를 확인하세요. 펌웨어 빌드 번호 차이만으로는 설치가 중단되지 않습니다. |
+| 지원하지 않는 제품 또는 API | 설치를 멈추고 제품명과 Android API를 확인하세요. |
 | 기존 앱과 서명이 다름 | 삭제 후 재설치하면 설정과 기록이 지워질 수 있습니다. 백업 전에는 취소하세요. |
 
 ## 4. 처음 열리는 화면
 
-- `jsn_kr` 이외의 호환 내비에서는 내 앱 또는 REVIA를 처음 실행하면 순정 속도와 원본 신호가 내비에 자동 저장됩니다. 원본 신호에 차량 식별 정보가 들어 있을 수 있습니다. **전체 목록 → 차량 데이터 수집**에서 일시 정지하거나 삭제할 수 있습니다.
+- `jsn_kr` 이외의 호환 D-Audio Plus 내비에서는 내 앱 또는 REVIA를 처음 실행하면 순정 속도와 원본 신호가 내비에 자동 저장됩니다. 원본 신호에 차량 식별 정보가 들어 있을 수 있습니다. **전체 목록 → 차량 데이터 수집**에서 일시 정지하거나 삭제할 수 있습니다.
 - 호환 기기의 계기판은 기본으로 켜집니다. 직접 꺼 둔 경우에는 **차량 데이터 수집 → 계기판 켜기**를 선택하세요. 비JSN의 **전체 조망**은 유효한 신호만 표시합니다. 신호가 없으면 GPS 계기판을 열거나 차량 데이터 수집에서 기본 배치로 전환할 수 있습니다. [자동 게이지 사용법](docs/VEHICLE_DATA.md#trial)
 - 정차·저속·일반 주행·가속·감속 구간이 모두 채워지면 수집이 멈춥니다. 100%는 수집 완료 표시입니다. [수집 항목, 보관 기간과 전송 방법](docs/VEHICLE_DATA.md)을 확인하세요. 전송은 직접 동의할 때만 진행합니다. 정차 후 휴대폰 인터넷을 연결하고 **분석 자료 전송 → 전송**을 누릅니다. 접수번호가 표시되면 완료입니다. 실패하면 같은 입력값으로 재시도하세요.
 
 ## 5. 업데이트와 삭제
 
-기존 두 앱이 `jsn_kr`에서 1.0.0 이상이거나 [추가 5개 제품](docs/VEHICLE_DATA.md#trial)에서 1.1.0 이상이면 [USB·OTA](docs/USB_UPDATE.md)를 사용하세요. 업데이트 메뉴가 없던 다른 호환 내비는 위 **1.2.0 설치기**로 두 앱을 한 번 함께 설치하세요. 이후 D-Audio Plus 기기 정보와 `automotive` 라이브러리가 확인되면 해당 기기군용 서명 업데이트를 받을 수 있습니다.
+기존 두 앱이 `jsn_kr`에서 1.0.0 이상이거나 [추가 5개 제품](docs/VEHICLE_DATA.md#trial)에서 1.1.0 이상이면 [USB·OTA](docs/USB_UPDATE.md)를 사용하세요. 업데이트 메뉴가 없던 다른 호환 내비는 위 **1.3.0 설치기**로 두 앱을 한 번 함께 설치하세요. 이후 D-Audio Plus 기기 정보와 `automotive` 라이브러리가 확인되면 해당 기기군용 서명 업데이트를 받을 수 있습니다.
 
 - **삭제** 전 내 앱에서 별 버튼 연결과 밝기를 순정으로 되돌리고 필요한 기록을 백업하세요. 설치기의 **삭제** 또는 Linux의 `bash uninstall.sh`를 사용합니다. 내비에서 지운 자료와 이미 전송된 자료는 별개입니다.
 - 해결되지 않으면 **진단 기록**을 만들고 기록을 직접 검토하세요. 공개 게시물에 원본 로그, 차대번호나 연락처를 올리지 마세요.
 
 ## English
 
-This unofficial Gen5 build has not yet been validated in a car. It requires Android API 17 and either `jsn_kr` or a compatible D-Audio Plus head unit with the automotive library. A different firmware build only triggers a warning.
+This unofficial Gen5 build has not yet been validated in a car. It requires Android API 17 and a supported head unit. The released installers support jsn_kr and compatible D-Audio Plus units with the automotive library. The [K7 Economy and Standard installers](docs/compatibility/koecn.md#english) checks for the koecn product and device, the com.lge.ivi library and either the LG CarInfo or Micom message service. We recommend keeping your navigation firmware up to date.
 
-Download one [v1.2.0 installer](https://github.com/reikop/revia/releases/tag/v1.2.0) for your computer or Android 8+ OTG phone. Verify SHA256SUMS.txt. Both car apps are included. Extract desktop ZIPs fully. The Mac app is ad-hoc signed and not notarized.
+Download one [v1.3.0 installer](https://github.com/reikop/revia/releases/tag/v1.3.0) for your computer or Android 8+ OTG phone. Verify SHA256SUMS.txt. Both car apps are included. Extract desktop ZIPs fully. The Mac app is ad-hoc signed and not notarized.
 
-[Search the Korean Standard Gen5 catalogue](https://reikop.github.io/revia/?lang=en#support). A match does not establish compatibility. Version 1.2.0 adds identification under **Settings → Info** and a GPS dashboard in **Vehicle data**. The separate [GPS 0.1.2 trial APK](https://github.com/reikop/revia/releases/download/v1.2.0/REVIA-GPS-API17.apk) is for API 17+ units that allow app installation and launch. It requests location access only. [Trial limits](docs/GPS.md#english). Installation and live data on Kia LG units remain unverified.
+[Search the Korean Standard Gen5 catalogue](https://reikop.github.io/revia/?lang=en#support). A match does not establish compatibility. Version 1.3.0 adds identification under **Settings → Info** and a GPS dashboard in **Vehicle data**. The separate [GPS 0.1.3 trial APK](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk) is for API 17+ units that allow app installation and launch. It requests location access only. [Trial limits](docs/GPS.md#english). Installation and live data on Kia LG units remain unverified.
 
 ### First installation on the head unit
 
@@ -125,7 +125,7 @@ Wait until both apps finish installing. Open REVIA from My Apps. A dashboard or 
 
 ### After installation
 
-- On compatible non-JSN units the first launch of either app starts local collection of factory speed and raw frames, which may contain identifiers. Pause or delete in **Vehicle data**. Upload is optional. [Data and retention](docs/VEHICLE_DATA.md). Unsupported gauges may show zero or a dash.
-- On non-JSN units, **Overview** shows available readings by default. Explicitly disabled dashboards stay off. Use **Vehicle data → Enable dashboard** to turn yours back on. **GPS dash** is available when no vehicle data arrives.
-- Use [USB or OTA](docs/USB_UPDATE.md#english) from 1.0.0 or later on jsn_kr and 1.1.0 or later on the [five listed trial products](docs/VEHICLE_DATA.md#trial-en). Other compatible D-Audio Plus units need both apps installed once with a 1.2.0 installer before future signed updates.
+- On compatible non-JSN D-Audio Plus units the first launch of either app starts local collection of factory speed and raw frames, which may contain identifiers. Pause or delete in **Vehicle data**. Upload is optional. [Data and retention](docs/VEHICLE_DATA.md). Unsupported gauges may show zero or a dash.
+- On non-JSN D-Audio Plus units, **Overview** shows available readings by default. Explicitly disabled dashboards stay off. Use **Vehicle data → Enable dashboard** to turn yours back on. **GPS dash** is available when no vehicle data arrives.
+- Use [USB or OTA](docs/USB_UPDATE.md#english) from 1.0.0 or later on jsn_kr and 1.1.0 or later on the [five listed trial products](docs/VEHICLE_DATA.md#trial-en). Other compatible D-Audio Plus units need both apps installed once with a 1.3.0 installer before future signed updates.
 - Restore stock shortcuts and brightness before **삭제** (Uninstall). Back up first, as removal can erase data.

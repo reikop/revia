@@ -1,0 +1,33 @@
+﻿파일,사양,CAN_ID,최소길이,슬롯,수신RAM,항목,필드,후보위치,단위,환산,내부번호,첫읽기,원문번호,복사표,공개표본,실제읽기
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x112,4,21,0x40011EF0,미확인,,,,,,,,,,B3[0]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x5B0,4,39,0x40011BE2,누적 거리,CLU12.CF_Clu_Odometer,B2+B1+B0,km,x × 0.1,,,0x11,0x0B83D4,,B3
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x541,8,61,0x40011BA6,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x09,0x0B8394,,B7[7:6]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x541,8,61,0x40011BA6,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x09,0x0B8394,,B7[7:6]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x4F1,4,82,0x40011BDE,속도 단위,CLU11.CF_Clu_SPEED_UNIT,B2[1],단위,0 km/h · 1 mph,,,0x10,0x0B83CC,,B3[7:4]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x4F1,4,82,0x40011BDE,차량 속도,CLU11.CF_Clu_Vanz,B2[0]+B1,km/h 또는 mph,x × 0.5,,,0x10,0x0B83CC,,B3[7:4]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x386,8,108,0x40011E8C,앞 왼쪽 휠,WHL_SPD11.WHL_SPD_FL,B1[5:0]+B0,km/h,x × 0.03125,,,0x6E,0x0B86BC,,B7[7:6]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x386,8,108,0x40011E8C,앞 오른쪽 휠,WHL_SPD11.WHL_SPD_FR,B3[5:0]+B2,km/h,x × 0.03125,,,0x6E,0x0B86BC,,B7[7:6]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x386,8,108,0x40011E8C,뒤 왼쪽 휠,WHL_SPD11.WHL_SPD_RL,B5[5:0]+B4,km/h,x × 0.03125,,,0x6E,0x0B86BC,,B7[7:6]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x386,8,108,0x40011E8C,뒤 오른쪽 휠,WHL_SPD11.WHL_SPD_RR,B7[5:0]+B6,km/h,x × 0.03125,,,0x6E,0x0B86BC,,B7[7:6]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x316,8,115,0x40011C48,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x20,0x0B844C,,B7
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x316,8,115,0x40011C48,차량 속도,EMS11.VS,B6,km/h,x,,,0x20,0x0B844C,,B7
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x2B0,5,116,0x40011DCE,조향각,SAS11.SAS_Angle,B1+B0,°,int16(x) × 0.1,,,0x53,0x0B85E4,,B4[7:4]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x260,8,119,0x40011C68,엔진 상태 코드,EMS16.ENG_STAT,B3[6:4],코드,x,,,0x24,0x0B846C,,B7[7:6]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x18F,8,129,0x40011CA0,엔진 정상 가동 신호,EMS_H12.CF_Ems_EngRunNorm,B7[5],코드,x,,,0x2B,0x0B84A4,,B7[7:6]
+tlfl-h-std,국내 2018 블루링크 · TLAS.S5AMC.KR,0x112,8,137,0x40011E24,차량 속도,TCU12.VS_TCU,B2,km/h,x,,,0x5F,0x0B8644,,B7
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x112,4,21,0x40011D88,미확인,,,,,,,,,,B3[0]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x5B0,4,39,0x40011A7A,누적 거리,CLU12.CF_Clu_Odometer,B2+B1+B0,km,x × 0.1,,,0x11,0x0B64C8,,B3
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x541,8,61,0x40011A3E,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x09,0x0B6488,,B7[7:6]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x541,8,61,0x40011A3E,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x09,0x0B6488,,B7[7:6]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x4F1,4,82,0x40011A76,속도 단위,CLU11.CF_Clu_SPEED_UNIT,B2[1],단위,0 km/h · 1 mph,,,0x10,0x0B64C0,,B3[7:4]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x4F1,4,82,0x40011A76,차량 속도,CLU11.CF_Clu_Vanz,B2[0]+B1,km/h 또는 mph,x × 0.5,,,0x10,0x0B64C0,,B3[7:4]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x386,8,108,0x40011D24,앞 왼쪽 휠,WHL_SPD11.WHL_SPD_FL,B1[5:0]+B0,km/h,x × 0.03125,,,0x6E,0x0B67B0,,B7[7:6]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x386,8,108,0x40011D24,앞 오른쪽 휠,WHL_SPD11.WHL_SPD_FR,B3[5:0]+B2,km/h,x × 0.03125,,,0x6E,0x0B67B0,,B7[7:6]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x386,8,108,0x40011D24,뒤 왼쪽 휠,WHL_SPD11.WHL_SPD_RL,B5[5:0]+B4,km/h,x × 0.03125,,,0x6E,0x0B67B0,,B7[7:6]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x386,8,108,0x40011D24,뒤 오른쪽 휠,WHL_SPD11.WHL_SPD_RR,B7[5:0]+B6,km/h,x × 0.03125,,,0x6E,0x0B67B0,,B7[7:6]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x316,8,115,0x40011AE0,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x20,0x0B6540,,B7
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x316,8,115,0x40011AE0,차량 속도,EMS11.VS,B6,km/h,x,,,0x20,0x0B6540,,B7
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x2B0,5,116,0x40011C66,조향각,SAS11.SAS_Angle,B1+B0,°,int16(x) × 0.1,,,0x53,0x0B66D8,,B4[7:4]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x260,8,119,0x40011B00,엔진 상태 코드,EMS16.ENG_STAT,B3[6:4],코드,x,,,0x24,0x0B6560,,B7[7:6]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x18F,8,129,0x40011B38,엔진 정상 가동 신호,EMS_H12.CF_Ems_EngRunNorm,B7[5],코드,x,,,0x2B,0x0B6598,,B7[7:6]
+tlfl-h-da,국내 2018 블루링크 · TLAS.S5AMC.KR,0x112,8,137,0x40011CBC,차량 속도,TCU12.VS_TCU,B2,km/h,x,,,0x5F,0x0B6738,,B7

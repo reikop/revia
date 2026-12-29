@@ -11,7 +11,7 @@ See [Language settings](LANGUAGES.md) for Korean/English selection. Button label
 
 **Installing the apps and enabling a way to reopen them are separate steps.** The APKs do not automatically appear in the factory home menu. The recommended path is installation → first ADB launch → enable the v10 [quick-entry shortcut](QUICK_ENTRY.md) → verify reopening from HOME. OEM menu modification is an optional fallback, not a requirement for every user.
 
-The installer checks **product `jsn_kr` and Android API `17`**. If the firmware differs from the tested build `eng.vmadmin.20250902.081552`, it warns and continues. Factory-menu modification additionally requires matching original APK and ODEX files. Similar vehicle names, Android versions, or hardware do not establish compatibility.
+The installer checks **product `jsn_kr` and Android API `17`**. We recommend keeping your navigation firmware up to date. Factory-menu modification additionally requires matching original APK and ODEX files. Similar vehicle names, Android versions, or hardware do not establish compatibility.
 
 On 2026-10-27, public v6/v10 installation and APK readback hashes were verified; the owner confirmed HOME edge-button reopening. Full power-off restoration and extended operation remain unverified. See [current verification](STATUS.md) and the separately dated [release history](RELEASE.md).
 
@@ -27,10 +27,9 @@ adb devices -l
 VN_SERIAL='YOUR_DEVICE_SERIAL'
 adb -s "$VN_SERIAL" shell getprop ro.product.name
 adb -s "$VN_SERIAL" shell getprop ro.build.version.sdk
-adb -s "$VN_SERIAL" shell getprop ro.build.version.incremental
 ```
 
-Replace `YOUR_DEVICE_SERIAL` with the actual serial shown by `adb devices -l`. The device state must be `device`. The first two properties must be `jsn_kr` and `17`. The third is the firmware build number for reference. Resolve missing, `offline`, or `unauthorized` devices before attempting installation. Use ordinary `adb shell`; `adb shell -T` failed with this head unit's old adbd.
+Replace `YOUR_DEVICE_SERIAL` with the actual serial shown by `adb devices -l`. The device state must be `device`. The two properties must be `jsn_kr` and `17`. Resolve missing, `offline`, or `unauthorized` devices before attempting installation. Use ordinary `adb shell`; `adb shell -T` failed with this head unit's old adbd.
 
 ## 2. Install or update both apps
 
@@ -87,7 +86,7 @@ This feature uses standard Android service, overlay, and notification facilities
 
 ### Alternative: an existing launcher or optional OEM menu
 
-An existing compatible launcher or app list may also open either app. If neither the v10 button nor its notification is accessible, consider the [factory-menu procedure](MENU_ENTRY.md). This is optional and limited to builds whose original APK and ODEX identities match the supported originals.
+An existing compatible launcher or app list may also open either app. If neither the v10 button nor its notification is accessible, consider the [factory-menu procedure](MENU_ENTRY.md). This optional procedure requires matching original APK and ODEX files.
 
 The menu tool checks originals captured from your vehicle and builds the modification and recovery APKs locally. OEM APKs are not publicly distributed. It stops for unsupported originals; do not install another vehicle's modification. Reinstalling the ordinary app APKs does not add a factory-menu icon.
 

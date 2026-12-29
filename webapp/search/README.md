@@ -31,6 +31,14 @@ PHP 8.1 이상과 zlib이 필요합니다. HTTPS 사이트에 `/revia/diag.php`�
 - 수신 파일은 지정한 경로 아래 `revia/diag/`에 접수번호를 붙인 gzip으로 저장합니다. 웹에서 내려받을 수 없습니다. 같은 번호와 같은 원문은 재저장하지 않으며 내용이 다르면 HTTP 409가 됩니다. 최대 500건, 60일을 넘긴 파일은 다음 유효 보고서 접수 시 정리합니다. 장기간 미사용 시에도 정리하려면 운영자가 이 폴더의 만료 파일을 정기 삭제하세요.
 - `php -l webapp/search/diag.php`와 `python3 webapp/tests/diag.py`로 로컬 수신과 중복·충돌 응답을 확인합니다. GET 성공만으로 저장 가능 여부를 판단할 수 없습니다. 실차 자료 대신 식별 가능한 합성 시험 보고서를 이용하세요.
 
+### 소유자 클라우드 알림
+
+`intake-status.php`는 Mac이 꺼져 있을 때도 소유자의 클라우드 작업이 접수함을 확인하도록 제공하는 읽기 전용 경로입니다. 배포 사본에 비공개 저장 경로와 별도 256비트 토큰의 SHA-256을 설정합니다. 웹사이트 배포 비밀번호를 클라우드 작업에 넣지 않습니다. 조회 토큰은 `Authorization: Bearer` 헤더로만 전달합니다. 실제 접수번호·제품명·차종·원본 신호는 응답하지 않으며 알림용 불투명 식별자, 자료 종류와 접수 시각만 반환합니다. 명시적인 모의 보고서는 제외합니다.
+
+별도 비공개 저장소 `reikop/revia-intake-watch`의 GitHub Actions는 매시 37분 실행을 요청하고, ChatGPT 클라우드 작업은 매시 25분에 해당 저장소의 `state/intake.json`을 읽습니다. GitHub 예약 실행에는 지연·누락이 있으며 실제로 약 5~8시간 간격이 관찰돼, 매시간 갱신이나 알림 도착을 보장하지 않습니다. 정상 요약의 유효 기간은 원본·중계 조회 시각 중 이른 쪽부터 12시간이며 `fresh_until`에 함께 기록합니다. 조회 토큰은 해당 저장소의 Actions secret에 보관합니다. ChatGPT 작업은 마지막으로 알린 접수 시각과 같은 시각의 불투명 식별자를 비공개 작업 상태에 저장해 중복을 막습니다. 실제 조회 오류는 바로 별도 판정하고, 정상 요약의 12시간 초과는 서버 장애가 아닌 갱신 지연으로 알립니다. 같은 장애·지연에는 한 번만 알리고, 더 새로운 정상 원본 조회가 확인돼야 알림 상태를 초기화합니다. 오래된 요약이나 조회 실패를 현재 접수 0건으로 처리하지 않습니다. 이 경로는 파일 생성·삭제·만료 정리를 하지 않습니다. `python3 webapp/tests/intake_status.py`로 인증, 개인정보 제외, 모의 자료 제외와 읽기 전용 동작을 확인합니다. 조회 토큰은 소스에 넣지 않습니다.
+
+`intake-status.php` exposes authenticated, read-only metadata while the Mac is off. Configure the private storage path and a separate token hash in the deployed copy. Only bearer-header authentication is accepted. A GitHub Actions job in the separate private repository `reikop/revia-intake-watch` requests hourly refreshes at minute 37; actual schedule delivery can be delayed or dropped, and observed gaps were about 5-8 hours. Hourly delivery is not guaranteed. Valid snapshots expire 12 hours after the earlier source or relay check, recorded in `fresh_until`. The ChatGPT cloud task reads them through the authenticated GitHub connector. Failed reads and delayed refreshes are distinct from an empty inbox, and each ongoing incident is reported once until a newer successful source check proves recovery. The token stays in an Actions secret. Responses contain opaque cursors, report types and receipt times, excluding explicit synthetic reports. Receipt IDs, model names and raw signals are never returned. No diagnostic files are changed. Private task state prevents repeat notifications. Run `python3 webapp/tests/intake_status.py` for local checks.
+
 ## 서킷 순위 (`laps.php`)
 
 `where.php`와 같은 전용 디렉터리(`REVIA_SEARCH_DIR`)를 쓰고, PHP 8.1 이상과 PDO SQLite가 필요하다. `/revia/laps.php`로 한 번 게시한다(정적 배포 대상이 아니다).

@@ -1,6 +1,8 @@
 // Adapted from sung9155/i30-pd-dashboard (i30pd_port/installer/android, MIT) for the Veloster N public repo.
 package io.reikop.revia.installer;
 
+import static io.reikop.revia.installer.Flow.tr;
+
 import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
@@ -57,7 +59,7 @@ final class Adb implements Closeable {
     private void readFully(byte[] b, int len, long deadline) throws IOException {
         for (int off = 0; off < len; ) {
             long left = deadline - System.currentTimeMillis();
-            if (left <= 0) throw new IOException("adb 응답 없음 (시간 초과)");
+            if (left <= 0) throw new IOException(tr("adb 응답 없음 (시간 초과)", "adb timed out"));
             off += t.read(b, off, len - off, (int) Math.min(left, 1000));
         }
     }
@@ -69,7 +71,7 @@ final class Adb implements Closeable {
         Msg m = new Msg();
         m.cmd = b.getInt(0); m.a0 = b.getInt(4); m.a1 = b.getInt(8);
         int len = b.getInt(12);
-        if (b.getInt(20) != ~m.cmd || len < 0 || len > 1 << 20) throw new IOException("adb 헤더가 깨졌습니다");
+        if (b.getInt(20) != ~m.cmd || len < 0 || len > 1 << 20) throw new IOException(tr("adb 헤더가 깨졌습니다", "Invalid adb header"));
         m.data = new byte[len];
         readFully(m.data, len, deadline);
         return m;
@@ -128,7 +130,7 @@ final class Adb implements Closeable {
         send(OPEN, local, 0, (service + "\0").getBytes(StandardCharsets.UTF_8));
         while (remote == 0) {
             pump(deadline);
-            if (closed) throw new IOException("내비가 거부했습니다: " + service);
+            if (closed) throw new IOException(tr("내비가 거부했습니다: ", "Rejected by car: ") + service);
         }
     }
 
@@ -143,7 +145,7 @@ final class Adb implements Closeable {
 
     private void write(byte[] d, long deadline) throws IOException {
         for (int off = 0; off < d.length; ) {
-            while (!writable) { pump(deadline); if (closed) throw new IOException("내비가 연결을 닫았습니다"); }
+            while (!writable) { pump(deadline); if (closed) throw new IOException(tr("내비가 연결을 닫았습니다", "Car closed connection")); }
             int n = Math.min(maxData, d.length - off);
             writable = false;
             send(WRTE, local, remote, d, off, n);
@@ -181,12 +183,12 @@ final class Adb implements Closeable {
         write(req.toByteArray(), deadline);
         while (inbox.size() < 8 && !closed) pump(deadline);
         byte[] r = inbox.toByteArray();
-        if (r.length < 8) throw new IOException("전송 실패: 내비 응답 없음");
+        if (r.length < 8) throw new IOException(tr("전송 실패: 내비 응답 없음", "Transfer failed. No response from car"));
         if (!new String(r, 0, 4, StandardCharsets.US_ASCII).equals("OKAY")) {
             int len = ByteBuffer.wrap(r, 4, 4).order(ByteOrder.LITTLE_ENDIAN).getInt();
             while (!closed && inbox.size() < 8 + len) pump(deadline);
             r = inbox.toByteArray();
-            throw new IOException("전송 실패: " + new String(r, 8, Math.max(0, Math.min(len, r.length - 8)), StandardCharsets.UTF_8));
+            throw new IOException(tr("전송 실패: ", "Transfer failed: ") + new String(r, 8, Math.max(0, Math.min(len, r.length - 8)), StandardCharsets.UTF_8));
         }
         ByteArrayOutputStream quit = new ByteArrayOutputStream();
         syncHeader(quit, "QUIT", new byte[0]);
@@ -207,9 +209,9 @@ final class Adb implements Closeable {
             String id = new String(r, pos, 4, StandardCharsets.US_ASCII);
             if (id.equals("DONE")) break;
             int len = ByteBuffer.wrap(r, pos + 4, 4).order(ByteOrder.LITTLE_ENDIAN).getInt();
-            if ((!id.equals("DATA") && !id.equals("FAIL")) || len < 0 || len > 1 << 16) throw new IOException("받기 실패: 응답이 깨졌습니다");
+            if ((!id.equals("DATA") && !id.equals("FAIL")) || len < 0 || len > 1 << 16) throw new IOException(tr("받기 실패: 응답이 깨졌습니다", "Read failed. Invalid response"));
             r = await(pos + 8 + len, deadline);
-            if (id.equals("FAIL")) throw new IOException("받기 실패: " + new String(r, pos + 8, len, StandardCharsets.UTF_8));
+            if (id.equals("FAIL")) throw new IOException(tr("받기 실패: ", "Read failed: ") + new String(r, pos + 8, len, StandardCharsets.UTF_8));
             file.write(r, pos + 8, len);
             pos += 8 + len;
         }
@@ -221,7 +223,7 @@ final class Adb implements Closeable {
     }
 
     private byte[] await(int size, long deadline) throws IOException {
-        while (inbox.size() < size) { if (closed) throw new IOException("받기 실패: 내비가 연결을 닫았습니다"); pump(deadline); }
+        while (inbox.size() < size) { if (closed) throw new IOException(tr("받기 실패: 내비가 연결을 닫았습니다", "Read failed. Car closed connection")); pump(deadline); }
         return inbox.toByteArray();
     }
 

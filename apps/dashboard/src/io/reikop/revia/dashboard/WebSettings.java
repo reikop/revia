@@ -1,5 +1,7 @@
 package io.reikop.revia.dashboard;
 
+import static io.reikop.revia.i18n.UiText.t;
+
 import android.app.*;
 import android.content.*;
 import android.os.*;
@@ -88,9 +90,9 @@ final class WebSettings {
         if(a==null)return "WAIT";
         if(dialog!=null)return "BUSY";
         String date=new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss",Locale.US).format(new Date(Long.parseLong(id)));
-        final AlertDialog prompt=new AlertDialog.Builder(a).setTitle("계기판 설정 복구")
-            .setMessage(date+" 설정으로 복구할까요? 현재 설정을 먼저 백업하고 계기판을 다시 시작합니다. 주행 기록은 유지됩니다.")
-            .setNegativeButton(android.R.string.cancel,null).setPositiveButton("복구",new DialogInterface.OnClickListener(){
+        final AlertDialog prompt=new AlertDialog.Builder(a).setTitle(t("계기판 설정 복구"))
+            .setMessage(date+t(" 설정으로 복구할까요? 현재 설정을 먼저 백업하고 계기판을 다시 시작합니다. 주행 기록은 유지됩니다."))
+            .setNegativeButton(android.R.string.cancel,null).setPositiveButton(t("복구"),new DialogInterface.OnClickListener(){
                 public void onClick(DialogInterface d,int w){
                     try{
                         synchronized(LOCK){
@@ -103,7 +105,7 @@ final class WebSettings {
                             if(!ok)throw new IOException();
                         }
                         VehicleDash.restartWeb(a);
-                    }catch(Exception failed){Toast.makeText(a,"복구를 완료하지 못했습니다.",Toast.LENGTH_LONG).show();}
+                    }catch(Exception failed){Toast.makeText(a,t("복구를 완료하지 못했습니다."),Toast.LENGTH_LONG).show();}
                 }
             }).create();
         prompt.setOnDismissListener(new DialogInterface.OnDismissListener(){

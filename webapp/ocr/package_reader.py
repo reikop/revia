@@ -10,7 +10,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 APP = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
-from webapp import ASSETS, reader_scripts
+from webapp import ASSETS, reader_scripts, language_script
 
 PADDLE = 'https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/'
 MIRROR = 'https://reikop.io/revia/'
@@ -54,7 +54,7 @@ def build(out, download):
     (out/'paddle-notices.txt').write_text('\n'.join(notices), encoding='utf-8')
     css = (ASSETS/'phone.css').read_text()
     css = css[css.index('.scanPanel{'):css.index('#book #receiptSettings')]
-    scripts = '<script>'+(ASSETS/'expenses.js').read_text()+'</script>'+reader_scripts(APP)
+    scripts = language_script('offline') + '<script>'+(ASSETS/'expenses.js').read_text()+'</script>'+reader_scripts(APP)
     page = (HERE/'offline.html').read_text().replace('__SCAN_CSS__', css).replace('__SCRIPTS__', scripts)
     page = page.replace('__NOTICES__', html.escape('\n'.join(notices), quote=False))
     page = page.replace('__PACK__', base64.b64encode((out/'pack.gz').read_bytes()).decode())

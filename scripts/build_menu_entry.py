@@ -95,7 +95,7 @@ def build(args):
             raise ValueError("Tool differs from tested version: " + filename)
     for filename, expected in profile["framework_sha256"].items():
         if sha(args.capture / "framework" / filename) != expected:
-            raise ValueError("Framework differs from tested build: " + filename)
+            raise ValueError("Framework file hash mismatch: " + filename)
     for name, menu in profile["menus"].items():
         for extension in ("apk", "odex"):
             if sha(args.capture / "menus" / name / ("system." + extension)) != menu[extension + "_sha256"]:

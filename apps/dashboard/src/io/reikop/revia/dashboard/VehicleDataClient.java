@@ -21,7 +21,55 @@ final class VehicleDataClient implements Runnable {
     private final Context context;
     private final Handler handler=new Handler();
     private volatile boolean active,ignition;
-    private boolean webViewer,updateScreen;
+    private boolean webViewer,updateScreen,lgScreen,trialScreen;
+    private LgCarInfo lg;
+    static String profileKey(){return "gen5.profile."+android.os.Build.PRODUCT;}
+    static String speedKey(){return "gen5.speed."+android.os.Build.PRODUCT;}
+    private Gen5Profile profile;
+    private String speedSource="";
+    private void loadTrial(){
+        if(!VehicleProduct.collect(android.os.Build.PRODUCT))return;
+        profile=Gen5Profiles.find(context.getSharedPreferences(AnalysisService.PREFS,0).getString(profileKey(),""));
+        speedSource=context.getSharedPreferences(AnalysisService.PREFS,0).getString(speedKey(),"");
+    }
+    private boolean factorySpeed(){return "km/h".equals(speedSource)||"mph".equals(speedSource);}
+    /** Refresh a live preview without cycling the BCM, opening an N service or simulating ignition. */
+    synchronized void trialScreen(boolean visible){
+        if(!VehicleProduct.collect(android.os.Build.PRODUCT))return;
+        Gen5Profile old=profile;
+        String source=speedSource;
+        loadTrial();
+        trialScreen=visible&&(profile!=null||factorySpeed());
+        if(active&&(old!=profile||!source.equals(speedSource))){
+            if(hscan!=null){hscan.stop();hscan=null;}
+            VehicleDash.resetSamples();
+            run();
+        }
+        if(trialScreen)start();else stop();
+    }
+    static final String LG_METRIC="koecn.speedIsKmh";
+    synchronized LgCarInfo lgScreen(boolean visible){
+        lgScreen=visible;
+        if(visible)start();else stop();
+        return lg;
+    }
+    synchronized void lgDisconnected(){
+        if(ignition)VehicleDash.resetSamples();
+        ignition=false;
+    }
+    synchronized void lgIgnition(boolean on,boolean initial){
+        if(initial)ignition=on;
+        else changeIgnition(on);
+    }
+    synchronized void lgSpeed(int raw,long at){
+        if(ignition)VehicleDash.lgSpeed(raw,at);
+    }
+    synchronized void lgMetric(boolean metric){
+        if(lg==null)return;
+        context.getSharedPreferences(AnalysisService.PREFS,0).edit().putBoolean(LG_METRIC,metric).apply();
+        lg.metric=metric;
+        if(!metric)VehicleDash.webTelemetry().disableLgSpeed();
+    }
     synchronized void updateScreen(boolean visible,boolean local){
         updateScreen=visible;
         if(visible)start();else if(!local)stop();
@@ -50,7 +98,7 @@ final class VehicleDataClient implements Runnable {
     /** One client for the app: the dashboard and the floating window (FloatService) share it, so the car is not asked
      *  twice and values survive the hand-over. Main thread only. */
     static VehicleDataClient shared(Context c){if(shared==null)shared=new VehicleDataClient(c.getApplicationContext());return shared;}
-    synchronized void start(){if(active)return;active=true;generation++;retryMs=2000;ignition=false;VehicleDash.resetSamples();run();}
+    synchronized void start(){if(active)return;loadTrial();active=true;generation++;retryMs=2000;ignition=false;VehicleDash.resetSamples();run();}
     static void dashboardChanged(){
         VehicleDataClient client=shared;
         if(client!=null&&client.active){
@@ -59,9 +107,38 @@ final class VehicleDataClient implements Runnable {
         }
     }
     private boolean accepts(int token){return active&&token==generation&&ignition;}
+    // A cold or quick boot may register while the BCM still reports OFF. If its ON callback
+    // is missed, re-read the same service without duplicating listeners or assuming power.
+    private final Runnable checkPower=new Runnable(){public void run(){
+        synchronized(VehicleDataClient.this){
+            if(!active||power==null||ignition)return;
+            boolean on=false;
+            try{on=power.getIGNStatus();}
+            catch(RuntimeException unavailable){/* wait for the listener or next read */}
+            catch(LinkageError unavailable){/* same */}
+            if(on)changeIgnition(true);
+            else handler.postDelayed(this,5000);
+        }
+    }};
+    private void changeIgnition(boolean on){
+        if(ignition==on)return;
+        handler.removeCallbacks(checkPower);
+        feedback=null;ignition=on;
+        if(hscan!=null)hscan.stop();
+        VehicleDash.ignition(on);
+        if(on){if(hscan!=null)hscan.start();}
+        else if(power!=null)handler.postDelayed(checkPower,2000);
+    }
     public synchronized void run(){
         if(!active)return;
         handler.removeCallbacks(this);
+        if(VehicleProduct.lg(android.os.Build.PRODUCT)){
+            if(lg==null){
+                lg=new LgCarInfo(this,context,context.getSharedPreferences(AnalysisService.PREFS,0).getBoolean(LG_METRIC,true));
+                lg.start();
+            }
+            return;
+        }
         final int token=generation;
         if(power==null)try{
             power=(BCMManager)com.hkmc.VehicleInfoManager.getInstance(context).getService(com.hkmc.VehicleInfoManager.BCM_SERVICE);
@@ -69,21 +146,16 @@ final class VehicleDataClient implements Runnable {
             ignition=power.getIGNStatus();
             plistener=new BCMPowerListener(){public void onIgnitionChanged(boolean on){
                 synchronized(VehicleDataClient.this){
-                if(!active||token!=generation||plistener!=this)return;
-                if(ignition!=on){
-                    feedback=null;ignition=on;
-                    HscanDataClient current=hscan;
-                    if(current!=null)current.stop();
-                    VehicleDash.ignition(on);
-                    if(on&&current!=null)current.start();
-                }
+                    if(!active||token!=generation||plistener!=this)return;
+                    changeIgnition(on);
                 }
             }};
             power.addPowerListener(plistener);
+            if(!ignition){handler.removeCallbacks(checkPower);handler.postDelayed(checkPower,2000);}
         }catch(RuntimeException e){releasePower();ignition=false;log("power",e);}catch(LinkageError e){releasePower();ignition=false;log("power",e);}
         String product=android.os.Build.PRODUCT;
         final boolean jsn=VehicleProduct.layout(product)==VehicleProduct.Layout.JSN;
-        boolean live=jsn||DashboardActivity.enabled(context);
+        boolean live=jsn||profile!=null||(speedSource.isEmpty()&&DashboardActivity.enabled(context));
         if(!live&&hscan!=null){hscan.stop();hscan=null;}
         if(jsn&&nmode==null)try{
             nmode=new NModeManager(context);
@@ -104,7 +176,14 @@ final class VehicleDataClient implements Runnable {
         }catch(RuntimeException e){releaseNmode();log("NMode",e);}catch(LinkageError e){releaseNmode();log("NMode",e);}
         if(vehicle==null)try{
             vehicle=new VehicleInfoManager(context);
-            vlistener=new VehicleInfoListener(){public void onVehicleSpeedChanged(int speed){if(jsn&&vlistener==this&&accepts(token))VehicleDash.speed(speed);}};
+            vlistener=new VehicleInfoListener(){public void onVehicleSpeedChanged(int speed){
+                synchronized(VehicleDataClient.this){
+                    if(vlistener!=this||!accepts(token))return;
+                    if(jsn)VehicleDash.speed(speed);
+                    else if(factorySpeed())VehicleDash.webTelemetry().gen5Speed(speed,"mph".equals(speedSource),
+                        android.os.SystemClock.elapsedRealtime());
+                }
+            }};
             vehicle.addListener(vlistener);
         }catch(RuntimeException e){releaseVehicle();log("speed",e);}catch(LinkageError e){releaseVehicle();log("speed",e);}
         if(rear==null)try{
@@ -122,7 +201,8 @@ final class VehicleDataClient implements Runnable {
             io.reikop.revia.vehicle.DayNight.oemDim=video.getDim();io.reikop.revia.vehicle.DayNight.oemIllum=video.getIlluminateStatus()?1:0;
         }catch(RuntimeException e){releaseVideo();log("video setup",e);}catch(LinkageError e){releaseVideo();log("video setup",e);}
         if(live&&hscan==null)try{
-            hscan=new HscanDataClient(new HscanDataClient.Gate(){public boolean accepts(){return VehicleDataClient.this.accepts(token);}});
+            hscan=new HscanDataClient(new HscanDataClient.Gate(){public boolean accepts(){return VehicleDataClient.this.accepts(token);}},
+                profile,profile==null?0:profile.speedAddress(speedSource));
         }catch(RuntimeException e){hscan=null;log("HSCAN",e);}catch(LinkageError e){hscan=null;log("HSCAN",e);}
         if(hscan!=null&&ignition)hscan.start();
         // Retry every missing subscriber, including PGS and HSCAN construction.
@@ -155,7 +235,8 @@ final class VehicleDataClient implements Runnable {
         }
     }
     synchronized void stop(){
-        if(!active||webViewer||updateScreen)return;active=false;feedback=null;generation++;handler.removeCallbacks(this);
+        if(!active||webViewer||updateScreen||lgScreen||trialScreen)return;active=false;feedback=null;generation++;handler.removeCallbacks(this);
+        if(lg!=null){lg.stop();lg=null;lgDisconnected();return;}
         if(hscan!=null){hscan.stop();hscan=null;}
         releaseNmode();releaseVehicle();releasePower();releaseRear();releaseVideo();retryMs=2000;
     }
@@ -170,6 +251,7 @@ final class VehicleDataClient implements Runnable {
         catch(RuntimeException e){log("speed stop",e);}catch(LinkageError e){log("speed stop",e);}
     }
     private void releasePower(){
+        handler.removeCallbacks(checkPower);
         BCMManager manager=power;BCMPowerListener listener=plistener;power=null;plistener=null;
         try{if(manager!=null&&listener!=null)manager.removePowerListener(listener);}
         catch(RuntimeException e){log("power stop",e);}catch(LinkageError e){log("power stop",e);}

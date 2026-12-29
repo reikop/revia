@@ -1,14 +1,14 @@
-# REVIA GPS 0.1.2 · 공통 계기판 시험판
+# REVIA GPS 0.1.3 · 공통 계기판 시험판
 
 [English](#english) · [차종과 내비 모델명 전체 목록](GEN5_MODELS.md) · [내비 모델 검색](https://reikop.github.io/revia/#support)
 
-**통합 REVIA 1.2.0**의 비JSN 전체 조망에서 GPS 계기판을 열 수 있습니다. [독립 GPS 시험 앱 0.1.2](https://github.com/reikop/revia/releases/download/v1.2.0/REVIA-GPS-API17.apk)는 별도로 설치합니다. 공통 신호 판별 코드를 갱신했으며 독립 앱에서 엔진 수신은 직접 시작해야 합니다. 실차 검증은 아직 끝나지 않았습니다.
+**통합 REVIA 1.3.0**의 비JSN 전체 조망에서 GPS 계기판을 열 수 있습니다. [독립 GPS 시험 앱 0.1.3](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk)는 별도로 설치합니다. 공통 신호 판별 코드를 갱신했으며 독립 앱에서 엔진 수신은 직접 시작해야 합니다. 실차 검증은 아직 끝나지 않았습니다.
 
 국내 현대 14개·기아 12개 차종군에서 내비 모델명 83개를 선택할 수 있습니다. [현대](https://update.hyundai.com/KR/KO/updateNoticeView/software-version)·[기아](https://update.kia.com/KR/KO/updateNoticeView/software-version)의 2026-12-26 국내 표준형 5세대 목록을 기준으로 같은 모델명을 합쳤습니다. 5세대 와이드, 경제형, 고급형과 해외 사양은 집계에서 제외했습니다. 같은 차명이라도 연식·트림에 따라 내비가 달라집니다.
 
 ### 차종과 내비 제조사 자동 판별
 
-GPS 시험 앱의 첫 실행은 **자동 판별**입니다. GPS 계기판의 왼쪽 위에 차종, 오른쪽 위에 모비스·LG 등 내비 제조사와 모델을 표시합니다. REVIA 1.2.0에서도 **설정 → 정보**와 **차량 데이터 수집**에서 차종·제조사를 확인할 수 있습니다. 판별은 내비에 설정된 차량 사양을 기준으로 하며 내비를 바꿔 장착한 차량과 실제 차체가 다를 수 있습니다.
+GPS 시험 앱의 첫 실행은 **자동 판별**입니다. GPS 계기판의 왼쪽 위에 차종, 오른쪽 위에 모비스·LG 등 내비 제조사와 모델을 표시합니다. REVIA 1.3.0에서도 **설정 → 정보**와 **차량 데이터 수집**에서 차종·제조사를 확인할 수 있습니다. 판별은 내비에 설정된 차량 사양을 기준으로 하며 내비를 바꿔 장착한 차량과 실제 차체가 다를 수 있습니다.
 
 | 벨로스터 N 실차 속성 재생 | 기아 K5 모델명 모의 입력 |
 | --- | --- |
@@ -37,7 +37,7 @@ python3 scripts/identify_vehicle.py --serial YOUR_ADB_SERIAL
 ### 실행 방법과 조건
 
 - **독립 시험 앱**은 Android API 17 이상에서 일반 앱 설치와 실행이 허용돼야 합니다. 패키지는 `io.reikop.revia.common`이고 파일은 `REVIA-GPS-API17.apk`입니다. 필수 제조사 공유 라이브러리, 내 앱, 부팅 서비스, USB·OTA 기능이 없습니다. 위치 권한만 요청합니다. 통합 설치기와 별도로 받습니다. 기아 LG 순정 기기의 설치·실행 권한과 GPS 제공 여부는 미확인입니다.
-- **REVIA 1.2.0**에서는 차량 데이터 수집 화면이 있는 기기에서 **차량 데이터 수집 → GPS 계기판**으로 엽니다. 기존 앱의 필수 `automotive` 조건과 [별도 차량 신호 수집](VEHICLE_DATA.md)은 유지됩니다. GPS 화면을 여는 동작으로 기존 수집을 중지할 수는 없습니다.
+- **REVIA 1.3.0**에서는 차량 데이터 수집 화면이 있는 기기에서 **차량 데이터 수집 → GPS 계기판**으로 엽니다. 기존 앱의 필수 `automotive` 조건과 [별도 차량 신호 수집](VEHICLE_DATA.md)은 유지됩니다. GPS 화면을 여는 동작으로 기존 수집을 중지할 수는 없습니다.
 - 수동 지정이 필요하면 정차 중 **차종 선택 → 현대 또는 기아 → 차종 → 내비 모델명**을 선택하세요. 판별 결과와 선택은 화면 표시에만 적용됩니다. 신호 해석, 타이어 온도 조회, 설치 및 서명 업데이트 대상과 무관합니다.
 - **GPS**는 화면이 활성화된 동안 위치 제공자가 보내는 속도와 방향을 사용합니다. 유효한 속도 표본 사이만 적분해 구간 거리·평균 속도·측정 시간을 계산합니다. 정지 시간도 유효한 표본이 있으면 포함합니다. 정확도 35m 초과, 속도 누락, 3.5초 이상 지난 신호는 사용하지 않습니다. 중단 구간을 더하지 않습니다. **구간 초기화**로 이번 기록을 지울 수 있습니다.
 - 좌표·주행 경로·시험값을 파일로 저장하거나 전송하지 않습니다. 독립 앱에는 인터넷 권한이 없습니다. 모델명·언어 선택과 권한 요청 여부만 기기에 남습니다. 시험 중에는 순정 계기판을 기준으로 하세요.
@@ -63,7 +63,7 @@ python3 scripts/identify_vehicle.py --serial YOUR_ADB_SERIAL
 
 ## English
 
-REVIA 1.2.0 supports automatic identification and a GPS trial screen. [Download the standalone GPS 0.1.2 trial](https://github.com/reikop/revia/releases/download/v1.2.0/REVIA-GPS-API17.apk). [Look up a model](https://reikop.github.io/revia/?lang=en#support). The independent test app targets Android API 17 and later where app installation and launch are permitted. It is separate from the v1.2.0 installer and USB/OTA packages. Installation on Korean LG units and in-car data are unverified. The full dashboard also provides **Vehicle data → GPS dash** where that screen is available. Its original platform requirements and [separate data collection](VEHICLE_DATA.md) still apply.
+REVIA 1.3.0 supports automatic identification and a GPS trial screen. [Download the standalone GPS 0.1.3 trial](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk). [Look up a model](https://reikop.github.io/revia/?lang=en#support). The independent test app targets Android API 17 and later where app installation and launch are permitted. It is separate from the v1.3.0 installer and USB/OTA packages. Installation on Korean LG units and in-car data are unverified. The full dashboard also provides **Vehicle data → GPS dash** where that screen is available. Its original platform requirements and [separate data collection](VEHICLE_DATA.md) still apply.
 
 The app starts with **Auto-detect**. Vehicle and head unit maker are identified separately from local product fields and LG system components. Previous manual selections are preserved. Choose **Vehicle → Auto-detect** to read again, or pick a model under Hyundai or Kia. When a family has multiple matching units, **Choose detected variant** narrows the list. Model estimates are labelled. Missing or conflicting identifiers remain unresolved. The full dashboard also shows the result under **Settings → Info** and **Vehicle data**.
 

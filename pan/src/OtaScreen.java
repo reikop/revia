@@ -1,5 +1,7 @@
 package io.reikop.revia.dashboard;
 
+import static io.reikop.revia.i18n.UiText.t;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -56,7 +58,9 @@ public final class OtaScreen extends Activity implements Runnable {
         return t;
     }
     public void onCreate(Bundle b){
-        super.onCreate(b);waiting=b!=null&&b.getBoolean("waiting");
+        super.onCreate(b);
+        io.reikop.revia.i18n.LanguageSettings.init(this);
+        waiting=b!=null&&b.getBoolean("waiting");
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(OtaFace.BG);
         face=new OtaFace(this);root.addView(face,new LinearLayout.LayoutParams(-1,0,1));
@@ -84,7 +88,7 @@ public final class OtaScreen extends Activity implements Runnable {
         panel.addView(notesScroll,body);
         TextView close=new TextView(this);
         close.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,22);close.setTypeface(Typeface.DEFAULT_BOLD);
-        close.setText("닫기");close.setGravity(Gravity.CENTER);close.setTextColor(OtaFace.BG);
+        close.setText(t("닫기"));close.setGravity(Gravity.CENTER);close.setTextColor(OtaFace.BG);
         StateListDrawable states=new StateListDrawable();
         states.addState(new int[]{android.R.attr.state_pressed},shape(0xff659bba));
         states.addState(new int[]{},shape(OtaFace.ICE));
@@ -116,6 +120,7 @@ public final class OtaScreen extends Activity implements Runnable {
     static CharSequence styled(String text,int heading){
         SpannableStringBuilder b=new SpannableStringBuilder();
         for(String line:text.split("\n",-1)){
+            line=t(line);
             int start=b.length();
             boolean head=line.startsWith("## ");
             if(head){
@@ -140,7 +145,7 @@ public final class OtaScreen extends Activity implements Runnable {
         return b;
     }
     private void showNotes(String[] n){
-        notesTitle.setText("v"+n[0]+" 업데이트 내용");
+        notesTitle.setText("v"+n[0]+t(" 업데이트 내용"));
         notesBody.setText(styled(n[1],OtaFace.ICE));
         notesScroll.scrollTo(0,0);notesPanel.setVisibility(View.VISIBLE);
     }
@@ -193,7 +198,7 @@ public final class OtaScreen extends Activity implements Runnable {
         if(Ota.busy()){
             TextView t=new TextView(this);
             t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,20);t.setGravity(Gravity.CENTER);
-            t.setText("설치가 끝날 때까지 시동을 켜 두세요.");t.setTextColor(OtaFace.AMBER);
+            t.setText(t("설치가 끝날 때까지 시동을 켜 두세요."));t.setTextColor(OtaFace.AMBER);
             t.setBackgroundDrawable(shape(0xff242425));actions.addView(t,new LinearLayout.LayoutParams(-1,-1));
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             return;
@@ -201,26 +206,26 @@ public final class OtaScreen extends Activity implements Runnable {
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         final String[] notes=notes();
         if(last==State.FETCH){
-            if(notes!=null)button("업데이트 내용",false,new Runnable(){public void run(){showNotes(notes);}});
-            button("일시 정지",true,new Runnable(){public void run(){Ota.pause();}});return;
+            if(notes!=null)button(t("업데이트 내용"),false,new Runnable(){public void run(){showNotes(notes);}});
+            button(t("일시 정지"),true,new Runnable(){public void run(){Ota.pause();}});return;
         }
-        button(last==State.READY||last==State.OFFER?"나중에":"닫기",false,dismiss);
-        if(notes!=null)button("업데이트 내용",false,new Runnable(){public void run(){showNotes(notes);}});
-        if(last!=State.READY&&last!=State.DONE)button(Ota.auto()?"자동 받기 켬":"자동 받기 끔",false,new Runnable(){
+        button(last==State.READY||last==State.OFFER?t("나중에"):t("닫기"),false,dismiss);
+        if(notes!=null)button(t("업데이트 내용"),false,new Runnable(){public void run(){showNotes(notes);}});
+        if(last!=State.READY&&last!=State.DONE)button(Ota.auto()?t("자동 받기 켬"):t("자동 받기 끔"),false,new Runnable(){
             public void run(){Ota.auto(!Ota.auto());buttons();}
         });
-        if(last==State.OFFER)button(Ota.resume?(Ota.received==Ota.bytes?"파일 확인":"이어받기"):"다운로드",true,new Runnable(){
+        if(last==State.OFFER)button(Ota.resume?(Ota.received==Ota.bytes?t("파일 확인"):t("이어받기")):t("다운로드"),true,new Runnable(){
             public void run(){Ota.download();}
         });
         if(last==State.READY){
-            View install=button(parked?"지금 설치":"시동 신호 대기",true,new Runnable(){public void run(){Ota.install();}});
+            View install=button(parked?t("지금 설치"):t("시동 신호 대기"),true,new Runnable(){public void run(){Ota.install();}});
             if(!parked){install.setEnabled(false);install.setAlpha(.55f);}
         }
-        if(last==State.WAIT)button("연결 설정",true,new Runnable(){public void run(){
+        if(last==State.WAIT)button(t("연결 설정"),true,new Runnable(){public void run(){
             startActivity(new Intent(OtaScreen.this,PanPanel.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
         }});
-        if((last==State.ERROR||last==State.CURRENT||last==State.DONE)&&Ota.address!=null)button("다시 확인",true,new Runnable(){public void run(){Ota.check();}});
-        if(last==State.DONE)button("계기판 열기",true,new Runnable(){public void run(){
+        if((last==State.ERROR||last==State.CURRENT||last==State.DONE)&&Ota.address!=null)button(t("다시 확인"),true,new Runnable(){public void run(){Ota.check();}});
+        if(last==State.DONE)button(t("계기판 열기"),true,new Runnable(){public void run(){
             Intent i=getPackageManager().getLaunchIntentForPackage("io.reikop.revia.dashboard");
             if(i!=null)startActivity(i);finish();
         }});

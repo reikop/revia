@@ -82,13 +82,18 @@ public final class FloatService extends Service implements Runnable {
         if(bar!=0)statusBarHeight=getResources().getDimensionPixelSize(bar);
         io.reikop.revia.i18n.LanguageSettings.init(this);io.reikop.revia.vehicle.Fonts.load(this);
         VehicleDash.loadTyreTemperature(prefs());
-        wanted=true;client=VehicleDataClient.shared(this);client.start();   // already running when the dashboard handed it over: no gap, values kept
-        alive=true;Choreographer.getInstance().postFrameCallback(frame);
+        wanted=true;client=VehicleDataClient.shared(this);
     }
     public int onStartCommand(Intent intent,int flags,int startId){
         if(client==null||!DashboardActivity.enabled(this)){stopSelf();return START_NOT_STICKY;}
         VehicleDash.loadFloat(prefs());
         if(FloatPanel.shape==FloatPanel.OFF||DashboardActivity.resumed){stopSelf();return START_NOT_STICKY;}   // also when it is restarted with the dashboard up
+        Usage.record(this,Usage.ACTIVE);
+        if(!alive){
+            VehicleDash.startFloating(this);
+            client.start();   // idempotent when the dashboard hands over a running subscription
+            alive=true;Choreographer.getInstance().postFrameCallback(frame);
+        }
         return START_STICKY;
     }
     private SharedPreferences prefs(){return getSharedPreferences("pit_vehicle_ui",0);}
@@ -106,7 +111,7 @@ public final class FloatService extends Service implements Runnable {
         int lookBefore=FloatPanel.skinNow();FloatPanel.dayNight(readings,android.os.SystemClock.elapsedRealtime());boolean flipped=FloatPanel.skinNow()!=lookBefore;   // dusk, headlamps or the stock screen mode: redraw only when the look in use differs
         boolean changed=flipped|(FloatPanel.shape!=FloatPanel.OFF&&FloatPanel.tick(FloatPanel.count,FloatPanel.size,readings,VehicleDash.profileNow(),android.os.SystemClock.elapsedRealtime()));
         String ds=FloatPanel.dnSource;if(ds!=null&&!ds.equals(mDnSource)){mDnSource=ds;android.util.Log.i("NDashboard","Float day/night source: "+ds+" night="+io.reikop.revia.vehicle.DayNight.HOLD.night);}
-        VehicleDash.floatUp=panel!=null;if(panel!=null)VehicleDash.floatTick();   // also the engine sound / shift beep with 플로팅 중 on
+        VehicleDash.floatUp=panel!=null;VehicleDash.floatTick();
         if(panel!=null){if(changed||FloatPanel.gliding(now0)){panel.invalidate();if(changed)mInval++;}   // drawn only when it would look different: nothing to composite over the navi at a steady reading
             long now=android.os.SystemClock.elapsedRealtime();
             if(FloatPanel.hideButton&&(!hideSent||now-hideSentAt>=HIDE_REPEAT_MS)){hide(true);hideSentAt=now;}
@@ -305,7 +310,7 @@ public final class FloatService extends Service implements Runnable {
     }
     public void onDestroy(){
         if(client==null){wanted=false;super.onDestroy();return;}
-        alive=false;Choreographer.getInstance().removeFrameCallback(frame);handler.removeCallbacksAndMessages(null);remove();VehicleDash.floatGone();
+        alive=false;Choreographer.getInstance().removeFrameCallback(frame);handler.removeCallbacksAndMessages(null);remove();VehicleDash.floatGone(this);
         wanted=false;if(client!=null){if(!DashboardActivity.resumed)client.stop();client=null;}
         super.onDestroy();
     }

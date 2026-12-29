@@ -1,6 +1,8 @@
 package drives
 
 import (
+	"github.com/reikop/revia/installer/usb-tool/internal/display"
+
 	"bufio"
 	"bytes"
 	"encoding/base64"
@@ -74,7 +76,7 @@ func cleanPSError(s string) string {
 		s = s[:i]
 	}
 	if strings.HasPrefix(s, "#< CLIXML") {
-		return "PowerShell 오류"
+		return display.Text("PowerShell 오류", "PowerShell error")
 	}
 	return s
 }
@@ -121,13 +123,13 @@ type psDisk struct {
 func List() ([]Drive, error) {
 	b, err := powershell(strings.Replace(listScript, "FILTER", usbFilter(), 1))
 	if err != nil {
-		return nil, fmt.Errorf("USB 목록: %v", err)
+		return nil, fmt.Errorf(display.Text("USB 목록: %v", "List USB: %v"), err)
 	}
 	b = bytes.TrimSpace(bytes.TrimPrefix(b, []byte("\xef\xbb\xbf")))
 	var disks []psDisk
 	if len(b) > 0 {
 		if err := json.Unmarshal(b, &disks); err != nil {
-			return nil, fmt.Errorf("USB 목록 해석: %v", err)
+			return nil, fmt.Errorf(display.Text("USB 목록 해석: %v", "Read USB list: %v"), err)
 		}
 	}
 	var out []Drive
@@ -179,7 +181,7 @@ Write-Output 'VNSTEP done'
 `
 
 func format(d Drive, p Progress) error {
-	s := strings.NewReplacer("NUM", d.ID, "SIZE", strconv.FormatInt(d.Size, 10), "LABEL", Label, "FILTER", usbFilter()).Replace(formatScript)
+	s := strings.NewReplacer("USB 디스크가 아닙니다", display.Text("USB 디스크가 아닙니다", "Not a USB disk"), "디스크가 바뀌었습니다", display.Text("디스크가 바뀌었습니다", "Disk changed"), "NUM", d.ID, "SIZE", strconv.FormatInt(d.Size, 10), "LABEL", Label, "FILTER", usbFilter()).Replace(formatScript)
 	_, err := powershellLines(s, func(line string) { formatLine(line, p) })
 	return err
 }
@@ -187,7 +189,7 @@ func format(d Drive, p Progress) error {
 // Eject asks Explorer to eject the drive letter (the same as "꺼내기" in Explorer).
 func Eject(d Drive) error {
 	if d.Volume == "" {
-		return fmt.Errorf("드라이브 문자가 없습니다")
+		return fmt.Errorf("%s", display.Text("드라이브 문자가 없습니다", "Missing drive letter"))
 	}
 	_, err := powershell(`(New-Object -ComObject Shell.Application).Namespace(17).ParseName('` + d.Volume + `:').InvokeVerb('Eject')`)
 	return err
@@ -196,7 +198,7 @@ func Eject(d Drive) error {
 // Verify runs chkdsk read-only (no /f) on the drive letter.
 func Verify(d Drive) (string, error) {
 	if d.Volume == "" {
-		return "", fmt.Errorf("검사할 볼륨이 없습니다")
+		return "", fmt.Errorf("%s", display.Text("검사할 볼륨이 없습니다", "No volume to check"))
 	}
 	c := exec.Command("cmd.exe", "/d", "/c", "chcp 65001 >nul & chkdsk "+d.Volume+":")
 	c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: createNoWindow}

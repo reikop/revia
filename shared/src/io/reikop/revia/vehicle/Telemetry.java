@@ -1,3 +1,5 @@
+// REVIA © 2026 reikop — https://github.com/reikop/revia
+// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
 package io.reikop.revia.vehicle;
 
 /** Packet observations only. No CAN writes, preferences, simulation or Android dependency. */
@@ -170,6 +172,12 @@ public final class Telemetry {
         out.count=0;
         return out;
     }
+    public static final long LG_SPEED_MS=1500;
+    private boolean lgSpeed,lgInput;
+    private static final long GEN5_MS=1500;
+    private boolean gen5Input;
+    private int switchCode=-1, odometerTenths=-1;
+    private long switchTime, odometerTime, gen5Time=-1;
     private int speedUnit=-1, rearView, rawSpeed;
     private final long[] counts=new long[LABELS.length];
     private final float[] values = new float[LABELS.length];
@@ -248,7 +256,8 @@ public final class Telemetry {
     }
     private void clearSignals(){
         trialUntil=Long.MAX_VALUE;
-        speedUnit=-1; rearView=0; rawSpeed=0;
+        gen5Input=false;gen5Time=-1;switchCode=odometerTenths=-1;
+        lgInput=lgSpeed=false; speedUnit=-1; rearView=0; rawSpeed=0;
         lamps=0;
         tyreGeneration++;
         epoch++;ptValid=false;gfValid=false;stdSeen=false;lastComputedPt=-1;lastComputedGf=-1;
@@ -284,6 +293,13 @@ public final class Telemetry {
         long limit=tyre?TYRE_STALE_MS:control?CONTROL_MS:STALE_MS;
         if(trialUntil!=Long.MAX_VALUE&&(now>=trialUntil||now<times[i]||age>=(tyre?TYRE_STALE_MS:2000)))
             return new Sample(values[i],false,false,true,true,age);
+        if(gen5Input && (now<times[i] || age>=GEN5_MS))
+            return new Sample(values[i],false,false,true,true,age);
+        // A periodic LG reading must also expire on displays that normally hold the last value.
+        if(lgInput){
+            long expiry=lgLimit(i);
+            if(expiry>0&&age>=expiry)return new Sample(values[i],false,false,true,true,age);
+        }
         boolean stale=age>=limit&&!onChange(i);
         return new Sample(values[i],valid[i]&&(!stale||display),changed[i]&&!stale,true,stale,age);
     }
@@ -302,11 +318,11 @@ public final class Telemetry {
     public static String gearLabel(int raw) { return raw>=1&&raw<=6?String.valueOf(raw):"—"; }
     /** GEAR_SELECTOR value: 0=P 1=R 2=N 3=D 4=M. Never received on the Veloster N JSN path. */
     public static String selectorLabel(int code) { return code==0?"P":code==1?"R":code==2?"N":code==3?"D":code==4?"M":"—"; }
-    /** Gear box text: the EMS gear number (6MT), else a dash. */
+    /** Show a known selector position when the transmission provides no gear number. */
     public static String gearText(float gear,float sel,VehicleProfile prof) {
         boolean known=!Float.isNaN(gear)&&gear>=1&&gear<=prof.topGear;
         int code=Float.isNaN(sel)?-1:(int)sel;
-        return code==0?"P":code==1?"R":code==2?"N":known?gearLabel((int)gear):"—";
+        return code==0?"P":code==1?"R":code==2?"N":known?gearLabel((int)gear):selectorLabel(code);
     }
     public static String shiftHint(float hint) { return Float.isNaN(hint)||hint==0?"":(hint>0?"▲":"▼")+(int)Math.abs(hint); }
     public static String driveModeLabel(int code) { return DriveModes.label(code); }
@@ -357,7 +373,99 @@ public final class Telemetry {
     public static float pinG(float lat,float lon,float edge){float g=(float)Math.hypot(lat,lon);return g>edge?edge/g:1;}
     /** Fallback dial scale for displays without an identified profile. */
     public VehicleProfile profile(){return VehicleProfile.DEFAULT;}
+    private static long lgLimit(int signal){
+        switch(signal){
+            case 7:case BAT_VOLTAGE:return LG_SPEED_MS;
+            case AMBIENT:return 30000;
+            case GEAR_SELECTOR:case PARK_BRAKE:return 11000;
+            case DOOR_DRIVER:case TAIL_LAMP:case DRIVE_MODE:return 3000;
+            default:return 0;
+        }
+    }
+    synchronized void lgValue(int signal,float value,long now){
+        lgInput=true;
+        boolean validValue=!Float.isNaN(value)&&!Float.isInfinite(value);
+        put(signal,validValue?value:0,validValue,now);
+    }
+    /** LG cluster modes use a separate codebook. In particular, 4 is SNOW. */
+    synchronized void lgDriveMode(int code,long now){
+        lgValue(DRIVE_MODE,code==1?DriveModes.NORMAL:code==2?DriveModes.SPORT:
+            code==3?DriveModes.ECO:Float.NaN,now);
+    }
+    synchronized void lgFuel(boolean low,long now){
+        lgInput=true;fuelLampAt=now;
+        lamps=(lamps&~LOW_FUEL)|(low?LOW_FUEL:0);
+    }
+    public synchronized void disableLgSpeed(){
+        valid[7]=changed[7]=seen[7]=false;
+    }
+    /** LG periodic speed is already in km/h. No NMode unit frame. */
+    public synchronized void lgSpeed(int raw,long now){
+        lgInput=lgSpeed=true;
+        put(7,raw,raw>=0&&raw<255,now);
+    }
+    /** VehicleInfo integer speed on a non-N unit. The user must confirm its source unit. */
+    public synchronized void gen5Speed(int raw,boolean miles,long now){
+        gen5Input=true;
+        speedUnit=miles?1:0;
+        put(7,miles?raw*1.609344f:raw,raw>=0&&raw<511,now);
+    }
+    /** Only complete, explicitly selected C7 tables enter here. Never feed N-mode or ignition state. */
+    public synchronized void gen5Can(int address,byte[] b,long at,int speedAddress){
+        gen5Input=true;
+        gen5Time=at;
+        if(address==speedAddress){
+            if(address==0x4f1){
+                speedUnit=Gen5Can.miles(b)?1:0;
+                gen5Value(7,Gen5Can.speedKmh(b),at);
+            }else if(address==0x316||address==0x112){
+                speedUnit=0;
+                gen5Value(7,Gen5Can.controllerKmh(address,b),at);
+            }
+        }
+        switch(address){
+            case 0x316: gen5Value(0,Gen5Can.rpm(b),at);break;
+            case 0x329:
+                gen5Value(9,Gen5Can.pedalPercent(b),at);
+                gen5Value(THROTTLE_POS,Gen5Can.throttlePercent(b),at);break;
+            case 0x549:
+                gen5Value(BAT_SOC,Gen5Can.batterySoc(b),at);
+                gen5Value(BAT_VOLTAGE,Gen5Can.batteryVolts(b),at);break;
+            case 0x52a: gen5Value(GEAR_SELECTOR,Gen5Can.selector(b),at);break;
+            case 0x044: gen5Value(AMBIENT,Gen5Can.ambientC(b),at);break;
+            case 0x130: gen5Value(YAW,Gen5Can.yawDegreesPerSecond(b),at);break;
+            case 0x386:
+                for(int i=0;i<4;i++)gen5Value(3+i,Gen5Can.wheelKmh(b,i),at);
+                break;
+            case 0x2b0:
+                float angle=Gen5Can.steeringDegrees(b);
+                // A signed -1 can be a real angle, but an entirely unavailable packet cannot.
+                if(b!=null && b.length==5 && (b[0]&b[1]&b[2]&b[3]&b[4])==-1)angle=Float.NaN;
+                gen5Value(STEERING,angle,at);
+                gen5Value(STEERING_SPEED,Gen5Can.steeringSpeed(b),at);break;
+            case 0x220:
+                gen5Value(10,Gen5Can.brakeBar(b),at);
+                gen5Value(11,Gen5Can.accelerationG(b,false),at);
+                gen5Value(12,Gen5Can.accelerationG(b,true),at);break;
+            case 0x541: switchCode=Gen5Can.ignitionSwitch(b);switchTime=at;break;
+            case 0x5b0: odometerTenths=Gen5Can.odometerTenths(b);odometerTime=at;break;
+        }
+    }
+    private void gen5Value(int signal,float value,long at){
+        boolean ok=!Float.isNaN(value);
+        put(signal,ok?value:0,ok,at);
+    }
+    public synchronized int gen5Switch(long now){
+        return now>=switchTime&&now-switchTime<GEN5_MS?switchCode:-1;
+    }
+    public synchronized int gen5Odometer(long now){
+        return now>=odometerTime&&now-odometerTime<GEN5_MS?odometerTenths:-1;
+    }
+    public synchronized boolean gen5Receiving(long now){
+        return gen5Time>=0&&now>=gen5Time&&now-gen5Time<GEN5_MS;
+    }
     public synchronized void speed(int raw,long now) {
+        lgSpeed=false;
         rawSpeed=raw;
         put(7,speedUnit==1?raw*1.609344f:raw,speedUnit>=0 && raw>=0 && raw<511,now);
     }
@@ -368,7 +476,7 @@ public final class Telemetry {
         // JSN OEM ranges and offsets; the dashboard consistently shows Celsius.
         boolean ok=(unit==1&&raw<=100)||(unit==2&&raw<=180);
         put(AMBIENT,unit==2?(raw-40-32)*5f/9:raw-40,ok,now);
-        if(seen[7]) {
+        if(!lgSpeed&&seen[7]) {
             // Unit events must not refresh the timestamp or reception count of old speed.
             values[7]=speedUnit==1?rawSpeed*1.609344f:rawSpeed;
             valid[7]=speedUnit>=0 && rawSpeed>=0 && rawSpeed<511;
@@ -376,7 +484,7 @@ public final class Telemetry {
         }
     }
     public synchronized String diagnostics(long now) {
-        StringBuilder s=new StringBuilder("unit=").append(speedUnit);
+        StringBuilder s=new StringBuilder("unit=").append(lgSpeed?"LG-km/h":String.valueOf(speedUnit));
         for(int i=0;i<CORE;i++)s.append(" ").append(i).append(":").append(counts[i])
             .append("/").append(seen[i]?now-times[i]:-1).append("ms/").append(sample(i,now).valid?"valid":"unknown");
         return s.toString();
@@ -416,13 +524,13 @@ public final class Telemetry {
     private int lamps;
     private long absAt,engineLampAt,fuelLampAt;
     /** Last lamp state, for display only. A new message replaces its own bits, even after a gap. */
-    synchronized int displayWarningLamps(){return lamps;}
+    synchronized int displayWarningLamps(long now){return lgInput?warningLamps(now):lamps;}
     /** The JSN gateway's separate lamp messages. Zero also covers an unavailable signal. */
     public synchronized int warningLamps(long now){
         int result=0;
         if(now>=absAt&&now-absAt<CONTROL_MS)result|=lamps&(ABS_WARN|TCS_OFF);
         if(now>=engineLampAt&&now-engineLampAt<CONTROL_MS)result|=lamps&ENGINE_LAMP;
-        if(now>=fuelLampAt&&now-fuelLampAt<CONTROL_MS)result|=lamps&LOW_FUEL;
+        if(now>=fuelLampAt&&now-fuelLampAt<(lgInput?11000:CONTROL_MS))result|=lamps&LOW_FUEL;
         return result;
     }
     // Passive CAN messages after a product-specific slot and length check. PD field
@@ -540,8 +648,8 @@ public final class Telemetry {
         }else if(funcLow==0x6e&&b.length==8){
             // WHL_SPD11: LE14 per wheel; upper bits carry counters/checksum, not speed.
             for(int i=0;i<4;i++){
-                int raw=(b[2*i]&255)|((b[2*i+1]&63)<<8);
-                put(3+i,raw*0.03125f,raw<16352,now);
+                float kmh=Gen5Can.wheelKmh(b,i);
+                put(3+i,kmh,!Float.isNaN(kmh),now);
             }
         }else if(funcLow==0x5a&&b.length==8){
             boolean allFF=true;for(byte v:b)if(v!=(byte)255)allFF=false;

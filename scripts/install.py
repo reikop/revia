@@ -37,7 +37,7 @@ def launch_accepted(output):
 
 def install(args, root=ROOT):
     menu_entry.require(args.parked or args.check, "Installation requires --parked; use --check for read-only checks")
-    # The shared runner gates the exact tested target and validates public APKs
+    # The shared runner checks product and API compatibility and validates public APKs
     # before touching the vehicle. No blind adb install/retry path is added here.
     profile = menu_entry.load_profile()
     apps = menu_entry.load_apps(root)
@@ -50,6 +50,7 @@ def install(args, root=ROOT):
         print("Checks passed. No installation, launch or shortcut setting was changed.")
         return journal
     menu_entry.require(journal.data["status"] == "verified", "Installation was not verified; My Apps was not launched")
+    print(menu_entry.FIRMWARE_ADVICE)
     journal.step(package="io.reikop.revia.carplayhub", stage="launch_requested", component=HUB_COMPONENT)
     try:
         output = adb.shell("am", "start", "-n", HUB_COMPONENT)

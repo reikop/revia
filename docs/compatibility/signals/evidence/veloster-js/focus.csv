@@ -1,0 +1,59 @@
+﻿파일,사양,CAN_ID,최소길이,슬롯,수신RAM,항목,필드,후보위치,단위,환산,내부번호,첫읽기,원문번호,복사표,공개표본,실제읽기
+js-h-std,일반형 2018 · 블루링크,0x112,5,31,0x400118B4,미확인,,,,,,,,,,B3[0] · B4[5]
+js-h-std,일반형 2018 · 블루링크,0x5B0,4,39,0x400117A4,누적 거리,CLU12.CF_Clu_Odometer,B2+B1+B0,km,x × 0.1,,,0x03,0x0BABBC,,B3[7]
+js-h-std,일반형 2018 · 블루링크,0x541,8,46,0x40011798,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x01,0x0BABAC,,B7[7:6]
+js-h-std,일반형 2018 · 블루링크,0x541,8,46,0x40011798,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x01,0x0BABAC,,B7[7:6]
+js-h-std,일반형 2018 · 블루링크,0x4F1,4,53,0x400117A0,속도 단위,CLU11.CF_Clu_SPEED_UNIT,B2[1],단위,0 km/h · 1 mph,,,0x02,0x0BABB4,,B3[7]
+js-h-std,일반형 2018 · 블루링크,0x4F1,4,53,0x400117A0,차량 속도,CLU11.CF_Clu_Vanz,B2[0]+B1,km/h 또는 mph,x × 0.5,,,0x02,0x0BABB4,,B3[7]
+js-h-std,일반형 2018 · 블루링크,0x386,8,58,0x40011960,뒤 오른쪽 휠,WHL_SPD11.WHL_SPD_RR,B7[5:0]+B6,km/h,x × 0.03125,0x102,0x0A03B4,,,,B7[5:0]+B6
+js-h-std,일반형 2018 · 블루링크,0x316,8,63,0x400117C4,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x08,0x0BABE4,,B7
+js-h-std,일반형 2018 · 블루링크,0x316,8,63,0x400117C4,차량 속도,EMS11.VS,B6,km/h,x,,,0x08,0x0BABE4,,B7
+js-h-std,일반형 2018 · 블루링크,0x2B0,5,64,0x4001184A,조향각,SAS11.SAS_Angle,B1+B0,°,int16(x) × 0.1,,,0x19,0x0BAC6C,,B4[7:4]
+js-h-std,일반형 2018 · 블루링크,0x260,8,65,0x400117E4,엔진 상태 코드,EMS16.ENG_STAT,B3[6:4],코드,x,,,0x0C,0x0BAC04,,B7[7:6]
+js-h-std,일반형 2018 · 블루링크,0x18F,8,68,0x40011804,엔진 정상 가동 신호,EMS_H12.CF_Ems_EngRunNorm,B7[5],코드,x,,,0x10,0x0BAC24,,B7[7:6]
+js-h-std,일반형 2018 · 블루링크,0x112,8,70,0x4001186C,차량 속도,TCU12.VS_TCU,B2,km/h,x,,,0x1E,0x0BAC94,,B7
+js-h-da,일반형 2018 · 블루링크,0x112,5,31,0x4001174C,미확인,,,,,,,,,,B3[0] · B4[5]
+js-h-da,일반형 2018 · 블루링크,0x5B0,4,39,0x4001163C,누적 거리,CLU12.CF_Clu_Odometer,B2+B1+B0,km,x × 0.1,,,0x03,0x0B8F58,,B3[7]
+js-h-da,일반형 2018 · 블루링크,0x541,8,46,0x40011630,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x01,0x0B8F48,,B7[7:6]
+js-h-da,일반형 2018 · 블루링크,0x541,8,46,0x40011630,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x01,0x0B8F48,,B7[7:6]
+js-h-da,일반형 2018 · 블루링크,0x4F1,4,53,0x40011638,속도 단위,CLU11.CF_Clu_SPEED_UNIT,B2[1],단위,0 km/h · 1 mph,,,0x02,0x0B8F50,,B3[7]
+js-h-da,일반형 2018 · 블루링크,0x4F1,4,53,0x40011638,차량 속도,CLU11.CF_Clu_Vanz,B2[0]+B1,km/h 또는 mph,x × 0.5,,,0x02,0x0B8F50,,B3[7]
+js-h-da,일반형 2018 · 블루링크,0x386,8,58,0x400117F8,뒤 오른쪽 휠,WHL_SPD11.WHL_SPD_RR,B7[5:0]+B6,km/h,x × 0.03125,0x102,0x09E74E,,,,B7[5:0]+B6
+js-h-da,일반형 2018 · 블루링크,0x316,8,63,0x4001165C,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x08,0x0B8F80,,B7
+js-h-da,일반형 2018 · 블루링크,0x316,8,63,0x4001165C,차량 속도,EMS11.VS,B6,km/h,x,,,0x08,0x0B8F80,,B7
+js-h-da,일반형 2018 · 블루링크,0x2B0,5,64,0x400116E2,조향각,SAS11.SAS_Angle,B1+B0,°,int16(x) × 0.1,,,0x19,0x0B9008,,B4[7:4]
+js-h-da,일반형 2018 · 블루링크,0x260,8,65,0x4001167C,엔진 상태 코드,EMS16.ENG_STAT,B3[6:4],코드,x,,,0x0C,0x0B8FA0,,B7[7:6]
+js-h-da,일반형 2018 · 블루링크,0x18F,8,68,0x4001169C,엔진 정상 가동 신호,EMS_H12.CF_Ems_EngRunNorm,B7[5],코드,x,,,0x10,0x0B8FC0,,B7[7:6]
+js-h-da,일반형 2018 · 블루링크,0x112,8,70,0x40011704,차량 속도,TCU12.VS_TCU,B2,km/h,x,,,0x1E,0x0B9030,,B7
+jsn-h-std,N · JSN · STDGEN5,0x112,5,31,0x400120C6,미확인,,,,,,,,,,B3[0] · B4[5]
+jsn-h-std,N · JSN · STDGEN5,0x5B0,4,49,0x40011DB6,누적 거리,CLU12.CF_Clu_Odometer,B2+B1+B0,km,x × 0.1,,,0x11,0x0BE280,,B3
+jsn-h-std,N · JSN · STDGEN5,0x541,8,71,0x40011D7A,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x09,0x0BE240,,B1[3:2] · B1[7:6] · B6[7:6] · B7[7:6]
+jsn-h-std,N · JSN · STDGEN5,0x541,8,71,0x40011D7A,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x09,0x0BE240,,B1[3:2] · B1[7:6] · B6[7:6] · B7[7:6]
+jsn-h-std,N · JSN · STDGEN5,0x4F1,4,92,0x40011DB2,속도 단위,CLU11.CF_Clu_SPEED_UNIT,B2[1],단위,0 km/h · 1 mph,,,0x10,0x0BE278,,B3[7:4]
+jsn-h-std,N · JSN · STDGEN5,0x4F1,4,92,0x40011DB2,차량 속도,CLU11.CF_Clu_Vanz,B2[0]+B1,km/h 또는 mph,x × 0.5,,,0x10,0x0BE278,,B3[7:4]
+jsn-h-std,N · JSN · STDGEN5,0x386,8,118,0x40012060,앞 왼쪽 휠,WHL_SPD11.WHL_SPD_FL,B1[5:0]+B0,km/h,x × 0.03125,,,0x6E,0x0BE568,,B7[7:6]
+jsn-h-std,N · JSN · STDGEN5,0x386,8,118,0x40012060,앞 오른쪽 휠,WHL_SPD11.WHL_SPD_FR,B3[5:0]+B2,km/h,x × 0.03125,,,0x6E,0x0BE568,,B7[7:6]
+jsn-h-std,N · JSN · STDGEN5,0x386,8,118,0x40012060,뒤 왼쪽 휠,WHL_SPD11.WHL_SPD_RL,B5[5:0]+B4,km/h,x × 0.03125,,,0x6E,0x0BE568,,B7[7:6]
+jsn-h-std,N · JSN · STDGEN5,0x386,8,118,0x40012060,뒤 오른쪽 휠,WHL_SPD11.WHL_SPD_RR,B7[5:0]+B6,km/h,x × 0.03125,,,0x6E,0x0BE568,,B7[7:6]
+jsn-h-std,N · JSN · STDGEN5,0x316,8,125,0x40011E1C,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x20,0x0BE2F8,,B7
+jsn-h-std,N · JSN · STDGEN5,0x316,8,125,0x40011E1C,차량 속도,EMS11.VS,B6,km/h,x,,,0x20,0x0BE2F8,,B7
+jsn-h-std,N · JSN · STDGEN5,0x2B0,5,126,0x40011FA2,조향각,SAS11.SAS_Angle,B1+B0,°,int16(x) × 0.1,0x15E,0x0A34B6,0x53,0x0BE490,,B1+B0 · B4[7]
+jsn-h-std,N · JSN · STDGEN5,0x260,8,129,0x40011E3C,엔진 상태 코드,EMS16.ENG_STAT,B3[6:4],코드,x,,,0x24,0x0BE318,,B7[7:6]
+jsn-h-std,N · JSN · STDGEN5,0x18F,8,139,0x40011E74,엔진 정상 가동 신호,EMS_H12.CF_Ems_EngRunNorm,B7[5],코드,x,,,0x2B,0x0BE350,,B7[7:6]
+jsn-h-std,N · JSN · STDGEN5,0x112,8,147,0x40011FF8,차량 속도,TCU12.VS_TCU,B2,km/h,x,,,0x5F,0x0BE4F0,,B7
+jsn-h-da,N · JSN · DAUDIOPLUS,0x112,5,31,0x40011F52,미확인,,,,,,,,,,B3[0] · B4[5]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x5B0,4,49,0x40011C42,누적 거리,CLU12.CF_Clu_Odometer,B2+B1+B0,km,x × 0.1,,,0x11,0x0BB9FC,,B3
+jsn-h-da,N · JSN · DAUDIOPLUS,0x541,8,71,0x40011C06,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x09,0x0BB9BC,,B7[7:6]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x541,8,71,0x40011C06,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x09,0x0BB9BC,,B7[7:6]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x4F1,4,92,0x40011C3E,속도 단위,CLU11.CF_Clu_SPEED_UNIT,B2[1],단위,0 km/h · 1 mph,,,0x10,0x0BB9F4,,B3[7:4]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x4F1,4,92,0x40011C3E,차량 속도,CLU11.CF_Clu_Vanz,B2[0]+B1,km/h 또는 mph,x × 0.5,,,0x10,0x0BB9F4,,B3[7:4]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x386,8,118,0x40011EEC,앞 왼쪽 휠,WHL_SPD11.WHL_SPD_FL,B1[5:0]+B0,km/h,x × 0.03125,,,0x6E,0x0BBCE4,,B7[7:6]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x386,8,118,0x40011EEC,앞 오른쪽 휠,WHL_SPD11.WHL_SPD_FR,B3[5:0]+B2,km/h,x × 0.03125,,,0x6E,0x0BBCE4,,B7[7:6]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x386,8,118,0x40011EEC,뒤 왼쪽 휠,WHL_SPD11.WHL_SPD_RL,B5[5:0]+B4,km/h,x × 0.03125,,,0x6E,0x0BBCE4,,B7[7:6]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x386,8,118,0x40011EEC,뒤 오른쪽 휠,WHL_SPD11.WHL_SPD_RR,B7[5:0]+B6,km/h,x × 0.03125,,,0x6E,0x0BBCE4,,B7[7:6]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x316,8,125,0x40011CA8,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x20,0x0BBA74,,B7
+jsn-h-da,N · JSN · DAUDIOPLUS,0x316,8,125,0x40011CA8,차량 속도,EMS11.VS,B6,km/h,x,,,0x20,0x0BBA74,,B7
+jsn-h-da,N · JSN · DAUDIOPLUS,0x2B0,5,126,0x40011E2E,조향각,SAS11.SAS_Angle,B1+B0,°,int16(x) × 0.1,,,0x53,0x0BBC0C,,B4[7]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x260,8,129,0x40011CC8,엔진 상태 코드,EMS16.ENG_STAT,B3[6:4],코드,x,,,0x24,0x0BBA94,,B7[7:6]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x18F,8,139,0x40011D00,엔진 정상 가동 신호,EMS_H12.CF_Ems_EngRunNorm,B7[5],코드,x,,,0x2B,0x0BBACC,,B7[7:6]
+jsn-h-da,N · JSN · DAUDIOPLUS,0x112,8,147,0x40011E84,차량 속도,TCU12.VS_TCU,B2,km/h,x,,,0x5F,0x0BBC6C,,B7

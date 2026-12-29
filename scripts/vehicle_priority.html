@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- REVIA © 2026 reikop — https://github.com/reikop/revia
+     GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md. -->
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REVIA · 국내 5세대 내비 분석 순서</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f8;color:#132b45;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main,header>div{width:min(1120px,93%);margin:auto}header{background:#10253e;color:white;padding:24px 0}
+h1{margin:0;font-size:25px;letter-spacing:-.5px}h1 small{color:#72e3cb;letter-spacing:2px;margin-right:17px;font-size:14px}
+p{margin:6px 0 0}header p{color:#cbd9e7;font-size:14px}
+nav,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+nav{margin:18px 0;justify-content:space-between}a{color:#12529c;text-underline-offset:3px}
+nav strong{color:#126757}nav span,footer{font-size:13px;color:#53667a}
+input,select,button{min-height:42px;background:white;border:1px solid #becddd;border-radius:7px;font:inherit;color:inherit;padding:7px 12px}
+input{flex:1;min-width:210px}summary,select,button{cursor:pointer}button:hover,summary:hover{background:#f0f6fb}
+:focus-visible{outline:3px solid #347dcc;outline-offset:1px}
+#count{font-size:13px;color:#49627c;margin:14px 0 7px}#rows{background:white;border:1px solid #d4dfe9;border-radius:10px;overflow:hidden}
+.head,summary{display:grid;grid-template-columns:48px 1.6fr 1fr 1fr 1.7fr 70px 1.65fr 20px;gap:12px;align-items:center;padding:13px 17px}
+.head{background:#e6edf4;color:#425a72;font-size:13px;font-weight:600}
+summary{list-style:none;border-top:1px solid #e0e7ee;min-height:56px}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";color:#12529c}details[open] summary:after{content:"−"}
+details[open] summary{background:#eaf6f3}.num{text-align:right}
+.rank,.year{color:#62758a}.rank{text-align:center}
+.total{position:relative;padding-bottom:4px}.total i{position:absolute;bottom:0;right:0;background:#198673;height:3px;border-radius:2px}
+.state,.tag{font-size:13px;color:#096759;font-weight:650}.wait{color:#697b8c;font-weight:400}
+.unit{margin:0 18px;padding:12px 0 12px 60px;border-top:1px solid #e1e8ee;display:grid;grid-template-columns:1.4fr 1fr;gap:4px 16px;align-items:center;font-size:14px}
+.unit small{color:#586d82;font-size:12px}.unit code{font-size:13px;color:#155691}
+.unit .tag,.unit code{text-align:right}footer{padding:18px 0 35px}
+@media(max-width:840px){
+.head,summary{grid-template-columns:34px 1.5fr 1.3fr 55px 1.6fr 16px;gap:8px;padding:12px 10px}.year{display:none}
+.unit{padding-left:4px;margin:0 12px}h1{font-size:21px}}
+@media(max-width:600px){
+h1 small{display:block}header{padding:18px 0}.head,summary{grid-template-columns:28px 1.55fr 1fr 48px 15px;font-size:14px;gap:5px}
+.head .state{display:none}summary .state{grid-row:2;grid-column:2/5;font-size:12px}
+summary .state.wait{display:none}summary:after{grid-column:5;grid-row:1}
+input{flex-basis:100%}.controls{gap:6px}button,select{font-size:14px;padding:6px 8px;flex:auto}
+.unit{display:flex;align-items:flex-start;flex-direction:column}.unit code,.unit .tag{text-align:left}
+}
+</style>
+<header><div><h1><small>REVIA</small>국내 5세대 내비 분석 순서</h1>
+<p>2018~2019년 국내 차명별 판매량 합계 기준 · 다른 세대와 내비 미장착 차량을 포함합니다.</p></div></header>
+<main>
+<nav><strong id="stats"></strong><span><a href="SALES_SOURCES.md">집계 근거</a>　<a href="index.html">신호 비교표</a></span></nav>
+<div class="controls">
+<input id="q" type="search" placeholder="차명, 내비 모델명, 소프트웨어 검색" aria-label="검색">
+<select id="brand" aria-label="제조사"><option value="">제조사 전체</option><option>현대</option><option>기아</option></select>
+<select id="type" aria-label="내비 유형"><option value="">사양 전체</option><option>경제형</option><option>표준형</option><option>고급형</option><option>블루링크</option><option>UVO</option><option>Kia Connect</option></select>
+<select id="stage" aria-label="분석 기록">
+<option value="">상태 전체</option><option>마이컴 대조</option><option>CAN 후보</option>
+<option>배포 목록 대조</option><option>P5 파일 대조</option><option>패키지 일치</option>
+<option>순정 파서 검산</option><option>가상 내비 구독</option><option>기록 있음</option><option>대기</option>
+</select>
+<button id="reset">초기화</button></div>
+<p id="count" aria-live="polite"></p>
+<div id="rows">
+<div class="head"><span class="rank">순위</span><span>차명</span><span class="year num">2018년</span><span class="year num">2019년</span><span class="num">합계 (대)</span><span class="num">조합</span><span class="state">분석 기록</span><span></span></div>
+<div id="list"></div></div>
+<footer>조회 조건을 바꿔도 순위와 판매량은 차명 전체 기준입니다. 각 행을 눌러 내비별 기록을 확인하세요. 기록이 있어도 실차 검증이 끝나지 않았을 수 있습니다. 5W세대는 별도 분류입니다.</footer>
+</main>
+<script>
+"use strict";
+const cars=/*DATA*/;
+const $=id=>document.getElementById(id);
+const units=cars.flatMap(c=>c.units);
+const norm=s=>s.toLowerCase().replace(/\s/g,"");
+const fmt=n=>n.toLocaleString("ko-KR");
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+$("stats").textContent=cars.length+"개 차종　/　"+new Set(units.map(u=>u.package)).size+"개 배포 항목　/　"+units.length+"개 세부 조합";
+function matchesStage(unit,stage){
+ if(stage==="기록 있음")return Boolean(unit.record);
+ if(stage==="대기")return !unit.record;
+ return unit.state.includes(stage);
+}
+function render(){
+ const needle=norm($("q").value),brand=$("brand").value,type=$("type").value,stage=$("stage").value;
+ const fragment=document.createDocumentFragment();let count=0;
+ cars.forEach((c,index)=>{
+  if(brand&&brand!==c.brand)return;
+  const visible=c.units.filter(u=>u.name.includes(type)&&matchesStage(u,stage)&&
+   norm([c.brand,c.model,u.name,u.unit,u.version,u.package].join(" ")).includes(needle));
+  if(!visible.length)return;
+  count+=visible.length;
+  const row=document.createElement("details"),head=document.createElement("summary");
+  row.open=!!needle;
+  const states=[...new Set(visible.filter(u=>u.record).map(u=>u.state))];
+  const bar=el("strong",fmt(c.total),"num total"),line=document.createElement("i");
+  line.style.width=100*c.total/cars[0].total+"%";bar.append(line);
+  head.append(el("span",index+1,"rank"),el("strong",c.brand+" "+c.model),...c.sales.map(n=>el("span",fmt(n),"num year")),bar,
+    el("span",visible.length,"num"),el("span",states.length?states.join(" / "):"대기",states.length?"state":"state wait"));
+  row.append(head);
+  for(const u of visible){
+   const entry=el("div","","unit"),link=el(u.record?"a":"span",u.state,u.record?"tag":"tag wait");
+   if(u.record)link.href=u.record;
+   entry.append(el("strong",u.name),el("code",u.unit),el("small",u.version+" · "+u.package),link);
+   row.append(entry);
+  }
+  fragment.append(row);
+ });
+ $("count").textContent=count?fragment.childElementCount+"개 차종 · "+count+"개 조합":"조건에 맞는 내비가 없습니다.";
+ $("list").replaceChildren(fragment);
+}
+$("q").oninput=render;
+for(const id of ["brand","type","stage"])$(id).onchange=render;
+$("reset").onclick=()=>{for(const id of ["brand","type","stage","q"])$(id).value="";render()};
+render();
+</script>
+</html>

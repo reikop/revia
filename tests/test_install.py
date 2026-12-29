@@ -58,6 +58,8 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(result.data["status"], "apps_verified_launch_accepted")
         self.assertFalse(result.data["entry_verified_on_screen"])
         self.assertFalse(result.data["reboot_entry_verified"])
+        self.assertEqual(self.stdout.getvalue().count(i.menu_entry.FIRMWARE_ADVICE), 1)
+        self.assertEqual(self.stderr.getvalue(), "")
         self.assertIn("Go HOME", self.stdout.getvalue())
         self.assertIn("normal full reboot", self.stdout.getvalue())
         self.assertIn("No shortcut preference was enabled automatically", self.stdout.getvalue())
@@ -75,6 +77,7 @@ class InstallerTests(unittest.TestCase):
         shell.assert_not_called()
         self.assertTrue(self.change.call_args.kwargs["check"])
         self.assertEqual(result.data["status"], "checked_without_changes")
+        self.assertNotIn(i.menu_entry.FIRMWARE_ADVICE, self.stdout.getvalue())
         self.assertFalse(result.data["steps"])
 
     def test_failed_install_does_not_launch(self):

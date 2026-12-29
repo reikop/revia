@@ -590,7 +590,12 @@ public class PerformancePreview {
     +"'sectors':[[{'nick':'trigger','ms':31002}],[{'nick':'레이','ms':36120}],[]],'layout':'est:33333,66667','me':{'nick':'레이','lap':{'ms':101500,'rank':3},'sectors':[null,{'ms':36120,'rank':1},null]}}").replace((char)39,(char)34)};}
   },null,1);
   PitRenderer cir=new PitRenderer();cir.setPage(DashboardPage.CIRCUIT);
-  check(cir.screenTap(DashboardPage.CIRCUIT,100,80)&&cir.screenTap(DashboardPage.CIRCUIT,100,182),"pick the first circuit from the list");
+  check(cir.screenTap(DashboardPage.CIRCUIT,100,80),"open circuit list");
+  GpsFix.externalOn=true;
+  Canvas gpsList=new Canvas(800,480);cir.draw(gpsList,800,480,false,fixture(),1000);
+  check(gpsList.texts.contains("On")&&!gpsList.texts.contains("켜짐"),"English external GPS switch");
+  GpsFix.externalOn=false;
+  check(cir.screenTap(DashboardPage.CIRCUIT,100,182),"pick the first circuit from the list");
   Canvas timer=new Canvas(800,480);cir.draw(timer,800,480,false,fixture(),1000);timer.write(args[0]+"/circuit-timer.png");
   check(timer.texts.contains("LAP —")&&timer.texts.contains(UiText.t("순위")),"circuit header: lap and the ranking button");
   check(cir.screenTap(DashboardPage.CIRCUIT,638,80),"circuit ranking opens");
@@ -693,6 +698,7 @@ public class PerformancePreview {
    background.setPage(DashboardPage.WARP);
    Canvas distance=new Canvas(800,480);background.draw(distance,800,480,false,data,4800);
    check(distance.texts.contains("0.1 km"),"warp distance while off screen "+distance.texts);
+   EntryChecks.floatingDistance(fixture());
    double[] origin=Circuits.start(0);
    TrackPath route=new TrackPath(Circuits.outline(0,origin[0],origin[1]));
    for(int n=-1;n<=1;n+=2){
@@ -916,6 +922,23 @@ ENTRY_CHECKS = '''package io.reikop.revia.vehicle;
 import static io.reikop.revia.vehicle.DashboardPage.*;
 import android.graphics.Canvas;
 public class EntryChecks {
+ public static void floatingDistance(Telemetry data){
+   DriveMeasurements drive=new DriveMeasurements(data);
+   drive.configure(1<<DashboardPage.WARP);
+   for(int second=5;second<=9;second++){
+    data.speed(90,second*1000);
+    drive.tick(second*1000,12);
+   }
+   PitRenderer fromFloat=new PitRenderer(drive.distance);
+   fromFloat.activePages(1<<DashboardPage.WARP);
+   fromFloat.setPage(DashboardPage.WARP);
+   for(int second=9;second<=12;second++){
+    Canvas first=new Canvas(800,480);
+    fromFloat.draw(first,800,480,false,data,second*1000);
+    check(first.texts.contains("0.1 km"),"renderer should only read floating trip "+first.texts);
+   }
+   check(Math.abs(drive.distance.warpKm-.1f)<.0001f,"redraw must not advance live trip");
+ }
  public static android.graphics.Bitmap checkLayer(PitRenderer renderer,String page,String layer,android.graphics.Bitmap.Config expected)throws Exception{
   java.lang.reflect.Field rendererField=PitRenderer.class.getDeclaredField(page);
   rendererField.setAccessible(true);
@@ -1922,7 +1945,7 @@ public class LruCache<K,V> extends java.util.LinkedHashMap<K,V> {
         p.write_text(harness)
         sources.append(p)
         if harness is HARNESS: sources.append(ROOT / 'tests/AmpPreview.java')
-        sources += [ROOT / 'shared/src/io/reikop/revia/vehicle' / (name + '.java') for name in ('Telemetry','EcoReadings','EcoCluster','EcoGraphs','PitRenderer','RacerCluster','GuideLayout','RacerGauges','RacerDial','DialArt','TpmsCar','ReviaBrand','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','DragBoard','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','NAmpCluster','AmpEq','EqCurve','RetroAudioFace','RetroScenes','AmpQueue','AmpSpectrum','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','DriveRoad','DriveBoard','RankingRefresh','DriveData','LapBoard','LapLog','CourseRecorder','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
+        sources += [ROOT / 'shared/src/io/reikop/revia/vehicle' / (name + '.java') for name in ('Telemetry','Gen5Can', 'EcoReadings','EcoCluster','EcoGraphs','PitRenderer','RacerCluster','GuideLayout','RacerGauges','RacerDial','DialArt','TpmsCar','ReviaBrand','StartupBadge','FloatPanel','FloatSkin','FloatLayouts','FloatN','FloatMusic','DayNight','DayPhase','DashMotion','PageCeremony','KeyPath','Fmt','DashboardPage','HeaderClock','ShiftGuide','MediaState','GaugeLayout','GaugeRenderer','OverviewLayout','GraphLayout','GraphRenderer','VehicleProfile','Theme','ThemedPaint','ThemeShapes','DriveStats','DriveMeasurements','Records','RecordsRenderer','TaxiMeter','TaxiHorse','TaxiRenderer','TaxiTariff','TaxiZones','TaxiZoneData','DriveModes','RaceRenderer','LambdaCluster','TachoCluster','ClusterKit','RevMatch','ShiftCoach','GearRatios','MilLamp','Tiles','TilePicker','NightCluster','VfdCluster','HudCluster','GCircleCluster','WarpCluster','DragCluster','DragTrace','DragBoard','FormulaCluster','FormulaSkin','FormulaLayout','FormulaDisplay','CassetteCluster','NAmpCluster','AmpEq','EqCurve','RetroAudioFace','RetroScenes','AmpQueue','AmpSpectrum','TapePalette','TapePrint','DeckMotion','ShowRenderer','CircuitCluster','Circuits','DriveRoad','DriveBoard','RankingRefresh','DriveData','LapBoard','LapLog','CourseRecorder','CircuitData','CircuitLap','CircuitSession','CornerPeaks','LapTimer','TrackPath','GpsFix','RetroCluster','RetroFascia','RetroTube','PixelGlyphs')]
         sources.append(ROOT / 'shared/src/io/reikop/revia/i18n/UiText.java')
         result = subprocess.run([javac,'-encoding','UTF-8','-d',str(root),*map(str,sources)],capture_output=True,text=True)
         if result.returncode: raise AssertionError(result.stderr)

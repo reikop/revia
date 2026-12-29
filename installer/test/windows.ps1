@@ -1,9 +1,10 @@
 ﻿# The Windows installer (install.ps1) without a car, against fakeadb.py, on Windows PowerShell 5.1 (GitHub Actions
 # windows runner, or any Windows PC with Python). Mirrors run.sh: parse check of install.ps1 and gui.ps1, install, the
-# same install again (skipped), another build (warned), API 19 (refused), diagnostics (masked, read only), uninstall with the car
+# same install again (skipped), independent of firmware, API 19 (refused), diagnostics (masked, read only), uninstall with the car
 # gone and normally, -Gui waiting / ask no / ask yes / refusal (through redirected stdin, as gui.ps1 runs it), a tampered
 # APK and a missing bundle.txt, and the update check / fetch / tampered fetch against fakerelease.py.
 # usage: powershell -NoProfile -ExecutionPolicy Bypass -File installer\test\windows.ps1
+$env:REVIA_LANG = 'ko'
 $ErrorActionPreference = 'Continue'
 $F = Split-Path -Parent $MyInvocation.MyCommand.Path; $I = Split-Path -Parent $F
 $T = Join-Path ([IO.Path]::GetTempPath()) ("vn-wintest-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -68,13 +69,26 @@ foreach($f in "$Kit\install.ps1", "$Kit\gui.ps1"){
   Ok "0 parse $(Split-Path -Leaf $f)" ($errs.Count -eq 0); if($errs){ $errs | ForEach-Object { $_.ToString() } }
 }
 Reset
+$lg = @{FAKE_PRODUCT='koecn'; FAKE_MODEL='TCC893X_EVM'; FAKE_LIBRARY='library:com.lge.ivi'; FAKE_BUILD='other'}
+Run @('-Yes') -envs $lg
+Ok 'LG missing service' ($rc -ne 0 -and (Count (Calls) 'push') -eq 0)
+$lg.FAKE_CARINFO = '13  com.lge.ivi.server.carinfo: [com.lge.ivi.carinfo.ICarInfoManager]'
+Run @('-Yes') -envs $lg
+Ok 'LG install' ($rc -eq 0 -and (Count (Calls) 'pm install') -eq 2 -and $out -match 'LG 차량 신호')
+Reset
+$lg.FAKE_CARINFO = '36  com.lge.ivi.server.Micom: [com.lge.ivi.IIVIMessageService]'
+Run @('-Yes') -envs $lg
+Ok 'LG IVI only' ($rc -eq 0 -and (Count (Calls) 'pm install') -eq 2)
+Reset
 Run @('-Yes'); Ok '1 install' ($rc -eq 0 -and (Count (Calls) 'pm install') -eq 2)
 Run @('-Yes'); Ok '2 same install skipped' ($rc -eq 0 -and (Count (Calls) 'pm install') -eq 0 -and ([regex]::Matches($out, '건너뜀').Count -eq 2))
-Run @('-Yes') -envs @{FAKE_BUILD='eng.vmadmin.20260114.000000'}; Ok '3 another build warns, goes on' ($rc -eq 0 -and $out -match '빌드입니다\(eng\.vmadmin\.20260114\.000000\)' -and ([regex]::Matches($out, '건너뜀').Count -eq 2))
+Run @('-Yes') -envs @{FAKE_BUILD='other-build'}
+Ok '3 firmware update advice only' ($rc -eq 0 -and $out.Contains('내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다.') -and (Count (Calls) 'ro[.]build[.](version[.]incremental|fingerprint)') -eq 0 -and ([regex]::Matches($out, '건너뜀').Count -eq 2))
 Run @('-Yes') -envs @{FAKE_SDK='19'}; Ok '3b API 19 refused' ($rc -ne 0 -and (Count (Calls) 'pm install') -eq 0 -and $out -match '지원하지 않는 내비입니다\(API 19')
-Run @('-Yes','-Diag'); $d = ([regex]::Match($out, '만든 파일: (.+)')).Groups[1].Value.Trim()
+Run @('-Yes','-Diag') -envs @{FAKE_BUILD='diagnostic-only'}; $d = ([regex]::Match($out, '만든 파일: (.+)')).Groups[1].Value.Trim()
 Ok '4 diag file, read only' ($rc -eq 0 -and $d -and (Test-Path -LiteralPath $d) -and (Count (Calls) 'pm install|uninstall|service call|push') -eq 0)
 if($d -and (Test-Path -LiteralPath $d)){ $dt = Get-Content -LiteralPath $d -Raw -Encoding UTF8
+  Ok '4 diagnostic build' ($dt -match 'ro.build.version.incremental: diagnostic-only')
   Ok '4 diag masking' (-not ($dt -match '00:1A:7D|1234-5678|kim@example|FAKE123') -and $dt -match '<MAC>'); Remove-Item -LiteralPath $d }
 Run @('-Yes','-Uninstall') -envs @{FAKE_GONE='1'}; Ok '5 uninstall with the car gone' ($rc -ne 0 -and $out -notmatch '삭제 완료')
 Run @('-Yes','-Uninstall'); Ok '6 uninstall' ($rc -eq 0 -and $out -match '삭제 완료' -and (Count (Calls) 'service call') -eq 0)

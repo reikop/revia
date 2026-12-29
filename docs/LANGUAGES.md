@@ -1,33 +1,25 @@
-# Korean and English UI
+# REVIA 한국어와 영어
 
-[Documentation / 문서 안내](README.md) · [Status / 확인 범위](STATUS.md)
+계기판과 내 앱, 휴대폰 웹앱은 언어를 따로 저장합니다. 기본값인 시스템을 선택하면 시스템 언어가 한국어일 때 한국어로, 그 외에는 영어로 표시합니다. 차량과 휴대폰의 시스템 설정은 바뀌지 않습니다.
 
-My Apps **v10** and N Dashboard **v6** support Korean and English. The default is **System**: Korean when the head-unit system language is Korean, English for all other system languages. This changes only our apps' display text; it does not change the vehicle/system language, numeric formatting, data decoding, units, or stored gauge/graph layouts.
+- **계기판**에서 설정 → 언어를 열고 시스템, 한국어, English 중 하나를 선택합니다. 플로팅, 휴대폰 연결, 블루투스 패치·진단, 앱 업데이트 화면도 이 설정을 따릅니다.
+- **내 앱**에서 상단 Language / 언어를 누르고 언어를 선택한 후 저장합니다. 런처와 순정 메뉴의 앱 이름은 내비의 시스템 언어를 따릅니다.
+- **웹앱**에서 설정 → Language / 언어를 엽니다. 표시 언어가 바뀌면 화면이 새로 열리므로 작성 중인 기록을 먼저 저장하세요. 언어는 현재 주소와 브라우저에 저장됩니다. 음성 검색도 선택한 언어를 사용합니다.
+- **설치기와 USB 제작 도구**는 실행하는 기기의 언어를 사용합니다. 컴퓨터에서는 실행할 때 환경 변수 `REVIA_LANG`을 `ko` 또는 `en`으로 지정할 수도 있습니다.
 
-- **My Apps:** open **Language / 언어** in the top bar. Select System, 한국어, or English, then Save. An enabled edge button and notification refresh in the selected language.
-- **N Dashboard:** open **Settings → Language** and choose **System**, **한국어**, or **English**. The selection is saved immediately.
-- Each app saves its own preference. Setting English in My Apps does not overwrite a language explicitly chosen in N Dashboard.
-- Android launcher/app-list names use system-language resources: **My Apps / 내 앱**, **N Dashboard / N 계기판**. An in-app override does not rename the icon in another app's launcher.
-- Media titles/artists, Bluetooth device names, other installed apps' labels and OEM screens are not translated. Diagnostic JSON keys and technical units remain stable.
+표시 언어를 바꿔도 기존 차계부 항목, 직접 입력한 이름, 메모, 순정 내비 검색 결과와 진단 원본은 유지됩니다. 영수증 인식기는 한국어 영수증용입니다. 위치·금액·단위의 의미가 바뀌거나 환산되지 않습니다.
 
-The ADB/engineering-mode entry and installation command are unchanged:
+[설치 안내](../INSTALL.md) · [번역 파일 관리](../translations/README.md)
 
-```sh
-python3 scripts/install.py --serial YOUR_DEVICE_SERIAL --parked
-```
+## English
 
-Use the new complete `v2026.10.26-i18n` ZIP. The installer selects v6/v10, preserves existing APK backups and performs an in-place `-r` update; it does not uninstall the old apps or clear their settings. Exact target and known installed-file checks remain in force. Open My Apps and verify Quick entry on HOME before disconnecting; a language update does not establish full power-off restoration. The later installation and screen observations are recorded in [current verification](STATUS.md).
+The dashboard, My Apps and the phone web app save independent language preferences. System uses Korean for Korean devices and English for other languages. The device language stays unchanged.
 
-**Checks:** both API17 APKs build against API16, V1 signatures and packaged English/Korean labels are verified, 11 Java test programs and 43 Python tests pass. The service harness covers 16 scenarios including saved language, corrupt preference fallback, live overlay refresh and persisted error translation. Vehicle data/subscription/layout methods (137) are instruction-identical to v5; language choice leaves `Locale.getDefault()` untouched. These are offline/host checks, not emulator or vehicle execution.
+- In **REVIA**, open Settings → Language. The overlay, phone connection, Bluetooth patch, diagnostics and app updates use the dashboard language.
+- In **My Apps**, select Language / 언어 in the top bar, choose a language and save. The launcher and factory menu follow the head unit’s system language.
+- In the **web app**, open Settings → Language / 언어. Save any draft before switching because the page reloads. The browser remembers your choice for this address. Voice search follows this selection.
+- **Installers and the USB preparation tool** follow the host language. Desktop users can set `REVIA_LANG` to `ko` or `en` for a single run.
 
-## 한국어
+Stored logbook categories, custom names, notes, factory search results and raw diagnostics retain their original data. The scanner reads Korean receipts. Changing languages does not convert locations, currencies or units.
 
-‘내 앱’ **v10**, ‘N 계기판’ **v6**에서 한국어·영어를 지원합니다. 기본값은 **System / 시스템**이며 내비 시스템 언어가 한국어이면 한국어, 그 외에는 영어로 표시합니다.
-
-- **내 앱:** 상단 **Language / 언어** → 시스템·한국어·English 선택 → 저장.
-- **N 계기판:** **설정 → Language**에서 **System·한국어·English** 선택. 선택하면 바로 저장하고 반영합니다.
-- 언어는 앱별로 따로 저장합니다. 차량 전체 언어나 다른 앱 설정을 변경하지 않습니다.
-- 메뉴·차량 항목·게이지/그래프 편집·오류 안내·바로가기·알림을 번역했습니다. 음악 제목, 기기 이름, 순정 설정 화면은 그대로입니다.
-- 런처에 보이는 앱 이름은 시스템 언어를 따릅니다. 앱 안에서 선택한 언어가 외부 런처 이름까지 바꾸지는 않습니다.
-
-**ADB 진입·설치 명령은 그대로입니다.** 새 전체 ZIP을 사용하면 기존 앱을 삭제하지 않고 v6/v10으로 업데이트합니다. 게이지 배치·그래프·앱 목록·켜 둔 바로가기 설정은 지우지 않습니다. 이전 설치본이 알려진 해시와 다르면 설치 도구는 중단합니다. 실차 화면과 완전 재부팅 후 복원은 여전히 확인이 필요합니다.
+[Installation](../INSTALL.md) · [Maintaining translations](../translations/README.md)

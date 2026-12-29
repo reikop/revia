@@ -35,6 +35,8 @@ def main():
                ROOT / "shared/src/io/reikop/revia/vehicle/OsdSkin.java", ROOT / "shared/src/io/reikop/revia/vehicle/NaviTurn.java",
                ROOT / "shared/src/io/reikop/revia/vehicle/NaviLanes.java", ROOT / "shared/src/io/reikop/revia/vehicle/NaviSafety.java",
                ROOT / "shared/src/io/reikop/revia/vehicle/RoadAhead.java"]
+    sources += [ROOT / "apps/dashboard/src/io/reikop/revia/dashboard" / (name + ".java")
+                for name in ("Gen5Profile", "Gen5Profiles", "Gen5Stream")]
     sources += [hub / (name + ".java") for name in ("RadioTrial", "BluetoothSession", "RebootRequest", "QuickEntryPolicy", "BrightnessProfiles")]
     sources.append(ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/CommonSignals.java")
     sources += [ROOT / "shared/src/io/reikop/revia/common" / name for name in
@@ -44,7 +46,7 @@ def main():
                 ROOT / "shared/src/io/reikop/revia/vehicle/TaxiMeter.java"]
     # Pure-Java parts ported from the i30 PD build (sung9155/i30-pd-dashboard, MIT) and their tests.
     sources += [ROOT / "shared/src/io/reikop/revia/vehicle" / (name + ".java") for name in
-                ("DriveSignals","DriveFeed","NaviTrip", "RacerGauges", "EcoReadings", "DashMotion", "DragTrace", "DragBoard", "DeckMotion", "AmpSpectrum", "VehicleEq", "EqCurve", "AmpEq", "AmpQueue", "TapePalette", "GuideLayout", "MediaState", "FloatBounds", "OverviewLayout", "VehicleProfile", "ShiftGuide", "Theme", "Records", "SettingsBackup", "DriveStats", "GearRatios", "ShiftCoach", "RevMatch", "DayNight", "DayPhase", "Tiles", "TaxiTariff", "TaxiZones", "TaxiZoneData", "DriveModes", "SpeedChime")]
+                ("Gen5Can","LgReadings","DriveSignals","DriveFeed","NaviTrip", "RacerGauges", "EcoReadings", "DashMotion", "DragTrace", "DragBoard", "DeckMotion", "AmpSpectrum", "VehicleEq", "EqCurve", "AmpEq", "AmpQueue", "TapePalette", "GuideLayout", "MediaState", "FloatBounds", "OverviewLayout", "VehicleProfile", "ShiftGuide", "Theme", "Records", "SettingsBackup", "DriveStats", "DriveMeasurements", "GearRatios", "ShiftCoach", "RevMatch", "DayNight", "DayPhase", "Tiles", "TaxiTariff", "TaxiZones", "TaxiZoneData", "DriveModes", "SpeedChime")]
     # 설정 → 글꼴: the font reader and the system font change (FontManager runs it on the head unit).
     sources += [ROOT / "shared/src/io/reikop/revia/vehicle" / (name + ".java") for name in ("FontFile", "SystemFonts", "BundledFonts", "RecordedEngine", "EngineSamplePack", "EnginePackZip", "SoundYield")]
     # Circuit screen: the circuits (OpenStreetMap, ODbL), lap detection and the lap clock (i30 PD build v1.17.7).

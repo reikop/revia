@@ -1,0 +1,12 @@
+{
+  "누적 주행거리를 확인하고 있어요.": "Reading odometer.",
+  "차량 누적 주행거리입니다. 차계부로 돌아가서 값이 비어 있으면 위 거리를 입력하세요.": "Car odometer. Enter this number in the logbook if the field is empty.",
+  "후방 화면을 닫고 다시 조회하세요.": "Close the rear camera and retry.",
+  "거리를 읽지 못했어요. 내비 계기판과 블루투스 연결을 확인하세요.": "Cannot read mileage. Check dashboard and Bluetooth.",
+  "거리 다시 조회": "Read again",
+  "처음 한 번만 차량에서 화면 파일을 받아요. 다음부터는 저장된 화면으로 바로 열려요.": "Downloads screen files once from the car. Later launches use saved files.",
+  "화면을 여는 중이에요.": "Opening screen.",
+  "화면을 받지 못했어요. 차량 연결을 확인하고 다시 시도해 주세요.": "Could not load screen. Check car connection and retry.",
+  "차량 화면을 준비하고 있어요.": "Preparing car screen.",
+  "다시 연결": "Reconnect"
+}

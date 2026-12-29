@@ -1,0 +1,31 @@
+﻿파일,사양,CAN_ID,최소길이,슬롯,수신RAM,항목,필드,후보위치,단위,환산,내부번호,첫읽기,원문번호,복사표,공개표본,실제읽기
+lfflhev-h-std,하이브리드 표준형,0x112,4,38,0x40011B9C,미확인,,,,,,,,,,B3[0]
+lfflhev-h-std,하이브리드 표준형,0x541,8,63,0x40011A70,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x04,0x0BD394,,B0~B7 순차 복사
+lfflhev-h-std,하이브리드 표준형,0x541,8,63,0x40011A70,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x04,0x0BD394,,B0~B7 순차 복사
+lfflhev-h-std,하이브리드 표준형,0x316,8,78,0x40011A88,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x07,0x0BD3AC,,B0~B7 순차 복사
+lfflhev-h-std,하이브리드 표준형,0x316,8,78,0x40011A88,차량 속도,EMS11.VS,B6,km/h,x,,,0x07,0x0BD3AC,,B0~B7 순차 복사
+lfflhev-m-da,하이브리드 표준형,0x112,4,38,0x40011A34,미확인,,,,,,,,,,B3[0]
+lfflhev-m-da,하이브리드 표준형,0x541,8,63,0x40011908,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x04,0x0BB580,,B0~B7 순차 복사
+lfflhev-m-da,하이브리드 표준형,0x541,8,63,0x40011908,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x04,0x0BB580,,B0~B7 순차 복사
+lfflhev-m-da,하이브리드 표준형,0x316,8,78,0x40011920,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x07,0x0BB598,,B0~B7 순차 복사
+lfflhev-m-da,하이브리드 표준형,0x316,8,78,0x40011920,차량 속도,EMS11.VS,B6,km/h,x,,,0x07,0x0BB598,,B0~B7 순차 복사
+lfflhev-h-std,하이브리드 블루링크,0x112,4,38,0x40011B9C,미확인,,,,,,,,,,B3[0]
+lfflhev-h-std,하이브리드 블루링크,0x541,8,63,0x40011A70,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x04,0x0BD394,,B0~B7 순차 복사
+lfflhev-h-std,하이브리드 블루링크,0x541,8,63,0x40011A70,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x04,0x0BD394,,B0~B7 순차 복사
+lfflhev-h-std,하이브리드 블루링크,0x316,8,78,0x40011A88,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x07,0x0BD3AC,,B0~B7 순차 복사
+lfflhev-h-std,하이브리드 블루링크,0x316,8,78,0x40011A88,차량 속도,EMS11.VS,B6,km/h,x,,,0x07,0x0BD3AC,,B0~B7 순차 복사
+lfflhev-h-da,하이브리드 블루링크,0x112,4,38,0x40011A38,미확인,,,,,,,,,,B3[0]
+lfflhev-h-da,하이브리드 블루링크,0x541,8,63,0x4001190C,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x04,0x0BB738,,B0~B7 순차 복사
+lfflhev-h-da,하이브리드 블루링크,0x541,8,63,0x4001190C,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x04,0x0BB738,,B0~B7 순차 복사
+lfflhev-h-da,하이브리드 블루링크,0x316,8,78,0x40011924,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x07,0x0BB750,,B0~B7 순차 복사
+lfflhev-h-da,하이브리드 블루링크,0x316,8,78,0x40011924,차량 속도,EMS11.VS,B6,km/h,x,,,0x07,0x0BB750,,B0~B7 순차 복사
+lfflphev-h-std,플러그인 블루링크,0x112,4,38,0x40011B92,미확인,,,,,,,,,,B3[0]
+lfflphev-h-std,플러그인 블루링크,0x541,8,63,0x40011A68,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x04,0x0BCE78,,B0~B7 순차 복사
+lfflphev-h-std,플러그인 블루링크,0x541,8,63,0x40011A68,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x04,0x0BCE78,,B0~B7 순차 복사
+lfflphev-h-std,플러그인 블루링크,0x316,8,78,0x40011A80,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x07,0x0BCE90,,B0~B7 순차 복사
+lfflphev-h-std,플러그인 블루링크,0x316,8,78,0x40011A80,차량 속도,EMS11.VS,B6,km/h,x,,,0x07,0x0BCE90,,B0~B7 순차 복사
+lfflphev-h-da,플러그인 블루링크,0x112,4,38,0x40011A2E,미확인,,,,,,,,,,B3[0]
+lfflphev-h-da,플러그인 블루링크,0x541,8,63,0x40011904,시동 스위치,CGW1.CF_Gway_IGNSw,B0[2:0],코드,x,,,0x04,0x0BB228,,B0~B7 순차 복사
+lfflphev-h-da,플러그인 블루링크,0x541,8,63,0x40011904,스타터 릴레이,CGW1.CF_Gway_StarterRlyState,B5[4],코드,x,,,0x04,0x0BB228,,B0~B7 순차 복사
+lfflphev-h-da,플러그인 블루링크,0x316,8,78,0x4001191C,엔진 회전수,EMS11.N,B3+B2,rpm,x × 0.25,,,0x07,0x0BB240,,B0~B7 순차 복사
+lfflphev-h-da,플러그인 블루링크,0x316,8,78,0x4001191C,차량 속도,EMS11.VS,B6,km/h,x,,,0x07,0x0BB240,,B0~B7 순차 복사

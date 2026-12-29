@@ -1,10 +1,10 @@
-> **REVIA 1.2.0** · [설치와 삭제 안내](https://github.com/reikop/revia/blob/main/INSTALL.md) · 실차 검증 전입니다. 다른 프로젝트의 설치기나 업데이트 파일을 섞지 마세요.
+> **REVIA 1.3.0** · [설치와 삭제 안내](https://github.com/reikop/revia/blob/main/INSTALL.md) · 실차 검증 전입니다. 다른 프로젝트의 설치기나 업데이트 파일을 섞지 마세요.
 
 # REVIA 설치기 (Windows · macOS · 리눅스 · 안드로이드)
 
 차주가 더블클릭으로 실행하는 설치기입니다. **REVIA**와 **‘내 앱’** 두 앱을 설치·삭제하고, 문제를 알릴 때 쓸 진단 기록을 만듭니다. 두 앱은 **설치기 안에 들어 있어** 따로 받지 않고, 인터넷이 없어도 됩니다. i30 PD 포팅([sung9155/i30-pd-dashboard](https://github.com/sung9155/i30-pd-dashboard), MIT)의 설치기를 현대·기아 순정 5세대 내비에 맞게 고친 것입니다.
 
-> 현대자동차 공식 앱이 아닙니다. 정차·시동 켠 상태에서 하세요. 설치는 **API 17 · jsn_kr 또는 automotive 지원 D-Audio Plus** 내비에서만 진행합니다. 빌드 번호가 검증한 `eng.vmadmin.20250902.081552`와 다르면 경고만 띄우고 설치합니다. 삭제와 진단 기록은 빌드와 상관없이 됩니다.
+> 현대자동차 공식 앱이 아닙니다. 정차·시동 켠 상태에서 하세요. 설치는 **API 17 · jsn_kr, automotive 지원 D-Audio Plus 또는 LG 서비스가 확인된 koecn** 내비에서만 진행합니다. 내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다.
 
 ## 처음 설치하는 경우
 
@@ -12,7 +12,7 @@
 
 ## 받기
 
-[Releases](https://github.com/reikop/revia/releases/tag/v1.2.0)에서 내 기기에 맞는 것 **하나만** 받습니다. 최초 설치에는 설치기 하나로 충분합니다. USB·OTA 묶음은 이미 설치한 차량의 업데이트용입니다.
+[Releases](https://github.com/reikop/revia/releases/tag/v1.3.0)에서 내 기기에 맞는 것 **하나만** 받습니다. 최초 설치에는 설치기 하나로 충분합니다. USB·OTA 묶음은 이미 설치한 차량의 업데이트용입니다.
 
 | 파일 | 기기 | 여는 것 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@
 
 ## 휴대폰으로 하기 (안드로이드)
 
-`installer/android/`는 노트북 대신 안드로이드 폰(8.0 이상)이 OTG로 차의 adb 호스트가 되는 설치 앱입니다(i30 PD 포팅의 휴대폰 설치기를 고친 것). 두 앱 APK와 `bundle.txt`가 앱 안(`assets/bundle/`)에 들어 있고, 노트북 설치기와 같은 조건(지원 내비 · API 17, 다른 빌드 번호는 경고만, 삭제는 빌드 무관)을 씁니다.
+`installer/android/`는 노트북 대신 안드로이드 폰(8.0 이상)이 OTG로 차의 adb 호스트가 되는 설치 앱입니다(i30 PD 포팅의 휴대폰 설치기를 고친 것). 두 앱 APK와 `bundle.txt`가 앱 안(`assets/bundle/`)에 들어 있고, 노트북 설치기와 같은 조건(지원 내비 · API 17)을 씁니다.
 
 - 준비물: OTG 어댑터(USB-C 수 → USB-A 암) + USB A–A 케이블. 앱 설치에는 "출처를 알 수 없는 앱" 허용이 필요합니다.
 - [설치] / [삭제] / [진단 기록]. 폰의 USB 접근 허용 창은 [확인], 차의 "USB 디버깅 허용" 창은 [항상 허용].
@@ -79,7 +79,7 @@
 | `@@FILE <경로>` | 진단 기록·기록 파일 |
 | `@@DONE ok` / `@@DONE fail <내용>` | 끝 |
 
-`-Gui`에서도 제품·API 또는 동봉 APK가 일치하지 않으면 설치를 멈춥니다. 펌웨어 빌드 번호가 다르면 경고 후 계속합니다.
+`-Gui`에서도 제품·API 또는 동봉 APK가 일치하지 않으면 설치를 멈춥니다.
 
 ## 배포 (관리자)
 
@@ -101,8 +101,8 @@ bash installer/android/test/test.sh       # 휴대폰 설치 앱(JDK 17)
 python3 -m unittest tests/test_installer_packaging.py
 ```
 
-- `run.sh`: 가짜 adb(`test/fakeadb.py`)로 설치, 같은 버전 건너뛰기, 새 버전 설치, 다른 빌드에서 경고 후 설치, 진단 기록(가림·읽기만), 연결 끊김 중 삭제, 삭제, 바뀐 동봉 APK·`bundle.txt` 없음 거부, `--gui`(차 기다림 `@@WAIT`, `@@ASK`에 아니오/예, `@@DONE`), 업데이트(가짜 릴리스 서버 `test/fakerelease.py`: 최신이면 조용함, 새 버전 `@@UPDATE`, 받기·확인·풀기 후 `@@OPEN`, 해시가 다르면 거부)를 확인합니다.
+- `run.sh`: 가짜 adb(`test/fakeadb.py`)로 설치, 같은 버전 건너뛰기, 새 버전 설치, 빌드 번호 조회 없는 설치와 펌웨어 업데이트 권장 안내, 진단 기록(가림·읽기만), 연결 끊김 중 삭제, 삭제, 바뀐 동봉 APK·`bundle.txt` 없음 거부, `--gui`(차 기다림 `@@WAIT`, `@@ASK`에 아니오/예, `@@DONE`), 업데이트(가짜 릴리스 서버 `test/fakerelease.py`: 최신이면 조용함, 새 버전 `@@UPDATE`, 받기·확인·풀기 후 `@@OPEN`, 해시가 다르면 거부)를 확인합니다.
 - `windows.ps1`: 같은 시나리오를 Windows PowerShell 5.1에서 `install.ps1`로 확인하고 `install.ps1`·`gui.ps1` 구문을 검사합니다.
-- `android/test/test.sh`: 가짜 adbd로 새 키 설치, 서명 충돌 재설치, 삭제, 다른 제품·API에서 설치 중단, 다른 빌드에서 경고 후 설치, 같은 버전 건너뛰기, 가린 진단 기록, 바뀐 동봉 APK·`bundle.txt` 없음 거부를 확인합니다.
+- `android/test/test.sh`: 가짜 adbd로 새 키 설치, 서명 충돌 재설치, 삭제, 다른 제품·API에서 설치 중단, 빌드 번호 조회 없는 설치와 펌웨어 업데이트 권장 안내, 같은 버전 건너뛰기, 가린 진단 기록, 바뀐 동봉 APK·`bundle.txt` 없음 거부를 확인합니다.
 - `test_installer_packaging.py`: APK 없이는 포장하지 않음, 패키지가 다른 APK 거부, `bundle.txt` 내용, (맥에서) `.app` 구조·서명·`plutil`과 창을 띄웠다 닫는 시험.
 - 2026-11-24 macOS에서 위 시험이 통과했고, 맥 창 설치기는 가짜 adb로 설치·건너뛰기·진단 기록·서명 충돌(아니오/예)·삭제를 끝까지 확인했습니다. `install.ps1 -Gui`와 `gui.ps1`(Windows)은 이 환경에 PowerShell이 없어 실행·구문 검사를 하지 못했습니다. 실제 차·폰·Windows에서는 아직 이 설치기로 설치해 보지 않았습니다.

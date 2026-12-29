@@ -192,8 +192,7 @@ final class EcoReadings {
     void accept(int fn,byte[] b,long now){
         if(fn==0x76 && b.length==6){fuel(le(b,0),now);return;}
         if(fn==0x10 && b.length==4){
-            int speed=(b[1]&255)|((b[2]&1)<<8);
-            cluster(speed==511 ? Float.NaN : speed*.5f*((b[2]&2)==0?1f:1.609344f),now);
+            cluster(Gen5Can.speedKmh(b),now);
             return;
         }
         if(b.length!=8)return;

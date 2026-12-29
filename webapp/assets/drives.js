@@ -1,8 +1,12 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 // Open road geometry © OpenStreetMap contributors, ODbL 1.0.
 // Phone fixes stay in this view. Only a public endpoint can enter the destination form.
 (()=>{
- const roads=__DRIVES__;
+ const endpoints=__DRIVES__;
+ const roads=endpoints.map(road=>({...road}));
+ for(const road of roads)for(const key of ['name','start','end','area','road'])road[key]=rvText(road[key]);
  const panel=$('drivePanel'),plot=$('drivePlot'),svg=$('driveLine'),locate=$('driveLocate');
  const status=$('roadGpsStatus'),buttons=[],ends=[$('driveA'),$('driveB')];
  let reverse=false,along=[],boundaries=[],lines=[],selected=0,points=[],east,marker,screen,subscription=null,expiry,fix=null;
@@ -32,7 +36,7 @@
  }
  function updateDirection(){
   direction.textContent=reverse?'B → A':'A → B';
-  direction.setAttribute('aria-label',direction.textContent+' 주행 방향 바꾸기');
+  direction.setAttribute('aria-label',direction.textContent+rvText(' 주행 방향 바꾸기'));
  }
  direction.onclick=()=>{
   reverse=!reverse;updateDirection();
@@ -56,7 +60,7 @@
   const live=distance!=null,total=roads[selected].metres,sign=reverse?-1:1;
   const at=live?distance:reverse?total:0;
   const left=reverse?at:total-at,tail=Math.min(30,total-left),span=Math.min(200,left);
-  range.textContent=(live?'':'미리보기 · ')+Math.round(span)+' m';
+  range.textContent=(live?'':rvText('미리보기 · '))+Math.round(span)+' m';
   const dpr=Math.min(2,window.devicePixelRatio||1);
   const W=Math.round(w*dpr),H=Math.round(h*dpr);
   if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
@@ -147,7 +151,7 @@
   resetCamera();ahead=on;
   canvas.hidden=range.hidden=!on;
   plot.setAttribute('aria-pressed',String(on));
-  hint.textContent=on?'전체 보기':'전방 200 m';
+  hint.textContent=on?rvText('전체 보기'):rvText('전방 200 m');
   plot.setAttribute('aria-label',roads[selected].name+' '+hint.textContent);
  }
  plot.onclick=()=>{view(!ahead);draw()};
@@ -205,7 +209,7 @@
    marker.setAttribute('cx',cx);marker.setAttribute('cy',cy);
   }
   progress(distance);follow(distance);
-  status.textContent=nearest?'구간 내 위치':'구간 밖';
+  status.textContent=nearest?rvText('구간 내 위치'):rvText('구간 밖');
  }
  function clear(message){
   clearTimeout(expiry);fix=null;progress(null);resetCamera();follow(null);marker?.setAttribute('display','none');status.textContent=message;
@@ -216,20 +220,20 @@
  }
  locate.onclick=()=>{
   if(subscription){stop();return}
-  if(!window.isSecureContext||!navigator.geolocation){clear('HTTPS 웹앱에서 사용');return}
+  if(!window.isSecureContext||!navigator.geolocation){clear(rvText('HTTPS 웹앱에서 사용'));return}
   const session=subscription={};
-  locate.setAttribute('aria-pressed','true');clear('GPS 수신 대기');
+  locate.setAttribute('aria-pressed','true');clear(rvText('GPS 수신 대기'));
   session.id=navigator.geolocation.watchPosition(pos=>{
    if(session!==subscription)return;
    clearTimeout(expiry);
    const ttl=5000-Math.max(0,Date.now()-pos.timestamp);
-   if(ttl<=0){clear('GPS 끊김');return}
-   if(pos.coords.accuracy>50){clear('정확도 낮음');return}
+   if(ttl<=0){clear(rvText('GPS 끊김'));return}
+   if(pos.coords.accuracy>50){clear(rvText('정확도 낮음'));return}
    fix=pos.coords;place();
-   expiry=setTimeout(()=>clear('GPS 끊김'),ttl);
+   expiry=setTimeout(()=>clear(rvText('GPS 끊김')),ttl);
   },e=>{
    if(session!==subscription)return;
-   if(e.code===1)stop('위치 권한 필요');else clear('GPS 수신 대기');
+   if(e.code===1)stop(rvText('위치 권한 필요'));else clear(rvText('GPS 수신 대기'));
   },{enableHighAccuracy:true,maximumAge:0,timeout:10000});
  };
  function pick(i){
@@ -252,12 +256,12 @@
   along[along.length-1]=r.metres;
   $('driveName').textContent=r.name;$('driveArea').textContent=r.area+' · '+r.road;
   $('driveLength').textContent=km(r);
-  svg.setAttribute('aria-label',r.name+' '+r.start+'에서 '+r.end+'까지');
+  svg.setAttribute('aria-label',r.name+' '+r.start+rvText('에서 ')+r.end+(globalThis.rvLocale==='en-US'?'':'까지'));
   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
   ends.forEach((btn,k)=>{
    const label=k?r.end:r.start;
    btn.querySelector('span').textContent=label;
-   btn.setAttribute('aria-label',label+' 내비 목적지 확인');
+   btn.setAttribute('aria-label',label+rvText(' 내비 목적지 확인'));
   });
   draw();
  }
@@ -267,10 +271,10 @@
   b.onclick=()=>pick(i);buttons.push(b);$('driveChoices').append(b);
  });
  ends.forEach((button,k)=>button.onclick=()=>{
-  const r=roads[selected],j=k?r.offsets.length-2:0;
+  const r=endpoints[selected],j=k?r.offsets.length-2:0;
   const p={type:'route',name:k?r.end:r.start,addr:r.area+' '+r.road,
    lat:(r.lat+r.offsets[j])/1e5,lon:(r.lon+r.offsets[j+1])/1e5};
-  stop();show('recent');select(p);
+  stop();show('recent');select(p,roads[selected]);
  });
  function toggle(open){
   $('trackBoard').dataset.view=open?'drives':'circuit';

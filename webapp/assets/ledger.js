@@ -1,19 +1,21 @@
 'use strict';
+var rvText = globalThis.rvText || (key => key);
+
 const Ledger=(()=>{
- const book=$('book'),money=n=>n.toLocaleString('ko-KR')+'원';
+ const book=$('book'),money=n=>n.toLocaleString((globalThis.rvLocale||'ko-KR'))+rvText('원');
  const dateString=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  let db,loading=false,rows=[],month=dateString(new Date()).slice(0,7),page=0,view='home',draft,photos={},busy=false;
  let kmSource='',kmAttempted=false,kmRevision=0;
  const validKm=value=>/^[1-9][0-9]{0,5}$/.test(value);
  const linked=()=>!preview&&(!portable||CarLink.connected());
  const canAsk=()=>linked()||portable&&location.origin==='https://reikop.io';
- const kmLabel=value=>Number(value).toLocaleString('ko-KR')+' km';
+ const kmLabel=value=>Number(value).toLocaleString((globalThis.rvLocale||'ko-KR'))+' km';
  const kmNote=value=>({
-  MOVING:'내비 앱이 조회를 보류했어요.',CAMERA:'후방 화면을 닫은 후 다시 조회하세요.',
-  WAIT:'내비의 계기판 앱을 최신 버전으로 업데이트하세요.',NO_VALUE:'내비에서 유효한 누적 거리를 받지 못했어요.',
-  UNAVAILABLE:'이 내비에서 누적 거리를 읽을 수 없어요.',POPUP:'차량 창을 열 수 없어요. 팝업 설정을 확인하세요.',
-  EXPIRED:'차량과 다시 연결해 주세요.'
- }[value]||'누적 거리를 조회하지 못했어요.');
+  MOVING:rvText('내비 앱이 조회를 보류했어요.'),CAMERA:rvText('후방 화면을 닫은 후 다시 조회하세요.'),
+  WAIT:rvText('내비의 계기판 앱을 최신 버전으로 업데이트하세요.'),NO_VALUE:rvText('내비에서 유효한 누적 거리를 받지 못했어요.'),
+  UNAVAILABLE:rvText('이 내비에서 누적 거리를 읽을 수 없어요.'),POPUP:rvText('차량 창을 열 수 없어요. 팝업 설정을 확인하세요.'),
+  EXPIRED:rvText('차량과 다시 연결해 주세요.')
+ }[value]||rvText('누적 거리를 조회하지 못했어요.'));
  let refreshKm,kmRequest;
  // Automatic reads use the active car session only. A separate vehicle
  // visit must be initiated synchronously by a tap, never by a timer.
@@ -106,7 +108,7 @@ const Ledger=(()=>{
   }
   if(loading)return;
   loading=true;
-  if(view!=='welcome')book.replaceChildren(node('p','bookNote','차계부를 열고 있어요…'));
+  if(view!=='welcome')book.replaceChildren(node('p','bookNote',rvText('차계부를 열고 있어요…')));
   try{
    await connect();shown=true;
    rows=Expenses.calculate(await read('entries'));
@@ -117,7 +119,7 @@ const Ledger=(()=>{
    }else home();
   }catch{
    db?.close();db=null;
-   book.replaceChildren(node('p','bookNote','브라우저 저장소를 열 수 없어요. 일반 탭에서 사이트 데이터 저장을 허용해 주세요.'));
+   book.replaceChildren(node('p','bookNote',rvText('브라우저 저장소를 열 수 없어요. 일반 탭에서 사이트 데이터 저장을 허용해 주세요.')));
   }finally{loading=false}
  }
  function btn(id,label,action,style='sub'){
@@ -138,7 +140,7 @@ const Ledger=(()=>{
  }
  function title(name,back,tag){
   const line=node('div','bookHeading'),b=btn('bookBack','',back);
-  b.innerHTML=icon('prev');b.setAttribute('aria-label','뒤로');
+  b.innerHTML=icon('prev');b.setAttribute('aria-label',rvText('뒤로'));
   line.append(b,node('h2','',name),node('span','bookTag',tag));book.append(line);
  }
  function message(s=''){
@@ -150,29 +152,29 @@ const Ledger=(()=>{
  function welcome(){
   screen('welcome');const day=dateString(new Date());book.dataset.day=day;
   const head=node('div','bookHeading');
-  head.append(node('h2','','차계부 시작하기'),btn('skipLedger','건너뛰기',()=>{rememberStart('skip');home()}));
-  const card=node('div','startDistance'),label=node('label','','현재 누적 주행거리');
-  const source=btn('initialRead','직접 입력',()=>refreshKm(true),'distanceSource'),row=node('div','distanceRow'),input=node('input','');
-  source.disabled=!canAsk();source.setAttribute('aria-label','차량에서 누적 거리 조회');
+  head.append(node('h2','',rvText('차계부 시작하기')),btn('skipLedger',rvText('건너뛰기'),()=>{rememberStart('skip');home()}));
+  const card=node('div','startDistance'),label=node('label','',rvText('현재 누적 주행거리'));
+  const source=btn('initialRead',rvText('직접 입력'),()=>refreshKm(true),'distanceSource'),row=node('div','distanceRow'),input=node('input','');
+  source.disabled=!canAsk();source.setAttribute('aria-label',rvText('차량에서 누적 거리 조회'));
   label.htmlFor=input.id='initialKm';
   input.type='text';input.inputMode='numeric';input.enterKeyHint='done';input.autocomplete='off';
-  input.placeholder='거리 입력';input.setAttribute('aria-describedby','distanceHelp');
+  input.placeholder=rvText('거리 입력');input.setAttribute('aria-describedby','distanceHelp');
   const hint=node('p','');hint.id='distanceHelp';hint.setAttribute('role','status');
   row.append(input,node('b','','km'));
   const caption=node('div','distanceLabel');caption.append(label,source);
   card.append(caption,row,hint);
   const guide=node('div','startGuide');
-  guide.append(node('h3','','첫 기록에 필요한 정보'));
+  guide.append(node('h3','',rvText('첫 기록에 필요한 정보')));
   function tip(title,details,svg){
    const block=node('div','startTip'),symbol=node('div',''),text=node('div','');
    symbol.innerHTML=icon(svg);text.append(node('b','',title),node('p','',details));block.append(symbol,text);
    guide.append(block);
   }
-  tip('주유','주유 날짜와 누적 거리, 결제 금액·주유량·단가 중 두 가지를 입력하세요.','book');
-  tip('정비 · 기타','날짜와 항목, 결제 금액만 있으면 돼요. 주행거리와 메모는 선택입니다.','gear');
-  guide.append(node('p','startNote','가득 주유한 두 시점 사이의 거리와 주유량으로 연비를 계산해요.'));
+  tip(rvText('주유'),rvText('주유 날짜와 누적 거리, 결제 금액·주유량·단가 중 두 가지를 입력하세요.'),'book');
+  tip(rvText('정비 · 기타'),rvText('날짜와 항목, 결제 금액만 있으면 돼요. 주행거리와 메모는 선택입니다.'),'gear');
+  guide.append(node('p','startNote',rvText('가득 주유한 두 시점 사이의 거리와 주유량으로 연비를 계산해요.')));
   const foot=node('div','startFoot');
-  const start=btn('startLedger','시작 거리 저장',async()=>{
+  const start=btn('startLedger',rvText('시작 거리 저장'),async()=>{
    if(busy||!validate())return;
    if(day!==dateString(new Date())){welcome();return}
    busy=true;
@@ -184,66 +186,66 @@ const Ledger=(()=>{
     if(!validate())return;
     Records.saveLedgerKm(number());
     rememberStart('saved');home();
-   }catch(e){hint.textContent=e.name==='Error'?e.message:'거리를 저장하지 못했어요. 기기 저장 공간을 확인하세요.';hint.classList.add('warn')}
+   }catch(e){hint.textContent=e.name==='Error'?e.message:rvText('거리를 저장하지 못했어요. 기기 저장 공간을 확인하세요.');hint.classList.add('warn')}
    finally{busy=false}
   },'primary');
-  foot.append(node('p','','저장한 거리는 오늘 첫 기록에 미리 채워요. 영수증은 나중에 추가해도 돼요.'),bar(start));
+  foot.append(node('p','',rvText('저장한 거리는 오늘 첫 기록에 미리 채워요. 영수증은 나중에 추가해도 돼요.')),bar(start));
   book.append(head,card,guide,foot);
-  const kmText=n=>n.toLocaleString('ko-KR');
+  const kmText=n=>n.toLocaleString((globalThis.rvLocale||'ko-KR'));
   const previous=Records.savedKm();
   const prior=Records.recentKm();
-  let help=previous?'이전에 확인한 거리 '+kmText(previous)+' km · 지금 계기판과 비교해 주세요.':'계기판의 총 주행거리를 입력하세요. 트립 거리는 제외해요.';
+  let help=previous?rvText('이전에 확인한 거리 ')+kmText(previous)+rvText(' km · 지금 계기판과 비교해 주세요.'):rvText('계기판의 총 주행거리를 입력하세요. 트립 거리는 제외해요.');
   function number(){
    const s=input.value.trim();
    return /^(?:[1-9]\d{0,5}|[1-9]\d{0,2},\d{3})$/.test(s)?Number(s.replace(',','')):null;
   }
   function validate(){
    const value=number();
-   const error=input.value.trim()&&!value?'1~999,999 km 사이의 정수로 입력하세요.':
-    value&&previous&&value<previous?'이전 누적 거리 '+kmText(previous)+' km 이상으로 입력하세요.':'';
+   const error=input.value.trim()&&!value?rvText('1~999,999 km 사이의 정수로 입력하세요.'):
+    value&&previous&&value<previous?rvText('이전 누적 거리 ')+kmText(previous)+rvText(' km 이상으로 입력하세요.'):'';
    start.disabled=!value||!!error;
    hint.textContent=error||help;hint.classList.toggle('warn',!!error);
    input.setAttribute('aria-invalid',String(!!error));return !start.disabled;
   }
   function suggest(n,origin){
    input.value=kmText(n);source.textContent=origin;
-   help='현재 계기판과 같은지 확인하세요. 숫자를 눌러 수정할 수 있어요.';validate();
+   help=rvText('현재 계기판과 같은지 확인하세요. 숫자를 눌러 수정할 수 있어요.');validate();
   }
   let revision=0,offer=null;
   input.oninput=()=>{
    revision++;offer=null;
    if(input.value.trim())input.dataset.edited='yes';else delete input.dataset.edited;
-   source.textContent=canAsk()?'차량에서 조회':'직접 입력';
-   help='계기판에 표시된 총 주행거리를 확인하세요.';validate();
+   source.textContent=canAsk()?rvText('차량에서 조회'):rvText('직접 입력');
+   help=rvText('계기판에 표시된 총 주행거리를 확인하세요.');validate();
   };
   input.onfocus=()=>{if(number()){input.value=String(number());input.select()}};
   input.onblur=()=>{if(number())input.value=kmText(number());validate()};
   input.onkeydown=e=>{if(e.key==='Enter')input.blur()};
-  if(prior)suggest(prior,'오늘 확인');else validate();
+  if(prior)suggest(prior,rvText('오늘 확인'));else validate();
   refreshKm=async(manual=false)=>{
    if((!manual&&input.dataset.edited)||book.hidden||source.disabled)return;
    if(manual&&offer){
-    delete input.dataset.edited;suggest(offer,'차량 조회 ↻');offer=null;return;
+    delete input.dataset.edited;suggest(offer,rvText('차량 조회 ↻'));offer=null;return;
    }
    if(!linked()&&!manual){
-    source.textContent='차량에서 조회';return;
+    source.textContent=rvText('차량에서 조회');return;
    }
    const before=revision;
-   source.disabled=true;source.textContent='조회 중';
-   help='내비에서 현재 누적 거리를 확인하고 있어요.';validate();
+   source.disabled=true;source.textContent=rvText('조회 중');
+   help=rvText('내비에서 현재 누적 거리를 확인하고 있어요.');validate();
    const value=await distance(manual);
    source.disabled=false;
    if(before!==revision||input!==$('initialKm')||view!=='welcome'||day!==dateString(new Date()))return;
    if(validKm(value)&&Number(value)>=previous){
     if(input.dataset.edited&&number()!==Number(value)){
-     offer=Number(value);source.textContent=kmText(offer)+' 적용';
-     help='차량 조회값은 '+kmLabel(offer)+'입니다. 바꾸려면 적용을 누르세요.';validate();
+     offer=Number(value);source.textContent=kmText(offer)+rvText(' 적용');
+     help=rvText('차량 조회값은 ')+kmLabel(offer)+rvText('입니다. 바꾸려면 적용을 누르세요.');validate();
     }else{
-     delete input.dataset.edited;suggest(Number(value),'차량 조회 ↻');
+     delete input.dataset.edited;suggest(Number(value),rvText('차량 조회 ↻'));
     }
    }else{
-    source.textContent='다시 조회';
-    help=validKm(value)?'이전 거리보다 작아요. 계기판을 확인하세요.':kmNote(value)+(prior&&!input.dataset.edited?' 오늘 저장한 거리입니다.':' 직접 입력할 수 있어요.');
+    source.textContent=rvText('다시 조회');
+    help=validKm(value)?rvText('이전 거리보다 작아요. 계기판을 확인하세요.'):kmNote(value)+(prior&&!input.dataset.edited?rvText(' 오늘 저장한 거리입니다.'):rvText(' 직접 입력할 수 있어요.'));
     validate();
    }
   };
@@ -262,12 +264,12 @@ const Ledger=(()=>{
   const data=Expenses.month(rows,month);
   const [y,m]=month.split('-'),top=node('div','switcher');
   const prev=btn('prevMonth','',()=>changeMonth(-1)),next=btn('nextMonth','',()=>changeMonth(1));
-  prev.setAttribute('aria-label','이전 달');prev.innerHTML=icon('prev');
-  next.setAttribute('aria-label','다음 달');next.innerHTML=icon('next');
-  top.append(prev,node('h2','',y+'년 '+Number(m)+'월'),next);
+  prev.setAttribute('aria-label',rvText('이전 달'));prev.innerHTML=icon('prev');
+  next.setAttribute('aria-label',rvText('다음 달'));next.innerHTML=icon('next');
+  top.append(prev,node('h2','',globalThis.rvLocale==='en-US'?month:y+'년 '+Number(m)+'월'),next);
   const summary=node('div','summary');
   const total=node('div','bookTotal');
-  total.append(node('span','','이달의 지출'),node('strong','',money(data.total)));
+  total.append(node('span','',rvText('이달의 지출')),node('strong','',money(data.total)));
   const split=node('div','split');
   if(data.total)for(const n of [data.fuel,data.maintenance,data.other]){
    const part=node('div','');part.style.width=n/data.total*100+'%';split.append(part);
@@ -279,41 +281,41 @@ const Ledger=(()=>{
   line.append(total,meter);
   function display(caption,text){
    label.textContent=caption;amount.textContent=text;
-   meter.setAttribute('aria-label',caption+' '+text+(canAsk()?' · 차량에서 다시 조회':''));
+   meter.setAttribute('aria-label',caption+' '+text+(canAsk()?rvText(' · 차량에서 다시 조회'):''));
   }
   refreshKm=async(manual=false)=>{
    meter.disabled=!canAsk();
-   display(saved?'최근 저장 거리':'누적 주행거리',saved?kmLabel(saved):canAsk()?'차량에서 조회':'— km');
+   display(saved?rvText('최근 저장 거리'):rvText('누적 주행거리'),saved?kmLabel(saved):canAsk()?rvText('차량에서 조회'):'— km');
    if((!manual&&!linked())||book.hidden)return;
    meter.disabled=true;
-   display('누적 주행거리','조회 중…');
+   display(rvText('누적 주행거리'),rvText('조회 중…'));
    const value=await distance(manual);
    if(meter!==$('monthKm')||book.hidden)return;
    meter.disabled=false;
-   if(validKm(value))display('차량 누적 거리',kmLabel(value));
-   else if(saved)display('최근 저장 거리',kmLabel(saved));
-   else display('누적 주행거리',value==='CAMERA'?'후방 화면 사용 중':'다시 조회');
+   if(validKm(value))display(rvText('차량 누적 거리'),kmLabel(value));
+   else if(saved)display(rvText('최근 저장 거리'),kmLabel(saved));
+   else display(rvText('누적 주행거리'),value==='CAMERA'?rvText('후방 화면 사용 중'):rvText('다시 조회'));
    if(manual&&!validKm(value))message(kmNote(value));
    else $('bookStatus')?.remove();
   };
-  summary.append(line,split,entry('주유비  ·  '+data.liters.toLocaleString('ko-KR')+' L',money(data.fuel)),
-                 entry('정비비',money(data.maintenance)),entry('기타 지출',money(data.other)));
-  const actions=bar(btn('addFuel','＋ 주유 기록',()=>begin('주유'),'primary'),btn('addCost','＋ 정비 · 기타',()=>begin('정비')));
+  summary.append(line,split,entry(rvText('주유비  ·  ')+data.liters.toLocaleString((globalThis.rvLocale||'ko-KR'))+' L',money(data.fuel)),
+                 entry(rvText('정비비'),money(data.maintenance)),entry(rvText('기타 지출'),money(data.other)));
+  const actions=bar(btn('addFuel',rvText('＋ 주유 기록'),()=>begin('주유'),'primary'),btn('addCost',rvText('＋ 정비 · 기타'),()=>begin('정비')));
   const left=node('div','monthInfo');left.append(top,summary,actions);
   const records=node('div','records'),head=node('div','bookHeading');
-  head.append(node('h2','','지출 내역'),node('span','bookTag',data.list.length+'건'));
+  head.append(node('h2','',rvText('지출 내역')),node('span','bookTag',data.list.length+rvText('건')));
   const items=node('div','entries'),pager=node('div','pages');
   records.append(head,items,pager);book.append(left,records);
   refreshKm();
   if(!data.list.length){
    const none=node('div','bookEmpty');none.innerHTML=icon('book');
-   none.append(node('b','','이번 달 기록이 없어요'),node('span','','영수증을 찍거나 금액을 직접 입력하세요.'));
+   none.append(node('b','',rvText('이번 달 기록이 없어요')),node('span','',rvText('영수증을 찍거나 금액을 직접 입력하세요.')));
    items.append(none);return;
   }
   const size=Math.max(1,Math.floor(items.clientHeight/57)),pages=Math.ceil(data.list.length/size);
   page=Math.min(page,pages-1);
   if(pages>1){
-   const prev=btn('prevEntries','이전',()=>{page--;home()}),next=btn('nextEntries','다음',()=>{page++;home()});
+   const prev=btn('prevEntries',rvText('이전'),()=>{page--;home()}),next=btn('nextEntries',rvText('다음'),()=>{page++;home()});
    prev.disabled=page===0;next.disabled=page===pages-1;
    pager.append(prev,node('span','',(page+1)+' / '+pages),next);pager.classList.add('multi');
   }
@@ -324,10 +326,10 @@ const Ledger=(()=>{
     details.push(item.liters+' L');
     if(item.stats.distance!=null)details.push(item.stats.distance+' km');
     if(item.stats.economy)details.push(item.stats.economy.toFixed(1)+' km/L');
-   }else details.push(item.memo||'상세 보기');
-   copy.append(node('strong','',item.kind+(item.kind==='주유'&&item.memo?' · '+item.memo:'')),node('span','',details.join('  ·  ')));
+   }else details.push(item.memo||rvText('상세 보기'));
+   copy.append(node('strong','',rvText(item.kind)+(item.kind==='주유'&&item.memo?' · '+item.memo:'')),node('span','',details.join('  ·  ')));
    const cost=node('b','',money(item.won));
-   b.append(node('span','bookDay',Number(item.date.slice(-2))+'일'),copy,cost);items.append(b);
+   b.append(node('span','bookDay',Number(item.date.slice(-2))+rvText('일')),copy,cost);items.append(b);
   }
  }
  function begin(kind){
@@ -344,7 +346,7 @@ const Ledger=(()=>{
   try{
    kmSource='';kmAttempted=false;
    photos=unpack(await read('photos',item.id));draft={...item};review(true);
-  }catch{message('첨부 사진을 불러오지 못했어요. 다시 열어 주세요.')}
+  }catch{message(rvText('첨부 사진을 불러오지 못했어요. 다시 열어 주세요.'))}
   finally{busy=false}
  }
  async function scanPhoto(file,cameraInput,manual=false){
@@ -359,7 +361,7 @@ const Ledger=(()=>{
   }catch{
    if(task.signal.aborted)return;
    if(file&&!photos.receipt){photos.receipt=file;attachments()}
-   fail(Error('사진을 열지 못했어요. 다른 사진을 선택하거나 직접 입력하세요.'));
+   fail(Error(rvText('사진을 열지 못했어요. 다른 사진을 선택하거나 직접 입력하세요.')));
   }finally{
    if(scanning===task)scanning=null;
   }
@@ -369,19 +371,19 @@ const Ledger=(()=>{
   const heading=node('div','photoTitle');heading.append(node('strong','',label));slot.append(heading);
   if(image){
    const img=node('img','');img.alt=label;img.src=URL.createObjectURL(image);urls.push(img.src);
-   img.onerror=()=>pick.replaceChildren(node('span','','첨부됨 · 미리보기 불가'));
+   img.onerror=()=>pick.replaceChildren(node('span','',rvText('첨부됨 · 미리보기 불가')));
    const large=btn('','',()=>{
     const overlay=btn('closePhoto','',()=>overlay.remove(),'photoOverlay');
-    overlay.setAttribute('aria-label','사진 닫기');
-    overlay.append(img.cloneNode(),node('span','','사진 닫기'));
+    overlay.setAttribute('aria-label',rvText('사진 닫기'));
+    overlay.append(img.cloneNode(),node('span','',rvText('사진 닫기')));
     book.append(overlay);overlay.focus();
    },'openPhoto');
-   large.setAttribute('aria-label',label+' 크게 보기');
+   large.setAttribute('aria-label',label+rvText(' 크게 보기'));
    large.append(img);pick.append(large);
    if(key==='receipt'&&draft.kind==='주유'){
-    heading.append(btn('editCrop','영역 수정',()=>scanPhoto(image,null,true)));
+    heading.append(btn('editCrop',rvText('영역 수정'),()=>scanPhoto(image,null,true)));
    }
-   heading.append(btn('remove'+key,'삭제',()=>{delete photos[key];attachments()}));
+   heading.append(btn('remove'+key,rvText('삭제'),()=>{delete photos[key];attachments()}));
   }else pick.innerHTML=icon('camera');
   slot.append(pick);
   if(key==='odometer')return slot; // Preserve photos from 0.11 without asking for another.
@@ -394,13 +396,13 @@ const Ledger=(()=>{
    input.onchange=()=>{
     const file=input.files[0];if(!file)return;
     if(!/^image\/(jpe?g|png|webp|heic|heif|avif)$/i.test(file.type)||!file.size||file.size>20*1024*1024){
-     input.value='';fail(Error('20 MB 이하의 사진을 선택하세요.'));return;
+     input.value='';fail(Error(rvText('20 MB 이하의 사진을 선택하세요.')));return;
     }
     input.value='';
     if(fuel)scanPhoto(file);
     else{photos[key]=file;attachments()}
    };
-   controls.append(input,btn('',camera?'촬영':'앨범',()=>{
+   controls.append(input,btn('',camera?rvText('촬영'):rvText('앨범'),()=>{
     if(fuel&&camera&&ReceiptScanner.live())scanPhoto(null,input);
     else input.click();
    }));
@@ -410,29 +412,29 @@ const Ledger=(()=>{
  function attachments(documentScan=null,imported=null){
   screen('photos');
   const fuel=draft.kind==='주유';
-  title(fuel?'주유 기록':'정비 · 기타',draft.id?()=>inspect(rows.find(r=>r.id===draft.id)):home,'01 / 03');
+  title(fuel?rvText('주유 기록'):rvText('정비 · 기타'),draft.id?()=>inspect(rows.find(r=>r.id===draft.id)):home,'01 / 03');
   if(fuel){
-   const setup=btn('receiptSettings','인식 설정',()=>ReceiptTools.settings(values=>{
+   const setup=btn('receiptSettings',rvText('인식 설정'),()=>ReceiptTools.settings(values=>{
     if(view==='photos')attachments(null,values);
    }));
    book.querySelector('.bookTag').replaceWith(setup);
    setup.disabled=!!documentScan;
   }
   const slots=node('div','photoGrid');
-  slots.append(photoSlot('receipt','영수증'));
-  if(photos.odometer)slots.append(photoSlot('odometer','기존 계기판 사진'));
+  slots.append(photoSlot('receipt',rvText('영수증')));
+  if(photos.odometer)slots.append(photoSlot('odometer',rvText('기존 계기판 사진')));
   book.append(slots);
   const info=node('div','aiInfo');info.setAttribute('role','status');
-  const manual=btn('manual','직접 입력',form,'primary'),controls=bar(manual);
+  const manual=btn('manual',rvText('직접 입력'),form,'primary'),controls=bar(manual);
   book.append(info);message();book.append(controls);
   if(!fuel){
-   info.append(node('b','','영수증 보관'),node('p','','사진은 이 브라우저에만 저장돼요. 금액과 내역은 직접 입력하세요.'));
+   info.append(node('b','',rvText('영수증 보관')),node('p','',rvText('사진은 이 브라우저에만 저장돼요. 금액과 내역은 직접 입력하세요.')));
    return;
   }
-  const heading=node('b','','영수증 스캔'),hint=node('p','','촬영하거나 사진을 고르면 주유 내역을 자동으로 읽어요.');
+  const heading=node('b','',rvText('영수증 스캔')),hint=node('p','',rvText('촬영하거나 사진을 고르면 주유 내역을 자동으로 읽어요.'));
   info.append(heading,hint);
   if(!photos.receipt&&!imported)return;
-  const scan=btn('recognize','다시 읽기',()=>scanPhoto(photos.receipt),'primary');
+  const scan=btn('recognize',rvText('다시 읽기'),()=>scanPhoto(photos.receipt),'primary');
   manual.className='sub';controls.append(scan);
   function apply(values){
    if(imported)delete photos.receipt;
@@ -440,42 +442,42 @@ const Ledger=(()=>{
    // Accepting a new receipt replaces the entire fuel group, including blanks.
    draft.price=draft.won=draft.liters='';
    Object.assign(draft,values);
-   form();message('인식한 숫자와 날짜를 영수증과 비교해 주세요.');
+   form();message(rvText('인식한 숫자와 날짜를 영수증과 비교해 주세요.'));
   }
   async function recognize(){
    if(reading)return;
    const task=new AbortController();reading=task;
    info.dataset.status='loading';
-   scan.disabled=true;scan.textContent='인식 중…';
-   heading.textContent='영수증을 읽고 있어요';
-   hint.textContent='사진은 전송하지 않아요. 이 기기에서만 처리해요.';
+   scan.disabled=true;scan.textContent=rvText('인식 중…');
+   heading.textContent=rvText('영수증을 읽고 있어요');
+   hint.textContent=rvText('사진은 전송하지 않아요. 이 기기에서만 처리해요.');
    try{
     const result=imported||await ReceiptReader.read(documentScan,task.signal,phase=>{
      if(reading!==task)return;
-     if(phase==='loading'){heading.textContent='영수증 인식 준비 중';return}
-     if(phase==='paddle'){heading.textContent='영수증을 읽고 있어요';return}
-     if(phase==='detail'){heading.textContent='글자를 확대해 다시 확인하고 있어요';return}
-     if(phase==='retry'){heading.textContent='숫자를 다시 확인하고 있어요';return}
-     heading.textContent='휴대폰에서 숫자를 읽고 있어요';
-     hint.textContent='결제 금액과 주유량, 단가를 대조하고 있어요.';
+     if(phase==='loading'){heading.textContent=rvText('영수증 인식 준비 중');return}
+     if(phase==='paddle'){heading.textContent=rvText('영수증을 읽고 있어요');return}
+     if(phase==='detail'){heading.textContent=rvText('글자를 확대해 다시 확인하고 있어요');return}
+     if(phase==='retry'){heading.textContent=rvText('숫자를 다시 확인하고 있어요');return}
+     heading.textContent=rvText('휴대폰에서 숫자를 읽고 있어요');
+     hint.textContent=rvText('결제 금액과 주유량, 단가를 대조하고 있어요.');
     });
     if(reading!==task)return;
     const values=Expenses.proposal(result,true);
     if(!values.won&&!values.liters&&!values.price)throw Error();
     info.dataset.status='ready';
-    heading.textContent=(values.date?values.date+' · ':'')+(!values.won||!values.liters?'빈칸을 확인해 주세요':'인식 결과 확인');
-    if(imported&&photos.receipt)heading.textContent='적용하면 기존 사진은 제외돼요';
+    heading.textContent=(values.date?values.date+' · ':'')+(!values.won||!values.liters?rvText('빈칸을 확인해 주세요'):rvText('인식 결과 확인'));
+    if(imported&&photos.receipt)heading.textContent=rvText('적용하면 기존 사진은 제외돼요');
     const list=node('div','receiptValues');
-    for(const [name,value] of [['결제 금액',values.won&&money(values.won)],['주유량',values.liters&&values.liters+' L'],['리터당',values.price&&money(values.price)]]){
+    for(const [name,value] of [[rvText('결제 금액'),values.won&&money(values.won)],[rvText('주유량'),values.liters&&values.liters+' L'],[rvText('리터당'),values.price&&money(values.price)]]){
      const item=node('span','',name);item.append(node('strong','',value||'—'));list.append(item);
     }
     hint.replaceWith(list);
-    scan.textContent=draft.won||draft.liters||draft.price?'인식값으로 교체':'인식값 사용';scan.onclick=()=>apply(values);
+    scan.textContent=draft.won||draft.liters||draft.price?rvText('인식값으로 교체'):rvText('인식값 사용');scan.onclick=()=>apply(values);
    }catch(e){
     if(reading!==task)return;
-    info.dataset.status='retry';heading.textContent='주유 내역을 읽지 못했어요';
-    hint.textContent=/(인식 도구|인식 파일|한국어|인터넷|영수증 인식을 지원)/.test(e.message)?e.message:'영역 수정으로 테두리를 맞추거나 직접 입력해 주세요.';
-    scan.textContent='다시 읽기';
+    info.dataset.status='retry';heading.textContent=rvText('주유 내역을 읽지 못했어요');
+    hint.textContent=ReceiptTools.message(e,rvText('영역 수정으로 테두리를 맞추거나 직접 입력해 주세요.'));
+    scan.textContent=rvText('다시 읽기');
    }finally{
     if(reading===task){reading=null;$('receiptSettings').disabled=false}
     scan.disabled=false;
@@ -503,27 +505,27 @@ const Ledger=(()=>{
  }
  function quote(){
   const status=$('bookStatus');status.classList.remove('warn');
-  let note=draft.kind==='주유'?'금액, 주유량, 단가 중 두 가지를 입력하세요.':'누적 거리와 메모는 선택 사항입니다.';
+  let note=draft.kind==='주유'?rvText('금액, 주유량, 단가 중 두 가지를 입력하세요.'):rvText('누적 거리와 메모는 선택 사항입니다.');
   if(draft.kind==='주유')try{
    const item=Expenses.record({...draft,km:draft.km||0});
-   note=money(item.won)+'  ·  '+item.liters+' L  ·  리터당 '+money(Math.round(item.won/item.liters));
+   note=money(item.won)+'  ·  '+item.liters+rvText(' L  ·  리터당 ')+money(Math.round(item.won/item.liters));
   }catch{}
   message(note);
  }
  function updateKmLabel(){
-  $('expense-km').previousElementSibling.textContent=kmSource==='today'?'누적 거리 · 오늘 (km)':kmSource?'누적 거리 · 차량 (km)':'누적 거리 (km)';
+  $('expense-km').previousElementSibling.textContent=kmSource==='today'?rvText('누적 거리 · 오늘 (km)'):kmSource?rvText('누적 거리 · 차량 (km)'):rvText('누적 거리 (km)');
  }
  async function lookupKm(manual=false){
   const today=dateString(new Date());
-  if(draft.date!==today){fail(Error('오늘 기록에만 차량 값을 사용할 수 있어요.'));return}
+  if(draft.date!==today){fail(Error(rvText('오늘 기록에만 차량 값을 사용할 수 있어요.')));return}
   const button=$('fetchKm'),revision=++kmRevision;
-  kmAttempted=true;button.disabled=true;button.textContent='조회 중…';
+  kmAttempted=true;button.disabled=true;button.textContent=rvText('조회 중…');
   const value=await distance(manual);
   if(button!==$('fetchKm'))return;
-  button.disabled=false;button.textContent='거리 재조회';
+  button.disabled=false;button.textContent=rvText('거리 재조회');
   if(revision!==kmRevision||book.hidden||(!manual&&document.hidden)||view!=='form'||draft.date!==today||dateString(new Date())!==today)return;
   if(!validKm(value)){
-   fail(Error(kmNote(value)+' 직접 입력할 수 있습니다.'));return;
+   fail(Error(kmNote(value)+rvText(' 직접 입력할 수 있습니다.')));return;
   }
   const apply=()=>{
    if(draft.date===dateString(new Date())){draft.km=value;kmSource='vehicle'}
@@ -532,45 +534,45 @@ const Ledger=(()=>{
   if(draft.km==null||draft.km===''){
    apply();$('expense-km').value=draft.km;updateKmLabel();quote();return;
   }
-  screen('reading');title('차량 조회 결과',form,'시험 기능');
+  screen('reading');title(rvText('차량 조회 결과'),form,rvText('시험 기능'));
   const card=node('div','summary review'),total=node('div','bookTotal');
-  total.append(node('span','','내비에서 읽은 누적 거리'),node('strong','',Number(value).toLocaleString('ko-KR')+' km'));
-  card.append(total,entry('현재 입력값',String(draft.km)+' km'));book.append(card);
-  message('계기판의 누적 거리와 일치할 때만 사용하세요.');
-  book.append(bar(btn('rejectKm','돌아가기',form),btn('acceptKm','이 값으로 교체',()=>{apply();form()},'primary')));
+  total.append(node('span','',rvText('내비에서 읽은 누적 거리')),node('strong','',Number(value).toLocaleString((globalThis.rvLocale||'ko-KR'))+' km'));
+  card.append(total,entry(rvText('현재 입력값'),String(draft.km)+' km'));book.append(card);
+  message(rvText('계기판의 누적 거리와 일치할 때만 사용하세요.'));
+  book.append(bar(btn('rejectKm',rvText('돌아가기'),form),btn('acceptKm',rvText('이 값으로 교체'),()=>{apply();form()},'primary')));
  }
  function form(){
   screen('form');const fuel=draft.kind==='주유';
-  title('내역 입력',attachments,'02 / 03');
-  if(canAsk())book.firstElementChild.lastElementChild.before(btn('fetchKm','차량에서 조회',()=>lookupKm(true)));
+  title(rvText('내역 입력'),attachments,'02 / 03');
+  if(canAsk())book.firstElementChild.lastElementChild.before(btn('fetchKm',rvText('차량에서 조회'),()=>lookupKm(true)));
   const prior=portable&&!draft.id&&Records.recentKm();
-  if(prior)book.firstElementChild.lastElementChild.before(btn('usePriorKm','오늘 '+prior.toLocaleString('ko-KR')+' km',()=>{
+  if(prior)book.firstElementChild.lastElementChild.before(btn('usePriorKm',rvText('오늘 ')+prior.toLocaleString((globalThis.rvLocale||'ko-KR'))+' km',()=>{
    if(draft.date!==dateString(new Date())||prior!==Records.recentKm()){
-    fail(Error('오늘 확인한 거리만 오늘 기록에 쓸 수 있어요.'));return;
+    fail(Error(rvText('오늘 확인한 거리만 오늘 기록에 쓸 수 있어요.')));return;
    }
-   if(draft.km){fail(Error('입력된 거리를 먼저 지워 주세요.'));return}
+   if(draft.km){fail(Error(rvText('입력된 거리를 먼저 지워 주세요.')));return}
    draft.km=String(prior);kmSource='today';$('expense-km').value=draft.km;updateKmLabel();quote();
   }));
   const fields=node('div','expenseFields');
   if(!fuel){
    const choices=node('div','costKinds');
    for(const name of Expenses.kinds.slice(1)){
-    const b=btn('',name,()=>{
+    const b=btn('',rvText(name),()=>{
      draft.kind=name;for(const el of choices.children)el.setAttribute('aria-pressed',String(el===b));
     });
     b.setAttribute('aria-pressed',String(name===draft.kind));choices.append(b);
    }
    fields.append(choices);
   }
-  fields.append(fieldBox('date','기록 날짜','','date'),fieldBox('km','누적 거리 (km)',fuel?'예) 35640':'선택'),
-    fieldBox('won','결제 금액 (원)','0'));
+  fields.append(fieldBox('date',rvText('기록 날짜'),'','date'),fieldBox('km',rvText('누적 거리 (km)'),fuel?rvText('예) 35640'):rvText('선택')),
+    fieldBox('won',rvText('결제 금액 (원)'),'0'));
   if(fuel){
-   fields.append(fieldBox('liters','주유량 (L)','0.00','decimal'),fieldBox('price','리터당 가격 (원)','자동 계산'));
+   fields.append(fieldBox('liters',rvText('주유량 (L)'),'0.00','decimal'),fieldBox('price',rvText('리터당 가격 (원)'),rvText('자동 계산')));
    const full=btn('fullTank','',()=>{draft.full=!draft.full;mark()});
-   function mark(){full.setAttribute('aria-pressed',String(draft.full));full.textContent=(draft.full?'✓  ':'○  ')+'가득 주유'}
+   function mark(){full.setAttribute('aria-pressed',String(draft.full));full.textContent=(draft.full?'✓  ':'○  ')+rvText('가득 주유')}
    mark();fields.append(full);
   }
-  const memo=fieldBox('memo','메모',fuel?'주유소명 등':'정비 내역, 상호명 등','text');
+  const memo=fieldBox('memo',rvText('메모'),fuel?rvText('주유소명 등'):rvText('정비 내역, 상호명 등'),'text');
   memo.classList.add('memo');fields.append(memo);
   book.append(fields);updateKmLabel();message();quote();
   refreshKm=()=>{
@@ -578,7 +580,7 @@ const Ledger=(()=>{
    if(linked()&&button&&!button.disabled&&!draft.id&&!draft.km&&draft.date===dateString(new Date()))lookupKm();
   };
   if(!kmAttempted)refreshKm();
-  book.append(bar(btn('doneEntry','입력 완료',()=>document.activeElement.blur()),btn('review','계산 확인',()=>review(false),'primary')));
+  book.append(bar(btn('doneEntry',rvText('입력 완료'),()=>document.activeElement.blur()),btn('review',rvText('계산 확인'),()=>review(false),'primary')));
  }
  function candidate(){
   const item={...Expenses.record(draft),id:draft.id||Date.now()};
@@ -588,32 +590,32 @@ const Ledger=(()=>{
  function review(saved){
   let item;
   try{item=saved?draft:candidate().item}catch(e){fail(e);return}
-  screen(saved?'details':'review');title(saved?'기록 상세':'저장 전 확인',saved?home:form,saved?item.kind:'03 / 03');
+  screen(saved?'details':'review');title(saved?rvText('기록 상세'):rvText('저장 전 확인'),saved?home:form,saved?rvText(item.kind):'03 / 03');
   const card=node('div','summary review'),total=node('div','bookTotal');
-  total.append(node('span','',item.date+' · '+item.kind),node('strong','',money(item.won)));card.append(total);
+  total.append(node('span','',item.date+' · '+rvText(item.kind)),node('strong','',money(item.won)));card.append(total);
   if(item.memo)card.append(node('div','reviewMemo',item.memo));
   const details=node('div','reviewValues'),s=item.stats;
-  if(item.km!=null)details.append(entry('누적 거리',item.km.toLocaleString('ko-KR')+' km'));
+  if(item.km!=null)details.append(entry(rvText('누적 거리'),item.km.toLocaleString((globalThis.rvLocale||'ko-KR'))+' km'));
   if(item.kind==='주유'){
-   details.append(entry(item.full?'가득 주유':'부분 주유',item.liters+' L'),entry('리터당 가격',money(s.price)),
-    entry('직전 주유 후',s.distance==null?'첫 기록':s.distance+' km'));
+   details.append(entry(item.full?rvText('가득 주유'):rvText('부분 주유'),item.liters+' L'),entry(rvText('리터당 가격'),money(s.price)),
+    entry(rvText('직전 주유 후'),s.distance==null?rvText('첫 기록'):s.distance+' km'));
    if(s.economy){
-    details.append(entry('구간 연비',s.economy.toFixed(2)+' km/L'),entry('km당 비용',money(Math.round(s.perKm))));
+    details.append(entry(rvText('구간 연비'),s.economy.toFixed(2)+' km/L'),entry(rvText('km당 비용'),money(Math.round(s.perKm))));
    }
   }
   card.append(details);book.append(card);
   const notes=[];
-  if(!saved&&kmSource)notes.push('기록 시점의 누적 거리와 같은지 확인하세요.');
-  if(item.kind==='주유'&&(!kmSource||saved||s.economy))notes.push(s.economy?'가득 주유 사이 '+s.interval+' km · 총 '+s.volume+' L 기준':'가득 주유한 기록이 두 번 쌓이면 해당 구간의 연비를 표시해요.');
-  if(Object.keys(photos).length)notes.push('사진 '+Object.keys(photos).length+'장 첨부');
+  if(!saved&&kmSource)notes.push(rvText('기록 시점의 누적 거리와 같은지 확인하세요.'));
+  if(item.kind==='주유'&&(!kmSource||saved||s.economy))notes.push(s.economy?rvText('가득 주유 사이 ')+s.interval+rvText(' km · 총 ')+s.volume+rvText(' L 기준'):rvText('가득 주유한 기록이 두 번 쌓이면 해당 구간의 연비를 표시해요.'));
+  if(Object.keys(photos).length)notes.push(rvText('사진 ')+Object.keys(photos).length+rvText('장 첨부'));
   message(notes.join('  ·  '));
-  if(saved)book.append(bar(btn('deleteEntry','삭제',confirmDelete,'danger'),btn('editEntry','사진 보기 · 수정',attachments,'primary')));
-  else book.append(bar(btn('correct','수정',form),btn('saveEntry',kmSource?'거리 확인 · 저장':'저장',()=>save(false),'primary')));
+  if(saved)book.append(bar(btn('deleteEntry',rvText('삭제'),confirmDelete,'danger'),btn('editEntry',rvText('사진 보기 · 수정'),attachments,'primary')));
+  else book.append(bar(btn('correct',rvText('수정'),form),btn('saveEntry',kmSource?rvText('거리 확인 · 저장'):rvText('저장'),()=>save(false),'primary')));
  }
  function confirmDelete(){
-  screen('delete');title('기록 삭제',()=>review(true),'');
-  message(draft.date+' · '+draft.kind+' '+money(draft.won)+' 기록과 첨부 사진을 삭제할까요? 이후 거리는 다시 계산됩니다.');
-  book.append(bar(btn('cancelDelete','취소',()=>review(true)),btn('confirmDelete','삭제',()=>save(true),'danger')));
+  screen('delete');title(rvText('기록 삭제'),()=>review(true),'');
+  message(draft.date+' · '+rvText(draft.kind)+' '+money(draft.won)+rvText(' 기록과 첨부 사진을 삭제할까요? 이후 거리는 다시 계산됩니다.'));
+  book.append(bar(btn('cancelDelete',rvText('취소'),()=>review(true)),btn('confirmDelete',rvText('삭제'),()=>save(true),'danger')));
  }
  async function save(remove){
   if(busy)return;
@@ -625,7 +627,7 @@ const Ledger=(()=>{
    if(!remove)rememberStart('existing');
    if(portable)Cloud.changed();
    rows=updated;month=item.date.slice(0,7);page=0;home();
-  }catch{fail(Error('저장하지 못했어요. 브라우저 저장 공간을 확인한 뒤 다시 시도하세요.'))}
+  }catch{fail(Error(rvText('저장하지 못했어요. 브라우저 저장 공간을 확인한 뒤 다시 시도하세요.')))}
   finally{busy=false}
  }
  let lastSize='';

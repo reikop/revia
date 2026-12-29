@@ -1,0 +1,3 @@
+﻿package,manifest_sha256,file,relative_path,id,bytes,crc32,sha256,reference
+TUCSON_2018_BlueLink,95c339f52ed8b92fc0e0f9edf480d012366c1acd1cf51ca4ce7f1d75394d51cf,tlfl-h-da,DAUDIOPLUS/kor/tlfl/update/micom/micom_sw.bin,349430,1048452,3444594E,e3f8a5acc47cfaf180a5cce1ee98fa2b06885ad1bd2b7166bb4e7947c2a05248,tlfl-h-da
+TUCSON_2018_BlueLink,95c339f52ed8b92fc0e0f9edf480d012366c1acd1cf51ca4ce7f1d75394d51cf,tlfl-h-std,STDGEN5/kor/hyundaiC/update/micom/tlfl/micom_sw.bin,349462,1048452,E630C771,dbe09ba3063935b660cc03a0c540c48f2540be790ab018bf3d4459ddd583ecef,tlfl-h-std

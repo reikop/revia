@@ -3,6 +3,9 @@
   "short_name": "REVIA",
   "description": "내비 목적지 전송, 실시간 계기판, 서킷과 차계부",
   "lang": "ko",
+  "description_localized": {
+    "en": "Send destinations to your car and use live gauges, circuit maps and the logbook."
+  },
   "id": "/",
   "start_url": "/",
   "scope": "/",

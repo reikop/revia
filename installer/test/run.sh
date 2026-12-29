@@ -1,7 +1,8 @@
 #!/bin/bash
+export REVIA_LANG=ko
 # The macOS / Linux installer (설치.command) without a car, against fakeadb.py. Runs on macOS or Linux.
 # The installer carries its APKs: a kit folder holds 설치.command, the two APKs and bundle.txt (as a release ZIP does).
-# Covers install, the same install again (skipped), a new bundle (installed), another head-unit build (warned, installed), API other than 17 (refused),
+# Covers install, the same install again (skipped), a new bundle (installed), absent or different firmware (same recommendation), API other than 17 (refused),
 # diagnostics (masked, read only), uninstall with the car gone (not "삭제 완료"), uninstall, a tampered bundled APK and
 # a missing bundle.txt (refused), and the window installer's --gui protocol: waiting for the car (@@WAIT), steps,
 # @@ASK answered no / yes on stdin for a signature clash, @@DONE ok / fail.
@@ -33,19 +34,48 @@ FAKE_PRODUCT=phone FAKE_MODEL=pixel run
 [ "$(cat $F/rc)" != 0 ] && ! grep -q push "$F/calls.log" || fail "not a head unit"
 FAKE_PRODUCT=pd_kr FAKE_LIBRARY=missing run
 [ "$(cat $F/rc)" != 0 ] && ! grep -q push "$F/calls.log" || fail "missing automotive"
+lg_unit(){ FAKE_PRODUCT=koecn FAKE_MODEL=TCC893X_EVM FAKE_LIBRARY=library:com.lge.ivi FAKE_BUILD=other run "$@"; }
+lg_unit
+[ "$(cat $F/rc)" != 0 ] && ! grep -q push "$F/calls.log" || fail "missing LG service"
+LG_SERVICE='13  com.lge.ivi.server.carinfo: [com.lge.ivi.carinfo.ICarInfoManager]'
+FAKE_CARINFO="$LG_SERVICE" FAKE_DEVICE=other lg_unit
+[ "$(cat $F/rc)" != 0 ] && ! grep -q push "$F/calls.log" || fail "wrong LG device"
+FAKE_CARINFO="$LG_SERVICE" FAKE_SDK=18 lg_unit
+[ "$(cat $F/rc)" != 0 ] && ! grep -q push "$F/calls.log" || fail "wrong LG API"
+FAKE_CARINFO="$LG_SERVICE" FAKE_LG_WAIT=1 lg_unit
+[ "$(grep -c 'service list' "$F/calls.log")" = 2 ] || fail "retry LG service during boot"
+[ "$(cat $F/rc)" = 0 ] && [ "$(grep -c 'pm install' "$F/calls.log")" = 2 ] && grep -q 'LG 차량 신호' "$F/out.txt" || fail "LG install"
+reset; apks
+FAKE_CARINFO='36  com.lge.ivi.server.Micom: [com.lge.ivi.carinfo.ICarInfoManager]' lg_unit
+[ "$(cat $F/rc)" != 0 ] && ! grep -q push "$F/calls.log" || fail "mismatched LG interface"
+FAKE_CARINFO='13  com.lge.ivi.server.carinfo: []
+36  com.lge.ivi.server.Micom: [com.lge.ivi.IIVIMessageService]' lg_unit
+[ "$(cat $F/rc)" = 0 ] && [ "$(grep -c 'pm install' "$F/calls.log")" = 2 ] || fail "LG IVI only"
+lg_unit --diag
+[ "$(cat $F/rc)" = 0 ] && grep -q 'ReviaLG:V' "$F/calls.log" && ! grep -q push "$F/calls.log" || fail "LG diagnostics without service"
+reset; apks
 FAKE_PRODUCT=pd_kr FAKE_BUILD=other run
 [ "$(cat $F/rc)" = 0 ] && [ "$(grep -c 'pm install' "$F/calls.log")" = 2 ] && grep -q 'carplayhub/.HubActivity' "$F/calls.log" || fail "integrated install on D-Audio Plus"
 reset; apks
 run; [ "$(cat $F/rc)" = 0 ] && [ "$(grep -c 'pm install' $F/calls.log)" = 2 ] && grep -q "이 설치기에 든 버전: REVIA 1.5-test · '내 앱' 1.9-test" $F/out.txt || fail "1 install"
 run; [ "$(cat $F/rc)" = 0 ] && ! grep -q 'pm install' $F/calls.log && [ "$(grep -c '건너뜀' $F/out.txt)" = 2 ] || fail "2 same install skipped"
 apks; run; [ "$(cat $F/rc)" = 0 ] && [ "$(grep -c 'pm install' $F/calls.log)" = 2 ] || fail "3 new bundle installs"
-apks; FAKE_BUILD=eng.vmadmin.20260114.000000 run; [ "$(cat $F/rc)" = 0 ] && [ "$(grep -c 'pm install' $F/calls.log)" = 2 ] && grep -q '검증한 빌드.*다른 빌드입니다(eng.vmadmin.20260114.000000)' $F/out.txt || fail "4 another build warns and installs"
+for firmware in other ''; do
+  apks; FAKE_BUILD="$firmware" run
+  [ "$(cat "$F/rc")" = 0 ] && [ "$(grep -c 'pm install' "$F/calls.log")" = 2 ] || fail "4 installation regardless of firmware"
+  [ "$(grep -Fc '내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다.' "$F/out.txt")" = 1 ] || fail "4 one recommendation"
+  ! grep -Eq 'ro[.]build[.](version[.]incremental|fingerprint)' "$F/calls.log" || fail "4 firmware lookup during install"
+done
+apks; REVIA_LANG=en FAKE_BUILD=other run
+[ "$(cat "$F/rc")" = 0 ] && grep -q 'Car connected' "$F/out.txt" && grep -Fq 'We recommend keeping your navigation firmware up to date.' "$F/out.txt" && grep -q 'Now installed' "$F/out.txt" || fail "English installation"
+REVIA_LANG=en run --diag
+[ "$(cat "$F/rc")" = 0 ] && grep -q 'Collect diagnostics' "$F/out.txt" || fail "English diagnostics"
 apks; FAKE_SDK=19 run; [ "$(cat $F/rc)" != 0 ] && ! grep -q 'pm install' $F/calls.log && grep -q '지원하지 않는 내비입니다(API 19' $F/out.txt || fail "4b API 19 refused"
-run --diag
+FAKE_BUILD=diagnostic-only run --diag
 D="$(sed -n 's/.*만든 파일: //p' $F/out.txt | sed 's/\x1b\[[0-9;]*m//g' | tr -d '\r')"
 [ "$(cat $F/rc)" = 0 ] && [ -f "$D" ] || fail "5 diag file ($D)"
 ! grep -qE 'pm install|uninstall|service call|push' $F/calls.log || fail "5 diag must not change the car"
-grep -q 'versionName=1.9' "$D" && grep -q 'draw avg' "$D" && grep -q '이 PC 설치기 기록' "$D" || fail "5 diag content"
+grep -q 'ro.build.version.incremental: diagnostic-only' "$D" && grep -q 'versionName=1.9' "$D" && grep -q 'draw avg' "$D" && grep -q '이 PC 설치기 기록' "$D" || fail "5 diag content"
 ! grep -qE '00:1A:7D|1234-5678|kim@example|FAKE123' "$D" && grep -q '<MAC>' "$D" && grep -q '<전화번호>' "$D" && grep -q '<메일>' "$D" && grep -q '<기기번호>' "$D" || { cp "$D" "$F/diag_$WHO.txt"; fail "5 diag masking"; }
 rm -f "$D"
 FAKE_GONE=1 run --uninstall
@@ -88,4 +118,4 @@ gui --update; [ "$(cat $F/rc)" != 0 ] && grep -q '^@@DONE fail 받은 파일의 
   && [ -z "$(ls "$F/home/Library/Application Support/revia-installer/update" "$F/home"/revia-installer-* 2>/dev/null)" ] || fail "17 tampered update refused"
 echo "$CUR" > "$R/latest.txt"
 reset; rm -rf "$K" "$F/home" "$F/out.txt" "$F/rc" "$R"
-echo "OK[$WHO]: install, skip identical, new bundle, another build warned, API 19 refused, diag (masked, read only), uninstall, tampered/missing bundle refused, --gui wait/ask/done, update check/fetch/tampered"
+echo "OK[$WHO]: install, skip identical, new bundle, firmware-independent installation, API 19 refused, diag (masked, read only), uninstall, tampered/missing bundle refused, --gui wait/ask/done, update check/fetch/tampered"

@@ -1,6 +1,8 @@
 // Adapted from sung9155/i30-pd-dashboard (i30pd_port/installer/android, MIT) for the Veloster N public repo.
 package io.reikop.revia.installer;
 
+import static io.reikop.revia.installer.Flow.tr;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.PendingIntent;
@@ -54,7 +56,7 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (waitLabel == null) { waitLine.setVisibility(View.GONE); return; }
-            waitLine.setText("⏳ " + waitLabel + "  " + (android.os.SystemClock.elapsedRealtime() - waitStart) / 1000 + "초");
+            waitLine.setText("⏳ " + waitLabel + "  " + (android.os.SystemClock.elapsedRealtime() - waitStart) / 1000 + tr("초", "s"));
             waitLine.postDelayed(this, 1000);
         }
     };
@@ -117,8 +119,8 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         LinearLayout names = new LinearLayout(this);
         names.setOrientation(LinearLayout.VERTICAL);
         names.setPadding(dp(12), 0, 0, 0);
-        names.addView(text("REVIA 설치", 19, TEXT, true));
-        names.addView(text("휴대폰 · " + Flow.VERSION, 12, DIM, false));
+        names.addView(text(tr("REVIA 설치", "REVIA Installer"), 19, TEXT, true));
+        names.addView(text(tr("휴대폰 · ", "Phone · ") + Flow.VERSION, 12, DIM, false));
         head.addView(names);
         root.addView(head);
 
@@ -129,42 +131,42 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         band.setPadding(dp(12), dp(8), dp(8), dp(8));
         bandText = text("", 13, AMBER, true);
         band.addView(bandText, new LinearLayout.LayoutParams(0, -2, 1));
-        updateBtn = button(band, "업데이트", AMBER, BG, 0, v -> update());
+        updateBtn = button(band, tr("업데이트", "Update"), AMBER, BG, 0, v -> update());
         updateBtn.setLayoutParams(new LinearLayout.LayoutParams(-2, dp(36)));
         updateBtn.setPadding(dp(14), 0, dp(14), 0);
         updateBtn.setTypeface(Typeface.DEFAULT_BOLD);
         band.setVisibility(View.GONE);
         root.addView(band, lp(-1, -2, 0, dp(12)));
 
-        TextView warn = text("현대자동차 공식 앱이 아닙니다. 보증/AS 불이익이 있을 수 있고 책임은 본인에게 있습니다. 정차 · 시동 켠 상태에서 하세요.\n"
-                + "준비물: OTG 어댑터(USB-C → USB-A 암) + A-A 케이블. 폰 설정에 OTG 켜기가 있으면 켜 두세요.", 12, DIM, false);
+        TextView warn = text(tr("현대자동차 공식 앱이 아닙니다. 보증/AS 불이익이 있을 수 있고 책임은 본인에게 있습니다. 정차 · 시동 켠 상태에서 하세요.\n준비물: OTG 어댑터(USB-C → USB-A 암) + A-A 케이블. 폰 설정에 OTG 켜기가 있으면 켜 두세요.", "Independent app. May affect warranty or service. Use at your own risk. Park with the ignition on.\nUse a USB-C to USB-A female OTG adapter and an A-to-A cable. Enable OTG in phone settings if available."), 12, DIM, false);
+
         root.addView(warn, lp(-1, -2, 0, dp(12)));
 
         // what this installer carries: the two app APKs are bundled (assets/bundle), nothing is downloaded for them
         String carried;
         try { extractBundle(); carried = Flow.bundled(bundleDir()); } catch (IOException e) { carried = null; }
-        TextView version = text("이 설치기에 든 버전: " + (carried == null ? "앱 파일을 읽지 못했습니다. 이 앱을 다시 받아 설치하세요." : carried), 15, ACCENT, true);
+        TextView version = text(tr("이 설치기에 든 버전: ", "Included versions: ") + (carried == null ? tr("앱 파일을 읽지 못했습니다. 이 앱을 다시 받아 설치하세요.", "Could not read app files. Download and reinstall this installer.") : carried), 15, ACCENT, true);
         version.setBackground(shape(CARD, 0, 14));
         version.setPadding(dp(14), dp(12), dp(14), dp(12));
         root.addView(version, lp(-1, -2, 0, dp(12)));
 
         LinearLayout go = new LinearLayout(this);
-        installBtn = button(go, "설치", GO, GO_TEXT, 0, v -> start(Flow.Mode.INSTALL));
+        installBtn = button(go, tr("설치", "Install"), GO, GO_TEXT, 0, v -> start(Flow.Mode.INSTALL));
         installBtn.setTextSize(17);
         installBtn.setTypeface(Typeface.DEFAULT_BOLD);
         root.addView(go, lp(-1, dp(52), 0, dp(4)));
         LinearLayout buttons = new LinearLayout(this);
         // one tap next to [취소] used to wipe both apps: asked first
-        removeBtn = button(buttons, "삭제", BG, TEXT, LINE, v -> new android.app.AlertDialog.Builder(this)
-                .setMessage("차에서 REVIA와 '내 앱', 그 설정을 지웁니다.\n\n'내 앱'에서 ☆ 버튼을 계기판으로 써 왔다면 지우기 전에 '내 앱'에서 ☆를 끄세요. "
-                        + "이미 지웠다면 ☆를 길게 눌러 나오는 순정 설정에서 원래 기능을 고르면 됩니다.")
-                .setPositiveButton("삭제", (d, w) -> start(Flow.Mode.UNINSTALL)).setNegativeButton("취소", null).show());
-        cancelBtn = button(buttons, "취소", BG, TEXT, LINE, v -> { cancel.set(true); on(cancelBtn, false); say("\n취소하는 중..."); });
+        removeBtn = button(buttons, tr("삭제", "Delete"), BG, TEXT, LINE, v -> new android.app.AlertDialog.Builder(this)
+                .setMessage(tr("차에서 REVIA와 '내 앱', 그 설정을 지웁니다.\n\n'내 앱'에서 ☆ 버튼을 계기판으로 써 왔다면 지우기 전에 '내 앱'에서 ☆를 끄세요. 이미 지웠다면 ☆를 길게 눌러 나오는 순정 설정에서 원래 기능을 고르면 됩니다.", "Remove REVIA, My Apps and their settings from the car?\n\nIf ☆ opens the dashboard, disable it in My Apps first. After removal, hold ☆ to restore the original action in factory settings."))
+
+                .setPositiveButton(tr("삭제", "Delete"), (d, w) -> start(Flow.Mode.UNINSTALL)).setNegativeButton(tr("취소", "Cancel"), null).show());
+        cancelBtn = button(buttons, tr("취소", "Cancel"), BG, TEXT, LINE, v -> { cancel.set(true); on(cancelBtn, false); say(tr("\n취소하는 중...", "\nCanceling…")); });
         root.addView(buttons, lp(-1, dp(42), 0, dp(8)));
         LinearLayout report = new LinearLayout(this);
-        diagBtn = button(report, "진단 기록", BG, TEXT, LINE, v -> start(Flow.Mode.DIAG));
-        button(report, "공유", BG, TEXT, LINE, v -> new Thread(() -> {
-            try { share(save(new File(dirDiag(), LOG_PREFIX + Flow.stamp("yyyyMMdd_HHmmss") + ".txt"), "")); } catch (IOException e) { say("기록 저장 실패: " + e.getMessage()); }
+        diagBtn = button(report, tr("진단 기록", "Diagnostics"), BG, TEXT, LINE, v -> start(Flow.Mode.DIAG));
+        button(report, tr("공유", "Share"), BG, TEXT, LINE, v -> new Thread(() -> {
+            try { share(save(new File(dirDiag(), LOG_PREFIX + Flow.stamp("yyyyMMdd_HHmmss") + ".txt"), "")); } catch (IOException e) { say(tr("기록 저장 실패: ", "Could not save log: ") + e.getMessage()); }
         }).start());
         root.addView(report, lp(-1, dp(42), 0, dp(6)));
         waitLine = text("", 13, AMBER, true);
@@ -182,7 +184,7 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         setContentView(root);
         enable(true);
         refresh();
-        say("[진단 기록]은 차를 연결해 상태와 앱 기록만 읽어 공유할 파일을 만듭니다. 차에는 아무것도 바꾸지 않습니다.");
+        say(tr("[진단 기록]은 차를 연결해 상태와 앱 기록만 읽어 공유할 파일을 만듭니다. 차에는 아무것도 바꾸지 않습니다.", "Diagnostics reads vehicle status and app logs for sharing without changing the car."));
     }
 
     private long fetchedAt;
@@ -196,7 +198,7 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
                 fetchedAt = android.os.SystemClock.elapsedRealtime();
                 if (Flow.isNewer(v, Flow.VERSION)) {
                     updVer = v;
-                    bandText.setText("새 설치 앱 " + v);
+                    bandText.setText(tr("새 설치 앱 ", "New installer ") + v);
                     band.setVisibility(View.VISIBLE);
                 }
             });
@@ -213,7 +215,7 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
     private void update() {
         if (busy || updVer == null) return;
         if (!getPackageManager().canRequestPackageInstalls()) {
-            say("\n먼저 이 앱에서 설치를 허용해 주세요. 열리는 설정 화면에서 [이 출처 허용]을 켜고 돌아와 [업데이트]를 다시 누르세요.");
+            say(tr("\n먼저 이 앱에서 설치를 허용해 주세요. 열리는 설정 화면에서 [이 출처 허용]을 켜고 돌아와 [업데이트]를 다시 누르세요.", "\nAllow installs from this source in the settings that open. Return and tap Update again."));
             startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
             return;
         }
@@ -223,26 +225,26 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         log.setText("");
         new Thread(() -> {
             try {
-                say("■ 설치 앱 업데이트: " + ver);
+                say(tr("■ 설치 앱 업데이트: ", "■ Installer update: ") + ver);
                 File dir = new File(getFilesDir(), "update");
-                if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("저장 폴더를 만들지 못했습니다");
+                if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException(tr("저장 폴더를 만들지 못했습니다", "Cannot create folder"));
                 File apk = new File(dir, Flow.APK_NAME), part = new File(dir, apk.getName() + ".part");
                 Flow.download(Flow.apkUrl(), part, this);
                 Files.move(part.toPath(), apk.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
                 PackageManager pm = getPackageManager();
                 PackageInfo got = pm.getPackageArchiveInfo(apk.getPath(), 0);
                 long mine = pm.getPackageInfo(getPackageName(), 0).getLongVersionCode();
-                if (got == null || !getPackageName().equals(got.packageName)) throw new Flow.Stop("받은 파일이 이 설치 앱이 아닙니다.");
+                if (got == null || !getPackageName().equals(got.packageName)) throw new Flow.Stop(tr("받은 파일이 이 설치 앱이 아닙니다.", "This download is not the REVIA installer."));
                 // the source says newer, but the release may still carry the old APK for a few minutes
-                if (got.getLongVersionCode() <= mine) throw new Flow.Stop("아직 새 APK가 올라오지 않았습니다 (받은 것 " + got.versionName + "). 잠시 뒤 다시 눌러 보세요.");
-                say(got.versionName + " 확인. 뜨는 설치 화면에서 [업데이트](또는 [설치])를 누르세요. 끝나면 앱을 다시 여세요.");
+                if (got.getLongVersionCode() <= mine) throw new Flow.Stop(tr("아직 새 APK가 올라오지 않았습니다 (받은 것 ", "No newer APK yet (downloaded ") + got.versionName + tr("). 잠시 뒤 다시 눌러 보세요.", "). Try again shortly."));
+                say(got.versionName + tr(" 확인. 뜨는 설치 화면에서 [업데이트](또는 [설치])를 누르세요. 끝나면 앱을 다시 여세요.", " verified. Tap Update or Install on the next screen, then reopen the app."));
                 Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(DiagProvider.uri(apk), "application/vnd.android.package-archive")
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 runOnUiThread(() -> startActivity(i));
             } catch (Flow.Stop e) {
                 say("\n" + e.getMessage());
             } catch (Exception e) {
-                say("\n업데이트 오류: " + e + "\n" + Flow.RELEASES + " 에서 " + Flow.APK_NAME + "를 직접 받을 수도 있습니다.");
+                say(tr("\n업데이트 오류: ", "\nUpdate error: ") + e + "\n" + Flow.RELEASES + tr(" 에서 ", " — download ") + Flow.APK_NAME + tr("를 직접 받을 수도 있습니다.", " manually."));
             }
             runOnUiThread(() -> enable(true));
         }).start();
@@ -271,9 +273,9 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
                 File diag = Flow.run(bundleDir(), mode, getFilesDir(), this, this);
                 if (diag != null) share(diag);
             } catch (Exception e) {
-                if (cancel.get()) say("\n취소했습니다. 설치 중이었다면 차에서는 그 단계가 끝날 수 있습니다. 다시 실행하면 이어서 맞춥니다.");
-                else if (e instanceof Flow.Stop) say("\n중단: " + e.getMessage() + "\n[공유]로 이 화면의 기록을 보낼 수 있습니다.");
-                else say("\n오류: " + e + "\n[공유]로 이 화면의 기록을 보내 알려 주세요.");
+                if (cancel.get()) say(tr("\n취소했습니다. 설치 중이었다면 차에서는 그 단계가 끝날 수 있습니다. 다시 실행하면 이어서 맞춥니다.", "\nCanceled. The current step may finish on the car. Run again to resume."));
+                else if (e instanceof Flow.Stop) say(tr("\n중단: ", "\nStopped: ") + e.getMessage() + tr("\n[공유]로 이 화면의 기록을 보낼 수 있습니다.", "\nTap Share to send this log."));
+                else say(tr("\n오류: ", "\nError: ") + e + tr("\n[공유]로 이 화면의 기록을 보내 알려 주세요.", "\nTap Share to report this log."));
             }
             waiting(null);
             runOnUiThread(() -> enable(true));
@@ -296,7 +298,7 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
      *  (package, SHA-256) before pushing. Copied fresh each time, so an updated installer never installs stale files. */
     private void extractBundle() throws IOException {
         File dir = bundleDir();
-        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("저장 폴더를 만들지 못했습니다");
+        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException(tr("저장 폴더를 만들지 못했습니다", "Cannot create folder"));
         for (String name : new String[]{"bundle.txt", Flow.APPS[0][0], Flow.APPS[1][0]}) {
             try (java.io.InputStream in = getAssets().open("bundle/" + name)) {
                 Files.copy(in, new File(dir, name).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
@@ -319,7 +321,7 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
     static final String LOG_PREFIX = "vn_설치기록_", DIAG_PREFIX = "vn_진단기록_";
     private File dirDiag() throws IOException {
         File dir = new File(getFilesDir(), "diag");
-        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("저장 폴더를 만들지 못했습니다");
+        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException(tr("저장 폴더를 만들지 못했습니다", "Cannot create folder"));
         return dir;
     }
 
@@ -329,7 +331,7 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         String[] screen = new String[1];
         runOnUiThread(() -> { screen[0] = log.getText().toString(); read.countDown(); });
         try { read.await(); } catch (InterruptedException e) { throw new IOException(e); }
-        Files.write(f.toPath(), (head + "\n[이 폰 화면 기록]\n" + Flow.mask(screen[0])).getBytes(StandardCharsets.UTF_8));
+        Files.write(f.toPath(), (head + tr("\n[이 폰 화면 기록]\n", "\n[Phone log]\n") + Flow.mask(screen[0])).getBytes(StandardCharsets.UTF_8));
         return f;
     }
 
@@ -339,12 +341,12 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         if (f.getName().startsWith(DIAG_PREFIX)) save(f, new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8));
         android.net.Uri uri = DiagProvider.uri(f);
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_SUBJECT, "REVIA 기록")
+                .putExtra(Intent.EXTRA_SUBJECT, tr("REVIA 기록", "REVIA log"))
                 .putExtra(Intent.EXTRA_STREAM, uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         send.setClipData(ClipData.newRawUri("", uri));   // the chooser passes the read grant on only through ClipData
-        say("\n공유 화면에서 보낼 앱을 고르세요. 증상(언제, 어떤 화면에서, 무엇이)도 같이 알려 주세요.");
-        runOnUiThread(() -> startActivity(Intent.createChooser(send, "공유").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)));
+        say(tr("\n공유 화면에서 보낼 앱을 고르세요. 증상(언제, 어떤 화면에서, 무엇이)도 같이 알려 주세요.", "\nChoose a sharing app and describe what happened, when and on which screen."));
+        runOnUiThread(() -> startActivity(Intent.createChooser(send, tr("공유", "Share")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)));
     }
 
     @Override public void say(String m) {
@@ -358,17 +360,17 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         CountDownLatch done = new CountDownLatch(1);
         AtomicBoolean yes = new AtomicBoolean();
         runOnUiThread(() -> new AlertDialog.Builder(this).setMessage(q).setCancelable(false)
-                .setPositiveButton("예", (d, w) -> { yes.set(true); done.countDown(); })
-                .setNegativeButton("아니오", (d, w) -> done.countDown()).show());
+                .setPositiveButton(tr("예", "Yes"), (d, w) -> { yes.set(true); done.countDown(); })
+                .setNegativeButton(tr("아니오", "No"), (d, w) -> done.countDown()).show());
         try { done.await(); } catch (InterruptedException e) { return false; }
-        say(q + " → " + (yes.get() ? "예" : "아니오"));
+        say(q + " → " + (yes.get() ? tr("예", "Yes") : tr("아니오", "No")));
         return yes.get();
     }
 
     /** Waits up to 3 minutes for an adb USB interface (class ff/42/01), asks for USB permission, and opens it. */
     @Override public Adb.Transport waitCar(Flow.Ui ui) throws Exception {
-        ui.say("\n■ 차 연결");
-        ui.waiting("차 연결을 기다리는 중 (최대 3분)");
+        ui.say(tr("\n■ 차 연결", "\n■ Connect to car"));
+        ui.waiting(tr("차 연결을 기다리는 중 (최대 3분)", "Waiting for car (up to 3 min)"));
         try { return findCar(ui); } finally { ui.waiting(null); }
     }
 
@@ -376,13 +378,13 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
         UsbManager usb = (UsbManager) getSystemService(Context.USB_SERVICE);
         boolean asked = false;
         for (int s = 0; s < 180; s++) {
-            if (cancel.get()) throw new Flow.Stop("취소했습니다.");
+            if (cancel.get()) throw new Flow.Stop(tr("취소했습니다.", "Canceled."));
             for (UsbDevice d : usb.getDeviceList().values()) {
                 UsbInterface intf = adbInterface(d);
                 if (intf == null) continue;
                 if (!usb.hasPermission(d)) {
                     if (!asked) {
-                        ui.say("→ 폰 화면에 USB 접근 허용 창이 뜨면 [확인]을 누르세요.");
+                        ui.say(tr("→ 폰 화면에 USB 접근 허용 창이 뜨면 [확인]을 누르세요.", "→ Tap OK if the phone asks for USB access."));
                         Intent i = new Intent("io.reikop.revia.installer.USB").setPackage(getPackageName());
                         usb.requestPermission(d, PendingIntent.getBroadcast(this, 0, i, Build.VERSION.SDK_INT >= 31 ? 0x02000000 : 0));   // FLAG_MUTABLE: the system adds the result
                         asked = true;
@@ -390,17 +392,17 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
                     continue;
                 }
                 UsbDeviceConnection c = usb.openDevice(d);
-                if (c == null || !c.claimInterface(intf, true)) throw new Flow.Stop("USB 장치를 열지 못했습니다. 케이블을 다시 꽂고 다시 실행하세요.");
-                ui.say(String.format("USB 장치 찾음: %04x:%04x", d.getVendorId(), d.getProductId()));
+                if (c == null || !c.claimInterface(intf, true)) throw new Flow.Stop(tr("USB 장치를 열지 못했습니다. 케이블을 다시 꽂고 다시 실행하세요.", "Could not open USB device. Reconnect and retry."));
+                ui.say(String.format(tr("USB 장치 찾음: %04x:%04x", "USB device found: %04x:%04x"), d.getVendorId(), d.getProductId()));
                 return new UsbLink(c, intf, cancel);
             }
-            if (s == 20) ui.say("→ 아직 안 보입니다. Factory Test(0A 01/65 01/0A 02), OTG 어댑터 방향, 케이블을 확인하세요.");
+            if (s == 20) ui.say(tr("→ 아직 안 보입니다. Factory Test(0A 01/65 01/0A 02), OTG 어댑터 방향, 케이블을 확인하세요.", "→ Still waiting. Check Factory Test (0A 01/65 01/0A 02), adapter direction and cable."));
             Thread.sleep(1000);
         }
-        throw new Flow.Stop("3분 안에 차를 찾지 못했습니다.\n"
-                + "· Factory Test 코드를 띄어쓰기까지 정확히 다시 보내고 케이블을 다시 꽂으세요.\n"
-                + "· 폰 쪽은 OTG 어댑터(USB-C 수 → USB-A 암)여야 합니다. 일반 충전 케이블로는 폰이 호스트가 되지 않습니다.\n"
-                + "· 폰 설정에 OTG 켜기가 있으면 켜세요.");
+        throw new Flow.Stop(tr("3분 안에 차를 찾지 못했습니다.\n· Factory Test 코드를 띄어쓰기까지 정확히 다시 보내고 케이블을 다시 꽂으세요.\n· 폰 쪽은 OTG 어댑터(USB-C 수 → USB-A 암)여야 합니다. 일반 충전 케이블로는 폰이 호스트가 되지 않습니다.\n· 폰 설정에 OTG 켜기가 있으면 켜세요.", "No car found within 3 minutes.\n· Resend Factory Test codes with spaces and reconnect.\n· Connect the OTG adapter (USB-C male to USB-A female) to the phone. A charging cable alone cannot make it the host.\n· Enable OTG on the phone if available."));
+
+
+
     }
 
     private static UsbInterface adbInterface(UsbDevice d) {
@@ -432,18 +434,18 @@ public class MainActivity extends Activity implements Flow.Ui, Flow.Car {
 
         @Override public void write(byte[] b, int off, int len) throws IOException {
             while (len > 0) {
-                if (cancel.get()) throw new IOException("취소했습니다");
+                if (cancel.get()) throw new IOException(tr("취소했습니다", "Canceled"));
                 int n = Math.min(len, buf.length);
                 System.arraycopy(b, off, buf, 0, n);
                 int w = c.bulkTransfer(out, buf, n, 5000);
-                if (w <= 0) throw new IOException("USB 쓰기 실패 (연결이 끊겼을 수 있습니다)");
+                if (w <= 0) throw new IOException(tr("USB 쓰기 실패 (연결이 끊겼을 수 있습니다)", "USB write failed. Check connection."));
                 off += w;
                 len -= w;
             }
         }
 
         @Override public int read(byte[] b, int off, int len, int timeoutMs) throws IOException {
-            if (cancel.get()) throw new IOException("취소했습니다");
+            if (cancel.get()) throw new IOException(tr("취소했습니다", "Canceled"));
             int n = c.bulkTransfer(in, buf, Math.min(len, buf.length), Math.min(timeoutMs, 1000));
             if (n <= 0) return 0;
             System.arraycopy(buf, 0, b, off, n);

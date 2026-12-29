@@ -34,6 +34,8 @@ if (en) {
   document.title = 'REVIA · Hyundai and Kia factory Gen5 navigation';
   document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset.en);
   document.querySelectorAll('article img').forEach(el => el.src = el.src.replace('/ko/', '/en/').replace('-ko.png', '-en.png'));
+  document.querySelector('meta[name="description"]').content = 'Explore 21 REVIA dashboards, Retro Audio and vehicle data collection for Hyundai and Kia factory Gen5 navigation.';
+  document.querySelectorAll('.phones img').forEach(img => img.src = img.src.replace('.png', '-en.png'));
   $('language').textContent = '한국어';
   $('language').lang = 'ko';
   $('prev').setAttribute('aria-label','Previous screen');
