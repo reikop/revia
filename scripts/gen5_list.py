@@ -5,6 +5,13 @@ import json
 import re
 from pathlib import Path
 
+try:
+    from scripts.gen5_compare import payload
+except ModuleNotFoundError as exc:
+    if exc.name != 'scripts':
+        raise
+    from gen5_compare import payload  # python3 scripts/vehicle_list.py
+
 ROOT = Path(__file__).resolve().parents[1]
 BRANDS = {'hyundai': ('현대', 'Hyundai', 'M'), 'kia': ('기아', 'Kia', 'L')}
 
@@ -59,6 +66,12 @@ final class Models {
     items = [f'<li><span data-en="{en}">{ko}</span> <code>{model}</code> <small>{codes}</small></li>'
              for ko, en, model, codes in records]
     page = page[:page.index(start)] + '\n'.join([start, *items, '']) + page[page.index(end):]
+    marker = '<script type="application/json" id="signal-data">'
+    if page.count(marker) != 1:
+        raise ValueError('Missing or duplicate signal data')
+    pos = page.index(marker) + len(marker)
+    data = json.dumps(payload(records), ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    page = page[:pos] + data + page[page.index('</script>', pos):]
     for rel, content in [('docs/index.html', page), ('shared/src/io/reikop/revia/common/Models.java', java), ('docs/GEN5_MODELS.md', '\n'.join(md)+'\n')]:
         path = ROOT / rel
         if not path.exists() or path.read_text(encoding='utf8') != content:

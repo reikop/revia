@@ -55,42 +55,6 @@ examples.forEach((button, i) => button.addEventListener('click', () => showDetec
 showDetection(0);
 if (en) $('gps-guide').href += '#english';
 
-const gen5Input = $('gen5-search');
-const gen5Brands = Array.from($('gen5-brands').children);
-const fold = value => value.toLowerCase().replace(/[. _-]/g, '');
-const gen5Rows = Array.from($('gen5-list').children, row => {
-  const title = row.querySelector('span');
-  const brand = title.dataset.en.split(' ')[0];
-  const ko = title.dataset.ko || title.textContent;
-  const variant = row.querySelector('small').textContent;
-  const suffix = variant === 'JSN' ? ' N' : '';
-  title.textContent += suffix;
-  const code = row.querySelector('code').textContent;
-  return {row, brand, variants: variant.split(' / ').map(fold),
-    terms: [ko + suffix, title.dataset.en + suffix, code].map(fold)};
-});
-let brand = '';
-function filterGen5() {
-  const query = fold(gen5Input.value.trim().replace(/_kr$/i, ''));
-  const exactCode = gen5Rows.some(item => item.variants.includes(query));
-  let count = 0;
-  for (const item of gen5Rows) {
-    const matches = exactCode ? item.variants.includes(query) :
-      item.terms.some(term => term.includes(query)) || item.variants.some(code => code.includes(query));
-    item.row.hidden = Boolean(brand && item.brand !== brand) || !matches;
-    if (!item.row.hidden) count++;
-  }
-  $('gen5-count').textContent = en ? count + (count === 1 ? ' model' : ' models') : '내비 모델 ' + count + '개';
-  $('gen5-empty').hidden = count > 0;
-  $('gen5-list').scrollTop = 0;
-}
-gen5Brands.forEach(button => button.addEventListener('click', () => {
-  brand = button.dataset.brand;
-  gen5Brands.forEach(b => b.setAttribute('aria-pressed', b === button));
-  filterGen5();
-}));
-gen5Input.addEventListener('input', filterGen5);
-filterGen5();
 const heading = document.querySelector('h1');
 const [first,second] = heading.textContent.split('|');
 heading.textContent = first;
