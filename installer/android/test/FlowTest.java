@@ -5,12 +5,15 @@ import java.io.File;
 import java.io.IOException;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
+import java.util.Locale;
 
 /** Runs Flow on the desktop against fake_adbd.py over TCP. args: PORT BUNDLE_DIR KEY_DIR install|uninstall|diag, or "unit".
  *  Exit 3 = Flow.Stop. */
 public class FlowTest {
     public static void main(String[] a) throws Exception {
         if (a[0].equals("unit")) { unit(); return; }
+        // The simulated installer scenarios in test.sh assert Korean UI text.
+        Locale.setDefault(Locale.KOREAN);
         int port = Integer.parseInt(a[0]);
         Flow.Ui ui = new Flow.Ui() {
             public void say(String m) { System.out.println(m); }
@@ -47,9 +50,18 @@ public class FlowTest {
         check(!Flow.isNewer(null, "1.11.0"), "offline");
         check(Flow.apkUrl().equals("https://github.com/reikop/revia/releases/latest/download/revia-installer-android.apk"), "apkUrl");
         check(Flow.PRODUCT.equals("jsn_kr") && Flow.SDK.equals("17"), "target");
+        String input = "a 00:1A:7D:DA:71:13 b 010-1234-5678 c kim@example.com d SER123";
+        Locale original = Locale.getDefault();
         Flow.serial = "SER123";
-        check(Flow.mask("a 00:1A:7D:DA:71:13 b 010-1234-5678 c kim@example.com d SER123").equals("a <MAC> b <전화번호> c <메일> d <기기번호>"), "mask");
-        Flow.serial = "";
+        try {
+            Locale.setDefault(Locale.KOREAN);
+            check(Flow.mask(input).equals("a <MAC> b <전화번호> c <메일> d <기기번호>"), "mask ko");
+            Locale.setDefault(Locale.ENGLISH);
+            check(Flow.mask(input).equals("a <MAC> b <phone> c <email> d <device>"), "mask en");
+        } finally {
+            Locale.setDefault(original);
+            Flow.serial = "";
+        }
         System.out.println("PASS unit");
     }
     static void check(boolean ok, String what) { if (!ok) throw new AssertionError(what); }
