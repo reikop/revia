@@ -25,7 +25,11 @@ const pages = [
 const $ = id => document.getElementById(id);
 const en = new URLSearchParams(location.search).get('lang') === 'en';
 const lang = en ? 'en' : 'ko';
-const source = i => 'images/screens/' + lang + '/' + pages[i][0] + '.png';
+const source = i => {
+  const slug = pages[i][0];
+  const revision = slug === '02-f1' ? '?v=20261229' : '';
+  return 'images/screens/' + lang + '/' + slug + '.png' + revision;
+};
 const label = i => pages[i][en ? 2 : 1];
 const number = i => String(i + 1).padStart(2, '0');
 if (en) {
