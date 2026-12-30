@@ -32,8 +32,22 @@ class SignalSummaryTest(unittest.TestCase):
         self.assertEqual(models['IGAH.S5AMN.KR'], '미연동 / Not linked')
         for model in ('IGAH.S5AMC.KR', 'IGBH.S5AMC.KR'):
             self.assertEqual(models[model], '앱 연동 / Linked')
+        for model in ('UMAS.S5ALN.KR', 'UMAS.S5ALC.KR', 'UMBS.S5ALC.KR', 'UMCS.S5ALC.KR'):
+            self.assertEqual(models[model], '앱 연동 / Linked')
         for model in ('YGAS.S5ALN.KR', 'ADAS.S5ALN.KR', 'FEAF.P5BLC.KR', 'YPAS.S5ALN.KR'):
             self.assertEqual(models[model], '자료 없음 / No record')
+
+    def test_korean_sorento_uses_lg_readings_only(self):
+        models = json.loads((ROOT / 'docs/signals.json').read_text('utf-8'))['models']
+        for model in ('UMAS.S5ALN.KR', 'UMAS.S5ALC.KR', 'UMBS.S5ALC.KR', 'UMCS.S5ALC.KR'):
+            values = models[model]['values']
+            self.assertEqual(values['speed'], 'app')
+            self.assertEqual(values['ignition'], 'app')
+            self.assertEqual(values['rpm'], 'raw')
+            self.assertEqual(values['odo'], 'raw')
+            self.assertNotIn('engine_speed', values)
+        for model in ('BDAS.S5ALC.KR', 'YPCS.S5ALC.KR'):
+            self.assertNotIn(model, models)
 
     def test_trials_match_the_summary(self):
         table = (ROOT / 'docs/SIGNALS.md').read_text('utf-8')

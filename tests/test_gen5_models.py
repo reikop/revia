@@ -53,10 +53,18 @@ class ModelTest(unittest.TestCase):
                          {"JSNAS.S5AMC.KR", "ADBS.S5AMC.KR", "OSBS.S5AMC.KR"})
         self.assertEqual({unit for _, menu, unit in items if menu == "sorento"},
                          {"UMAS.S5ALN.KR", "UMAS.S5ALC.KR", "UMBS.S5ALC.KR", "UMCS.S5ALC.KR"})
+        self.assertEqual({unit for _, menu, unit in items if menu == "stinger"}, {"CKCS.S5ALC.KR"})
+        shared = {unit for _, menu, unit in items if menu == "lg"}
+        self.assertEqual(len(shared), 25)
+        self.assertIn("BDAS.S5ALC.KR", shared)
+        self.assertIn("YPCS.S5ALC.KR", shared)
+        self.assertNotIn("YGCS.S5ALN.KR", shared)
+        self.assertNotIn("CKAS.S5ALC.KR", shared)
         guide = (ROOT / "docs/ENGINEERING.md").read_text("utf8")
         for menu in {item[1] for item in items}:
             self.assertIn("### " + menu, guide.lower())
-        self.assertTrue(all(menu == "unconfirmed" for kind, menu, _ in items if kind != "standard"))
+        self.assertTrue(all(menu == "unconfirmed" for kind, menu, _ in items if kind == "economy"))
+        self.assertTrue(all((menu == "premium") == (kind == "premium") for kind, menu, _ in items))
 
     def test_read_only(self):
         common = ROOT / "shared/src/io/reikop/revia/common"

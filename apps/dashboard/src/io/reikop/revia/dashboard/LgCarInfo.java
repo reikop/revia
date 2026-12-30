@@ -10,12 +10,16 @@ import android.util.Log;
 import io.reikop.revia.vehicle.LgReadings;
 import io.reikop.revia.vehicle.Telemetry;
 import io.reikop.revia.vehicle.VehicleDash;
+import java.util.regex.Pattern;
 
 /** One read-only subscription per LG service. All state changes are on the main thread. */
 final class LgCarInfo {
     private static final int ACC=1, ILL=3, PARKING=4, REAR_GEAR=5, DAY=9, P_POSITION=11,
         LOW_FUEL=14, DOOR=15, IGN=16, LIGHT_SENSOR=17, PERIODIC=23;
     private static final String TAG="ReviaLG";
+    // Keys 2..17 are the binary flags. Some services append four other statuses.
+    // The final two can be unset. Ignore the suffix only when all four positions are clear.
+    private static final Pattern SNAPSHOT=Pattern.compile("[01]{16}(?:[0-9][0-7](?:[0-9]|null){2})?");
     private static Handler worker;
     final Handler main=new Handler();
     private final VehicleDataClient client;
@@ -101,14 +105,15 @@ final class LgCarInfo {
             final long at=SystemClock.elapsedRealtime();
             final String state=source.snapshot();
             if(state==null)throw new IllegalStateException("No LG CarIF reply");
+            final boolean valid=SNAPSHOT.matcher(state).matches();
             reported=false;
             main.post(new Runnable(){public void run(){
                 if(closed||source!=link)return;
-                if(!responding)Log.i(TAG,"LG CarIF reply, binary flags="+binary(state));
+                if(!responding)Log.i(TAG,"LG CarIF reply, valid flags="+valid);
                 responding=true;
                 // A slow snapshot must not undo a newer ignition edge or a live IVI frame.
                 if(at<lastFlags||periodicFresh())return;
-                if(!binary(state)){
+                if(!valid){
                     if(lastFlags>=0&&at-lastFlags>=11000)clear();
                     return;
                 }
@@ -119,11 +124,6 @@ final class LgCarInfo {
         catch(LinkageError e){unavailable(e);}
         if(!closed)worker.postDelayed(this,reported?10000:5000);
     }};
-    private static boolean binary(String state){
-        if(state.length()!=16)return false;
-        for(int i=0;i<16;i++)if(state.charAt(i)!='0'&&state.charAt(i)!='1')return false;
-        return true;
-    }
     private void update(long at){
         lastFlags=at;
         illumination=flags[ILL];reverse=flags[REAR_GEAR];

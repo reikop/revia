@@ -17,7 +17,7 @@ Choose one installer for your PC or phone. Both apps are bundled. In-car validat
 
 ### First time installing?
 
-Before connecting the USB cable, enable USB debugging on the head unit. For the Korean Veloster N menu layout, open **Settings → SW Info/Update → Engineering Mode → Diagnosis → Factory Test**. If My Apps is already installed, use **My Apps → USB debugging → ON**.
+Before connecting the USB cable, enable USB debugging on the head unit. For the Korean Veloster N menu layout, open **Settings → SW Info/Update → Engineering Mode → Diagnosis → Factory Test**. On compatible Mobis units with My Apps installed, use **My Apps → USB debugging → ON**. ADB access from the normal [Sorento UM LG menus](docs/ENGINEERING.md#sorento) remains unconfirmed.
 
 [Engineering mode by model](docs/ENGINEERING.md) · [Veloster N tap diagram and SEND sequence](https://reikop.github.io/revia/?lang=en#engineering) · [Connection checks and removal](INSTALL.md#english)
 
@@ -80,6 +80,8 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 | Hyundai Venue (QX) | `qx_kr` | In development · Product unconfirmed |
 | Kia K7 Economy (2017) | `koecn` | In development |
 | Kia K7 Standard (2019) | `koecn` | In development |
+| Kia Sorento UM (Korea, non-UVO) | `koecn` | In development |
+| Kia Sorento UM (Korea, UVO) | `koecn` | In development |
 <!-- vehicles:end -->
 
 The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used simulated inputs. On-device readings depend on the model year, equipment and actual signal format. [Trial scope and limitations](docs/VEHICLE_DATA.md#trial-en)
@@ -96,7 +98,7 @@ While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus 
 
 ![Tucson TL signal details with synthetic data](docs/images/gen5-details-en.png)
 
-**[K7 Economy and Standard](docs/compatibility/koecn.md#english)** have a separate read-only LG screen for speed, voltage, climate and seat indicators. Enable the dashboard separately and use the installer for LG units. In-car reception and accuracy remain unverified.
+**[K7 Economy, K7 Standard and Korean Sorento UM](docs/compatibility/koecn.md#english)** use the LG screen for speed, voltage, selector and climate readings. The current source adds support for extended status replies on four Sorento models. Leave export C7 profiles unselected on Korean LG units. [Dealer keypad and Engineering Mode](docs/ENGINEERING.md#sorento). In-car testing is pending.
 
 Drive measurements continue with fresh signals while only the floating window is visible. This release also improves Korean and English in the phone web app and installers. [Usage statistics](docs/USAGE.md) are off by default and can be enabled or disabled in Settings.
 

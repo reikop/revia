@@ -14,13 +14,39 @@ TYPES = {
 }
 # Exact head units with the reviewed STDGEN5 Settings package. D-Audio Plus is separate.
 SHARED_SETTINGS = {'JSNAS.S5AMC.KR', 'ADBS.S5AMC.KR', 'OSBS.S5AMC.KR'}
+# The LG download is shared. Do not infer the installed options or vehicle signals.
+UM_STANDARD = {'UMAS.S5ALN.KR'}
+UM_UVO = {'UMAS.S5ALC.KR', 'UMBS.S5ALC.KR', 'UMCS.S5ALC.KR'}
+LG_SHARED = {
+    'BDAS.S5ALN.KR', 'DECH.S5ALN.KR', 'TAMAS.S5ALN.KR', 'TAMBS.S5ALN.KR',
+    'JABS.S5ALN.KR', 'YBBS.S5ALN.KR', 'QLCS.S5ALN.KR',
+    'BDAS.S5ALC.KR', 'BDBS.S5ALC.KR', 'JFCH.S5ALC.KR', 'JFDS.S5ALC.KR',
+    'DEAE.S5ALC.KR', 'DEAP.S5ALC.KR', 'DEBE.S5ALC.KR', 'DECH.S5ALC.KR',
+    'JACS.S5ALC.KR', 'HMAS.S5ALC.KR', 'HMBS.S5ALC.KR', 'YBCS.S5ALC.KR',
+    'QLCS.S5ALC.KR', 'QLDS.S5ALC.KR', 'QLES.S5ALC.KR', 'QLFS.S5ALC.KR',
+    'YPCS.S5ALC.KR', 'YPDS.S5ALC.KR',
+}
+MENU_LABELS = {
+    'stdgen5': 'STDGEN5 한정 / STDGEN5 only',
+    'sorento': '딜러 키패드만 확인 / Dealer keypad only',
+    'lg': '공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed',
+    'stinger': '외부 진입 보고 · 절차 비공개 / Entry reported, steps private',
+    'premium': '설정 화면만 확인 / Settings screen only',
+    'unconfirmed': '미확인 / Unconfirmed',
+}
 
 
-def menu_section(model, family):
+def menu_section(model):
     if model in SHARED_SETTINGS:
         return 'stdgen5'
-    if family == '기아 쏘렌토':
+    if model in UM_STANDARD or model in UM_UVO:
         return 'sorento'
+    if model in LG_SHARED:
+        return 'lg'
+    if model == 'CKCS.S5ALC.KR':
+        return 'stinger'
+    if model in {'FEAF.P5BLC.KR', 'FECF.P5BLC.KR', 'RJAS.P5BLC.KR', 'RJBS.P5BLC.KR', 'RJCS.P5BLC.KR'}:
+        return 'premium'
     return 'unconfirmed'
 
 
@@ -142,8 +168,8 @@ final class Models {
                '| --- | --- | --- | --- | --- |']
         for ko, en, model, codes in models:
             status = signal_status(signals['models'].get(model))
-            section = menu_section(model, ko)
-            menu = 'STDGEN5 한정 / STDGEN5 only' if section == 'stdgen5' else '미확인 / Unconfirmed'
+            section = menu_section(model)
+            menu = MENU_LABELS[section]
             suffix = ' N' if codes == 'JSN' else ''
             md.append(f'| {ko}{suffix} / {en}{suffix} | {model} | {codes} | {status} | [{menu}](ENGINEERING.md#{section}) |')
     # Keep the static lookup usable even without JavaScript. Input characters are restricted by catalogue().
@@ -151,7 +177,7 @@ final class Models {
     items = []
     for ko, en, model, codes, kind in records:
         _, label, english = TYPES[kind]
-        items.append(f'<li data-region="{kind}" data-menu="{menu_section(model, ko)}">'
+        items.append(f'<li data-region="{kind}" data-menu="{menu_section(model)}">'
                      f'<span data-en="{en}">{ko}</span> <code>{model}</code> '
                      f'<small data-en="{english} · {codes}" data-codes="{codes}">{label} · {codes}</small></li>')
     page = replace_list(page, items)

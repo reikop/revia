@@ -8,7 +8,7 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 
 ![자동 게이지의 신호 대기 화면, 에뮬레이터](images/auto-wait-ko.png)
 
-[K7 경제형·표준형](compatibility/koecn.md)는 LG 차량 신호를 화면에서 확인합니다. 아래의 100초 자동 수집과 분석 자료 전송은 이 경로에서 실행하지 않습니다.
+[K7 경제형·표준형과 국내 쏘렌토 UM](compatibility/koecn.md)은 LG 차량 신호를 화면에서 확인합니다. 아래의 100초 자동 수집과 분석 자료 전송은 이 경로에서 실행하지 않습니다.
 
 ### 다른 차량의 신호 시험하기
 
@@ -91,7 +91,7 @@ To support a new model, we need samples to identify signals such as speed and RP
 
 The endpoint is live. Synthetic upload and duplicate handling have been tested. In-car delivery is unverified.
 
-The [K7 Economy and Standard view](compatibility/koecn.md#english) shows live LG signals without starting the 100-second collection or uploading analysis reports.
+The [LG screen for K7 and Korean Sorento UM](compatibility/koecn.md#english) shows live LG signals without starting the 100-second collection or uploading analysis reports.
 
 **Grandeur IG Hybrid in the current source.** Choose **Grandeur · HEV** for `IGAH.S5AMC.KR` or `IGBH.S5AMC.KR` only. The trial reads engine RPM, pedal, throttle, battery voltage and SOC, plus a test-only ignition code. The battery type and drive-ready state are unverified. Select **Engine controller · EMS11** to try speed. It may differ from the cluster. The profile does not cover `IGAH.S5AMN.KR` and is absent from the 1.3.0 release.
 

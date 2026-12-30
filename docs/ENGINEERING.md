@@ -2,11 +2,11 @@
 
 [모델별 조사 결과 / All 110 models](GEN5_MODELS.md) · [차종 검색 / Find your model](https://reikop.github.io/revia/#support) · [설치 안내 / Installation](../INSTALL.md)
 
-**쏘렌토에서 기존 방법으로 진입하지 못했다는 제보가 있습니다.** 제보 차량의 연식과 내비 모델명은 미확인입니다. 국내 더 뉴 쏘렌토 UM 5세대에서 확인된 대체 동작은 아직 없습니다. [쏘렌토 조사 결과](#sorento)에서 내비 모델명을 대조하세요.
+**국내 더 뉴 쏘렌토 UM**의 순정 일반형·UVO 앱에서 [딜러 키패드 요청과 ADB 메뉴](#sorento)를 확인했습니다. 벨로스터 N의 조작으로는 이 두 앱에서 엔지니어링 모드가 열리지 않습니다. 일반 운전자가 처음부터 USB 디버깅을 켤 수 있는 절차는 아직 확인하지 못했습니다.
 
 2026-12-30에 국내 30개 차종군의 내비 모델 110개를 조사했습니다. [현대 차종 목록](https://update.hyundai.com/KR/KO/updateNoticeView/software-version)과 [기아 차종 목록](https://update.kia.com/KR/KO/updateNoticeView/software-version)에서 차종·사양을 확인하고 배포 목록 117개 조합을 대조했습니다. 설정 앱을 대조한 범위와 실차에서 확인한 범위는 구분합니다.
 
-**먼저 차를 세우고 순정 내비에서 플랫폼과 차량 모델을 확인하세요.** [현대 화면 안내](https://update.hyundai.com/KR/KO/cs/faq/2351)와 [기아 화면 안내](https://update.kia.com/KR/KO/cs/faq/2352)에 따르면 표준형·경제형은 홈에서 **전체 메뉴 → 설정 → 일반 → SW 정보/업데이트**로 이동합니다. 고급형도 전체 메뉴부터 같은 경로입니다. 이 단계에서는 업데이트 버튼을 누르지 않습니다.
+**먼저 차를 세우고 순정 내비에서 플랫폼과 차량 모델을 확인하세요.** [현대 화면 안내](https://update.hyundai.com/KR/KO/cs/faq/2351)와 [기아 화면 안내](https://update.kia.com/KR/KO/cs/faq/2352)에 따르면 표준형·경제형은 홈에서 **전체 메뉴 → 설정 → 일반 → SW 정보/업데이트**로 이동합니다. 고급형은 [차종별 메뉴 이름](#premium)을 확인하세요. 이 단계에서는 업데이트 버튼을 누르지 않습니다.
 
 ### Sorento
 
@@ -15,18 +15,67 @@
 | 국내 쏘렌토 | 내비 모델명 | 확인 범위 |
 | --- | --- | --- |
 | 올 뉴 쏘렌토 · 2017 포함 | UMAS·UMBS의 S4AM 계열 | 표준형 4세대. 이 안내의 대상에서 제외 |
-| 더 뉴 쏘렌토 일반형 | `UMAS.S5ALN.KR` | 표준형 5세대. 진입 동작 미확인 |
-| 더 뉴 쏘렌토 UVO | `UMAS.S5ALC.KR` | 표준형 5세대. 진입 동작 미확인 |
-| 더 뉴 쏘렌토 UVO · UM_19MY | `UMBS.S5ALC.KR`, `UMCS.S5ALC.KR` | 표준형 5세대. 진입 동작 미확인 |
+| 더 뉴 쏘렌토 일반형 | `UMAS.S5ALN.KR` | 표준형 5세대 · 설정 앱 분석 |
+| 더 뉴 쏘렌토 UVO | `UMAS.S5ALC.KR` | 표준형 5세대 · 설정 앱 분석 |
+| 더 뉴 쏘렌토 UVO · UM_19MY | `UMBS.S5ALC.KR`, `UMCS.S5ALC.KR` | 표준형 5세대 · 설정 앱 분석 |
 | 쏘렌토 MQ4의 5W 사양 | 플랫폼에 5W 표시 | 별도 세대. 이 안내의 대상에서 제외 |
 
-**순정 배포본 대조**　국내 일반형 1종과 UVO 3종의 배포 목록을 확인하고 서로 다른 LG 패키지 2개를 받았습니다. 각 목록에 별도로 실린 내비 APK는 실제로도 0바이트였습니다. 순정 설정 앱의 실행 코드는 확보하지 못했습니다.
+**왜 기존 동작으로 열리지 않나요?** 일반형과 UVO에서 `Setting.apk`와 실행 코드 `Setting.odex`가 각각 동일했습니다. 하단 빈 영역은 오른쪽 입력을 먼저 세며, 왼쪽부터 5번 누르는 동작은 요청을 만들지 않습니다. 기본 엔지니어링 모드 경로는 AV 꺼짐 상태와 메인 미디어 음량을 검사하고, 조사한 양산 설정에서는 이 조건이 맞아도 앱 실행 전에 종료합니다. 라디오 음량만 바꾸면 해결된다고 안내할 근거가 없습니다.
 
-**UVO의 단서**　세 모델 모두 국내 K3 UVO와 같은 시스템 패키지를 받습니다. [K3 설정 앱 분석 기록](https://github.com/qlazzarus/stinger-native/blob/2e2a7031826bc9dab33e58ccc97f7adb138ccab8/docs/STINGER_NATIVE_RESEARCH_HANDOFF.md#L1756-L1784)에 따르면 터치 입력을 8초 동안 집계하고 일부 경로는 오디오 모드와 음량도 확인합니다. [원본과 분석 이미지의 관계](https://github.com/qlazzarus/stinger-native/blob/2e2a7031826bc9dab33e58ccc97f7adb138ccab8/docs/STINGER_NATIVE_RESEARCH_HANDOFF.md#L2344-L2356)는 확인되지 않았습니다. 쏘렌토의 터치 위치와 순서, 음량 조건은 이 기록만으로 정할 수 없습니다. 일반형은 별도 패키지입니다.
+**딜러 키패드 요청** · 정차 후 아래 항목이 보일 때만 확인하세요. 이 동작으로 엔지니어링 모드나 USB 디버깅이 열리는지는 확인되지 않았습니다.
 
-**화면 제목을 먼저 확인하세요.** [국내 스팅어 UVO 사례](https://www.clien.net/service/board/cm_car/17522599)의 작성자는 본문에서 도착한 화면이 Dealer Mode였다고 설명합니다. 이 화면을 Engineering Mode로 간주하거나 다른 모드의 명령을 입력하지 마세요.
+1. **SETUP → 일반 → SW 정보/업데이트**를 엽니다.
+2. 오른쪽 목록에서 **펌웨어 버전**과 **플랫폼** 행을 찾습니다. **소프트웨어 버전**은 별도 항목입니다. 아래의 **업데이트 확인**과 **업데이트** 버튼은 누르지 않습니다.
+3. 첫 터치부터 **3초 이내**에 **펌웨어 버전 5회 → 플랫폼 1회**를 짧게 누르면 설정 앱이 딜러 키패드를 요청합니다. 키패드가 뜨면 여기서 멈추세요. 이후 절차는 해당 차량의 정비 안내를 따르세요.
 
-Kia documents **SETUP → General → SW Info/Update** and **General → System info → Storage** as separate screens. The three Korean Sorento UM UVO models share a download with the Korean K3 UVO. The non-UVO unit has a different package. The separately listed navigation APK was empty. We could not inspect the Sorento Settings code. A K3 report describes an eight-second input window and audio checks on one path. Neither the tap locations nor the audio conditions are verified on a Sorento. Check the screen title. Dealer Mode is a separate menu.
+두 사양의 실행 코드에서 카운터와 타이머 입력을 각각 12가지로 모의 재생했습니다. 3초를 넘기거나 펌웨어 버전을 4번 또는 6번 누른 경우에는 요청이 없었습니다. 앞서 다른 차종 자료에서 인용했던 8초를 이 화면에 적용하지 않습니다.
+
+#### 쏘렌토의 USB 디버깅
+
+| 현재 보이는 화면 | 순정 앱에서 확인한 범위 |
+| --- | --- |
+| 숫자 키패드 | 정비용 인증을 요청한 단계입니다. 인증 정보는 차량 정비 안내를 따르세요. |
+| Dealer Mode | 목록에 Diagnosis가 있어도 ADB Connect Type은 없습니다. 벨로스터 N의 Factory Test 입력을 사용하지 마세요. |
+| Engineering Mode | 검토한 양산 사양은 일반 목록에 ADB 항목을 추가하지 않습니다. 별도 권한으로 목록이 보이는 경우에도 이 앱은 USB 선택 행을 숨깁니다. |
+| CTS Test | **이미 정식 접근 권한이 있는 경우**에 한해, 별도 시험 앱의 **ADB Connect Type → USB(Device Mode)**에서 USB 전환을 요청합니다. 일반 운전자 메뉴에서 이 앱을 여는 절차는 확인되지 않았습니다. |
+
+두 배포본의 순정 앱을 분석한 결과입니다. **실차에서 전환과 통신은 미검증**입니다. REVIA 내 앱의 기존 USB 디버깅 스위치는 모비스 서비스용입니다. 이 LG 내비의 최초 연결 수단으로 안내하지 않습니다.
+
+정식 절차로 USB 연결이 허용된 경우 PC의 [Android 플랫폼 도구](https://developer.android.com/tools/adb?hl=ko)에서 `adb devices -l`로 상태를 확인하세요. 내비가 `device`로 표시돼야 ADB가 연결된 상태입니다. `unauthorized`는 내비에서 해당 PC를 승인해야 하는 상태이며 `offline`은 아직 통신할 수 없는 상태입니다. USB 충전이나 화면의 선택 표시만으로는 연결을 확인할 수 없습니다.
+
+[국내 쏘렌토 LG 신호 범위](compatibility/koecn.md#sorento) · [설치 조건](../INSTALL.md)
+
+The two Korean Sorento UM packages have identical Settings layouts and executable code. The Veloster N sequence produces no request here. The reviewed production configuration also stops the basic engineering launch even if its audio checks pass.
+
+**Dealer keypad request only.** While parked, open **SETUP → General → SW Info/Update**. If both rows are visible, tap **Firmware Version five times, then Platform once**, within **three seconds** of the first tap. Software Version is a separate row. Leave the update buttons untouched. Stop at the prompt. We replayed the counters offline. In-car entry, Engineering Mode access and USB debugging remain unverified.
+
+**USB debugging.** The reviewed Dealer Mode and production Engineering Mode menus omit ADB. The engineering app also hides its USB option on these units. A separate **CTS Test** app offers **ADB Connect Type → USB(Device Mode)** for authorized service use. We could not establish a normal driver menu path into that app. The existing My Apps switch uses a Mobis service. After an authorized connection, check for `device` in [`adb devices -l`](https://developer.android.com/tools/adb). The selected option alone does not confirm a connection.
+
+### LG
+
+배포 목록에서 아래 25개 모델은 해당 쏘렌토 사양과 **같은 LG 시스템 파일**을 가리킵니다. 차량에 실제로 설치된 설정 앱과 옵션, 해당 모델의 진입 성공 여부는 미확인입니다. 이 목록만으로 차량 신호나 설치 지원을 추가하지 않습니다.
+
+| 공통 배포본 / Shared download | 해당 차종 / Vehicle | 내비 모델명 앞부분 / Model prefix |
+| --- | --- | --- |
+| 일반형 · `S5ALN.KR` | K3, 니로, 레이, 모닝, 스토닉, 스포티지 | BDAS, DECH, TAMAS, TAMBS, JABS, YBBS, QLCS |
+| UVO · `S5ALC.KR` | K3, K5, 니로, 모닝, 모하비, 스토닉, 스포티지, 카니발 | BDAS, BDBS, JFCH, JFDS, DEAE, DEAP, DEBE, DECH, JACS, HMAS, HMBS, YBCS, QLCS, QLDS, QLES, QLFS, YPCS, YPDS |
+
+These 25 Korean units point to the same two LG downloads as the Sorento. The installed configuration, menu behaviour and vehicle data need separate evidence for each unit. Match the full model in the [catalogue](GEN5_MODELS.md).
+
+### Stinger
+
+스팅어 **`CKCS.S5ALC.KR`**은 [보고된 기기](https://github.com/qlazzarus/stinger-native/blob/2e2a7031826bc9dab33e58ccc97f7adb138ccab8/docs/STINGER_NATIVE_RESEARCH_HANDOFF.md#L59-L66)에서 [엔지니어링 모드 진입 사례](https://github.com/qlazzarus/stinger-native/blob/2e2a7031826bc9dab33e58ccc97f7adb138ccab8/docs/STINGER_NATIVE_RESEARCH_HANDOFF.md#L143)가 있습니다. 첫 조작은 공개되지 않았습니다. 이 결과를 다른 스팅어나 쏘렌토에 적용할 수 없습니다. [다른 스팅어 사례](https://www.clien.net/service/board/cm_car/17522599)는 본문에서 Dealer Mode로 설명합니다. 화면 제목을 확인하세요.
+
+An external report confirms entry on one CKCS unit. It does not publish the first steps or establish that REVIA runs there. Dealer Mode and Engineering Mode have different titles.
+
+### Premium
+
+- **K9 RJ** · [기아 차종별 설명서](https://ownersmanual.kia.com/ivi/PREM_GEN5/AVNT/RJ/KOR/Korean/system008.html)는 **홈 → 설정 → 일반 → 소프트웨어 정보**로 안내합니다.
+- **넥쏘 FE** · [현대 차종별 설명서](https://ownersmanual.hyundai.com/ivi/PREM_GEN5/AVNT/FE/KOR/Korean/system008.html)는 **홈 → 설정 → 일반 → SW 정보/업데이트**로 안내합니다.
+
+두 차종 모두 인증창 진입 동작은 미확인입니다. 하단 버튼 수만으로 진입 방법을 판단할 수 없습니다.
+
+For Korean Premium Gen5, open **Home → Settings → General**, then **Software Information** on the K9 or **SW Info/Update** on the NEXO. The manuals establish the visible settings screens only.
 
 ### STDGEN5
 
@@ -48,9 +97,8 @@ The three **STDGEN5** packages above share the same system file. The Settings la
 
 ### Unconfirmed
 
-[모델별 표](GEN5_MODELS.md)에서 **미확인**으로 표시한 국내 107개 모델은 공식 설정 화면 이후의 동작을 해당 사양에서 확인하지 못했습니다. 자료가 추가되면 **차종·연식, 내비 모델명, 시작 화면과 마지막 모드 제목**을 함께 대조합니다. 사진에 차대번호·기기 일련번호·계정·인증 정보가 보이면 가려 주세요.
+[모델별 표](GEN5_MODELS.md)에서 **미확인**으로 표시한 사양은 엔지니어링 모드 진입 동작을 확인하지 못했습니다. 자료가 추가되면 **차종·연식, 내비 모델명, 시작 화면과 마지막 모드 제목**을 함께 대조합니다. 사진에 차대번호·기기 일련번호·계정·인증 정보가 보이면 가려 주세요.
 
-- **스팅어**의 [국내 실차 기록](https://github.com/qlazzarus/stinger-native/blob/master/docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)은 진입 사례를 보고하지만 첫 조작을 공개하지 않았습니다. 쏘렌토나 K3에 적용할 근거도 없습니다.
 - **코나 EV**의 [해외 2018년형 사례](https://n-cars.net/forums/threads/radio-engineer-mode-android.2406/post-43418)는 업데이트 버튼 양옆을 사용합니다. 국내 `OSAE.S5AMC.KR`의 절차로 확인되지 않았습니다.
 
-For the remaining 107 Korean models, the manufacturer documents the SW information screen. We could not verify a gesture for the exact unit. The linked Stinger report confirms reaching the menu without publishing the first steps. Overseas Kona EV reports do not establish the Korean procedure. If sharing evidence, include the model year, navigation model, starting screen and final mode title. Hide personal information and service credentials.
+Unconfirmed means the entry gesture has not been verified for that exact unit. Overseas Kona EV reports do not establish the Korean procedure. If sharing evidence, include the model year, navigation model, starting screen and final mode title. Hide personal information and service credentials.

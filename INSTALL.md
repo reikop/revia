@@ -28,12 +28,12 @@
 **아직 ‘내 앱’이 없으면 여기서 시작하세요.** PC와 안드로이드폰 모두 내비에서 먼저 USB 디버깅을 켜야 합니다. 아래는 국내 벨로스터 N 순정 5세대 내비의 메뉴 구성 예시입니다. REVIA를 모든 차종에서 확인한 절차는 아닙니다.
 
 - 차를 안전한 곳에 세우고 내비 전원을 유지하세요. 설치용 USB 케이블은 아직 연결하지 마세요.
-- 이미 **내 앱**이 있다면 **내 앱 → USB 디버깅 → ON**을 선택한 뒤 [3단계 연결](#connect)로 이동하세요.
+- 호환 모비스 내비에 이미 **내 앱**이 있다면 **내 앱 → USB 디버깅 → ON**을 선택한 뒤 [3단계 연결](#connect)로 이동하세요.
 - 기존 벨로스터 N 계기판 이용자는 필요한 기록과 설정을 먼저 백업하세요. 두 앱을 동시에 사용하는 환경은 검증 전입니다.
 
 ### 2-1. 엔지니어링 모드 열기
 
-**[차종별 진입 방법과 확인 범위](docs/ENGINEERING.md)**에서 모델명을 먼저 확인하세요. 특히 [더 뉴 쏘렌토 UM](docs/ENGINEERING.md#sorento)의 국내 5세대 4개 사양은 아래 벨로스터 N 동작이 확인되지 않았습니다.
+**[차종별 진입 방법과 확인 범위](docs/ENGINEERING.md)**에서 모델명을 먼저 확인하세요. [국내 더 뉴 쏘렌토 UM](docs/ENGINEERING.md#sorento)의 두 설정 앱에서는 아래 벨로스터 N 동작으로 엔지니어링 모드가 열리지 않습니다. 딜러 키패드가 떠도 아래 명령을 입력하지 마세요. 이 LG 내비에서는 내 앱의 USB 스위치를 사용할 수 없으며, 일반 사용자가 ADB를 켜는 경로는 미확인입니다.
 
 1. 내비에서 **설정 → SW 정보/업데이트**를 엽니다. 화면 아래쪽에서 **업데이트** 버튼이 있는 줄을 찾으세요.
 2. 그 줄에서 버튼 **왼쪽 빈 영역을 짧게 5번**, 이어서 **오른쪽 빈 영역을 1번** 누르세요. 첫 터치부터 마지막 터치까지 **10초 이내**입니다. 가운데 업데이트 버튼을 누르거나 길게 누르지 마세요.
@@ -69,7 +69,7 @@
 2. PC 또는 휴대폰의 **REVIA 설치**에서 **설치**를 누릅니다. Linux는 압축을 푼 폴더에서 `bash install.sh`를 실행합니다. 내비에 USB 디버깅 허용 창이 뜨면 본인이 연결한 기기인지 확인하고 허용하세요.
 3. 설치 기록에서 **차 연결됨**과 내비 제품 정보를 확인하세요. PC에서 직접 확인할 때는 [Android 플랫폼 도구](https://developer.android.com/tools/adb?hl=ko)의 `adb devices -l` 결과에서 내비가 **device**로 표시되면 연결된 상태입니다. 설치기를 쓰는 경우 명령어를 따로 입력할 필요는 없습니다.
 4. **전송 → 설치**가 끝나고 내비에 **REVIA 내 앱**이 열릴 때까지 전원과 연결을 유지하세요. 내 앱에서 **REVIA**를 눌러 계기판 또는 **차량 데이터 수집** 화면이 열리면 설치가 끝난 것입니다.
-5. 설치가 끝나면 **내 앱 → USB 디버깅 → OFF**를 선택하고 케이블을 분리하세요. 휴대폰에서 허용한 외부 앱 설치 권한도 되돌리세요. 설치를 중단해 내 앱이 없다면 위와 같은 Factory Test 화면에서 `0A 01` → `65 00` → `0A 02`를 각각 SEND해 끕니다. 끌 때만 가운데 값이 `65 00`입니다.
+5. 호환 모비스 내비는 설치가 끝나면 **내 앱 → USB 디버깅 → OFF**를 선택하고 케이블을 분리하세요. 휴대폰에서 허용한 외부 앱 설치 권한도 되돌리세요. 벨로스터 N에서 설치를 중단해 내 앱이 없다면 위와 같은 Factory Test 화면에서 `0A 01` → `65 00` → `0A 02`를 각각 SEND해 끕니다. 끌 때만 가운데 값이 `65 00`입니다.
 
 ### 어느 단계에서 멈췄나요?
 
@@ -106,9 +106,9 @@ Download one [v1.3.0 installer](https://github.com/reikop/revia/releases/tag/v1.
 
 ### First installation on the head unit
 
-Check [engineering mode by model](docs/ENGINEERING.md) first. The Veloster N gesture below remains unconfirmed on the [four Korean Gen5 Sorento UM units](docs/ENGINEERING.md#sorento).
+Check [engineering mode by model](docs/ENGINEERING.md) first. The [Korean Gen5 Sorento UM Settings apps](docs/ENGINEERING.md#sorento) do not open Engineering Mode with the Veloster N gesture below. Do not enter service commands in a dealer keypad. The My Apps USB switch depends on Mobis services. A driver-accessible path to turn on ADB on these LG units remains unconfirmed.
 
-Park, maintain power and leave the USB cable disconnected. Back up existing records. If My Apps is already installed, select **My Apps → USB debugging → ON** and skip to the connection instructions. The following menu layout is based on the Korean Veloster N Gen5 unit. Other models can differ.
+Park, maintain power and leave the USB cable disconnected. Back up existing records. On compatible Mobis units with My Apps installed, select **My Apps → USB debugging → ON** and skip to the connection instructions. The following menu layout is based on the Korean Veloster N Gen5 unit. Other models can differ.
 
 1. Open **Settings → SW Info/Update**. Find the row with the Update button. Tap the blank area to its left **five times**, then the blank area to its right **once**, all within **10 seconds**. Leave Update untouched. [View the diagram](https://reikop.github.io/revia/?lang=en#engineering).
 2. If no prompt appears, wait at least 10 seconds and check the screen and tap positions. Complete the authorized service sign-in for your unit. The calendar year on the unit can affect authentication. Stop if you lack the correct credentials or the menus differ.
@@ -125,7 +125,7 @@ Park, maintain power and leave the USB cable disconnected. Back up existing reco
 
 Connect the data port using a service cable suitable for your unit. On an Android phone use USB host mode (OTG) and allow USB access. Select **설치** (Install) or run `bash install.sh` on Linux. Authorize only the device you connected. Look for **차 연결됨** in the installer. With [ADB](https://developer.android.com/tools/adb), `adb devices -l` should show **device**. For **unauthorized**, check the prompt on the head unit. For **offline**, reconnect and restart the installer.
 
-Wait until both apps finish installing. Open REVIA from My Apps. A dashboard or Vehicle data screen confirms that it launched. Turn **USB debugging → OFF** and disconnect. If installation stopped before My Apps was available, use the same Factory Test screen and send `0A 01`, `65 00`, `0A 02` individually to turn debugging off.
+Wait until both apps finish installing. Open REVIA from My Apps. A dashboard or Vehicle data screen confirms that it launched. On compatible Mobis units, turn **USB debugging → OFF** and disconnect. If installation stopped before My Apps was available, use the same Factory Test screen and send `0A 01`, `65 00`, `0A 02` individually to turn debugging off.
 
 ### After installation
 

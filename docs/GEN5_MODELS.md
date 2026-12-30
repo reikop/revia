@@ -56,45 +56,45 @@ Linked means the app can read at least one signal for this model. [Compare indiv
 | 현대 코나 / Hyundai Kona | OSAE.S5AMC.KR | OSEV | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 현대 코나 / Hyundai Kona | OSCS.S5AMC.KR | OSSE | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 현대 투싼 / Hyundai Tucson | TLAS.S5AMC.KR | TLFL | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K3 / Kia K3 | BDAS.S5ALN.KR | BD | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K3 / Kia K3 | BDAS.S5ALC.KR | BD | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K3 / Kia K3 | BDBS.S5ALC.KR | BD_19MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K5 / Kia K5 | JFCH.S5ALC.KR | JF_HEV_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K5 / Kia K5 | JFDS.S5ALC.KR | JF_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 K3 / Kia K3 | BDAS.S5ALN.KR | BD | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 K3 / Kia K3 | BDAS.S5ALC.KR | BD | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 K3 / Kia K3 | BDBS.S5ALC.KR | BD_19MY | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 K5 / Kia K5 | JFCH.S5ALC.KR | JF_HEV_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 K5 / Kia K5 | JFDS.S5ALC.KR | JF_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 | 기아 K7 / Kia K7 | YGAH.S5ALN.KR | YG_HEV | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGAH.S5ALC.KR | YG_HEV | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGCS.S5ALN.KR | YG_18MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGBH.S5ALN.KR | YG_HEV_18MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGBH.S5ALC.KR | YG_HEV_18MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGDS.S5ALC.KR | YG_18MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 니로 / Kia Niro | DEAE.S5ALC.KR | DE_EV | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 니로 / Kia Niro | DEBE.S5ALC.KR | DE_EV | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 니로 / Kia Niro | DECH.S5ALN.KR | DE_HEV_19MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 니로 / Kia Niro | DECH.S5ALC.KR | DE_HEV_19MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 니로 / Kia Niro | DEAP.S5ALC.KR | DE_PHEV | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 레이 / Kia Ray | TAMAS.S5ALN.KR | TAM_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 레이 / Kia Ray | TAMBS.S5ALN.KR | TAM_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 모닝 / Kia Morning | JABS.S5ALN.KR | JA | 미연동 / Not linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 모닝 / Kia Morning | JACS.S5ALC.KR | JA_20MY | 미연동 / Not linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 모하비 / Kia Mohave | HMAS.S5ALC.KR | HM | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 모하비 / Kia Mohave | HMBS.S5ALC.KR | HM | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 스토닉 / Kia Stonic | YBBS.S5ALN.KR | YB | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 스토닉 / Kia Stonic | YBCS.S5ALC.KR | YB_CUV_20MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 니로 / Kia Niro | DEAE.S5ALC.KR | DE_EV | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 니로 / Kia Niro | DEBE.S5ALC.KR | DE_EV | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 니로 / Kia Niro | DECH.S5ALN.KR | DE_HEV_19MY | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 니로 / Kia Niro | DECH.S5ALC.KR | DE_HEV_19MY | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 니로 / Kia Niro | DEAP.S5ALC.KR | DE_PHEV | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 레이 / Kia Ray | TAMAS.S5ALN.KR | TAM_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 레이 / Kia Ray | TAMBS.S5ALN.KR | TAM_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 모닝 / Kia Morning | JABS.S5ALN.KR | JA | 미연동 / Not linked | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 모닝 / Kia Morning | JACS.S5ALC.KR | JA_20MY | 미연동 / Not linked | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 모하비 / Kia Mohave | HMAS.S5ALC.KR | HM | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 모하비 / Kia Mohave | HMBS.S5ALC.KR | HM | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 스토닉 / Kia Stonic | YBBS.S5ALN.KR | YB | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 스토닉 / Kia Stonic | YBCS.S5ALC.KR | YB_CUV_20MY | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 | 기아 스팅어 / Kia Stinger | CKAS.S5ALN.KR | CK | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 스팅어 / Kia Stinger | CKAS.S5ALC.KR | CK | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 스팅어 / Kia Stinger | CKBS.S5ALC.KR | CK_19MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 스팅어 / Kia Stinger | CKCS.S5ALC.KR | CK_20MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 스포티지 / Kia Sportage | QLCS.S5ALN.KR | QL_17MY2 | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 스포티지 / Kia Sportage | QLCS.S5ALC.KR | QL_17MY2 | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 스포티지 / Kia Sportage | QLFS.S5ALC.KR | QL_20MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 스포티지 / Kia Sportage | QLDS.S5ALC.KR | QL_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 스포티지 / Kia Sportage | QLES.S5ALC.KR | QL_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 쏘렌토 / Kia Sorento | UMAS.S5ALN.KR | UM_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#sorento) |
-| 기아 쏘렌토 / Kia Sorento | UMBS.S5ALC.KR | UM_19MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#sorento) |
-| 기아 쏘렌토 / Kia Sorento | UMCS.S5ALC.KR | UM_19MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#sorento) |
-| 기아 쏘렌토 / Kia Sorento | UMAS.S5ALC.KR | UM_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#sorento) |
-| 기아 카니발 / Kia Carnival | YPCS.S5ALC.KR | YP_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 카니발 / Kia Carnival | YPDS.S5ALC.KR | YP_PE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 스팅어 / Kia Stinger | CKCS.S5ALC.KR | CK_20MY | 자료 없음 / No record | [외부 진입 보고 · 절차 비공개 / Entry reported, steps private](ENGINEERING.md#stinger) |
+| 기아 스포티지 / Kia Sportage | QLCS.S5ALN.KR | QL_17MY2 | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 스포티지 / Kia Sportage | QLCS.S5ALC.KR | QL_17MY2 | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 스포티지 / Kia Sportage | QLFS.S5ALC.KR | QL_20MY | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 스포티지 / Kia Sportage | QLDS.S5ALC.KR | QL_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 스포티지 / Kia Sportage | QLES.S5ALC.KR | QL_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 쏘렌토 / Kia Sorento | UMAS.S5ALN.KR | UM_PE | 앱 연동 / Linked | [딜러 키패드만 확인 / Dealer keypad only](ENGINEERING.md#sorento) |
+| 기아 쏘렌토 / Kia Sorento | UMBS.S5ALC.KR | UM_19MY | 앱 연동 / Linked | [딜러 키패드만 확인 / Dealer keypad only](ENGINEERING.md#sorento) |
+| 기아 쏘렌토 / Kia Sorento | UMCS.S5ALC.KR | UM_19MY | 앱 연동 / Linked | [딜러 키패드만 확인 / Dealer keypad only](ENGINEERING.md#sorento) |
+| 기아 쏘렌토 / Kia Sorento | UMAS.S5ALC.KR | UM_PE | 앱 연동 / Linked | [딜러 키패드만 확인 / Dealer keypad only](ENGINEERING.md#sorento) |
+| 기아 카니발 / Kia Carnival | YPCS.S5ALC.KR | YP_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
+| 기아 카니발 / Kia Carnival | YPDS.S5ALC.KR | YP_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 
 ## 경제형 / Economy · 22
 
@@ -127,8 +127,8 @@ Linked means the app can read at least one signal for this model. [Compare indiv
 
 | 차종 / Vehicle | 내비 모델명 / Model | 차량 코드 / Variant | 신호 / Signals | 엔지니어링 모드 / Engineering mode |
 | --- | --- | --- | --- | --- |
-| 현대 넥쏘 / Hyundai NEXO | FEAF.P5BLC.KR | FE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 현대 넥쏘 / Hyundai NEXO | FECF.P5BLC.KR | FE | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K9 / Kia K9 | RJAS.P5BLC.KR | RJ | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K9 / Kia K9 | RJBS.P5BLC.KR | RJ | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K9 / Kia K9 | RJCS.P5BLC.KR | RJ | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 현대 넥쏘 / Hyundai NEXO | FEAF.P5BLC.KR | FE | 자료 없음 / No record | [설정 화면만 확인 / Settings screen only](ENGINEERING.md#premium) |
+| 현대 넥쏘 / Hyundai NEXO | FECF.P5BLC.KR | FE | 자료 없음 / No record | [설정 화면만 확인 / Settings screen only](ENGINEERING.md#premium) |
+| 기아 K9 / Kia K9 | RJAS.P5BLC.KR | RJ | 자료 없음 / No record | [설정 화면만 확인 / Settings screen only](ENGINEERING.md#premium) |
+| 기아 K9 / Kia K9 | RJBS.P5BLC.KR | RJ | 자료 없음 / No record | [설정 화면만 확인 / Settings screen only](ENGINEERING.md#premium) |
+| 기아 K9 / Kia K9 | RJCS.P5BLC.KR | RJ | 자료 없음 / No record | [설정 화면만 확인 / Settings screen only](ENGINEERING.md#premium) |

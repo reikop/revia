@@ -1,10 +1,24 @@
-# K7 경제형과 표준형의 LG 차량 신호 연동
+# K7과 더 뉴 쏘렌토 UM의 LG 차량 신호
 
-2017 K7 경제형과 2019 K7 표준형의 순정 Android 4.2.2 시스템을 대상으로 개발 중입니다. 두 사양의 내비 제품명은 `koecn`으로 같습니다. 실제 서비스가 제공하는 메시지와 필드를 구분합니다. 두 사양 모두 실차 통신과 센서 정확도는 검증 전입니다.
+국내 K7 경제형·표준형과 더 뉴 쏘렌토 UM 일반형·UVO의 순정 Android 4.2.2 시스템을 대조했습니다. 내비 제품명 `koecn`을 여러 차량이 공유합니다. REVIA는 실제 LG 서비스와 응답 형식을 확인합니다. 설치와 주행 중 신호 수신, 센서 정확도는 실차 검증 전입니다.
 
 [차종별 신호 비교](https://reikop.github.io/revia/#support)
 
-## 사양별 차이
+## Sorento
+
+**현재 소스에서 추가한 국내 더 뉴 쏘렌토 UM 사양**입니다. 배포된 REVIA 1.3.0에는 확장된 초기 상태 응답 처리가 없습니다.
+
+| 사양 | 내비 모델명 |
+| --- | --- |
+| 일반형 | `UMAS.S5ALN.KR` |
+| UVO | `UMAS.S5ALC.KR`, `UMBS.S5ALC.KR`, `UMCS.S5ALC.KR` |
+
+- **LG 차량 신호**에서 속도, 시동 상태, 변속 레버 위치, 전압, 외기 온도, 문·공조·좌석 표시 등을 확인합니다. 해외 쏘렌토용 C7 항목을 선택하지 마세요.
+- 속도는 순정 처리 경로에서 km/h 단위를 대조했습니다. **RPM과 누적거리는 원시 코드**로만 확인합니다. 실제 주행값과의 일치는 검증 전입니다.
+- 두 사양에서 순정 메시지 19종의 공개 정수 필드 90개를 대조했습니다. 차종별 비교표는 중복을 합쳐 앱 연동 60개, 원시 코드 24개로 표시합니다. 차량 사양과 실제 수신 여부에 따라 화면에서 볼 수 있는 항목은 달라집니다.
+- [쏘렌토 설정 앱과 ADB 조사 결과](../ENGINEERING.md#sorento)에서 딜러 키패드와 USB 디버깅 메뉴의 차이를 확인하세요. 차량 신호를 분석한 결과로 처음 설치가 가능하다고 판단할 수는 없습니다.
+
+## K7 사양별 차이
 
 | 항목 | 2017 경제형 | 2019 표준형 |
 | --- | --- | --- |
@@ -45,7 +59,7 @@ PC와 Android 설치기는 제품명과 기기명 `koecn`, API 17, `com.lge.ivi`
 
 REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. 컴파일용 선언은 APK에 포함하지 않습니다. 차량으로 제어 명령이나 특정 프레임 요청을 보내지 않습니다.
 
-- `CarInfoManager`의 `getCarIF()` 결과는 키 2~17 순서의 이진 문자 16개일 때만 사용합니다. 키 16이 IGN입니다. ACC는 별도 콜백으로 표시합니다. 진입할 때 시동이 이미 켜져 있으면 주행을 다시 시작하지 않습니다.
+- `CarInfoManager.getCarIF()`는 키 2~17의 이진 상태 16개를 읽습니다. 쏘렌토처럼 뒤에 상태 4개가 붙는 형식도 검증하고, 해석할 때는 앞 16개만 씁니다. 경계가 불명확하거나 잘못된 값은 제외합니다. 키 16이 IGN이며 ACC는 별도 콜백으로 표시합니다. 진입할 때 시동이 이미 켜져 있으면 주행을 다시 시작하지 않습니다.
 - `ICarIFListener`의 속도 콜백은 첫 인수가 속도, 둘째 인수가 조명 PWM입니다. 데이터가 없어도 0을 반환할 수 있는 속도 조회 함수는 쓰지 않습니다.
 - `IVIMessageManager`는 내비에 있는 메시지 이름만 구독합니다. 주기 상태가 정상적으로 들어오면 이 경로를 우선 사용해 두 콜백으로 같은 속도를 중복 측정하지 않습니다.
 
@@ -62,7 +76,7 @@ REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. �
 
 공용 계기판에는 속도, 레버 위치, 전압, 외기 온도, 주차 브레이크, 운전석 문, 미등, 연료 부족 경고와 NORMAL·SPORT·ECO 주행 모드를 전달합니다. 나머지 유효 모드는 LG 화면에서 확인합니다. 공용 모드는 지원하는 값이 사라지거나 3초 동안 갱신되지 않으면 비웁니다.
 
-전원 상태 코드는 시동이나 ACC 판정에 쓰지 않습니다. 조도 센서가 장착된 경우에만 주야간을 표시합니다. 배터리 센서의 오류·상태·무효 코드가 같은 메시지에서 모두 0일 때만 SOC 원시값을 보여 줍니다. 센서 코드 3은 해석을 보류해 `—`로 표시합니다. [두 사양의 CarInfo 키별 조회 위치와 변경 알림](signals/evidence/k7-economy-2017/README.md)을 함께 기록했습니다.
+전원 상태 코드는 시동이나 ACC 판정에 쓰지 않습니다. 조도 센서가 장착된 경우에만 주야간을 표시합니다. 배터리 센서의 오류·상태·무효 코드가 같은 메시지에서 모두 0일 때만 SOC 원시값을 보여 줍니다. 센서 코드 3은 해석을 보류해 `—`로 표시합니다.
 
 레버 위치로 실제 변속 단수를 추정하지 않습니다. 온도 센서 두 개는 위치 미상입니다. 표준형의 RPM, 냉각수·오일 온도와 페달은 환산식과 실차 송신이 미확인입니다. 조향각, 타이어 공기압과 연료 잔량의 계측 경로도 확인 전입니다. 휠과 트립 원시값으로 공기압, 거리 또는 연비를 계산하지 않습니다.
 
@@ -78,11 +92,13 @@ REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. �
 
 ## 표준형 시험 범위
 
-가상 내비에서 표준형의 순정 파서 19종에 시험 입력 1,374개를 넣었습니다. 주소표에 기록한 공개 정수 필드 90개의 예상값과 순정 파서의 출력을 6,324회 비교했고 모두 일치했습니다. [시험 조건과 여섯 탭 화면](signals/evidence/k7-standard-2019/README.md)을 함께 기록했습니다.
+가상 내비에서 표준형의 순정 파서 19종에 시험 입력 1,374개를 넣었습니다. 주소표에 기록한 공개 정수 필드 90개의 예상값과 순정 파서의 출력을 6,324회 비교했고 모두 일치했습니다.
 
 첫 개발 APK는 일반 설치 후 원본과 대조했습니다. 실행 대기 명령은 시간 초과로 끝났지만 이후 앱 화면이 활성화됐습니다. 빈 콜백을 무시하도록 보완한 최종 APK는 별도 가상 사용자 디스크에 미리 넣어 시험했습니다. LG 서비스의 응답은 부팅 시점에 따라 달랐습니다. 기기에서 19종이 모두 구독 등록됐는지와 주행 중 수신 여부는 확인하지 못했습니다.
 
 ## English
+
+**Korean Sorento UM in the current source.** The four non-UVO and UVO models [listed above](#sorento) use the LG vehicle signals screen. The current source accepts the longer initial status reply in addition to the original 16 flags. This change is absent from release 1.3.0. The LG layouts cover 60 linked readings and 24 raw codes, including raw RPM and odometer codes. We compared 90 integer fields across 19 factory messages and checked the speed source against the factory km/h path. Actual reception and accuracy are unverified. Avoid selecting an export C7 profile on these Korean units.
 
 REVIA 1.3.0 for the 2017 K7 Economy and 2019 K7 Standard reads the optional LG CarInfo and IVI services on API 17. The installers require the LG library and a matching CarInfo or Micom service interface. We recommend keeping your navigation firmware up to date. The product code alone cannot identify a vehicle or year. In-car validation is pending. This read-only path does not start Veloster N decoding or the 100-second analysis upload.
 
@@ -92,8 +108,8 @@ The shared dashboard receives speed, selector, battery voltage, outside temperat
 
 The **Sensors** tab shows the power code separately from IGN and ACC, the light sensor’s presence and three battery sensor codes. All three codes must be zero in the same message for raw SOC to appear. Code 3 displays as a dash. Seat and climate values describe the factory display. The two temperature probes have no verified physical location. Wheel, battery SOC, engine and trip codes remain local raw values. RPM, oil and coolant temperatures, pedal position, steering angle, tire pressure and fuel level remain unverified.
 
-On the Standard system the cluster uses different door, low fuel, dimmer and drive mode fields. The **Extra codes** tab is available when the library exposes additional fields. These raw codes expire after three seconds and never drive the meter. See the [Standard signal map](signals/k7-standard-2019.md) for details.
+On the Standard system the cluster uses different door, low fuel, dimmer and drive mode fields. The **Extra codes** tab is available when the library exposes additional fields. These raw codes expire after three seconds and never drive the meter. See [signal coverage by model](../GEN5_MODELS.md).
 
-We compared 90 public integer fields against 19 factory parsers using 1,374 synthetic inputs on a virtual Standard unit. All 6,324 comparisons matched. We confirmed an ordinary installation of the first development APK and tested the final APK on a separate virtual user disk with the app preloaded. All six tabs opened. Service availability varied, and registration of all 19 subscriptions and in-car reception remain unverified. See the [test record and screenshots](signals/evidence/k7-standard-2019/README.md).
+We compared 90 public integer fields against 19 factory parsers using 1,374 synthetic inputs on a virtual Standard unit. All 6,324 comparisons matched. We confirmed an ordinary installation of the first development APK and tested the final APK on a separate virtual user disk with the app preloaded. All six tabs opened. Service availability varied, and registration of all 19 subscriptions and in-car reception remain unverified.
 
 For the Economy system we checked the field names and types against the installed LG library. Synthetic callbacks covered all 12 message families, duplicate delivery, stale readings and ignition changes. An emulator running the factory Android system with a test kernel has no physical car inputs. The LG service sometimes restarted, and one boot stopped in host Rosetta. Real driving, timing, sensor accuracy, fare and long-running stability still require a vehicle test.

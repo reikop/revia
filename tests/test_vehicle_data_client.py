@@ -203,6 +203,19 @@ public class VehicleDataClientHarness {
   com.lge.ivi.carinfo.ICarIFListener old=m.listener;
   old.onACCInfo(1);old.onETCStatusChangeInfo(12,1);old.onPeriodicAVNStatusInfo(0,50);
   check(info.accessory==1&&info.ignition==-1&&info.rawSpeed()==-1,"ACC and IGN3 are not IGN");
+  for(String invalid:new String[]{"000000000000001","00000000000000200000","00000000000000100",
+       "0000000000000010010","000000000000001000001","0000000000000010x300",
+       "00000000000000100800","000000000000001000null","000000000000001000nullnullx"}){
+   m.snapshot=invalid;Handler.next();
+   check(info.ignition==-1&&info.reverse==-1,"ambiguous snapshot rejected");
+  }
+  for(String suffix:new String[]{"12nullnull","03null1","171null","0000"}){
+   m.snapshot="0000000000000011"+suffix;Handler.next();
+   check(info.ignition==1&&info.reverse==0&&info.illumination==0&&VehicleDash.transitions==0,
+         "extended CarIF uses only the original flags");
+   check(info.readings.value(LIGHT_SENSOR,android.os.SystemClock.elapsedRealtime())==1,
+         "light sensor still at position 16");
+  }
   m.snapshot="0101000000000010";Handler.next();
   check(info.ignition==1&&info.illumination==1&&info.reverse==1&&VehicleDash.transitions==0,"snapshot does not restart drive");
   check(info.readings.value(LIGHT_SENSOR,android.os.SystemClock.elapsedRealtime())==0,"snapshot key 17 last character");
@@ -235,6 +248,8 @@ public class VehicleDataClientHarness {
   int count=VehicleDash.writes;
   iv.onIVIMessage(periodic);m.listener.onPeriodicAVNStatusInfo(60,70);
   check(VehicleDash.writes==count+1&&VehicleDash.last==60&&info.ignition==1&&info.illumination==1,"one measurement from two listeners");
+  m.snapshot="000000000000000012nullnull";Handler.next();
+  check(info.ignition==1&&info.rawSpeed()==60,"live periodic flags outrank extended CarIF");
   long at=android.os.SystemClock.elapsedRealtime();
   check(info.readings.value(POWER_RAW,at)==37&&info.accessory==-1,"power code remains independent of ACC");
   check(info.readings.value(LIGHT_SENSOR,at)==1&&info.readings.value(AUTO_LIGHT,at)==0,"typed light sensor, night");

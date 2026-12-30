@@ -204,8 +204,13 @@
       th.scope = 'col';
       th.append(...nameBlock(item));
       if (item.menu) {
-        const label = item.menu === 'stdgen5' ? t('엔지니어링 모드 · STDGEN5 한정','Engineering mode · STDGEN5 only') :
-          t('엔지니어링 모드 · 진입 미확인','Engineering mode · Entry unconfirmed');
+        const label = {
+          stdgen5: t('엔지니어링 모드 · STDGEN5 한정','Engineering mode · STDGEN5 only'),
+          sorento: t('딜러 키패드와 USB 디버깅','Dealer keypad and USB debugging'),
+          lg: t('LG 공통 배포본 · 진입 미확인','Shared LG package · Entry unconfirmed'),
+          stinger: t('실차 진입 보고 · 절차 비공개','Entry reported · Steps private'),
+          premium: t('고급형 설정 화면 확인','Premium settings screen')
+        }[item.menu] || t('엔지니어링 모드 · 진입 미확인','Engineering mode · Entry unconfirmed');
         const link = el('a', label + ' ↗');
         link.href = 'https://github.com/reikop/revia/blob/main/docs/ENGINEERING.md#' + item.menu;
         link.setAttribute('aria-label', item.info + ' · ' + label);

@@ -61,5 +61,17 @@
     "ko": "기아 K7 표준형 (2019)",
     "en": "Kia K7 Standard (2019)",
     "status": "development"
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 더 뉴 쏘렌토 UM 일반형",
+    "en": "Kia Sorento UM (Korea, non-UVO)",
+    "status": "development"
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 더 뉴 쏘렌토 UM UVO",
+    "en": "Kia Sorento UM (Korea, UVO)",
+    "status": "development"
   }
 ]

@@ -17,7 +17,7 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 ### 내비에 처음 설치하시나요?
 
-케이블을 연결하기 전에 내비에서 USB 디버깅을 켜세요. 국내 벨로스터 N 예시는 **설정 → SW 정보/업데이트 → 엔지니어링 모드 → Diagnosis → Factory Test** 순서입니다. 이미 내 앱이 있으면 **내 앱 → USB 디버깅 → ON**을 사용하세요.
+케이블을 연결하기 전에 내비에서 USB 디버깅을 켜세요. 국내 벨로스터 N 예시는 **설정 → SW 정보/업데이트 → 엔지니어링 모드 → Diagnosis → Factory Test** 순서입니다. 호환 모비스 내비에 이미 내 앱이 있으면 **내 앱 → USB 디버깅 → ON**을 사용하세요. [쏘렌토 UM의 LG 내비](docs/ENGINEERING.md#sorento)에서는 일반 메뉴를 통한 ADB 연결이 확인되지 않았습니다.
 
 [차종별 엔지니어링 모드](docs/ENGINEERING.md) · [벨로스터 N 터치 위치와 SEND 순서](https://reikop.github.io/revia/#engineering) · [연결 확인과 문제 해결](INSTALL.md#connect)
 
@@ -80,6 +80,8 @@ REVIA 1.3.0은 **설정 → 정보**에서 차종과 내비 제조사를 따로 
 | 현대 베뉴 (QX) | `qx_kr` | 개발 중 · 제품명 추정 |
 | 기아 K7 경제형 (2017) | `koecn` | 개발 중 |
 | 기아 K7 표준형 (2019) | `koecn` | 개발 중 |
+| 기아 더 뉴 쏘렌토 UM 일반형 | `koecn` | 개발 중 |
+| 기아 더 뉴 쏘렌토 UM UVO | `koecn` | 개발 중 |
 <!-- vehicles:end -->
 
 i30 PD는 공개 주행 기록을 재생했고 JS·AD PE·TL FL·QX는 모의 신호로 시험했습니다. 연식과 사양, 실제 수신 형식에 따라 표시값이 달라질 수 있습니다. [시험 범위와 한계](docs/VEHICLE_DATA.md#trial)
@@ -96,7 +98,7 @@ i30 PD는 공개 주행 기록을 재생했고 JS·AD PE·TL FL·QX는 모의 �
 
 ![합성 입력으로 시험한 쏘나타 LF HEV의 신호 상세](docs/images/gen5-details-ko.png)
 
-**[K7 경제형·표준형](docs/compatibility/koecn.md)**은 LG 전용 화면에서 속도, 전압, 공조와 좌석 표시 등을 읽습니다. 계기판은 직접 켜며 LG 기기는 설치기를 사용하세요. 실차 수신과 정확도는 검증 전입니다.
+**[K7 경제형·표준형과 더 뉴 쏘렌토 UM](docs/compatibility/koecn.md)**은 LG 전용 화면에서 속도, 전압, 변속 레버와 공조 상태 등을 확인합니다. **현재 소스**에는 국내 쏘렌토 일반형·UVO 4개 모델의 확장 상태 응답 처리를 추가했습니다. 해외형 C7 프로필은 선택하지 마세요. [딜러 키패드와 엔지니어링 모드 구분](docs/ENGINEERING.md#sorento) · 실차 검증 전
 
 플로팅 창만 쓰는 동안에도 수신값을 바탕으로 주행을 측정합니다. 휴대폰 웹앱과 설치기의 한·영 표시를 보완했습니다. [이용 통계](docs/USAGE.md)는 기본으로 꺼져 있으며 설정에서 참여하거나 중단할 수 있습니다.
 
