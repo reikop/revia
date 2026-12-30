@@ -4,6 +4,8 @@
 
 reikop이 작성한 부분에는 2026년 12월 30일 전환한 이 버전부터 [REVIA 라이선스](LICENSE)(PolyForm Strict 1.0.0과 개인 수정 허용)를 적용합니다. 개인 사용은 무료이며 판매, 유료 설치, 재배포는 허용하지 않습니다. 이전에 GPLv3로 공개한 버전과 아래에 명시한 원본 코드, 외부 자료의 기존 허가는 유지됩니다.
 
+[차종별 신호와 마이컴 분석 자료](docs/compatibility/signals/README.md) 가운데 reikop이 작성한 글, 표와 도구에도 같은 라이선스를 적용합니다. 제조사 펌웨어와 디컴파일한 코드는 포함하지 않으며 그 권리는 제조사에 있습니다. CAN ID, 주소, 해시 같은 사실 자체에는 권리를 주장하지 않습니다.
+
 - 벨로스터 N 계기판 및 sung9155의 i30 PD 포팅은 [원본 MIT 허가문](third_party/veloster-n-dashboard/LICENSE)을 보존합니다.
 - [SoundYield.java](shared/src/io/reikop/revia/vehicle/SoundYield.java)의 안내 음성·통화 중 소리 조절은 [Jihoon Seo의 de22ev-ves](https://github.com/jihoon-seo/de22ev-ves/tree/0561caed1a070cc54be8cd419874ca121a149bc0)에서 가져왔습니다. [MIT 허가문](third_party/de22ev-ves/LICENSE)을 보존합니다.
 
