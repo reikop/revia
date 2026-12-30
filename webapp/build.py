@@ -21,7 +21,8 @@ def check(dest, work):
         'ReleaseNotes')]
     verifier = PUBLIC / 'apps/hub/src/io/reikop/revia/carplayhub/usb'
     transport += [verifier / 'UsbBundle.java', verifier / 'UsbUpdateKey.java']
-    transport += sorted((pan / 'tests').glob('*.java'))
+    # EnginePackCheck is an online check run by hand against the app's classes (third_party/nemesis_audio/README.md).
+    transport += [p for p in sorted((pan / 'tests').glob('*.java')) if p.stem != 'EnginePackCheck']
     page = work / 'index.html'
     for name, data in {**home_assets(), **vehicle_assets(PUBLIC)}.items():
         (work / name).write_bytes(data)
