@@ -66,7 +66,7 @@ Linked means the app can read at least one signal for this model. [Compare indiv
 | 기아 K7 / Kia K7 | YGCS.S5ALN.KR | YG_18MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGBH.S5ALN.KR | YG_HEV_18MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGBH.S5ALC.KR | YG_HEV_18MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K7 / Kia K7 | YGDS.S5ALC.KR | YG_18MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 K7 / Kia K7 | YGDS.S5ALC.KR | YG_18MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 니로 / Kia Niro | DEAE.S5ALC.KR | DE_EV | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 | 기아 니로 / Kia Niro | DEBE.S5ALC.KR | DE_EV | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 | 기아 니로 / Kia Niro | DECH.S5ALN.KR | DE_HEV_19MY | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
@@ -80,7 +80,7 @@ Linked means the app can read at least one signal for this model. [Compare indiv
 | 기아 모하비 / Kia Mohave | HMBS.S5ALC.KR | HM | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 | 기아 스토닉 / Kia Stonic | YBBS.S5ALN.KR | YB | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 | 기아 스토닉 / Kia Stonic | YBCS.S5ALC.KR | YB_CUV_20MY | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
-| 기아 스팅어 / Kia Stinger | CKAS.S5ALN.KR | CK | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 스팅어 / Kia Stinger | CKAS.S5ALN.KR | CK | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 스팅어 / Kia Stinger | CKAS.S5ALC.KR | CK | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 스팅어 / Kia Stinger | CKBS.S5ALC.KR | CK_19MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 스팅어 / Kia Stinger | CKCS.S5ALC.KR | CK_20MY | 앱 연동 / Linked | [외부 진입 보고 · 절차 비공개 / Entry reported, steps private](ENGINEERING.md#stinger) |
@@ -105,18 +105,18 @@ Linked means the app can read at least one signal for this model. [Compare indiv
 | 현대 아반떼 / Hyundai Avante | ADAS.S5ALN.KR | AD | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 현대 아이오닉 / Hyundai IONIQ | AEAH.S5ALN.KR | AE_HEV | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K3 / Kia K3 | YDAS.S5ALN.KR | YD | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K5 / Kia K5 | JFAS.S5ALN.KR | JF | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 K5 / Kia K5 | JFAS.S5ALN.KR | JF | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K5 / Kia K5 | JFAH.S5ALN.KR | JF_HEV | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K5 / Kia K5 | JFBS.S5ALN.KR | JF_17MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K5 / Kia K5 | JFCS.S5ALN.KR | JF_18MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K5 / Kia K5 | JFBH.S5ALN.KR | JF_HEV_18MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K7 / Kia K7 | YGAS.S5ALN.KR | YG | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 K7 / Kia K7 | YGAS.S5ALN.KR | YG | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGBS.S5ALN.KR | YG_17MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 니로 / Kia Niro | DEAH.S5ALN.KR | DE_HEV | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 니로 / Kia Niro | DEBH.S5ALN.KR | DE_HEV_17MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 모닝 / Kia Morning | JAAS.S5ALN.KR | JA | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 스토닉 / Kia Stonic | YBAS.S5ALN.KR | YB | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 스포티지 / Kia Sportage | QLAS.S5ALN.KR | QL | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 스포티지 / Kia Sportage | QLAS.S5ALN.KR | QL | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 스포티지 / Kia Sportage | QLBS.S5ALN.KR | QL_17MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 쏘울 / Kia Soul | PSAS.S5ALN.KR | PS | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 카니발 / Kia Carnival | YPAS.S5ALN.KR | YP | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |

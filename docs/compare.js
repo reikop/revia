@@ -53,14 +53,16 @@
     const type = region === 'export' ? t('해외','Export') :
       region === 'economy' ? t('경제형','Economy') :
       region === 'premium' ? t('고급형','Premium') : t('표준형','Standard');
-    const year = region === 'economy' ? record?.variant || '' : '';
+    const year = region === 'export' ? '' : record?.variant || '';
+    const option = record?.uvo === true ? 'UVO' : record?.uvo === false ? t('일반형','Non-UVO') : '';
+    const optionTerm = record?.uvo === false ? '일반형' : option;
     // Keep variants such as JF_PE visible when a base code like JF is also a model code.
     const variants = variant.split(' / ').flatMap(code => {
       const parts = code.split('_');
       return parts.map((_, i) => fold(parts.slice(0, i + 1).join('')));
     });
     return {id, name, info, type, region, menu, brand:en.split(' ')[0], variant,
-      year, variants, terms:[ko,en,info,variant,type,year].map(fold),
+      year, option, variants, terms:[ko,en,info,variant,type,year,optionTerm].map(fold),
       values:record?.values};
   }
   const items = Array.from(get('gen5-list').children, row => {
@@ -83,7 +85,7 @@
   if (lang) input.placeholder = 'Grandeur, IGBS.S5AMC.KR, koecn';
   function nameBlock(item) {
     const name = el('span', item.name, 'model-title');
-    name.append(el('small', item.region === 'export' ? item.type : [item.type, item.variant, item.year].filter(Boolean).join(' · ')));
+    name.append(el('small', item.region === 'export' ? item.type : [item.type, item.option, item.variant, item.year].filter(Boolean).join(' · ')));
     return [name, el('code', item.info)];
   }
   function stateOf(item,key) {
@@ -144,7 +146,7 @@
     return row;
   }
   function results() {
-    const raw = input.value.trim().replace(/_kr$/i, '').replace('소렌토', '쏘렌토');
+    const raw = input.value.trim().replace(/_kr$/i, '').replace('소렌토', '쏘렌토').replace(/non[ _-]?uvo/ig, '일반형');
     const query = fold(raw), words = raw.split(/\s+/).map(fold);
     const scope = region.value;
     const pool = items.filter(x => (scope === 'all' || (scope === 'kr' ? x.region !== 'export' : x.region === scope))

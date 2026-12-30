@@ -2,43 +2,50 @@
 
 [모델별 신호 비교](https://reikop.github.io/revia/#support) · [전체 내비 목록](../GEN5_MODELS.md) · [English](#english)
 
-**현재 소스에서 27개 내비 모델의 LG 신호 경로를 대조했습니다.** 제품명 `koecn`을 여러 차량이 공유하므로, 순정 내비의 **설정 → 일반 → SW 정보/업데이트**에서 전체 모델명을 확인하세요. 설치, 장비별 수신과 센서 정확도는 실차 검증 전입니다. 아래 표에서 차종명이 같아도 다른 내비 사양에는 결과를 적용하지 않습니다.
+**현재 소스에서 32개 내비 모델의 LG 신호 경로를 대조했습니다.** 제품명 `koecn`을 여러 차량이 공유하므로, 순정 내비의 **설정 → 일반 → SW 정보/업데이트**에서 전체 모델명을 확인하세요. 설치, 장비별 수신과 센서 정확도는 실차 검증 전입니다. 아래 표에서 차종명이 같아도 다른 내비 사양에는 결과를 적용하지 않습니다.
 
 <!-- gen5:start -->
 | 차종 / Vehicle | 내비 모델명 / Head unit |
 | --- | --- |
+| 기아 올 뉴 K7 경제형 / Kia All New K7 Economy | `YGAS.S5ALN.KR` |
 | 기아 K7 경제형 (2017) / Kia K7 Economy (2017) | `YGBS.S5ALN.KR` |
-| 기아 K7 표준형 (2019) / Kia K7 Standard (2019) | `YGCS.S5ALN.KR` |
+| 기아 K7 표준형 일반 (2019) / Kia K7 Standard (2019, non-UVO) | `YGCS.S5ALN.KR` |
+| 기아 K7 표준형 UVO (2019) / Kia K7 Standard UVO (2019) | `YGDS.S5ALC.KR` |
 | 기아 더 뉴 쏘렌토 UM 일반형 / Kia Sorento UM (Korea, non-UVO) | `UMAS.S5ALN.KR` |
 | 기아 더 뉴 쏘렌토 UM UVO / Kia Sorento UM (Korea, UVO) | `UMAS.S5ALC.KR`, `UMBS.S5ALC.KR`, `UMCS.S5ALC.KR` |
 | 현대 그랜드 스타렉스 TQ 경제형 / Hyundai Grand Starex TQ Economy | `TQAS.S5ALN.KR`, `TQBS.S5ALN.KR` |
 | 현대 아반떼 AD 경제형 / Hyundai Avante AD Economy | `ADAS.S5ALN.KR` |
 | 현대 아이오닉 하이브리드 경제형 / Hyundai IONIQ Hybrid Economy | `AEAH.S5ALN.KR` |
 | 기아 더 뉴 K3 YD 경제형 / Kia K3 YD Economy | `YDAS.S5ALN.KR` |
-| 기아 K5 JF 경제형 (2017·2018) / Kia K5 JF Economy (2017, 2018) | `JFBS.S5ALN.KR`, `JFCS.S5ALN.KR` |
+| 기아 K5 JF 경제형 (2015·2017·2018) / Kia K5 JF Economy (2015, 2017, 2018) | `JFAS.S5ALN.KR`, `JFBS.S5ALN.KR`, `JFCS.S5ALN.KR` |
 | 기아 K5 하이브리드 경제형 (2016·2018) / Kia K5 Hybrid Economy (2016, 2018) | `JFAH.S5ALN.KR`, `JFBH.S5ALN.KR` |
 | 기아 니로 하이브리드 경제형 / Kia Niro Hybrid Economy | `DEAH.S5ALN.KR`, `DEBH.S5ALN.KR` |
 | 기아 모닝 JA 경제형 (2017) / Kia Morning JA Economy (2017) | `JAAS.S5ALN.KR` |
 | 기아 스토닉 YB 경제형 / Kia Stonic YB Economy | `YBAS.S5ALN.KR` |
+| 기아 스팅어 CK 표준형 일반 / Kia Stinger CK Standard (non-UVO) | `CKAS.S5ALN.KR` |
 | 기아 스팅어 CK 표준형 UVO / Kia Stinger CK Standard UVO | `CKAS.S5ALC.KR`, `CKBS.S5ALC.KR`, `CKCS.S5ALC.KR` |
-| 기아 스포티지 QL 경제형 (2017) / Kia Sportage QL Economy (2017) | `QLBS.S5ALN.KR` |
+| 기아 스포티지 QL 경제형 (2015·2017) / Kia Sportage QL Economy (2015, 2017) | `QLAS.S5ALN.KR`, `QLBS.S5ALN.KR` |
 | 기아 더 뉴 쏘울 PS 경제형 / Kia Soul PS Economy | `PSAS.S5ALN.KR` |
 | 기아 카니발 YP 경제형 (2017·2018) / Kia Carnival YP Economy (2017, 2018) | `YPAS.S5ALN.KR`, `YPBS.S5ALN.KR` |
 | 기아 더 뉴 카렌스 RP 경제형 / Kia Carens RP Economy | `RPAS.S5ALN.KR` |
 <!-- gen5:end -->
 
-## 추가로 대조한 21개 모델
+## 사양별로 확인한 신호
+
+현재 소스에서 속도와 시동, 변속 레버를 읽는 경로를 확인했습니다. 아래 수치는 중복 경로를 합친 **모델당 항목 수**입니다. 실제 수신은 차량 장비와 내비 서비스의 응답에 따라 달라집니다.
 
 | 대상 | 모델 수 | 순정 메시지 | 앱 연동 | 원시 코드 | 판정용 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 기아 경제형 · K7 제외 | 14 | 12종 | 62 | 16 | 1 |
-| 현대 경제형 · 아반떼 AD, 아이오닉 하이브리드, 그랜드 스타렉스 | 4 | 12종 | 62 | 16 | 1 |
-| 기아 스팅어 CK 표준형 UVO | 3 | 19종 | 59 | 24 | 0 |
+| 현대·기아 경제형 전체 | 22 | 12종 | 62 | 16 | 1 |
+| 더 뉴 쏘렌토 UM 일반형과 UVO | 4 | 19종 | 60 | 24 | 0 |
+| K7 2019와 스팅어 CK 일반형·UVO | 6 | 19종 | 59 | 24 | 0 |
 
-- **속도와 시동**은 4개 배포본에서 모두 순정 수신 경로와 대조했습니다. 속도는 km/h입니다. 시동 상태와 ACC는 구분합니다. 공조·좌석·주행 모드 등은 장착 장비와 실제 수신에 따라 달라집니다.
-- **경제형**에서 RPM은 미확인입니다. 누적거리는 원시 코드로만 봅니다. 주행 모드 표시 여부를 판단하는 항목 1개는 별도 계기로 표시하지 않습니다.
-- **스팅어 UVO**는 RPM과 누적거리를 원시 코드로만 봅니다. 변속 레버의 R 위치는 별도 메시지에서 읽습니다. 주기 데이터의 후진 상태 비트는 확인하지 못해 비교표에 미확인으로 남겼습니다. 스팅어 일반형과 UVO는 배포 파일이 다릅니다.
-- **검산 범위**는 경제형 3종과 UVO 1종의 순정 Android API 17 메시지 처리 코드, 마이컴 블록 30개와 합성 입력 4,922건입니다. 각 입력의 정수 필드를 28,566회 대조했습니다. 항목 수는 분석한 경로의 수이며 한 차량에서 동시에 표시할 수 있는 계기 수와는 다릅니다.
+- **이번에 추가한 경제형 3개**는 K5 2015(`JFAS.S5ALN.KR`), 스포티지 2015(`QLAS.S5ALN.KR`), 올 뉴 K7(`YGAS.S5ALN.KR`)입니다. K5와 스포티지는 같은 배포 파일에서 각각의 차량 신호를 확인했습니다.
+- **K7 2019 UVO**(`YGDS.S5ALC.KR`)와 **스팅어 일반형**(`CKAS.S5ALN.KR`)도 추가했습니다. K7 2019 일반형과 UVO는 모두 `YG_18MY`를 씁니다. 스팅어 역시 `CK`만으로는 일반형과 UVO를 구분할 수 없습니다. [모델 검색](https://reikop.github.io/revia/#support)에서 `K7 2019` 또는 `스팅어 일반형`으로 찾은 뒤 전체 모델명을 대조하세요.
+- **후진 상태**는 K7 2019 일반형·UVO와 스팅어 4개 사양의 주기 메시지에서 확인되지 않았습니다. 기존 K7 2019 일반형의 독립 후진 항목도 미확인으로 정정했습니다. 별도 메시지에서 읽는 변속 레버의 R 위치는 비교표의 변속 레버 항목에 포함됩니다.
+- **속도**는 km/h입니다. 시동과 ACC는 별도로 읽습니다. 경제형의 RPM은 미확인입니다. 표준형의 RPM과 모든 사양의 누적거리는 원시 코드로만 표시합니다. 경제형의 판정용 항목은 주행 모드를 표시할 때 씁니다.
+
+이번 5개 모델의 순정 Android API 17 시스템 4개와 차종별 마이컴 구간 5개를 대조했습니다. 모의 입력 5,620건으로 정수 필드를 29,876회 비교했습니다. 길이가 잘못된 입력 186건은 모두 거부됐습니다. 앞서 21개 모델은 모의 입력 4,922건으로 정수 필드를 28,566회 비교했습니다.
 
 ## Sorento
 
@@ -56,7 +63,7 @@
 
 ## K7 사양별 차이
 
-| 항목 | 2017 경제형 | 2019 표준형 |
+| 항목 | 올 뉴 K7·2017 경제형 | 2019 표준형 일반·UVO |
 | --- | --- | --- |
 | 운전석 문 | cDriverDoorSwitch | cDRVDRSW |
 | 연료 부족 | cfCluLowFuelWarning | cfCluLowfuelWarning |
@@ -118,7 +125,7 @@ REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. �
 
 시동이 꺼지거나 두 경로가 모두 끊어지면 이전 측정값을 지웁니다. 신호별 표시 유효 시간은 1.5초, 3초, 11초 또는 30초이며 실제 차의 송신 주기는 검증 전입니다. 벨로스터 N의 NMode 해석, HSCAN 수집, 100초 분석 자료 생성·전송은 이 경로에서 실행하지 않습니다. 기존 주행 기록, 웹앱 연결, 익명 통계 설정은 각각 유지됩니다.
 
-## 경제형 시험 범위
+## K7 2017 경제형 시험 범위
 
 경제형 순정 Android 4.2.2 시스템 이미지에 에뮬레이터 커널과 가상 장치를 조합해 시험했습니다. LG 라이브러리에서 12개 메시지에 사용한 필드 77개의 이름과 정수 자료형을 확인했습니다. 모의 콜백으로 시동 전환, 중복 수신, 연결 해제, 재연결, 무효값, 신호 만료 및 메시지별 표시 경로를 시험했습니다.
 
@@ -126,7 +133,7 @@ REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. �
 
 가상 내비에는 실물 마이컴과 차량 네트워크가 없습니다. 순정 LG 서비스가 재시작하거나 시동 정보 없이 응답하기도 했습니다. 호스트 Rosetta가 부팅 도중 한 차례 종료되어 다시 실행했습니다. 순정 안내창은 그대로 두고 REVIA의 800×480 앱 화면을 캡처했습니다. 이 결과로 실차 신호 유무, 센서 정확도, 연속 주행 거리, 요금 계산, 장시간 안정성을 보장할 수 없습니다.
 
-## 표준형 시험 범위
+## K7 2019 표준형 일반 시험 범위
 
 가상 내비에서 표준형의 순정 파서 19종에 시험 입력 1,374개를 넣었습니다. 주소표에 기록한 공개 정수 필드 90개의 예상값과 순정 파서의 출력을 6,324회 비교했고 모두 일치했습니다.
 
@@ -134,9 +141,11 @@ REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. �
 
 ## English
 
-The current source covers **27 Korean LG Gen5 head unit models**. Search the [model list](../GEN5_MODELS.md) with the full navigation model. Several units share the Android product name `koecn`. Installation, sensor calibration and live reception remain unverified.
+The current source covers **32 Korean LG Gen5 head unit models**. Search the [model list](../GEN5_MODELS.md) with the full navigation model. Several units share the Android product name `koecn`. Installation, sensor calibration and live reception remain unverified.
 
-**Newly reviewed units.** The 18 Economy models from Hyundai and Kia in this batch have 62 linked readings, 16 raw codes and one internal flag. RPM is unconfirmed. The three Stinger CK UVO models have 59 linked readings and 24 raw codes, including RPM and odometer. We could not verify a separate periodic reverse flag on the Stinger. The selector reports R through a different message. The non-UVO Stinger is outside this set. We checked 30 controller blocks and compared 28,566 field values using 4,922 synthetic inputs across the four systems.
+**Newly reviewed units.** We added the 2015 K5 and Sportage Economy units, the All New K7 Economy, the 2019 K7 UVO and the non-UVO Stinger. We compared 29,876 fields across 5,620 synthetic inputs on four API 17 systems. Search for `K7 2019` or `Stinger non-UVO` and match the entire model ID. The vehicle code alone can refer to both options.
+
+All 22 Economy units have 62 linked readings, 16 raw codes and one internal flag. RPM is unconfirmed. The ten Standard units have 24 raw codes including RPM and odometer. Both 2019 K7 variants and all four Stinger models have 59 linked readings. Their gear selector reports R, but the separate reverse flag remains unconfirmed. We corrected the non-UVO 2019 K7 reverse status to unconfirmed. The four Sorento UM models have 60 linked readings.
 
 **Korean Sorento UM in the current source.** The four non-UVO and UVO models [listed above](#sorento) use the LG vehicle signals screen. The current source accepts the longer initial status reply in addition to the original 16 flags. This change is absent from release 1.3.0. The LG layouts cover 60 linked readings and 24 raw codes, including raw RPM and odometer codes. We compared 90 integer fields across 19 factory messages and checked the speed source against the factory km/h path. Actual reception and accuracy are unverified. Avoid selecting an export C7 profile on these Korean units.
 

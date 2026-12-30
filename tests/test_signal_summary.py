@@ -1,6 +1,7 @@
 # REVIA © 2026 reikop — https://github.com/reikop/revia
 # Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """The public repository carries a summary. Detailed firmware analysis stays private."""
+from collections import Counter
 import json
 from pathlib import Path
 import re
@@ -34,7 +35,10 @@ class SignalSummaryTest(unittest.TestCase):
             self.assertEqual(models[model], '앱 연동 / Linked')
         for model in ('UMAS.S5ALN.KR', 'UMAS.S5ALC.KR', 'UMBS.S5ALC.KR', 'UMCS.S5ALC.KR'):
             self.assertEqual(models[model], '앱 연동 / Linked')
-        for model in ('YGAS.S5ALN.KR', 'JFAS.S5ALN.KR', 'FEAF.P5BLC.KR', 'YPCS.S5ALC.KR'):
+        for model in ('YGAS.S5ALN.KR', 'JFAS.S5ALN.KR', 'QLAS.S5ALN.KR', 'YGDS.S5ALC.KR', 'CKAS.S5ALN.KR'):
+            self.assertEqual(models[model], '앱 연동 / Linked')
+        self.assertEqual(Counter(models.values())['앱 연동 / Linked'], 60)
+        for model in ('YGAH.S5ALN.KR', 'YGAH.S5ALC.KR', 'FEAF.P5BLC.KR', 'YPCS.S5ALC.KR'):
             self.assertEqual(models[model], '자료 없음 / No record')
 
     def test_korean_lg_models_use_the_reviewed_signal_scope(self):
@@ -43,7 +47,7 @@ class SignalSummaryTest(unittest.TestCase):
         units = [model for car in cars if car['product'] == 'koecn' for model in car['models']]
         page = (ROOT / 'docs/index.html').read_text('utf-8')
         indexed = re.findall(r'<code>([^<]+)</code> <small [^>]+data-product="koecn"', page)
-        self.assertEqual(len(units), 27)
+        self.assertEqual(len(units), 32)
         self.assertCountEqual(units, indexed)
         for unit in units:
             values = data[unit]['values']
@@ -54,14 +58,33 @@ class SignalSummaryTest(unittest.TestCase):
             if data[unit].get('region') == 'economy':
                 self.assertNotIn('rpm', values, unit)
                 self.assertEqual(values['mode_on'], 'check', unit)
-        for unit in ('CKAS.S5ALC.KR', 'CKBS.S5ALC.KR', 'CKCS.S5ALC.KR'):
+        for unit in ('CKAS.S5ALC.KR', 'CKBS.S5ALC.KR', 'CKCS.S5ALC.KR', 'CKAS.S5ALN.KR', 'YGDS.S5ALC.KR'):
             values = data[unit]['values']
             self.assertEqual(values['rpm'], 'raw')
             self.assertNotIn('reverse', values)
             self.assertEqual(values['selector'], 'app')
-        for other in ('CKAS.S5ALN.KR', 'QLAS.S5ALN.KR', 'JFAS.S5ALN.KR'):
+        for other in ('YGBH.S5ALC.KR', 'YGBH.S5ALN.KR', 'JFDS.S5ALC.KR'):
             self.assertNotIn(other, units)
             self.assertNotIn(other, data)
+
+    def test_lg_equipment_and_signal_counts(self):
+        data = json.loads((ROOT / 'docs/signals.json').read_text('utf-8'))['models']
+        for model in ('JFAS.S5ALN.KR', 'QLAS.S5ALN.KR', 'YGAS.S5ALN.KR'):
+            record = data[model]
+            self.assertEqual(record['region'], 'economy')
+            self.assertEqual(Counter(record['values'].values()), dict(app=62, raw=16, check=1))
+            self.assertEqual(record['values']['reverse'], 'app')
+            self.assertNotIn('uvo', record)
+        for unit in ('JFAS.S5ALN.KR', 'QLAS.S5ALN.KR'):
+            self.assertEqual(data[unit]['variant'], '2015')
+        for unit, uvo in (('YGDS.S5ALC.KR', True), ('YGCS.S5ALN.KR', False),
+                          ('CKAS.S5ALC.KR', True), ('CKAS.S5ALN.KR', False)):
+            self.assertIs(data[unit]['uvo'], uvo)
+            self.assertEqual(data[unit]['variant'], '2019' if unit.startswith('YG') else '')
+            self.assertNotIn('reverse', data[unit]['values'])
+            self.assertEqual(data[unit]['values']['selector'], 'app')
+            counts = Counter(data[unit]['values'].values())
+            self.assertEqual(counts, dict(app=59, raw=24, no=2))
 
     def test_korean_sorento_uses_lg_readings_only(self):
         models = json.loads((ROOT / 'docs/signals.json').read_text('utf-8'))['models']
@@ -69,6 +92,7 @@ class SignalSummaryTest(unittest.TestCase):
             values = models[model]['values']
             self.assertEqual(values['speed'], 'app')
             self.assertEqual(values['ignition'], 'app')
+            self.assertEqual(values['reverse'], 'app')
             self.assertEqual(values['rpm'], 'raw')
             self.assertEqual(values['odo'], 'raw')
             self.assertNotIn('engine_speed', values)

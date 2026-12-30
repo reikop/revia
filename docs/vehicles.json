@@ -52,6 +52,15 @@
   },
   {
     "product": "koecn",
+    "ko": "기아 올 뉴 K7 경제형",
+    "en": "Kia All New K7 Economy",
+    "status": "development",
+    "models": [
+      "YGAS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
     "ko": "기아 K7 경제형 (2017)",
     "en": "Kia K7 Economy (2017)",
     "status": "development",
@@ -61,11 +70,20 @@
   },
   {
     "product": "koecn",
-    "ko": "기아 K7 표준형 (2019)",
-    "en": "Kia K7 Standard (2019)",
+    "ko": "기아 K7 표준형 일반 (2019)",
+    "en": "Kia K7 Standard (2019, non-UVO)",
     "status": "development",
     "models": [
       "YGCS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 K7 표준형 UVO (2019)",
+    "en": "Kia K7 Standard UVO (2019)",
+    "status": "development",
+    "models": [
+      "YGDS.S5ALC.KR"
     ]
   },
   {
@@ -127,10 +145,11 @@
   },
   {
     "product": "koecn",
-    "ko": "기아 K5 JF 경제형 (2017·2018)",
-    "en": "Kia K5 JF Economy (2017, 2018)",
+    "ko": "기아 K5 JF 경제형 (2015·2017·2018)",
+    "en": "Kia K5 JF Economy (2015, 2017, 2018)",
     "status": "development",
     "models": [
+      "JFAS.S5ALN.KR",
       "JFBS.S5ALN.KR",
       "JFCS.S5ALN.KR"
     ]
@@ -175,6 +194,15 @@
   },
   {
     "product": "koecn",
+    "ko": "기아 스팅어 CK 표준형 일반",
+    "en": "Kia Stinger CK Standard (non-UVO)",
+    "status": "development",
+    "models": [
+      "CKAS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
     "ko": "기아 스팅어 CK 표준형 UVO",
     "en": "Kia Stinger CK Standard UVO",
     "status": "development",
@@ -186,10 +214,11 @@
   },
   {
     "product": "koecn",
-    "ko": "기아 스포티지 QL 경제형 (2017)",
-    "en": "Kia Sportage QL Economy (2017)",
+    "ko": "기아 스포티지 QL 경제형 (2015·2017)",
+    "en": "Kia Sportage QL Economy (2015, 2017)",
     "status": "development",
     "models": [
+      "QLAS.S5ALN.KR",
       "QLBS.S5ALN.KR"
     ]
   },
