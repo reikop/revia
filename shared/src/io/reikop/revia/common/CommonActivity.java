@@ -167,7 +167,9 @@ public final class CommonActivity extends Activity implements LocationListener {
         }
         for(int index:indexes){
             String[] row=Models.ROWS[index];
-            labels.add(row[2]+"   ·   "+row[3]);
+            String type="economy".equals(row[4])?text("경제형","Economy"):
+                        "premium".equals(row[4])?text("고급형","Premium"):text("표준형","Standard");
+            labels.add(row[2]+"   ·   "+type+"   ·   "+row[3]);
         }
         new AlertDialog.Builder(this).setTitle(text("내비 모델명 · 화면 표시용","Head unit model · Label only"))
             .setItems(labels.toArray(new String[labels.size()]),new DialogInterface.OnClickListener(){

@@ -72,19 +72,30 @@ public final class UnitIdentity {
         void variant(String value){
             if(value.isEmpty()||!value.matches("[A-Z0-9]+(_[A-Z0-9]+)*"))return;
             boolean[] matches=new boolean[possible.length];
-            boolean[] familyOnly=new boolean[possible.length];
-            boolean full=false,base=false;
+            boolean any=false;
+            String hint=compact(value);
+            // JF and YG are both catalogue codes and prefixes of other equipment variants.
             for(int i=0;i<possible.length;i++){
                 for(String v:Models.ROWS[i][3].split(" / ")){
-                    if(compact(v).equals(compact(value))){
-                        matches[i]=true;full=true;code=v;
-                    }else if(v.startsWith(value+"_")){
-                        familyOnly[i]=true;base=true;
+                    for(int end=v.length();end>0;end=v.lastIndexOf('_',end-1)){
+                        if(compact(v.substring(0,end)).equals(hint)){
+                            matches[i]=true;any=true;break;
+                        }
                     }
                 }
             }
-            if(full)intersect(matches);
-            else if(base)intersect(familyOnly);
+            if(any){intersect(matches);code=hint;}
+        }
+        String commonCode(int[] candidates){
+            String result="";
+            for(int index:candidates){
+                String[] codes=Models.ROWS[index][3].split(" / ");
+                String selected=codes.length==1?codes[0]:"";
+                for(String v:codes)if(compact(v).equals(code))selected=v;
+                if(selected.isEmpty()||(!result.isEmpty()&&!result.equals(selected)))return "";
+                result=selected;
+            }
+            return result;
         }
     }
 
@@ -97,9 +108,11 @@ public final class UnitIdentity {
         // LG also makes phones. A phone brand or a generic TCC board alone is insufficient.
         boolean lgMaker=lg(manufacturer)||lg(brand);
         boolean isLg=f.lgLibrary||f.lgApp||board||(lgMaker&&model.equals("TCC893X_EVM"));
-        String platform=b.matches("S5A[ML][CN][.](D[45]A?)?KR")?b.substring(0,5):b;
+        String platform=b.matches("(S5A[ML][CN][.](D[45]A?)?|P5BLC[.])KR")?b.substring(0,5):b;
         boolean m=seriesIs(platform,"S5AM"),l=seriesIs(platform,"S5AL");
-        boolean headUnit=isMobis||isLg||m||l;
+        // P5 identifiers describe the Premium catalogue, without assuming an Android supplier.
+        boolean premium=platform.equals("P5BL")||platform.equals("P5BLC");
+        boolean headUnit=isMobis||isLg||m||l||premium;
         Match match=new Match();
         for(String field:new String[]{product,device,model,key(f.product2),key(f.onebin)}){
             if(match.model(field)){
@@ -117,9 +130,18 @@ public final class UnitIdentity {
         if(lgMaker&&(match.found||da||m))isLg=true;
         isMobis|=m;
         isLg|=l;
-        if(match.found&&(m||l)){
+        if(match.found&&(m||l||premium)){
             for(int i=0;i<match.possible.length;i++){
                 if(!series(Models.ROWS[i][2]).startsWith(platform))match.possible[i]=false;
+            }
+        }else if(match.found&&!match.exact&&isMobis!=isLg){
+            // AD, TQ and IONIQ HEV occur on both Mobis and LG units.
+            boolean narrow=false;
+            for(int i=0;i<match.possible.length;i++){
+                if(match.possible[i]&&series(Models.ROWS[i][2]).startsWith(isMobis?"S5AM":"S5AL"))narrow=true;
+            }
+            if(narrow)for(int i=0;i<match.possible.length;i++){
+                if(series(Models.ROWS[i][2]).startsWith(isMobis?"S5AL":"S5AM"))match.possible[i]=false;
             }
         }
         maker=isMobis&&isLg?Maker.CONFLICT:isMobis?Maker.MOBIS:isLg?Maker.LG:Maker.UNKNOWN;
@@ -137,9 +159,7 @@ public final class UnitIdentity {
         int j=0;
         if(family>=0)for(int i=0;i<match.possible.length;i++)if(match.possible[i])candidates[j++]=i;
         exactModel=match.exact&&candidates.length==1;
-        String variants=family<0?"":Models.ROWS[family][3];
-        for(int i:candidates)if(!variants.equals(Models.ROWS[i][3]))variants="";
-        code=family<0?"":!match.code.isEmpty()?match.code:variants.contains("/")?"":variants;
+        code=match.commonCode(candidates);
     }
     private static String text(String ko,String en){return "ko".equals(UiText.language())?ko:en;}
     static String label(int index){

@@ -47,25 +47,31 @@
     return result;
   }
   for (const code of rank) get('signal-legend').lastElementChild.before(status(code, true));
-  function model(id, ko, en, variant, region, record) {
+  function model(id, ko, en, variant, region, record, menu) {
     const name = t(ko, en);
     const info = region === 'export' ? variant : id;
     const type = region === 'export' ? t('해외','Export') :
       region === 'economy' ? t('경제형','Economy') :
-      id === 'YGCS.S5ALN.KR' ? t('표준형','Standard') : '';
-    return {id, name, info, type, region, brand:en.split(' ')[0], variant,
-      variants:variant.split(' / ').map(fold), terms:[ko,en,info,variant,type].map(fold),
+      region === 'premium' ? t('고급형','Premium') : t('표준형','Standard');
+    const year = region === 'economy' ? record?.variant || '' : '';
+    // Keep variants such as JF_PE visible when a base code like JF is also a model code.
+    const variants = variant.split(' / ').flatMap(code => {
+      const parts = code.split('_');
+      return parts.map((_, i) => fold(parts.slice(0, i + 1).join('')));
+    });
+    return {id, name, info, type, region, menu, brand:en.split(' ')[0], variant,
+      year, variants, terms:[ko,en,info,variant,type,year].map(fold),
       values:record?.values};
   }
   const items = Array.from(get('gen5-list').children, row => {
-    const title = row.querySelector('span'), variant = row.querySelector('small').textContent;
+    const title = row.querySelector('span'), variant = row.querySelector('small').dataset.codes;
     const suffix = variant === 'JSN' ? ' N' : '';
     const id = row.querySelector('code').textContent;
     return model(id, (title.dataset.ko || title.textContent) + suffix, title.dataset.en + suffix,
-      variant, 'standard', models[id]);
+      variant, row.dataset.region, models[id], row.dataset.menu);
   });
   for (const [id, data] of Object.entries(models)) {
-    if (data.region) items.push(model(id, data.ko, data.en, data.variant, data.region, data));
+    if (data.region === 'export') items.push(model(id, data.ko, data.en, data.variant, data.region, data));
   }
   const columns = [overview, ...groups.map(group => group[2])];
   category.add(new Option(t('주요 신호','Key signals'), '0'));
@@ -74,7 +80,7 @@
   if (lang) input.placeholder = 'Grandeur, IGBS.S5AMC.KR, IG19';
   function nameBlock(item) {
     const name = el('span', item.name, 'model-title');
-    name.append(el('small', item.region === 'export' ? item.type : [item.type, item.variant].filter(Boolean).join(' · ')));
+    name.append(el('small', item.region === 'export' ? item.type : [item.type, item.variant, item.year].filter(Boolean).join(' · ')));
     return [name, el('code', item.info)];
   }
   function stateOf(item,key) {
@@ -135,7 +141,7 @@
     return row;
   }
   function results() {
-    const query = fold(input.value.trim().replace(/_kr$/i, ''));
+    const query = fold(input.value.trim().replace(/_kr$/i, '').replace('소렌토', '쏘렌토'));
     const scope = region.value;
     const pool = items.filter(x => (scope === 'all' || (scope === 'kr' ? x.region !== 'export' : x.region === scope))
       && (!brand || brand === x.brand) && (!reviewed.checked || x.values));
@@ -197,6 +203,14 @@
       const th = el('th');
       th.scope = 'col';
       th.append(...nameBlock(item));
+      if (item.menu) {
+        const label = item.menu === 'stdgen5' ? t('엔지니어링 모드 · STDGEN5 한정','Engineering mode · STDGEN5 only') :
+          t('엔지니어링 모드 · 진입 미확인','Engineering mode · Entry unconfirmed');
+        const link = el('a', label + ' ↗');
+        link.href = 'https://github.com/reikop/revia/blob/main/docs/ENGINEERING.md#' + item.menu;
+        link.setAttribute('aria-label', item.info + ' · ' + label);
+        th.append(link);
+      }
       if (!item.values) th.append(el('small', t('자료 없음','No record')));
       header.append(th);
     }

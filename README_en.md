@@ -19,7 +19,7 @@ Choose one installer for your PC or phone. Both apps are bundled. In-car validat
 
 Before connecting the USB cable, enable USB debugging on the head unit. For the Korean Veloster N menu layout, open **Settings → SW Info/Update → Engineering Mode → Diagnosis → Factory Test**. If My Apps is already installed, use **My Apps → USB debugging → ON**.
 
-[Tap diagram and SEND sequence](https://reikop.github.io/revia/?lang=en#engineering) · [Connection checks and removal](INSTALL.md#english)
+[Engineering mode by model](docs/ENGINEERING.md) · [Veloster N tap diagram and SEND sequence](https://reikop.github.io/revia/?lang=en#engineering) · [Connection checks and removal](INSTALL.md#english)
 
 | Dashboard menu | REVIA My Apps |
 | --- | --- |
@@ -27,9 +27,19 @@ Before connecting the USB cable, enable USB debugging on the head unit. For the 
 
 ## Supported vehicles
 
-[Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [All 83 models](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
+[Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [Signal support by model](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
-**REVIA 1.3.0** requires Android API 17 and compatible factory services. Check the [installation requirements](INSTALL.md#english) before connecting. The catalogue covers 14 Hyundai and 12 Kia families with Korean Standard Gen5 units. A listing does not establish installation compatibility or live data support. Kia LG units still need in-car testing.
+The current source identifies **110 Korean Gen5 head units across 30 vehicle families**. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
+
+<!-- gen5:start -->
+| Head unit | Models | Hyundai | Kia |
+| --- | ---: | --- | --- |
+| Standard | 83 | i30, i40, Grand Starex, Grandeur, Maxcruz, Venue, Veloster, Santa Fe, Sonata, Avante, IONIQ, Accent, Kona, Tucson | K3, K5, K7, Niro, Ray, Morning, Mohave, Stonic, Stinger, Sportage, Sorento, Carnival |
+| Economy | 22 | Grand Starex, Avante, IONIQ | K3, K5, K7, Niro, Morning, Stonic, Sportage, Soul, Carnival, Carens |
+| Premium | 5 | NEXO | K9 |
+<!-- gen5:end -->
+
+The **REVIA 1.3.0** release identifies 83 Standard models. The expanded catalogue adds Economy and Premium labels for identification only. Installation requires Android API 17 and compatible factory services. Check the [installation requirements](INSTALL.md#english) and [signal trials](docs/SIGNALS.md). Live reception still needs in-car testing.
 
 ### Auto gauges in 1.3.0
 
@@ -53,7 +63,7 @@ REVIA 1.3.0 shows the car and head unit maker separately under **Settings → In
 
 Both images show simulated GPS on an emulator.
 
-### Vehicle data under development
+### Signal support by Android product
 
 The product names for JS, AD PE, TL FL and QX are provisional. The catalogue above serves a different purpose from this signal table.
 
@@ -76,11 +86,13 @@ The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used sim
 
 **Updating**　Korean Veloster N units on 1.0.0 or later and the five additional products on 1.1.0 or later can use [USB or OTA](docs/USB_UPDATE.md#english). If the previous apps had no update menu, install both apps once using a **1.3.0 installer**. Future signed updates can target compatible D-Audio Plus units. [Requirements](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
 
-### Test vehicle signals in 1.3.0
+### Test vehicle signals
+
+**New in the current source** · The Grandeur IG Hybrid Bluelink models `IGAH.S5AMC.KR` and `IGBH.S5AMC.KR` share the **Grandeur · HEV** option. For speed, choose **Engine controller · EMS11**. The path for `IGAH.S5AMN.KR` remains unconfirmed. This option is absent from the 1.3.0 release.
 
 We recommend keeping your navigation firmware up to date.
 
-While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus units. Select the exact market and head unit from the [trial table for 11 Korean and 5 export models](docs/SIGNALS.md). **Signal details** pairs each live reading with its address. Of 39 configurations, 38 have a C7 speed input to try. Manual selections take precedence over automatic detection. [Instructions](docs/VEHICLE_DATA.md#english) · [Compare models](https://reikop.github.io/revia/?lang=en#support)
+While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus units. Select the exact market and head unit from the [trial table for 11 Korean and 5 export models](docs/SIGNALS.md). **Signal details** pairs each live reading with its address. Of 41 configurations in the current source, 40 have a C7 speed input to try. Manual selections take precedence over automatic detection. [Instructions](docs/VEHICLE_DATA.md#english) · [Compare models](https://reikop.github.io/revia/?lang=en#support)
 
 ![Tucson TL signal details with synthetic data](docs/images/gen5-details-en.png)
 

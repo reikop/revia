@@ -10,7 +10,9 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 
 [K7 경제형·표준형](compatibility/koecn.md)는 LG 차량 신호를 화면에서 확인합니다. 아래의 100초 자동 수집과 분석 자료 전송은 이 경로에서 실행하지 않습니다.
 
-### 1.3.0에서 다른 차량의 신호 시험하기
+### 다른 차량의 신호 시험하기
+
+**그랜저 IG 하이브리드 · 현재 소스에서 추가**　`IGAH.S5AMC.KR`와 `IGBH.S5AMC.KR`에 한해 **그랜저 · HEV**를 선택하세요. RPM, 페달, 스로틀, 배터리 전압·SOC와 시동 코드를 시험할 수 있습니다. SOC가 구동 배터리 잔량인지, 시동 코드가 주행 가능 상태를 뜻하는지는 확인되지 않았습니다. 속도는 **엔진 제어기 · EMS11**에서만 시험하며 계기판 표시 속도와 차이가 날 수 있습니다. 일반형 `IGAH.S5AMN.KR`에는 적용하지 마세요. 공개된 1.3.0에는 이 선택 항목이 없습니다.
 
 호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 엽니다. 처음에는 C7 사양을 선택하지 않은 상태입니다. 선택은 내비 제품별로 저장되며 계기판을 켜거나 보고서를 전송하지 않습니다. 벨로스터 N의 기존 전용 경로와 K7 LG 차량 신호는 그대로 유지됩니다.
 
@@ -20,7 +22,7 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 4. **신호 상세**에서 C7 하위 번호, CAN ID, 수신값과 단위를 순정 계기와 비교하세요. 사양에 따라 속도, RPM, 휠 속도, 페달, 스로틀 개도, 브레이크 압력, 횡·종가속, 조향각과 조향 속도, 요레이트, 변속 레버, 배터리 SOC·전압, 외기 온도가 표시됩니다. 순정 속도 서비스의 값은 시험 창에서만 비교하며 C7 상세 목록에 넣지 않습니다. 유효하지 않거나 1.5초 이상 지난 값은 시험 창에서 —로 표시합니다.
 5. **계기판 켜기**는 별도 선택입니다. 계기판과 플로팅 창은 같은 수신부를 사용합니다. 누적거리와 시동 스위치 코드는 시험 창에서만 확인합니다. 시동 코드를 엔진 가동이나 전기차 구동 가능 상태로 해석하지 않습니다. 시험을 중지하려면 두 입력을 **사용 안 함**으로 바꾸세요. 수집 일시 정지와 기록 삭제는 별도로 동작합니다.
 
-그랜저 IGBS에서 선택할 수 있는 속도 입력과 쏘나타 LF HEV에서 EMS11을 선택한 예시입니다. 39개 분석 사양 중 38개에 C7 속도 입력이 있습니다. 아이오닉 AE EV는 순정 속도 서비스와 단위를 별도로 확인해야 합니다. 아래 화면은 합성 입력을 사용한 에뮬레이터 예시로 실차 수신과 단위는 검증 전입니다.
+그랜저 IGBS에서 선택할 수 있는 속도 입력과 쏘나타 LF HEV에서 EMS11을 선택한 예시입니다. 현재 소스의 41개 분석 사양 중 40개에 C7 속도 입력이 있습니다. 아이오닉 AE EV는 순정 속도 서비스와 단위를 별도로 확인해야 합니다. 아래 화면은 합성 입력을 사용한 에뮬레이터 예시로 실차 수신과 단위는 검증 전입니다.
 
 ![그랜저 IGBS 속도 입력](images/gen5-ems-ko.png)
 ![쏘나타 LF HEV 신호 상세](images/gen5-details-ko.png)
@@ -56,7 +58,7 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 
 ## 1.3.0 자동 게이지
 
-[차종과 내비 제조사 자동 판별](GPS.md)은 표시 기능입니다. [내비 모델명 83개](GEN5_MODELS.md)가 모두 아래 신호 시험 대상에 해당하지는 않습니다. 기아 LG 내비의 실차 신호는 아직 확인되지 않았습니다.
+[차종과 내비 제조사 자동 판별](GPS.md)은 표시 기능입니다. [모델별 신호 지원 현황](GEN5_MODELS.md)에서 해당 사양의 연동 여부를 확인하세요. 모델을 선택해도 신호 해석은 바뀌지 않습니다. 기아 LG 내비의 실차 신호는 아직 확인되지 않았습니다.
 
 정차 후 **전체 조망**을 여세요. 벨로스터 N 국내용은 원래 화면을 유지합니다. 다른 기기는 사용 가능한 신호만 표시합니다. **차량 데이터 수집 → 기본 배치로 전환**으로 기존 배치를 쓰거나, **전체 목록 → 차량 데이터 수집 → 자동 게이지로 전환**으로 돌아갑니다. 계기판을 직접 껐다면 **계기판 켜기**를 누르세요. 일반 신호는 2초가 지나거나 판별이 풀리면 숨깁니다. 타이어 온도는 별도 유효 시간을 적용합니다.
 
@@ -91,9 +93,11 @@ The endpoint is live. Synthetic upload and duplicate handling have been tested. 
 
 The [K7 Economy and Standard view](compatibility/koecn.md#english) shows live LG signals without starting the 100-second collection or uploading analysis reports.
 
-**Manual signal selection in 1.3.0.** While parked, open **Vehicle data → Test signals**. Choose a factory speed service only if you know its unit. It works independently of C7. For C7 readings, choose the exact model, market and head unit from the [trial table](SIGNALS.md). No profile is preselected.
+**Grandeur IG Hybrid in the current source.** Choose **Grandeur · HEV** for `IGAH.S5AMC.KR` or `IGBH.S5AMC.KR` only. The trial reads engine RPM, pedal, throttle, battery voltage and SOC, plus a test-only ignition code. The battery type and drive-ready state are unverified. Select **Engine controller · EMS11** to try speed. It may differ from the cluster. The profile does not cover `IGAH.S5AMN.KR` and is absent from the 1.3.0 release.
 
-- **Speed source** uses one input at a time. The default C7 input reads **Cluster speed · CLU11** with its unit. Where available, choose **Engine controller · EMS11** or **Transmission controller · TCU12** for a direct km/h reading. If your saved source is unavailable after a profile change, select another source manually. Of the 39 configurations, only the Ioniq AE EV lacks a documented C7 speed input.
+**Manual signal selection.** While parked, open **Vehicle data → Test signals**. Choose a factory speed service only if you know its unit. It works independently of C7. For C7 readings, choose the exact model, market and head unit from the [trial table](SIGNALS.md). No profile is preselected.
+
+- **Speed source** uses one input at a time. The default C7 input reads **Cluster speed · CLU11** with its unit. Where available, choose **Engine controller · EMS11** or **Transmission controller · TCU12** for a direct km/h reading. If your saved source is unavailable after a profile change, select another source manually. Of the 41 configurations in the current source, only the Ioniq AE EV lacks a documented C7 speed input.
 - **Signal details** shows each selected C7 reading with its slot and CAN ID. Compare it with the factory gauges. Depending on the profile, additional readings include accelerator and throttle position, lateral and longitudinal acceleration, steering rate, yaw rate, shift lever position, battery SOC and voltage, and ambient temperature. Unavailable readings and samples aged 1.5 seconds or more show a dash. Odometer and ignition switch codes are preview-only. A switch code does not indicate that the engine is running.
 - Select **Off** for both inputs to stop the trial. Settings are saved per product and are separate from dashboard activation, recording and upload. The screenshot shows synthetic Tucson TL readings on an emulator. In-car validation is pending.
 
@@ -113,7 +117,7 @@ At 100%, capture stops and **Send report** is enabled. Park, connect a phone and
 
 ## Auto gauges in 1.3.0
 
-[Automatic identification](GPS.md#english) labels the vehicle and head unit. The [83 model names](GEN5_MODELS.md) cover a wider range than the signal profiles under test. Kia LG live data remains unverified.
+[Automatic identification](GPS.md#english) labels the vehicle and head unit. Check [signal support by model](GEN5_MODELS.md) before a trial. Choosing a label leaves signal decoding unchanged. Kia LG live data remains unverified.
 
 On non-JSN D-Audio Plus units, Overview shows available readings. Choose **Vehicle data → Use classic layout** or **Use auto gauges** to switch. Explicitly disabled dashboards stay off. Capture is independent. Missing ordinary signals expire after two seconds.
 
@@ -143,6 +147,8 @@ The tool reads plain or gzipped HSCAN2 reports and prints aggregates. Each inter
 <a id="vehicle-list"></a>
 
 ## 지원 차량 목록 관리 · Maintaining the list
+
+[gen5.json](gen5.json)은 모델명 검색과 표시용 목록입니다. 한 차종에 표준형(`models`), 경제형(`economy`), 고급형(`premium`)을 구분해 공식 내비 모델명과 차량 코드를 기록합니다. 같은 모델명이 여러 번 나오면 코드를 한 행에 합칩니다. 한·영 README의 차종 목록, [모델별 신호 지원 현황](GEN5_MODELS.md), 웹 검색과 앱·PC 판별 목록은 `python3 scripts/vehicle_list.py`로 함께 갱신합니다. 신호 상태는 [신호 요약](signals.json)에 해당 모델명의 기록이 있는 경우에만 표시합니다.
 
 [vehicles.json](vehicles.json)에 내비 제품명(`product`), 한영 차종명(`ko`, `en`), 상태(`status`)를 기록합니다. 같은 제품명을 쓰는 차종도 별도 행으로 관리할 수 있습니다. 연식·사양에 따라 범위가 다르면 차종명에 함께 적습니다. 이 목록은 제품별 신호표와 추천 차종을 관리합니다. 계기판의 기본 켜짐, 수신 신호에 따른 자동 판별과 기기군별 서명 업데이트는 별도입니다.
 

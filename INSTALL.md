@@ -4,7 +4,7 @@
 
 현대·기아 순정 5세대 내비용 비공식 앱입니다. **REVIA 실차 검증은 아직 끝나지 않았습니다.** Android 4.2.2(API 17)와 지원 서비스가 필요합니다. 설치기는 국내 벨로스터 N(`jsn_kr`) 외에 D-Audio Plus 제품 정보와 `automotive` 라이브러리가 모두 확인되는 내비를 대상으로 합니다. [K7 경제형·표준형](docs/compatibility/koecn.md)은 제품과 기기명 모두 koecn이고 com.lge.ivi 라이브러리와 LG CarInfo 또는 Micom 메시지 서비스 중 하나가 확인돼야 합니다. 내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다. 차종에 따라 수신 가능한 값이 다릅니다.
 
-[국내 표준형 5세대 차종과 모델명 검색](https://reikop.github.io/revia/#support)은 판별 목록입니다. 설치 가능 여부는 위 조건을 확인하세요. 1.3.0은 **설정 → 정보**에 차종과 내비 제조사를 표시합니다. **차량 데이터 수집 → GPS 계기판**도 제공합니다. 기아 LG 내비는 설치와 실차 신호 모두 확인 전입니다.
+[국내 5세대 차종과 모델명 검색](https://reikop.github.io/revia/#support)은 판별 목록입니다. 설치 가능 여부는 위 조건을 확인하세요. 1.3.0은 **설정 → 정보**에 차종과 내비 제조사를 표시합니다. **차량 데이터 수집 → GPS 계기판**도 제공합니다. 기아 LG 내비는 설치와 실차 신호 모두 확인 전입니다.
 
 **GPS만 시험하려면** 일반 앱 설치·실행이 허용된 Android API 17 이상 기기에서 [REVIA-GPS-API17.apk](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk)를 설치하세요. 내비용 독립 앱으로 위치 권한만 요청합니다. 휴대폰용 설치기와 구분하세요. [시험 범위와 제한](docs/GPS.md)
 
@@ -32,6 +32,8 @@
 - 기존 벨로스터 N 계기판 이용자는 필요한 기록과 설정을 먼저 백업하세요. 두 앱을 동시에 사용하는 환경은 검증 전입니다.
 
 ### 2-1. 엔지니어링 모드 열기
+
+**[차종별 진입 방법과 확인 범위](docs/ENGINEERING.md)**에서 모델명을 먼저 확인하세요. 특히 [더 뉴 쏘렌토 UM](docs/ENGINEERING.md#sorento)의 국내 5세대 4개 사양은 아래 벨로스터 N 동작이 확인되지 않았습니다.
 
 1. 내비에서 **설정 → SW 정보/업데이트**를 엽니다. 화면 아래쪽에서 **업데이트** 버튼이 있는 줄을 찾으세요.
 2. 그 줄에서 버튼 **왼쪽 빈 영역을 짧게 5번**, 이어서 **오른쪽 빈 영역을 1번** 누르세요. 첫 터치부터 마지막 터치까지 **10초 이내**입니다. 가운데 업데이트 버튼을 누르거나 길게 누르지 마세요.
@@ -100,9 +102,11 @@ This unofficial Gen5 build has not yet been validated in a car. It requires Andr
 
 Download one [v1.3.0 installer](https://github.com/reikop/revia/releases/tag/v1.3.0) for your computer or Android 8+ OTG phone. Verify SHA256SUMS.txt. Both car apps are included. Extract desktop ZIPs fully. The Mac app is ad-hoc signed and not notarized.
 
-[Search the Korean Standard Gen5 catalogue](https://reikop.github.io/revia/?lang=en#support). A match does not establish compatibility. Version 1.3.0 adds identification under **Settings → Info** and a GPS dashboard in **Vehicle data**. The separate [GPS 0.1.3 trial APK](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk) is for API 17+ units that allow app installation and launch. It requests location access only. [Trial limits](docs/GPS.md#english). Installation and live data on Kia LG units remain unverified.
+[Search the Korean Gen5 catalogue](https://reikop.github.io/revia/?lang=en#support). A match does not establish compatibility. Version 1.3.0 adds identification under **Settings → Info** and a GPS dashboard in **Vehicle data**. The separate [GPS 0.1.3 trial APK](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk) is for API 17+ units that allow app installation and launch. It requests location access only. [Trial limits](docs/GPS.md#english). Installation and live data on Kia LG units remain unverified.
 
 ### First installation on the head unit
+
+Check [engineering mode by model](docs/ENGINEERING.md) first. The Veloster N gesture below remains unconfirmed on the [four Korean Gen5 Sorento UM units](docs/ENGINEERING.md#sorento).
 
 Park, maintain power and leave the USB cable disconnected. Back up existing records. If My Apps is already installed, select **My Apps → USB debugging → ON** and skip to the connection instructions. The following menu layout is based on the Korean Veloster N Gen5 unit. Other models can differ.
 

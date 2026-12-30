@@ -11,7 +11,7 @@ reikop이 작성한 부분에는 2026년 12월 30일 전환한 이 버전부터 
 
 REVIA는 [Veloster N Dashboard](https://github.com/reikop/veloster-n-dashboard/tree/0da8d27f100687db7ffe48cc99550209e60bed0a)의 소스에서 출발했습니다. 2026-12-23에 공통 계기판 21개로 정리하고 REVIA의 독립 이력을 시작했습니다. 원 프로젝트 및 기여자의 저작권과 외부 의존성 고지를 보존합니다. REVIA 전용 웹 서비스는 아직 배포되지 않았습니다.
 
-REVIA GPS의 내비 모델명과 차종 코드는 2026-12-26 [현대](https://update.hyundai.com/KR/KO/updateNoticeView/software-version)·[기아](https://update.kia.com/KR/KO/updateNoticeView/software-version) 국내 표준형 5세대 목록을 대조했습니다. 상표와 제품명의 권리는 각 권리자에게 있습니다. 제조사의 보증이나 호환성 인증은 없습니다.
+REVIA GPS의 내비 모델명과 차종 코드는 2026-12-30 [현대](https://update.hyundai.com/KR/KO/updateNoticeView/software-version)·[기아](https://update.kia.com/KR/KO/updateNoticeView/software-version) 국내 5세대 표준형·경제형·고급형 목록과 대조했습니다. 상표와 제품명의 권리는 각 권리자에게 있습니다. 제조사의 보증이나 호환성 인증은 없습니다.
 
 주유 영수증 인식은 PaddleOCR 한국어 모델과 ONNX Runtime Web 묶음을 사용합니다. APK에는 포함하지 않으며, 차량 화면이 처음 한 번 `https://reikop.io/revia/`에서 받아 고정 해시로 검증한 뒤 휴대폰에 저장합니다. 묶음의 원본과 라이선스는 `webapp/ocr/package_reader.py`가 생성하는 `paddle-notices.txt`(공개 사이트의 `receipt-notices.txt`, 릴리스의 `vn-receipt-ko.html`)를 참고하세요.
 

@@ -6,6 +6,8 @@
 
 These configurations are selectable under **Vehicle data → Test signals**. ○ means a reading is available to try. They come from firmware analysis and synthetic input. In-car reception and units are unverified. [Instructions](VEHICLE_DATA.md#english)
 
+그랜저 HEV 블루링크 두 사양은 현재 소스에 추가했습니다. 1.3.0에는 이 선택 항목이 없습니다. The two Grandeur HEV Bluelink variants are new in the current source and unavailable in release 1.3.0.
+
 누적거리와 시동 코드는 시험 창에서만 확인할 수 있습니다. [차종별 전체 항목 비교 · Compare all signals](https://reikop.github.io/revia/#support)
 
 ## 국내 · Korea
@@ -14,6 +16,7 @@ These configurations are selectable under **Vehicle data → Test signals**. ○
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 그랜저 | IGAS.S5AMC.KR | ○ | — | ○ | ○ | — | ○ | ○ | ○ | ○ | — | — | — | — | ○ |
 | 그랜저 | IGBS.S5AMC.KR | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | — | ○ | ○ |
+| 그랜저 | HEV · IGAH.S5AMC.KR / IGBH.S5AMC.KR | ○ | — | ○ | — | — | — | — | ○ | ○ | — | — | — | — | ○ |
 | 쏘나타 | HEV · LFAH.S5AMN / S5AMC.KR | ○ | — | ○ | — | — | — | — | ○ | — | — | — | — | — | ○ |
 | 쏘나타 | PHEV · LFAP.S5AMC.KR | ○ | — | ○ | — | — | — | — | ○ | — | — | — | — | — | ○ |
 | 아반떼 | ADAS.S5AMN / S5AMC.KR | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | ○ | — | — | — | ○ | ○ |

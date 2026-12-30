@@ -11,7 +11,7 @@ public final class UnitIdentityTest {
         for(int i=0;i<Models.ROWS.length;i++){
             String[] row=Models.ROWS[i];
             String model=row[2];
-            Maker expected=model.contains(".S5AM")?Maker.MOBIS:Maker.LG;
+            Maker expected=model.contains(".S5AM")?Maker.MOBIS:model.contains(".S5AL")?Maker.LG:Maker.UNKNOWN;
             Facts f=new Facts();
             f.model=model.toLowerCase(java.util.Locale.US);
             UnitIdentity id=new UnitIdentity(f);
@@ -27,12 +27,47 @@ public final class UnitIdentityTest {
             for(String code:row[3].split(" / ")){
                 f=new Facts();f.product=code.toLowerCase(java.util.Locale.US)+"_kr";
                 id=new UnitIdentity(f);
-                assert id.known()&&id.code.equals(code)&&id.maker==Maker.UNKNOWN:code;
+                assert id.known()&&!id.exactModel&&id.maker==Maker.UNKNOWN:code;
                 boolean found=false;
                 for(int candidate:id.candidates)if(candidate==i)found=true;
                 assert found:code;
+                f.model=model;
+                id=new UnitIdentity(f);
+                assert id.exactModel&&id.code.equals(code)&&id.model().equals(model):model+" "+code;
             }
         }
+    }
+    private static void sharedCodes(){
+        Facts f=new Facts();f.product="ad_kr";
+        UnitIdentity id=new UnitIdentity(f);
+        assert id.known()&&id.candidates.length==3&&id.model().isEmpty()&&id.code.equals("AD");
+        f.device="daudioplus_ad_kr";
+        id=new UnitIdentity(f);
+        assert id.candidates.length==2&&id.maker==Maker.MOBIS;
+        for(int index:id.candidates)assert Models.ROWS[index][4].equals("standard");
+        f.device="koecn";
+        id=new UnitIdentity(f);
+        assert id.model().equals("ADAS.S5ALN.KR")&&!id.exactModel&&id.maker==Maker.LG;
+        f.product="ae_hev_kr";
+        assert new UnitIdentity(f).code.equals("AE_HEV");
+        f.device="daudioplus";
+        assert new UnitIdentity(f).code.equals("AEHEV");
+        f=new Facts();f.product="jfhev_kr";
+        id=new UnitIdentity(f);
+        assert id.candidates.length==3&&id.code.isEmpty()&&id.model().isEmpty();
+        f.info1="JFCH";f.info2="S5ALC.KR";
+        assert new UnitIdentity(f).code.equals("JF_HEV_PE");
+        f=new Facts();f.product="yg_kr";f.info1="YGCS";f.info2="S5ALN";
+        id=new UnitIdentity(f);
+        assert id.exactModel&&id.model().equals("YGCS.S5ALN.KR")&&id.code.equals("YG_18MY");
+        f=new Facts();f.product="rj_kr";
+        id=new UnitIdentity(f);
+        assert id.candidates.length==3&&id.code.equals("RJ")&&id.model().isEmpty();
+        f.info1="RJBS";f.info2="P5BLC.KR";
+        id=new UnitIdentity(f);
+        assert id.vehicle().equals("Kia K9")&&id.exactModel&&id.maker==Maker.UNKNOWN;
+        f.info2="S5ALN";
+        assert new UnitIdentity(f).conflict;
     }
     public static void main(String[] args){
         UiText.configure("ko","ko");
@@ -62,7 +97,7 @@ public final class UnitIdentityTest {
         id=new UnitIdentity(f);
         assert id.vehicle().equals("Kia K5")&&id.code.equals("JF_PE")&&id.maker==Maker.LG;
         f.product2="jf_kr";id=new UnitIdentity(f);
-        assert id.known()&&id.model().isEmpty()&&id.code.isEmpty()&&id.candidates.length==2;
+        assert id.known()&&id.model().isEmpty()&&id.code.isEmpty()&&id.candidates.length==7;
         f.product2="BD19MY";id=new UnitIdentity(f);
         assert id.vehicle().equals("Kia K3")&&id.code.equals("BD_19MY");
         f=new Facts();f.lgLibrary=true;
@@ -83,6 +118,7 @@ public final class UnitIdentityTest {
         f=new Facts();f.info1="TQAS";f.info2="S5AMN.D5KR";
         id=new UnitIdentity(f);assert id.known()&&id.exactModel&&id.code.isEmpty();
         catalogue();
+        sharedCodes();
         System.out.println("PASS: automatic vehicle and head-unit labels, all model codes, ambiguity and conflicts");
     }
 }

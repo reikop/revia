@@ -3,8 +3,9 @@
 [한국어](../README.md) · [English](../README_en.md)
 
 - [설치 방법과 호환성 · Installation and compatibility](../INSTALL.md)
+- [차종별 엔지니어링 모드 · Engineering mode by model](ENGINEERING.md)
 - [차종·내비 모델명 검색](https://reikop.github.io/revia/#support) · [Model search](https://reikop.github.io/revia/?lang=en#support)
-- [국내 표준형 5세대 83개 내비 모델 · Korean Standard Gen5 catalogue](GEN5_MODELS.md)
+- [국내 5세대 내비 110개와 신호 지원 현황 · Korean Gen5 models and signal support](GEN5_MODELS.md)
 - [GPS 0.1.3 시험 앱과 차종·제조사 판별](GPS.md) · [GPS and automatic identification](GPS.md#english)
 - [자동 게이지와 차량 데이터 · Auto gauges and vehicle data](VEHICLE_DATA.md)
 - [신호 시험에서 읽을 수 있는 항목 · Readable signals](SIGNALS.md) · [차종별 비교 · Compare models](https://reikop.github.io/revia/#support)

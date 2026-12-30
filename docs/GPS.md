@@ -4,7 +4,9 @@
 
 **통합 REVIA 1.3.0**의 비JSN 전체 조망에서 GPS 계기판을 열 수 있습니다. [독립 GPS 시험 앱 0.1.3](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk)는 별도로 설치합니다. 공통 신호 판별 코드를 갱신했으며 독립 앱에서 엔진 수신은 직접 시작해야 합니다. 실차 검증은 아직 끝나지 않았습니다.
 
-국내 현대 14개·기아 12개 차종군에서 내비 모델명 83개를 선택할 수 있습니다. [현대](https://update.hyundai.com/KR/KO/updateNoticeView/software-version)·[기아](https://update.kia.com/KR/KO/updateNoticeView/software-version)의 2026-12-26 국내 표준형 5세대 목록을 기준으로 같은 모델명을 합쳤습니다. 5세대 와이드, 경제형, 고급형과 해외 사양은 집계에서 제외했습니다. 같은 차명이라도 연식·트림에 따라 내비가 달라집니다.
+공개된 REVIA 1.3.0과 GPS 0.1.3의 판별 목록은 국내 표준형 5세대 83개입니다. **현재 소스의 GPS 계기판과 PC 판별 도구**는 경제형 22개와 고급형 5개를 더해 현대·기아 각 15개 차종군의 모델명 110개를 구분합니다. [현대](https://update.hyundai.com/KR/KO/updateNoticeView/software-version)·[기아](https://update.kia.com/KR/KO/updateNoticeView/software-version)의 국내 5세대 목록에서 같은 모델명을 합쳤습니다. 5세대 와이드와 해외 사양은 제외했습니다.
+
+같은 차량 코드라도 내비 사양이 다를 수 있습니다. 예를 들어 아반떼 AD에는 표준형과 경제형이 모두 있습니다. 차종 선택 화면에서 순정 내비의 모델명과 사양을 함께 확인하세요. 넥쏘와 K9의 고급형 모델명만으로 내비 제조사나 Android 설치 가능 여부를 판단하지 않습니다.
 
 ### 차종과 내비 제조사 자동 판별
 
@@ -69,7 +71,7 @@ The app starts with **Auto-detect**. Vehicle and head unit maker are identified 
 
 The [read-only PC tool](../scripts/identify_vehicle.py) takes a local properties file or an explicitly selected, authorized ADB device. Use the commands above with `--lang en`. It requires Python 3 and JDK 17. Never share a full property dump.
 
-The [83 Korean Standard Gen5 model labels](GEN5_MODELS.md) span 26 families. A detected or manually selected label only affects the display. It does not select a decoder or authorize updates. Wide and other generations are outside this list.
+The published REVIA 1.3.0 and GPS 0.1.3 builds identify 83 Korean Standard Gen5 models. The GPS dashboard and PC tool in the current source add 22 Economy and 5 Premium models, covering [110 head units in 30 families](GEN5_MODELS.md). Wide Gen5 and export units are excluded. Check the exact model and type when several units share a vehicle code, as on the Avante AD. Premium NEXO and K9 labels alone cannot establish the manufacturer or Android compatibility. Model selection affects display only and leaves signal decoding and update eligibility unchanged.
 
 ![Emulator with mock Kia K5 product fields and simulated GPS](images/gps-en.png)
 
