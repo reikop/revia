@@ -2,7 +2,7 @@
 
 [모델별 조사 결과 / All 110 models](GEN5_MODELS.md) · [차종 검색 / Find your model](https://reikop.github.io/revia/#support) · [설치 안내 / Installation](../INSTALL.md)
 
-**국내 더 뉴 쏘렌토의 엔지니어링 모드 진입 동작은 미확인입니다.** 벨로스터 N과 같은 방법이 통한다거나 쏘렌토 전용 방법이 따로 있다고 확인할 근거가 부족합니다.
+**쏘렌토에서 기존 방법으로 진입하지 못했다는 제보가 있습니다.** 제보 차량의 연식과 내비 모델명은 미확인입니다. 국내 더 뉴 쏘렌토 UM 5세대에서 확인된 대체 동작은 아직 없습니다. [쏘렌토 조사 결과](#sorento)에서 내비 모델명을 대조하세요.
 
 2026-12-30에 국내 30개 차종군의 내비 모델 110개를 조사했습니다. [현대 차종 목록](https://update.hyundai.com/KR/KO/updateNoticeView/software-version)과 [기아 차종 목록](https://update.kia.com/KR/KO/updateNoticeView/software-version)에서 차종·사양을 확인하고 배포 목록 117개 조합을 대조했습니다. 설정 앱을 대조한 범위와 실차에서 확인한 범위는 구분합니다.
 
@@ -10,7 +10,7 @@
 
 ### Sorento
 
-[기아 표준형 5세대 설명서](https://ownersmanual.kia.com/ivi/STD_GEN5/AVNT/KOR/Korean/general.html)에서 확인되는 경로는 SW 정보 화면까지입니다.
+[기아 표준형 5세대 설명서](https://ownersmanual.kia.com/ivi/STD_GEN5/AVNT/KOR/Korean/general.html)는 **SETUP → 일반 → SW 정보/업데이트**와 **SETUP → 일반 → 시스템 정보 → 저장 공간**을 별도 화면으로 안내합니다. 설명서의 화면 예시는 K7 계열이며 두 화면에서 엔지니어링 모드를 여는 조작은 안내하지 않습니다.
 
 | 국내 쏘렌토 | 내비 모델명 | 확인 범위 |
 | --- | --- | --- |
@@ -20,11 +20,13 @@
 | 더 뉴 쏘렌토 UVO · UM_19MY | `UMBS.S5ALC.KR`, `UMCS.S5ALC.KR` | 표준형 5세대. 진입 동작 미확인 |
 | 쏘렌토 MQ4의 5W 사양 | 플랫폼에 5W 표시 | 별도 세대. 이 안내의 대상에서 제외 |
 
-일반형과 UVO는 배포 파일이 다릅니다. 이 사실만으로 터치 순서가 다르다고 판단할 수 없습니다. [네덜란드 쏘렌토 사용자 사례](https://www.kiaclub.nl/topic/23704-engineering-mode-probleem-kia-sorento/)도 2017년형과 2018년형 GT-Line에서 결과가 달랐다고 전하지만 국내 4개 모델명과 대응하지 않습니다.
+**순정 배포본 대조**　국내 일반형 1종과 UVO 3종의 배포 목록을 확인하고 서로 다른 LG 패키지 2개를 받았습니다. 각 목록에 별도로 실린 내비 APK는 실제로도 0바이트였습니다. 순정 설정 앱의 실행 코드는 확보하지 못했습니다.
+
+**UVO의 단서**　세 모델 모두 국내 K3 UVO와 같은 시스템 패키지를 받습니다. [K3 설정 앱 분석 기록](https://github.com/qlazzarus/stinger-native/blob/2e2a7031826bc9dab33e58ccc97f7adb138ccab8/docs/STINGER_NATIVE_RESEARCH_HANDOFF.md#L1756-L1784)에 따르면 터치 입력을 8초 동안 집계하고 일부 경로는 오디오 모드와 음량도 확인합니다. [원본과 분석 이미지의 관계](https://github.com/qlazzarus/stinger-native/blob/2e2a7031826bc9dab33e58ccc97f7adb138ccab8/docs/STINGER_NATIVE_RESEARCH_HANDOFF.md#L2344-L2356)는 확인되지 않았습니다. 쏘렌토의 터치 위치와 순서, 음량 조건은 이 기록만으로 정할 수 없습니다. 일반형은 별도 패키지입니다.
 
 **화면 제목을 먼저 확인하세요.** [국내 스팅어 UVO 사례](https://www.clien.net/service/board/cm_car/17522599)의 작성자는 본문에서 도착한 화면이 Dealer Mode였다고 설명합니다. 이 화면을 Engineering Mode로 간주하거나 다른 모드의 명령을 입력하지 마세요.
 
-For Korean Sorento UM units, the four S5AL models above have a documented route to **All menus → Settings → General → SW Info/Update**. The next gesture remains unconfirmed. Standard and UVO packages differ. That alone does not establish a different gesture. Check the screen title carefully. Dealer Mode is a separate menu. The older S4AM, MQ4 Wide and overseas examples do not establish a procedure for these four models.
+Kia documents **SETUP → General → SW Info/Update** and **General → System info → Storage** as separate screens. The three Korean Sorento UM UVO models share a download with the Korean K3 UVO. The non-UVO unit has a different package. The separately listed navigation APK was empty. We could not inspect the Sorento Settings code. A K3 report describes an eight-second input window and audio checks on one path. Neither the tap locations nor the audio conditions are verified on a Sorento. Check the screen title. Dealer Mode is a separate menu.
 
 ### STDGEN5
 
