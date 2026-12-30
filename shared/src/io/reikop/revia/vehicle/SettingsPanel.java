@@ -1,5 +1,5 @@
 // REVIA © 2026 reikop — https://github.com/reikop/revia
-// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+// Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 package io.reikop.revia.vehicle;
 
 import io.reikop.revia.i18n.UiText;
@@ -571,7 +571,7 @@ public final class SettingsPanel {
         String[] lines={
             UiText.t("차량이 이미 받는 데이터를 읽기만 합니다. 차량에 아무것도 보내지 않습니다."),
             "REVIA © 2026 reikop — https://github.com/reikop/revia",
-            UiText.t("GPLv3 · 수정 및 재배포 가능 · 무보증"),
+            UiText.t("개인 사용 무료 · 판매·유료 설치·재배포 금지"),
             UiText.t("원작: reikop/veloster-n-dashboard (MIT)"),
             UiText.t("플로팅 창 · 설정 백업 · 기록실 · 테마 · 화면 목록:"),
             "   "+UiText.t("sung9155/i30-pd-dashboard (i30 PD 포팅, MIT)에서 가져와 REVIA에 맞춤"),

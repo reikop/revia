@@ -1,5 +1,5 @@
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 # Version tags publish the signed car update and its checksums. Manual runs build a test update.
 # REVIA has its own signing key. No deployment to the original project or web service.
 name: Release
@@ -74,7 +74,7 @@ jobs:
             echo
             echo "[이 빌드의 소스 / Source for this build]($BASE/archive/$GITHUB_SHA.zip) · [빌드와 의존성 / Build and dependencies]($BASE/blob/$GITHUB_SHA/docs/BUILD.md)"
             echo
-            echo "[GPLv3]($BASE/blob/$GITHUB_SHA/LICENSE) · [저작자 표시 / Attribution]($BASE/blob/$GITHUB_SHA/ATTRIBUTION.md) · [외부 자료 / Third-party notices]($BASE/blob/$GITHUB_SHA/NOTICE.md)"
+            echo "[라이선스 / License]($BASE/blob/$GITHUB_SHA/LICENSE) · [외부 자료 / Third-party notices]($BASE/blob/$GITHUB_SHA/NOTICE.md)"
           } >> "$NOTES"
           gh release create "$GITHUB_REF_NAME" --verify-tag "${FILES[@]}" --title "v$V" --notes-file "$NOTES" --latest
   reproduce:

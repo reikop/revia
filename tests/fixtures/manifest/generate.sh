@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 # Regenerate manifest-only test inputs with aapt2 and an Android platform jar.
 set -euo pipefail
 cd "$(dirname "$0")"

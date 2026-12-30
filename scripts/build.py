@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """Build an unsigned API17 APK from public sources. Never connects to a vehicle."""
 import argparse
 import hashlib
@@ -29,8 +29,7 @@ def executable(value):
 
 def legal_files(app):
     files = {
-        "GPL-3.0.txt": "LICENSE",
-        "ATTRIBUTION.md": "ATTRIBUTION.md",
+        "LICENSE.txt": "LICENSE",
         "NOTICE.md": "NOTICE.md",
         "MIT-Veloster-N-and-i30-PD.txt": "third_party/veloster-n-dashboard/LICENSE",
     }

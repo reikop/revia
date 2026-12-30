@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // REVIA © 2026 reikop — https://github.com/reikop/revia
-// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+// Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 // Read-only metadata for the owner's cloud notification task. Never returns reports or receipt IDs.
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');

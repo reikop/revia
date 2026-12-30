@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """선택한 사양의 CAN 원문, 마이컴 메시지, C7 프레임과 LG IVI 데이터를 오프라인으로 대조한다."""
 import argparse
 import csv

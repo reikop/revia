@@ -10,7 +10,7 @@ You do **not** need to download or install OEM firmware to build the public app 
 
 ## 1. Obtain the original package with nudl
 
-[nudl](https://github.com/chenxiaolong/nudl) is an open-source, unofficial downloader for the publicly available HMG update catalog. Its license is GPL-3.0-only. This does not make the downloaded OEM firmware MIT/GPL software; REVIA has its own GPLv3 terms.
+[nudl](https://github.com/chenxiaolong/nudl) is an open-source, unofficial downloader for the publicly available HMG update catalog. Its license is GPL-3.0-only. This does not make the downloaded OEM firmware GPL software; REVIA has its own [license](../LICENSE).
 
 Get an appropriate executable from [nudl releases](https://github.com/chenxiaolong/nudl/releases), then put it on your PATH. In our retained research, the source revision was [`f278391851f52b7b79687317de7940b3e739c000`](https://github.com/chenxiaolong/nudl/tree/f278391851f52b7b79687317de7940b3e739c000). Select a tool release supported by your OS; the current release is not necessarily that historical revision.
 

@@ -1,5 +1,5 @@
 // REVIA © 2026 reikop — https://github.com/reikop/revia
-// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+// Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 package io.reikop.revia;
 
 import android.app.Activity;
@@ -31,7 +31,7 @@ public final class LegalNotices {
         header.setTextSize(15);
         header.setPadding(16, 12, 16, 10);
         header.setText("REVIA © 2026 reikop\nhttps://github.com/reikop/revia\n"
-                + UiText.t("GPLv3 · 수정 및 재배포 가능 · 무보증"));
+                + UiText.t("개인 사용 무료 · 판매·유료 설치·재배포 금지"));
         new AlertDialog.Builder(activity)
             .setCustomTitle(header)
             .setItems(files, new DialogInterface.OnClickListener() {

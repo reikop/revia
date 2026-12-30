@@ -1,6 +1,6 @@
 """Run the production API 17 counter and queue against an isolated preference store."""
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 from pathlib import Path
 import json
 import subprocess

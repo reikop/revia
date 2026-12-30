@@ -195,6 +195,6 @@ My Apps screenshots come from an emulator. Playback effects and brightness contr
 
 **REVIA © 2026 reikop — https://github.com/reikop/revia**
 
-REVIA is licensed under [GNU GPL version 3 only](LICENSE) with the [section 7(b) attribution term](ATTRIBUTION.md). Preserve the credit above and identify your changes and their dates when distributing modified versions. If you distribute binaries, provide recipients with the complete Corresponding Source for that version, including build and installation scripts, under section 6.
+REVIA is free for personal use, and you may change it privately for your own car. Selling it, installing it for payment and redistributing original or changed copies are not permitted. See the [license](LICENSE) for the full terms.
 
-Read the notices offline under **Settings → About → Licenses** or **My Apps → Help → Licenses**. Prior MIT grants remain in effect. Map data, fonts and logos have [separate terms](NOTICE.md). REVIA is independent of Hyundai and Kia.
+Read the notices offline under **Settings → About → Licenses** or **My Apps → Help → Licenses**. Versions published earlier under GPLv3 or MIT keep those terms. Map data, fonts and logos have [separate terms](NOTICE.md). REVIA is independent of Hyundai and Kia.

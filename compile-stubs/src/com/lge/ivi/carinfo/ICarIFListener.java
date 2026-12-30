@@ -1,5 +1,5 @@
 // REVIA © 2026 reikop — https://github.com/reikop/revia
-// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+// Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 package com.lge.ivi.carinfo;
 
 /** Compile-time signatures only. No Binder transactions are implemented or packaged here. */

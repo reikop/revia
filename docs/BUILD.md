@@ -63,9 +63,9 @@ bash scripts/build_full_release.sh
 
 The last line prints the verified folder. The script compares both embedded APKs in all four installers with the signed USB bundle, verifies the phone and standalone GPS signatures and writes one checksum list for all seven downloads. The v1.0.0, v1.1.0, v1.2.0 and v1.3.0 full releases are signed locally on macOS and have no GitHub Actions build attestation. Publishing is separate.
 
-## 대응 소스 · Corresponding Source
+## 빌드한 소스 · Source for a build
 
-실행 파일과 동일한 커밋의 소스를 사용하세요. 릴리즈 본문에 해당 커밋의 소스 ZIP과 빌드 안내를 함께 게시합니다. [제7조 b항 고지](../ATTRIBUTION.md)와 [외부 자료](../NOTICE.md)의 개별 조건도 확인하세요. 소스 ZIP에는 아래 Java 라이브러리의 빌드된 JAR 파일이 들어갑니다. 라이브러리의 원본 소스도 같은 버전으로 보존해 제공해야 합니다.
+실행 파일과 동일한 커밋의 소스를 사용하세요. 릴리즈 본문에 해당 커밋의 소스 ZIP과 빌드 안내를 함께 게시합니다. [라이선스](../LICENSE)와 [외부 자료](../NOTICE.md)의 개별 조건도 확인하세요. 소스 ZIP에는 아래 Java 라이브러리의 빌드된 JAR 파일이 들어갑니다. 라이브러리의 원본 소스도 같은 버전으로 보존해 제공해야 합니다.
 
 Use the source ZIP linked with the binary for the exact revision. The APK build uses the pinned Java libraries below. These links point to their matching Maven source archives.
 
@@ -74,4 +74,4 @@ Use the source ZIP linked with the binary for the exact revision. The APK build 
 - [failureaccess 1.0.1](https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1-sources.jar)
 - [Native HTTPS helper source versions, URLs and notices](../third_party/vnnet/THIRD_PARTY_NOTICES.txt)
 
-For redistribution, keep equivalent source access available for as long as required by [GPLv3 section 6](../LICENSE). Check the rights and source materials for each dependency and each asset before shipping an APK. A source-only publication does not verify the suitability of the combined binary for distribution.
+The [license](../LICENSE) does not permit redistribution. Before publishing an official APK, check the rights and source materials for each dependency and each asset. A source-only publication does not verify the suitability of the combined binary for distribution.

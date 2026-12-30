@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 # Build the two API17 APKs and the three OTA release assets on Linux.
 # Requires JDK 17, python3, openssl, ANDROID_HOME (build-tools 34.0.0)
 # and UPDATE_KEY (the private USB/OTA signing key, PEM, outside the repo).

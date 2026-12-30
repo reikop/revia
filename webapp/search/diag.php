@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // REVIA © 2026 reikop — https://github.com/reikop/revia
-// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+// Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 // Vehicle data (AnalysisLog.java) and Bluetooth diagnostics (DiagReport.java). With the phone's internet the navi posts the whole deflated report
 // itself (X-N-Diag: v1 <id>, no Origin). Without it the navi shows QR pages whose fragment holds
 // "<id>.<page>.<pages>.<base64url deflate>": GET is the page the phone's camera opens; it keeps the

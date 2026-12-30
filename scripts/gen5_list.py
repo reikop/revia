@@ -1,5 +1,5 @@
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """Generate the offline model selector and reference table independently from signal/OTA eligibility."""
 import json
 import re
@@ -37,7 +37,7 @@ def generate(check, stale):
     if not records:
         raise ValueError('Missing vehicles')
     java = '''// REVIA © 2026 reikop — https://github.com/reikop/revia
-// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+// Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 // Generated from docs/gen5.json. Display labels only, never a decoder or update target.
 package io.reikop.revia.common;
 

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // REVIA © 2026 reikop — https://github.com/reikop/revia
-// GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+// Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 // Optional usage counts only. Never join these records to diagnostics, PAN or rankings.
 ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Seoul');

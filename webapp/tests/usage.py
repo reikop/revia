@@ -1,6 +1,6 @@
 """Exercise the statistics endpoint locally without sending any samples to production."""
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from http.client import HTTPConnection

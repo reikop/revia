@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """Read package, versionCode and versionName from an APK's binary AndroidManifest.xml, and write the installers'
 bundle manifest (bundle.txt). No Android SDK needed.
 

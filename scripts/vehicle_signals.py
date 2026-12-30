@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """Build the offline signal comparison and Markdown tables from per-vehicle CSVs."""
 import argparse
 import csv

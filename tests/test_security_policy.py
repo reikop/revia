@@ -1,5 +1,5 @@
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """The security claims in SECURITY.md, checked on every push: each app's Android permissions are exactly the listed
 ones, local PAN sockets are isolated from native updates and privileged helpers are explicitly listed. Changing any of this fails CI until SECURITY.md and this list are updated together, in public."""
 import re

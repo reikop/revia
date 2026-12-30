@@ -10,7 +10,7 @@
 
 ## 1. nudl로 원본 확보하기
 
-[nudl](https://github.com/chenxiaolong/nudl)은 공개 HMG 업데이트 목록을 이용하는 비공식 오픈소스 다운로더이며 GPL-3.0-only 라이선스입니다. 다운로드한 제조사 펌웨어의 권리와, REVIA의 GPLv3는 각각 별개입니다.
+[nudl](https://github.com/chenxiaolong/nudl)은 공개 HMG 업데이트 목록을 이용하는 비공식 오픈소스 다운로더이며 GPL-3.0-only 라이선스입니다. 다운로드한 제조사 펌웨어의 권리와, REVIA의 [라이선스](../LICENSE)는 각각 별개입니다.
 
 [nudl 릴리스](https://github.com/chenxiaolong/nudl/releases)에서 운영체제에 맞는 실행파일을 받아 PATH에 둡니다. 조사 당시 보관한 소스 커밋은 [`f278391851f52b7b79687317de7940b3e739c000`](https://github.com/chenxiaolong/nudl/tree/f278391851f52b7b79687317de7940b3e739c000)입니다. 현재 배포 버전이 이 커밋과 같다고 가정하지 않습니다.
 

@@ -1,5 +1,5 @@
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """Exercise the quick-entry service and boot receivers with a small Android lifecycle harness.
 
 This tests Java control flow, not Android rendering, permission enforcement, OEM

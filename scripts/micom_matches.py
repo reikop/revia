@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # REVIA © 2026 reikop — https://github.com/reikop/revia
-# GPL-3.0-only with section 7(b) terms in ATTRIBUTION.md.
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """로컬 마이컴 전체 파일의 크기와 SHA-256을 비교한다. 차량 호환성은 판정하지 않는다."""
 import argparse
 import csv
