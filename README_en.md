@@ -80,7 +80,7 @@ The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used sim
 
 We recommend keeping your navigation firmware up to date.
 
-While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus units. Select the exact market and head unit from the [trial table for 11 Korean and 5 export models](docs/compatibility/signals/TRIAL.md). **Signal details** pairs each live reading with its address. Of 39 configurations, 38 have a C7 speed input to try. Manual selections take precedence over automatic detection. [Instructions](docs/VEHICLE_DATA.md#english) · [Compare addresses](docs/compatibility/signals/README.md)
+While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus units. Select the exact market and head unit from the [trial table for 11 Korean and 5 export models](docs/SIGNALS.md). **Signal details** pairs each live reading with its address. Of 39 configurations, 38 have a C7 speed input to try. Manual selections take precedence over automatic detection. [Instructions](docs/VEHICLE_DATA.md#english) · [Compare models](https://reikop.github.io/revia/?lang=en#support)
 
 ![Tucson TL signal details with synthetic data](docs/images/gen5-details-en.png)
 

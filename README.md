@@ -80,7 +80,7 @@ i30 PD는 공개 주행 기록을 재생했고 JS·AD PE·TL FL·QX는 모의 �
 
 내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다.
 
-호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 여세요. [국내 11개·해외 5개 차종의 시험표](docs/compatibility/signals/TRIAL.md)에서 지역과 내비 사양이 맞는 항목을 선택하면 **신호 상세**에서 수신값과 주소를 함께 볼 수 있습니다. 39개 분석 사양 중 38개에서 C7 속도 입력을 시험할 수 있습니다. 자동 게이지와 별개로 직접 선택한 입력을 우선합니다. [사용법](docs/VEHICLE_DATA.md) · [주소 비교](docs/compatibility/signals/README.md)
+호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 여세요. [국내 11개·해외 5개 차종의 시험표](docs/SIGNALS.md)에서 지역과 내비 사양이 맞는 항목을 선택하면 **신호 상세**에서 수신값과 주소를 함께 볼 수 있습니다. 39개 분석 사양 중 38개에서 C7 속도 입력을 시험할 수 있습니다. 자동 게이지와 별개로 직접 선택한 입력을 우선합니다. [사용법](docs/VEHICLE_DATA.md) · [차종별 비교](https://reikop.github.io/revia/#support)
 
 ![합성 입력으로 시험한 쏘나타 LF HEV의 신호 상세](docs/images/gen5-details-ko.png)
 

@@ -5,13 +5,6 @@ import json
 import re
 from pathlib import Path
 
-try:
-    from scripts.gen5_compare import payload
-except ModuleNotFoundError as exc:
-    if exc.name != 'scripts':
-        raise
-    from gen5_compare import payload  # python3 scripts/vehicle_list.py
-
 ROOT = Path(__file__).resolve().parents[1]
 BRANDS = {'hyundai': ('현대', 'Hyundai', 'M'), 'kia': ('기아', 'Kia', 'L')}
 
@@ -29,6 +22,21 @@ def entries(rows):
                 raise ValueError('Invalid vehicle codes')
             seen.add(model)
             yield ko+' '+row['ko'], en+' '+row['en'], model, ' / '.join(codes)
+
+
+def comparison(records):
+    """The published summary holds item names and availability only. Detailed analysis is kept elsewhere."""
+    data = json.loads((ROOT / 'docs/signals.json').read_text(encoding='utf8'))
+    keys = [key for _, _, group in data['groups'] for key in group]
+    if sorted(keys) != sorted(data['labels']) or not set(data['overview']) <= set(keys):
+        raise ValueError('Review signal labels')
+    catalog = {r[2] for r in records}
+    for model, row in data['models'].items():
+        if 'region' not in row and model not in catalog:
+            raise ValueError('Unknown model ' + model)
+        if not set(row['values']) <= set(keys) or not set(row['values'].values()) <= {'app', 'raw', 'off', 'check', 'test', 'no'}:
+            raise ValueError('Invalid signal state for ' + model)
+    return data
 
 
 def generate(check, stale):
@@ -70,7 +78,7 @@ final class Models {
     if page.count(marker) != 1:
         raise ValueError('Missing or duplicate signal data')
     pos = page.index(marker) + len(marker)
-    data = json.dumps(payload(records), ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    data = json.dumps(comparison(records), ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     page = page[:pos] + data + page[page.index('</script>', pos):]
     for rel, content in [('docs/index.html', page), ('shared/src/io/reikop/revia/common/Models.java', java), ('docs/GEN5_MODELS.md', '\n'.join(md)+'\n')]:
         path = ROOT / rel

@@ -1,3 +1,0 @@
-﻿package,version,unit,manifest,manifest_version,manifest_bytes,manifest_sha256,rows,micom_total,micom_model,micom_model_ids,upgrade_id,upgrade_bytes,upgrade_crc32
-i30_2016_Bluelink,PD.KOR.SOP.V141.260114.STD_H,PDAS.S5AMC.KR,i30_2016_Bluelink.ver,PD.KOR.SOP.V141.260114.STD_H,37916,def0a15486ab5ed69d9fc90f9996f60e81b5f8e519c1998eb69b4fe4efe635e6,427,8,2,349160 349199,,,
-i30_2016,PD.KOR.SOP.V141.260114.STD_M,PDAS.S5AMN.KR,i30_2016.ver,PD.KOR.SOP.V141.260114.STD_M,31297,01552b571740498c1362df5ceef7782b8c9bdac5f871a7a44a3f322b78914df0,393,5,2,349247 349268,,,

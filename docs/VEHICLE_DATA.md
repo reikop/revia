@@ -15,7 +15,7 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 엽니다. 처음에는 C7 사양을 선택하지 않은 상태입니다. 선택은 내비 제품별로 저장되며 계기판을 켜거나 보고서를 전송하지 않습니다. 벨로스터 N의 기존 전용 경로와 K7 LG 차량 신호는 그대로 유지됩니다.
 
 1. **차종이 목록에 없어도** 순정 속도 서비스가 있고 전달 단위를 확인했다면 **속도 입력 → 순정 속도 · km/h** 또는 **mph**를 선택합니다. mph 값은 km/h로 환산합니다. 단위를 모르면 임의로 선택하지 마세요.
-2. **C7**에서 [차종·지역·내비 사양](compatibility/signals/TRIAL.md)이 모두 일치하는 항목을 선택합니다. 국내 11개 차종과 해외 5개 차종을 구분했습니다. 국내 사양이 없을 때 해외형을 대신 선택하지 마세요.
+2. **C7**에서 [차종·지역·내비 사양](SIGNALS.md)이 모두 일치하는 항목을 선택합니다. 국내 11개 차종과 해외 5개 차종을 구분했습니다. 국내 사양이 없을 때 해외형을 대신 선택하지 마세요.
 3. **속도 입력**에서 원하는 신호 한 가지를 고르고 **적용**을 누릅니다. 기본 C7 입력은 속도와 단위를 함께 읽는 **계기판 속도 · CLU11**입니다. 사양에 따라 **엔진 제어기 · EMS11** 또는 **변속기 제어기 · TCU12**를 선택할 수 있습니다. 두 제어기의 속도는 km/h입니다. 기존 선택이 새 사양에 없으면 자동으로 바뀌지 않습니다. 속도 입력을 다시 선택하세요.
 4. **신호 상세**에서 C7 하위 번호, CAN ID, 수신값과 단위를 순정 계기와 비교하세요. 사양에 따라 속도, RPM, 휠 속도, 페달, 스로틀 개도, 브레이크 압력, 횡·종가속, 조향각과 조향 속도, 요레이트, 변속 레버, 배터리 SOC·전압, 외기 온도가 표시됩니다. 순정 속도 서비스의 값은 시험 창에서만 비교하며 C7 상세 목록에 넣지 않습니다. 유효하지 않거나 1.5초 이상 지난 값은 시험 창에서 —로 표시합니다.
 5. **계기판 켜기**는 별도 선택입니다. 계기판과 플로팅 창은 같은 수신부를 사용합니다. 누적거리와 시동 스위치 코드는 시험 창에서만 확인합니다. 시동 코드를 엔진 가동이나 전기차 구동 가능 상태로 해석하지 않습니다. 시험을 중지하려면 두 입력을 **사용 안 함**으로 바꾸세요. 수집 일시 정지와 기록 삭제는 별도로 동작합니다.
@@ -91,7 +91,7 @@ The endpoint is live. Synthetic upload and duplicate handling have been tested. 
 
 The [K7 Economy and Standard view](compatibility/koecn.md#english) shows live LG signals without starting the 100-second collection or uploading analysis reports.
 
-**Manual signal selection in 1.3.0.** While parked, open **Vehicle data → Test signals**. Choose a factory speed service only if you know its unit. It works independently of C7. For C7 readings, choose the exact model, market and head unit from the [trial table](compatibility/signals/TRIAL.md). No profile is preselected.
+**Manual signal selection in 1.3.0.** While parked, open **Vehicle data → Test signals**. Choose a factory speed service only if you know its unit. It works independently of C7. For C7 readings, choose the exact model, market and head unit from the [trial table](SIGNALS.md). No profile is preselected.
 
 - **Speed source** uses one input at a time. The default C7 input reads **Cluster speed · CLU11** with its unit. Where available, choose **Engine controller · EMS11** or **Transmission controller · TCU12** for a direct km/h reading. If your saved source is unavailable after a profile change, select another source manually. Of the 39 configurations, only the Ioniq AE EV lacks a documented C7 speed input.
 - **Signal details** shows each selected C7 reading with its slot and CAN ID. Compare it with the factory gauges. Depending on the profile, additional readings include accelerator and throttle position, lateral and longitudinal acceleration, steering rate, yaw rate, shift lever position, battery SOC and voltage, and ambient temperature. Unavailable readings and samples aged 1.5 seconds or more show a dash. Odometer and ignition switch codes are preview-only. A switch code does not indicate that the engine is running.

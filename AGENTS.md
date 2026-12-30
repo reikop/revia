@@ -20,5 +20,6 @@
 
 ## 차량별 분석 기록과 정리
 
-- 차량 한 대의 분석을 마칠 때마다 [차량별 신호 기록 절차](docs/compatibility/signals/WORKFLOW.md)에 따라 확인한 신호·주소·단위·검증 범위를 기록하고 비교표를 다시 생성한다.
+- 파일 오프셋, RAM 주소, 읽기 함수 표, CAN 후보와 근거 문서는 비공개 저장소 `reikop/revia-signals`(로컬 `../revia-signals`)에만 기록한다. 이 공개 저장소의 파일, 커밋 메시지, 이슈와 릴리즈에 상세 값을 적지 않는다.
+- 차량 한 대의 분석을 마칠 때마다 그 저장소의 `docs/compatibility/signals/WORKFLOW.md`에 따라 기록하고 `python3 scripts/publish.py`로 `docs/signals.json`, `docs/SIGNALS.md`와 `Gen5Profiles.java`를 갱신한다. 이어서 여기에서 `python3 scripts/vehicle_list.py`를 실행한다.
 - 차량별 임시 작업은 `build/vehicle-work/<id>/`로 분리한다. 기록과 검증이 끝나면 해당 차량의 임시 디스크, 추출물, 시험 산출물과 로그를 삭제한다. 원본 보관은 사용자의 지시를 따르고 다른 차량의 자료와 공유 도구는 유지한다.

@@ -1,5 +1,0 @@
-﻿package,manifest_sha256,file,relative_path,id,bytes,crc32,sha256,reference
-i30_2016_Bluelink,def0a15486ab5ed69d9fc90f9996f60e81b5f8e519c1998eb69b4fe4efe635e6,pd-h-da,DAUDIOPLUS/kor/pd/update/micom/micom_sw.bin,349160,1048452,4F587488,43d331033751757ddc4b220840e0310c734ed467093ab40ab512de79ff0cc9a7,pd-h-da
-i30_2016_Bluelink,def0a15486ab5ed69d9fc90f9996f60e81b5f8e519c1998eb69b4fe4efe635e6,pd-h-std,STDGEN5/kor/hyundaiA/update/micom/pd/micom_sw.bin,349199,1048452,3A21BD54,78d7f940f6c470406fdc565f163255e3bfc348649b91ce4a5cf4c0ae847b5c78,pd-h-std
-i30_2016,01552b571740498c1362df5ceef7782b8c9bdac5f871a7a44a3f322b78914df0,pd-m-da,DAUDIOPLUS_M/kor/pd/update/micom/micom_sw.bin,349247,1048452,4F587488,43d331033751757ddc4b220840e0310c734ed467093ab40ab512de79ff0cc9a7,pd-h-da
-i30_2016,01552b571740498c1362df5ceef7782b8c9bdac5f871a7a44a3f322b78914df0,pd-m-std,STDGEN5/kor/hyundailowI/update/micom/pd/micom_sw.bin,349268,1048452,3A21BD54,78d7f940f6c470406fdc565f163255e3bfc348649b91ce4a5cf4c0ae847b5c78,pd-h-std

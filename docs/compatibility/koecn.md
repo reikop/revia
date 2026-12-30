@@ -2,15 +2,12 @@
 
 2017 K7 경제형과 2019 K7 표준형의 순정 Android 4.2.2 시스템을 대상으로 개발 중입니다. 두 사양의 내비 제품명은 `koecn`으로 같습니다. 실제 서비스가 제공하는 메시지와 필드를 구분합니다. 두 사양 모두 실차 통신과 센서 정확도는 검증 전입니다.
 
-[차량별 신호 비교](signals/README.md) · [경제형 주소와 변환식](signals/k7-economy-2017.md) · [파일 위치와 시험 화면](signals/evidence/k7-economy-2017/README.md)
-
-[표준형 주소와 변환식](signals/k7-standard-2019.md) · [표준형 분석 기록](signals/evidence/k7-standard-2019/README.md)
+[차종별 신호 비교](https://reikop.github.io/revia/#support)
 
 ## 사양별 차이
 
 | 항목 | 2017 경제형 | 2019 표준형 |
 | --- | --- | --- |
-| 차량 속도 | 0x8610 B3 | 0x8610 B3 |
 | 운전석 문 | cDriverDoorSwitch | cDRVDRSW |
 | 연료 부족 | cfCluLowFuelWarning | cfCluLowfuelWarning |
 | 계기판 밝기 | cluRheostatLevel | cluRheostatLvl |

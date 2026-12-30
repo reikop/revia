@@ -55,7 +55,7 @@
       id === 'YGCS.S5ALN.KR' ? t('표준형','Standard') : '';
     return {id, name, info, type, region, brand:en.split(' ')[0], variant,
       variants:variant.split(' / ').map(fold), terms:[ko,en,info,variant,type].map(fold),
-      values:record?.values, refs:record?.refs || []};
+      values:record?.values};
   }
   const items = Array.from(get('gen5-list').children, row => {
     const title = row.querySelector('span'), variant = row.querySelector('small').textContent;
@@ -197,13 +197,6 @@
       const th = el('th');
       th.scope = 'col';
       th.append(...nameBlock(item));
-      for (const [i,id] of item.refs.entries()) {
-        const ref = el('a', t('근거','Record')+(item.refs.length>1?' '+(i+1):'')+' ↗');
-        ref.href = 'https://github.com/reikop/revia/blob/main/docs/compatibility/signals/'+id+'.md';
-        ref.target = '_blank';
-        ref.rel = 'noopener';
-        th.append(ref);
-      }
       if (!item.values) th.append(el('small', t('자료 없음','No record')));
       header.append(th);
     }
