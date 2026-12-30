@@ -54,24 +54,171 @@
     "product": "koecn",
     "ko": "기아 K7 경제형 (2017)",
     "en": "Kia K7 Economy (2017)",
-    "status": "development"
+    "status": "development",
+    "models": [
+      "YGBS.S5ALN.KR"
+    ]
   },
   {
     "product": "koecn",
     "ko": "기아 K7 표준형 (2019)",
     "en": "Kia K7 Standard (2019)",
-    "status": "development"
+    "status": "development",
+    "models": [
+      "YGCS.S5ALN.KR"
+    ]
   },
   {
     "product": "koecn",
     "ko": "기아 더 뉴 쏘렌토 UM 일반형",
     "en": "Kia Sorento UM (Korea, non-UVO)",
-    "status": "development"
+    "status": "development",
+    "models": [
+      "UMAS.S5ALN.KR"
+    ]
   },
   {
     "product": "koecn",
     "ko": "기아 더 뉴 쏘렌토 UM UVO",
     "en": "Kia Sorento UM (Korea, UVO)",
-    "status": "development"
+    "status": "development",
+    "models": [
+      "UMAS.S5ALC.KR",
+      "UMBS.S5ALC.KR",
+      "UMCS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "현대 그랜드 스타렉스 TQ 경제형",
+    "en": "Hyundai Grand Starex TQ Economy",
+    "status": "development",
+    "models": [
+      "TQAS.S5ALN.KR",
+      "TQBS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "현대 아반떼 AD 경제형",
+    "en": "Hyundai Avante AD Economy",
+    "status": "development",
+    "models": [
+      "ADAS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "현대 아이오닉 하이브리드 경제형",
+    "en": "Hyundai IONIQ Hybrid Economy",
+    "status": "development",
+    "models": [
+      "AEAH.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 더 뉴 K3 YD 경제형",
+    "en": "Kia K3 YD Economy",
+    "status": "development",
+    "models": [
+      "YDAS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 K5 JF 경제형 (2017·2018)",
+    "en": "Kia K5 JF Economy (2017, 2018)",
+    "status": "development",
+    "models": [
+      "JFBS.S5ALN.KR",
+      "JFCS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 K5 하이브리드 경제형 (2016·2018)",
+    "en": "Kia K5 Hybrid Economy (2016, 2018)",
+    "status": "development",
+    "models": [
+      "JFAH.S5ALN.KR",
+      "JFBH.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 니로 하이브리드 경제형",
+    "en": "Kia Niro Hybrid Economy",
+    "status": "development",
+    "models": [
+      "DEAH.S5ALN.KR",
+      "DEBH.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 모닝 JA 경제형 (2017)",
+    "en": "Kia Morning JA Economy (2017)",
+    "status": "development",
+    "models": [
+      "JAAS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 스토닉 YB 경제형",
+    "en": "Kia Stonic YB Economy",
+    "status": "development",
+    "models": [
+      "YBAS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 스팅어 CK 표준형 UVO",
+    "en": "Kia Stinger CK Standard UVO",
+    "status": "development",
+    "models": [
+      "CKAS.S5ALC.KR",
+      "CKBS.S5ALC.KR",
+      "CKCS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 스포티지 QL 경제형 (2017)",
+    "en": "Kia Sportage QL Economy (2017)",
+    "status": "development",
+    "models": [
+      "QLBS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 더 뉴 쏘울 PS 경제형",
+    "en": "Kia Soul PS Economy",
+    "status": "development",
+    "models": [
+      "PSAS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 카니발 YP 경제형 (2017·2018)",
+    "en": "Kia Carnival YP Economy (2017, 2018)",
+    "status": "development",
+    "models": [
+      "YPAS.S5ALN.KR",
+      "YPBS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 더 뉴 카렌스 RP 경제형",
+    "en": "Kia Carens RP Economy",
+    "status": "development",
+    "models": [
+      "RPAS.S5ALN.KR"
+    ]
   }
 ]

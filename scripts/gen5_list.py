@@ -132,6 +132,24 @@ def family_table(groups, lang):
     return lines
 
 
+def lg_table(records, vehicles):
+    """Check each LG assignment against a complete model label, independent of runtime decoding."""
+    units = {model for _, _, model, _, _ in records if '.S5AL' in model}
+    seen = set()
+    lines = ['| 차종 / Vehicle | 내비 모델명 / Head unit |', '| --- | --- |']
+    for car in vehicles:
+        if car['product'] != 'koecn':
+            continue
+        models = car['models']
+        if (not models or not set(models) <= units or len(models) != len(set(models))
+                or seen.intersection(models)):
+            raise ValueError('Invalid or duplicate LG models for ' + car['ko'])
+        seen.update(models)
+        labels = ', '.join(f'`{model}`' for model in models)
+        lines.append(f"| {car['ko']} / {car['en']} | {labels} |")
+    return seen, lines
+
+
 def generate(check, stale):
     rows = json.loads((ROOT / 'docs/gen5.json').read_text(encoding='utf8'))
     groups = catalogue(rows)
@@ -139,6 +157,8 @@ def generate(check, stale):
     if not records:
         raise ValueError('Missing vehicles')
     signals = comparison(groups)
+    vehicles = json.loads((ROOT / 'docs/vehicles.json').read_text(encoding='utf8'))
+    lg_models, lg_rows = lg_table(records, vehicles)
     java = '''// REVIA © 2026 reikop — https://github.com/reikop/revia
 // Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 // Generated from docs/gen5.json. Display labels only, never a decoder or update target.
@@ -177,9 +197,10 @@ final class Models {
     items = []
     for ko, en, model, codes, kind in records:
         _, label, english = TYPES[kind]
+        product = ' data-product="koecn"' if model in lg_models else ''
         items.append(f'<li data-region="{kind}" data-menu="{menu_section(model)}">'
                      f'<span data-en="{en}">{ko}</span> <code>{model}</code> '
-                     f'<small data-en="{english} · {codes}" data-codes="{codes}">{label} · {codes}</small></li>')
+                     f'<small data-en="{english} · {codes}" data-codes="{codes}"{product}>{label} · {codes}</small></li>')
     page = replace_list(page, items)
     marker = '<script type="application/json" id="signal-data">'
     if page.count(marker) != 1:
@@ -189,6 +210,8 @@ final class Models {
     page = page[:pos] + data + page[page.index('</script>', pos):]
     outputs = {'docs/index.html': page, 'shared/src/io/reikop/revia/common/Models.java': java,
                'docs/GEN5_MODELS.md': '\n'.join(md)+'\n'}
+    guide = 'docs/compatibility/koecn.md'
+    outputs[guide] = replace_list((ROOT / guide).read_text(encoding='utf8'), lg_rows)
     for lang, rel in enumerate(('README.md', 'README_en.md')):
         outputs[rel] = replace_list((ROOT / rel).read_text(encoding='utf8'), family_table(groups, lang))
     for rel, content in outputs.items():

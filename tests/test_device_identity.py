@@ -39,8 +39,10 @@ public class Build {public static String PRODUCT,MODEL,DEVICE,BRAND,MANUFACTURER
     "android/os/SystemProperties.java": """package android.os;
 public class SystemProperties {
  public static boolean missing;
+ public static String lgCarType;
  public static String get(String key,String fallback){
   if(missing)throw new SecurityException();
+  if(lgCarType!=null)return key.equals("misc.configuration.carType")?lgCarType:fallback;
   if(key.equals("ro.product.vehicleinfo1"))return "JSNAS";
   if(key.equals("ro.product.vehicleinfo2"))return "S5AM";
   if(key.equals("ro.mobis.onebindir")||key.equals("ro.product.name2"))return "jsn_kr";
@@ -73,6 +75,13 @@ public class TestReader {
   Build.PRODUCT="pd_kr";Build.DEVICE="daudioplus_pd_kr";
   v=DeviceIdentity.read(ctx);
   assert v.maker==Maker.MOBIS&&v.code.equals("PD")&&v.candidates.length==2;
+  Build.PRODUCT=Build.DEVICE="koecn";
+  SystemProperties.missing=false;
+  SystemProperties.lgCarType="NONE";
+  assert !DeviceIdentity.read(ctx).known();
+  SystemProperties.lgCarType="TQ_PE2";
+  v=DeviceIdentity.read(ctx);
+  assert v.maker==Maker.LG&&v.code.equals("TQ_PE2")&&v.model().equals("TQBS.S5ALN.KR")&&!v.exactModel;
  }
 }""",
 }
@@ -93,6 +102,18 @@ class IdentityReaderTest(unittest.TestCase):
 
 
 class IdentityToolTest(unittest.TestCase):
+    def test_lg_car_type_is_display_only(self):
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "device.txt"
+            path.write_text("ro.product.name=koecn\n[misc.configuration.carType]: [CK_20MY]\n"
+                            "ro.lge.sw_version=do-not-use\n", encoding="utf8")
+            result = subprocess.run([sys.executable, ROOT / "scripts/identify_vehicle.py",
+                                     "--properties", path, "--lang", "en"], capture_output=True,
+                                    encoding="utf8", check=True)
+            self.assertIn("Kia Stinger (CK_20MY)", result.stdout)
+            self.assertIn("CKCS.S5ALC.KR (likely)", result.stdout)
+            self.assertNotIn("do-not-use", result.stdout)
+
     def test_properties_filter_and_candidates(self):
         with tempfile.TemporaryDirectory() as name:
             path = Path(name) / "device.txt"
@@ -122,7 +143,7 @@ class IdentityToolTest(unittest.TestCase):
                 self.assertEqual(len(rest), 3)
                 self.assertIn(rest[2], tool.KEYS)
                 self.assertNotIn("serial", rest[2])
-                value = "koecn" if rest[2] == "ro.product.device" else ""
+                value = {"ro.product.device": "koecn", "misc.configuration.carType": "YD"}.get(rest[2], "")
             elif rest == ["shell", "pm", "list", "libraries"]:
                 value = ""
             else:
@@ -131,4 +152,6 @@ class IdentityToolTest(unittest.TestCase):
             return subprocess.CompletedProcess(cmd, 0, value, "")
 
         with patch.object(tool.subprocess, "run", side_effect=fake):
-            self.assertEqual(tool.read_unit("selected-device")["lgApp"], "yes")
+            fields = tool.read_unit("selected-device")
+            self.assertEqual(fields["lgApp"], "yes")
+            self.assertEqual(fields["misc.configuration.carType"], "YD")

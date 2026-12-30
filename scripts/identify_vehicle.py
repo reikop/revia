@@ -10,9 +10,10 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = ROOT / "shared/src/io/reikop/revia"
+LG_CAR_TYPE = "misc.configuration.carType"
 KEYS = ("ro.product.name", "ro.product.device", "ro.product.model", "ro.product.brand",
         "ro.product.manufacturer", "ro.product.name2", "ro.mobis.onebindir",
-        "ro.product.vehicleinfo1", "ro.product.vehicleinfo2")
+        "ro.product.vehicleinfo1", "ro.product.vehicleinfo2", LG_CAR_TYPE)
 
 
 def properties(lines):
@@ -37,7 +38,9 @@ def read_unit(serial):
 
     if adb("get-state") != "device":
         raise SystemExit("ADB device unavailable or unauthorized.")
-    fields = {key: adb("shell", "getprop", key) for key in KEYS}
+    fields = {key: adb("shell", "getprop", key) for key in KEYS if key != LG_CAR_TYPE}
+    if any(fields[key].lower() == "koecn" for key in ("ro.product.name", "ro.product.device")):
+        fields[LG_CAR_TYPE] = adb("shell", "getprop", LG_CAR_TYPE)
     if "library:com.lge.ivi" in adb("shell", "pm", "list", "libraries").splitlines():
         fields["lgLibrary"] = "yes"
     else:

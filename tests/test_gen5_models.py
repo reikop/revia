@@ -44,6 +44,21 @@ class ModelTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(catalog.entries(rows))
 
+    def test_lg_product_requires_unique_lg_model_ids(self):
+        lg, mobis = "ADAS.S5ALN.KR", "ADBS.S5AMC.KR"
+        records = [("현대 아반떼", "Hyundai Avante", unit, "AD", kind)
+                   for unit, kind in ((lg, "economy"), (mobis, "standard"))]
+        car = {"product": "koecn", "ko": "아반떼", "en": "Avante", "models": [lg]}
+        units, lines = catalog.lg_table(records, [car])
+        self.assertEqual(units, {lg})
+        self.assertIn(lg, lines[-1])
+        self.assertNotIn(mobis, lines[-1])
+        for models in ([], [lg, lg], [mobis], ["AD"], ["UNKNOWN.S5ALN.KR"]):
+            with self.subTest(models=models), self.assertRaises(ValueError):
+                catalog.lg_table(records, [dict(car, models=models)])
+        with self.assertRaises(ValueError):
+            catalog.lg_table(records, [car, dict(car)])
+
     def test_menu_evidence_is_scoped_to_exact_units(self):
         page = (ROOT / "docs/index.html").read_text("utf8")
         items = re.findall(r'<li data-region="(\w+)" data-menu="(\w+)"><span [^<]+</span> <code>([^<]+)</code>', page)

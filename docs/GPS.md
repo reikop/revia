@@ -25,6 +25,8 @@ GPS 시험 앱의 첫 실행은 **자동 판별**입니다. GPS 계기판의 왼
 
 ![i30 PD의 내비 세부 모델 후보 2개](images/gps-pd-ko.png)
 
+**LG 차량 코드** · 현재 소스의 계기판, 독립 GPS 앱과 PC 도구는 `koecn` 내비가 실제로 제공한 `misc.configuration.carType`을 LG 모델 목록과 대조합니다. 예를 들어 `CK_20MY`는 스팅어의 모델 추정에 쓰입니다. 빈 값과 `NONE`은 무시하고 같은 코드를 쓰는 여러 모델은 후보로 유지합니다. 이 표시는 설치 조건, 신호 해석이나 수동 선택을 바꾸지 않습니다.
+
 ### 설치 전 PC에서 판별하기
 
 JDK 17과 Python 3이 있으면 같은 판별기를 쓸 수 있습니다. 프로젝트 루트에서 실행합니다. 첫 명령은 기존 속성 파일을 로컬에서 읽습니다. 둘째는 이미 USB 디버깅이 허용된 기기 한 대의 정해진 속성과 라이브러리·시스템 앱 유무만 ADB로 조회합니다. 기기 설정을 바꾸거나 앱을 설치하지 않습니다. 전체 속성 파일은 개인 식별 정보를 포함할 수 있어 공유하지 마세요.
@@ -68,6 +70,8 @@ python3 scripts/identify_vehicle.py --serial YOUR_ADB_SERIAL
 REVIA 1.3.0 supports automatic identification and a GPS trial screen. [Download the standalone GPS 0.1.3 trial](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk). [Look up a model](https://reikop.github.io/revia/?lang=en#support). The independent test app targets Android API 17 and later where app installation and launch are permitted. It is separate from the v1.3.0 installer and USB/OTA packages. Installation on Korean LG units and in-car data are unverified. The full dashboard also provides **Vehicle data → GPS dash** where that screen is available. Its original platform requirements and [separate data collection](VEHICLE_DATA.md) still apply.
 
 The app starts with **Auto-detect**. Vehicle and head unit maker are identified separately from local product fields and LG system components. Previous manual selections are preserved. Choose **Vehicle → Auto-detect** to read again, or pick a model under Hyundai or Kia. When a family has multiple matching units, **Choose detected variant** narrows the list. Model estimates are labelled. Missing or conflicting identifiers remain unresolved. The full dashboard also shows the result under **Settings → Info** and **Vehicle data**.
+
+The current source reads the optional `misc.configuration.carType` property on `koecn` units. It compares the value with LG model codes for display only. Missing or unknown values do not supply a default vehicle. Matching variants remain candidates until a full model is available.
 
 The [read-only PC tool](../scripts/identify_vehicle.py) takes a local properties file or an explicitly selected, authorized ADB device. Use the commands above with `--lang en`. It requires Python 3 and JDK 17. Never share a full property dump.
 

@@ -9,7 +9,7 @@ import java.util.Locale;
 public final class UnitIdentity {
     enum Maker { UNKNOWN, MOBIS, LG, CONFLICT }
     static final class Facts {
-        String maker,brand,device,product,model,product2,onebin,info1,info2;
+        String maker,brand,device,product,model,product2,onebin,info1,info2,lgCarType;
         boolean lgLibrary,lgApp;
     }
     final Maker maker;
@@ -69,13 +69,15 @@ public final class UnitIdentity {
             if(any)intersect(matches);
             return any;
         }
-        void variant(String value){
+        void variant(String value){variant(value,false);}
+        void variant(String value,boolean lgOnly){
             if(value.isEmpty()||!value.matches("[A-Z0-9]+(_[A-Z0-9]+)*"))return;
             boolean[] matches=new boolean[possible.length];
             boolean any=false;
             String hint=compact(value);
             // JF and YG are both catalogue codes and prefixes of other equipment variants.
             for(int i=0;i<possible.length;i++){
+                if(lgOnly&&!Models.ROWS[i][2].contains(".S5AL"))continue;
                 for(String v:Models.ROWS[i][3].split(" / ")){
                     for(int end=v.length();end>0;end=v.lastIndexOf('_',end-1)){
                         if(compact(v.substring(0,end)).equals(hint)){
@@ -114,6 +116,9 @@ public final class UnitIdentity {
         boolean premium=platform.equals("P5BL")||platform.equals("P5BLC");
         boolean headUnit=isMobis||isLg||m||l||premium;
         Match match=new Match();
+        // LG uses one board name across many vehicles. The configured car type
+        // is an optional variant hint, never proof of the full model.
+        if(board)match.variant(key(f.lgCarType),true);
         for(String field:new String[]{product,device,model,key(f.product2),key(f.onebin)}){
             if(match.model(field)){
                 isMobis|=field.contains(".S5AM");isLg|=field.contains(".S5AL");

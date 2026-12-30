@@ -64,11 +64,14 @@
       values:record?.values};
   }
   const items = Array.from(get('gen5-list').children, row => {
-    const title = row.querySelector('span'), variant = row.querySelector('small').dataset.codes;
+    const title = row.querySelector('span'), meta = row.querySelector('small').dataset;
+    const variant = meta.codes;
     const suffix = variant === 'JSN' ? ' N' : '';
     const id = row.querySelector('code').textContent;
-    return model(id, (title.dataset.ko || title.textContent) + suffix, title.dataset.en + suffix,
+    const item = model(id, (title.dataset.ko || title.textContent) + suffix, title.dataset.en + suffix,
       variant, row.dataset.region, models[id], row.dataset.menu);
+    if (meta.product) item.terms.push(fold(meta.product));
+    return item;
   });
   for (const [id, data] of Object.entries(models)) {
     if (data.region === 'export') items.push(model(id, data.ko, data.en, data.variant, data.region, data));
@@ -77,7 +80,7 @@
   category.add(new Option(t('주요 신호','Key signals'), '0'));
   groups.forEach((g,i) => category.add(new Option(g[lang], String(i+1))));
   if (lang) signalSearch.placeholder = 'Find a signal';
-  if (lang) input.placeholder = 'Grandeur, IGBS.S5AMC.KR, IG19';
+  if (lang) input.placeholder = 'Grandeur, IGBS.S5AMC.KR, koecn';
   function nameBlock(item) {
     const name = el('span', item.name, 'model-title');
     name.append(el('small', item.region === 'export' ? item.type : [item.type, item.variant, item.year].filter(Boolean).join(' · ')));
@@ -141,12 +144,14 @@
     return row;
   }
   function results() {
-    const query = fold(input.value.trim().replace(/_kr$/i, '').replace('소렌토', '쏘렌토'));
+    const raw = input.value.trim().replace(/_kr$/i, '').replace('소렌토', '쏘렌토');
+    const query = fold(raw), words = raw.split(/\s+/).map(fold);
     const scope = region.value;
     const pool = items.filter(x => (scope === 'all' || (scope === 'kr' ? x.region !== 'export' : x.region === scope))
       && (!brand || brand === x.brand) && (!reviewed.checked || x.values));
     const exact = query && pool.some(x => x.variants.includes(query));
-    const rows = pool.filter(x => exact ? x.variants.includes(query) : x.terms.some(term => term.includes(query)));
+    const rows = pool.filter(x => exact ? x.variants.includes(query) :
+      x.terms.some(term => term.includes(query)) || words.every(word => x.terms.some(term => term.includes(word))));
     // Keep documented matches visible when a family includes many unreviewed variants.
     if (query && !sort) rows.sort((a,b) => Number(!!b.values) - Number(!!a.values));
     if (sort) {

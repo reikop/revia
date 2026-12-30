@@ -32,6 +32,8 @@ public final class DeviceIdentity {
             f.info2=property(get,"ro.product.vehicleinfo2");
             f.product2=property(get,"ro.product.name2");
             f.onebin=property(get,"ro.mobis.onebindir");
+            if("koecn".equalsIgnoreCase(f.product)||"koecn".equalsIgnoreCase(f.device))
+                f.lgCarType=property(get,"misc.configuration.carType");
         }catch(Exception unavailable){/* Optional on stock Android. */}
         catch(LinkageError unavailable){/* Product names are still usable. */}
         PackageManager pm=context.getPackageManager();

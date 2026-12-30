@@ -8,13 +8,13 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 
 ![자동 게이지의 신호 대기 화면, 에뮬레이터](images/auto-wait-ko.png)
 
-[K7 경제형·표준형과 국내 쏘렌토 UM](compatibility/koecn.md)은 LG 차량 신호를 화면에서 확인합니다. 아래의 100초 자동 수집과 분석 자료 전송은 이 경로에서 실행하지 않습니다.
+[국내 LG 내비 27개 모델](compatibility/koecn.md)은 LG 차량 신호를 화면에서 확인합니다. 아래의 100초 자동 수집과 분석 자료 전송은 이 경로에서 실행하지 않습니다.
 
 ### 다른 차량의 신호 시험하기
 
 **그랜저 IG 하이브리드 · 현재 소스에서 추가**　`IGAH.S5AMC.KR`와 `IGBH.S5AMC.KR`에 한해 **그랜저 · HEV**를 선택하세요. RPM, 페달, 스로틀, 배터리 전압·SOC와 시동 코드를 시험할 수 있습니다. SOC가 구동 배터리 잔량인지, 시동 코드가 주행 가능 상태를 뜻하는지는 확인되지 않았습니다. 속도는 **엔진 제어기 · EMS11**에서만 시험하며 계기판 표시 속도와 차이가 날 수 있습니다. 일반형 `IGAH.S5AMN.KR`에는 적용하지 마세요. 공개된 1.3.0에는 이 선택 항목이 없습니다.
 
-호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 엽니다. 처음에는 C7 사양을 선택하지 않은 상태입니다. 선택은 내비 제품별로 저장되며 계기판을 켜거나 보고서를 전송하지 않습니다. 벨로스터 N의 기존 전용 경로와 K7 LG 차량 신호는 그대로 유지됩니다.
+호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 엽니다. 처음에는 C7 사양을 선택하지 않은 상태입니다. 선택은 내비 제품별로 저장되며 계기판을 켜거나 보고서를 전송하지 않습니다. 벨로스터 N의 기존 전용 경로와 LG 차량 신호는 그대로 유지됩니다.
 
 1. **차종이 목록에 없어도** 순정 속도 서비스가 있고 전달 단위를 확인했다면 **속도 입력 → 순정 속도 · km/h** 또는 **mph**를 선택합니다. mph 값은 km/h로 환산합니다. 단위를 모르면 임의로 선택하지 마세요.
 2. **C7**에서 [차종·지역·내비 사양](SIGNALS.md)이 모두 일치하는 항목을 선택합니다. 국내 11개 차종과 해외 5개 차종을 구분했습니다. 국내 사양이 없을 때 해외형을 대신 선택하지 마세요.
@@ -91,7 +91,7 @@ To support a new model, we need samples to identify signals such as speed and RP
 
 The endpoint is live. Synthetic upload and duplicate handling have been tested. In-car delivery is unverified.
 
-The [LG screen for K7 and Korean Sorento UM](compatibility/koecn.md#english) shows live LG signals without starting the 100-second collection or uploading analysis reports.
+The [LG screen for 27 Korean navigation models](compatibility/koecn.md#english) shows live LG signals without starting the 100-second collection or uploading analysis reports.
 
 **Grandeur IG Hybrid in the current source.** Choose **Grandeur · HEV** for `IGAH.S5AMC.KR` or `IGBH.S5AMC.KR` only. The trial reads engine RPM, pedal, throttle, battery voltage and SOC, plus a test-only ignition code. The battery type and drive-ready state are unverified. Select **Engine controller · EMS11** to try speed. It may differ from the cluster. The profile does not cover `IGAH.S5AMN.KR` and is absent from the 1.3.0 release.
 

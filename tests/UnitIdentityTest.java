@@ -34,8 +34,38 @@ public final class UnitIdentityTest {
                 f.model=model;
                 id=new UnitIdentity(f);
                 assert id.exactModel&&id.code.equals(code)&&id.model().equals(model):model+" "+code;
+                if(model.contains(".S5AL")){
+                    f=new Facts();f.product="koecn";f.lgCarType=code;
+                    id=new UnitIdentity(f);
+                    assert id.known()&&!id.exactModel&&id.maker==Maker.LG:code;
+                    found=false;
+                    for(int candidate:id.candidates){
+                        assert Models.ROWS[candidate][2].contains(".S5AL"):code;
+                        if(candidate==i)found=true;
+                    }
+                    assert found:model+" "+code;
+                }
             }
         }
+    }
+    private static void lgCarType(){
+        Facts f=new Facts();f.lgCarType="CK_20MY";
+        assert !new UnitIdentity(f).known();
+        f.device="koecn";f.model="TCC893X_EVM";f.lgCarType=" ck_20my ";
+        UnitIdentity id=new UnitIdentity(f);
+        assert id.model().equals("CKCS.S5ALC.KR")&&!id.exactModel;
+        f.lgCarType="JF";id=new UnitIdentity(f);
+        assert id.candidates.length==7&&id.code.isEmpty()&&id.model().isEmpty();
+        f.lgCarType="AD";id=new UnitIdentity(f);
+        assert id.model().equals("ADAS.S5ALN.KR")&&!id.exactModel;
+        f.lgCarType="UM_19MY";id=new UnitIdentity(f);
+        assert id.candidates.length==2&&id.model().isEmpty();
+        for(String value:new String[]{null,"","NONE","JSN","PD","FE","UNKNOWN","BD;other"}){
+            f.lgCarType=value;
+            assert !new UnitIdentity(f).known():value;
+        }
+        f.lgCarType="CK_20MY";f.info1="YDAS";
+        assert new UnitIdentity(f).conflict;
     }
     private static void sharedCodes(){
         Facts f=new Facts();f.product="ad_kr";
@@ -119,6 +149,7 @@ public final class UnitIdentityTest {
         id=new UnitIdentity(f);assert id.known()&&id.exactModel&&id.code.isEmpty();
         catalogue();
         sharedCodes();
+        lgCarType();
         System.out.println("PASS: automatic vehicle and head-unit labels, all model codes, ambiguity and conflicts");
     }
 }

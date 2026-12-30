@@ -24,6 +24,7 @@ public final class IdentifyVehicle {
         f.onebin=p.getProperty("ro.mobis.onebindir");
         f.info1=p.getProperty("ro.product.vehicleinfo1");
         f.info2=p.getProperty("ro.product.vehicleinfo2");
+        f.lgCarType=p.getProperty("misc.configuration.carType");
         f.lgLibrary="yes".equals(p.getProperty("lgLibrary"));
         f.lgApp="yes".equals(p.getProperty("lgApp"));
         UnitIdentity id=new UnitIdentity(f);

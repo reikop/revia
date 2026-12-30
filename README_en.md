@@ -29,7 +29,7 @@ Before connecting the USB cable, enable USB debugging on the head unit. For the 
 
 [Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [Signal support by model](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
-The current source identifies **110 Korean Gen5 head units across 30 vehicle families**. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
+The current source identifies **110 Korean Gen5 head units across 30 vehicle families**. For 55 of these models the app has at least one linked signal. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
 
 <!-- gen5:start -->
 | Head unit | Models | Hyundai | Kia |
@@ -53,7 +53,7 @@ Screenshots use simulated inputs on an 800×480 emulator. Without a product prof
 
 ### REVIA GPS 0.1.3 and automatic identification
 
-REVIA 1.3.0 shows the car and head unit maker separately under **Settings → Info**. A shared LG device name can leave the vehicle unknown. Open **Vehicle data → GPS dash** to choose between matching models, such as the two i30 PD variants. Choices affect display only. [Identify a unit from a PC](docs/GPS.md#english)
+REVIA 1.3.0 shows the car and head unit maker separately under **Settings → Info**. The current source uses the LG vehicle code when available. A shared board name alone leaves the vehicle unknown. Open **Vehicle data → GPS dash** to choose between matching models, such as the two i30 PD variants. Choices affect display only. [Identify a unit from a PC](docs/GPS.md#english)
 
 [Download the standalone GPS 0.1.3 trial](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk). Use it only on units that allow app installation and launch. It requests location access only. This APK is separate from the installers and USB/OTA packages.
 
@@ -82,6 +82,20 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 | Kia K7 Standard (2019) | `koecn` | In development |
 | Kia Sorento UM (Korea, non-UVO) | `koecn` | In development |
 | Kia Sorento UM (Korea, UVO) | `koecn` | In development |
+| Hyundai Grand Starex TQ Economy | `koecn` | In development |
+| Hyundai Avante AD Economy | `koecn` | In development |
+| Hyundai IONIQ Hybrid Economy | `koecn` | In development |
+| Kia K3 YD Economy | `koecn` | In development |
+| Kia K5 JF Economy (2017, 2018) | `koecn` | In development |
+| Kia K5 Hybrid Economy (2016, 2018) | `koecn` | In development |
+| Kia Niro Hybrid Economy | `koecn` | In development |
+| Kia Morning JA Economy (2017) | `koecn` | In development |
+| Kia Stonic YB Economy | `koecn` | In development |
+| Kia Stinger CK Standard UVO | `koecn` | In development |
+| Kia Sportage QL Economy (2017) | `koecn` | In development |
+| Kia Soul PS Economy | `koecn` | In development |
+| Kia Carnival YP Economy (2017, 2018) | `koecn` | In development |
+| Kia Carens RP Economy | `koecn` | In development |
 <!-- vehicles:end -->
 
 The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used simulated inputs. On-device readings depend on the model year, equipment and actual signal format. [Trial scope and limitations](docs/VEHICLE_DATA.md#trial-en)
@@ -98,7 +112,7 @@ While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus 
 
 ![Tucson TL signal details with synthetic data](docs/images/gen5-details-en.png)
 
-**[K7 Economy, K7 Standard and Korean Sorento UM](docs/compatibility/koecn.md#english)** use the LG screen for speed, voltage, selector and climate readings. The current source adds support for extended status replies on four Sorento models. Leave export C7 profiles unselected on Korean LG units. [Dealer keypad and Engineering Mode](docs/ENGINEERING.md#sorento). In-car testing is pending.
+**[27 Korean LG models](docs/compatibility/koecn.md#english)** now have reviewed signal paths, including 18 additional Economy models and three Stinger UVO units. The LG screen reads speed, ignition, selector and climate signals. Stinger RPM and odometer readings are raw codes. Leave export C7 profiles unselected on Korean LG units. In-car validation is pending.
 
 Drive measurements continue with fresh signals while only the floating window is visible. This release also improves Korean and English in the phone web app and installers. [Usage statistics](docs/USAGE.md) are off by default and can be enabled or disabled in Settings.
 

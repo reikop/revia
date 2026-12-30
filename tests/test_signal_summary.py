@@ -27,15 +27,41 @@ class SignalSummaryTest(unittest.TestCase):
                   for row in table.splitlines() if row.startswith('| ') and 'KR |' in row}
         self.assertEqual(len(models), 110)
         self.assertEqual(models['YGBS.S5ALN.KR'], '앱 연동 / Linked')
-        self.assertEqual(models['JAAS.S5ALN.KR'], '미연동 / Not linked')
+        self.assertEqual(models['JAAS.S5ALN.KR'], '앱 연동 / Linked')
         self.assertEqual(models['AEAE.S5AMC.KR'], '시험 전용 / Test only')
         self.assertEqual(models['IGAH.S5AMN.KR'], '미연동 / Not linked')
         for model in ('IGAH.S5AMC.KR', 'IGBH.S5AMC.KR'):
             self.assertEqual(models[model], '앱 연동 / Linked')
         for model in ('UMAS.S5ALN.KR', 'UMAS.S5ALC.KR', 'UMBS.S5ALC.KR', 'UMCS.S5ALC.KR'):
             self.assertEqual(models[model], '앱 연동 / Linked')
-        for model in ('YGAS.S5ALN.KR', 'ADAS.S5ALN.KR', 'FEAF.P5BLC.KR', 'YPAS.S5ALN.KR'):
+        for model in ('YGAS.S5ALN.KR', 'JFAS.S5ALN.KR', 'FEAF.P5BLC.KR', 'YPCS.S5ALC.KR'):
             self.assertEqual(models[model], '자료 없음 / No record')
+
+    def test_korean_lg_models_use_the_reviewed_signal_scope(self):
+        data = json.loads((ROOT / 'docs/signals.json').read_text('utf-8'))['models']
+        cars = json.loads((ROOT / 'docs/vehicles.json').read_text('utf-8'))
+        units = [model for car in cars if car['product'] == 'koecn' for model in car['models']]
+        page = (ROOT / 'docs/index.html').read_text('utf-8')
+        indexed = re.findall(r'<code>([^<]+)</code> <small [^>]+data-product="koecn"', page)
+        self.assertEqual(len(units), 27)
+        self.assertCountEqual(units, indexed)
+        for unit in units:
+            values = data[unit]['values']
+            self.assertEqual(values['speed'], 'app', unit)
+            self.assertEqual(values['ignition'], 'app', unit)
+            self.assertEqual(values['odo'], 'raw', unit)
+            self.assertNotIn('engine_speed', values, unit)
+            if data[unit].get('region') == 'economy':
+                self.assertNotIn('rpm', values, unit)
+                self.assertEqual(values['mode_on'], 'check', unit)
+        for unit in ('CKAS.S5ALC.KR', 'CKBS.S5ALC.KR', 'CKCS.S5ALC.KR'):
+            values = data[unit]['values']
+            self.assertEqual(values['rpm'], 'raw')
+            self.assertNotIn('reverse', values)
+            self.assertEqual(values['selector'], 'app')
+        for other in ('CKAS.S5ALN.KR', 'QLAS.S5ALN.KR', 'JFAS.S5ALN.KR'):
+            self.assertNotIn(other, units)
+            self.assertNotIn(other, data)
 
     def test_korean_sorento_uses_lg_readings_only(self):
         models = json.loads((ROOT / 'docs/signals.json').read_text('utf-8'))['models']

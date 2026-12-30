@@ -7,7 +7,7 @@
 - [차종·내비 모델명 검색](https://reikop.github.io/revia/#support) · [Model search](https://reikop.github.io/revia/?lang=en#support)
 - [국내 5세대 내비 110개와 신호 지원 현황 · Korean Gen5 models and signal support](GEN5_MODELS.md)
 - [GPS 0.1.3 시험 앱과 차종·제조사 판별](GPS.md) · [GPS and automatic identification](GPS.md#english)
-- [K7과 더 뉴 쏘렌토 UM의 LG 신호 · LG signals on K7 and Sorento UM](compatibility/koecn.md)
+- [국내 LG 내비 27개 모델의 신호 · 27 Korean LG head units](compatibility/koecn.md)
 - [자동 게이지와 차량 데이터 · Auto gauges and vehicle data](VEHICLE_DATA.md)
 - [신호 시험에서 읽을 수 있는 항목 · Readable signals](SIGNALS.md) · [차종별 비교 · Compare models](https://reikop.github.io/revia/#support)
 - [이용 통계 · Usage](USAGE.md)
