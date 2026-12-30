@@ -67,6 +67,26 @@ public final class UnitIdentityTest {
         f.lgCarType="CK_20MY";f.info1="YDAS";
         assert new UnitIdentity(f).conflict;
     }
+    private static void k7Hybrid(){
+        Facts f=new Facts();f.device="koecn";f.lgCarType="YG";
+        UnitIdentity id=new UnitIdentity(f);
+        assert id.vehicle().equals("Kia K7")&&!id.exactModel;
+        f.lgCarType="YG_HEV";id=new UnitIdentity(f);
+        assert id.vehicle().equals("Kia K7 Hybrid")&&id.candidates.length==4&&id.model().isEmpty();
+        f.lgCarType="YG_HEV_18MY";id=new UnitIdentity(f);
+        assert id.vehicle().equals("Kia K7 Hybrid")&&id.candidates.length==2&&id.model().isEmpty();
+        for(String model:new String[]{"YGAH.S5ALN.KR","YGAH.S5ALC.KR","YGBH.S5ALN.KR","YGBH.S5ALC.KR"}){
+            f.lgCarType=null;f.model=model;id=new UnitIdentity(f);
+            assert id.exactModel&&id.model().equals(model)&&id.vehicle().equals("Kia K7 Hybrid");
+            UiText.configure("ko","");
+            assert id.vehicle().equals("기아 K7 하이브리드");
+            UiText.configure("en","");
+        }
+        f.model="YGDS.S5ALC.KR";
+        assert new UnitIdentity(f).vehicle().equals("Kia K7");
+        f.lgCarType="YG_HEV";
+        assert new UnitIdentity(f).conflict;
+    }
     private static void sharedCodes(){
         Facts f=new Facts();f.product="ad_kr";
         UnitIdentity id=new UnitIdentity(f);
@@ -150,6 +170,7 @@ public final class UnitIdentityTest {
         catalogue();
         sharedCodes();
         lgCarType();
+        k7Hybrid();
         System.out.println("PASS: automatic vehicle and head-unit labels, all model codes, ambiguity and conflicts");
     }
 }

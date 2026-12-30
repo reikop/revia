@@ -150,6 +150,15 @@ def lg_table(records, vehicles):
     return seen, lines
 
 
+def display_names(ko, en, codes):
+    """Keep catalogue families intact while distinguishing K7 Hybrid search results."""
+    if codes == 'YG_HEV':
+        return '기아 올 뉴 K7 하이브리드', 'Kia All New K7 Hybrid'
+    if codes == 'YG_HEV_18MY':
+        return ko + ' 하이브리드', en + ' Hybrid'
+    return ko, en
+
+
 def generate(check, stale):
     rows = json.loads((ROOT / 'docs/gen5.json').read_text(encoding='utf8'))
     groups = catalogue(rows)
@@ -187,6 +196,7 @@ final class Models {
                '| 차종 / Vehicle | 내비 모델명 / Model | 차량 코드 / Variant | 신호 / Signals | 엔지니어링 모드 / Engineering mode |',
                '| --- | --- | --- | --- | --- |']
         for ko, en, model, codes in models:
+            ko, en = display_names(ko, en, codes)
             status = signal_status(signals['models'].get(model))
             section = menu_section(model)
             menu = MENU_LABELS[section]
@@ -196,6 +206,7 @@ final class Models {
     page = (ROOT / 'docs/index.html').read_text(encoding='utf8')
     items = []
     for ko, en, model, codes, kind in records:
+        ko, en = display_names(ko, en, codes)
         _, label, english = TYPES[kind]
         product = ' data-product="koecn"' if model in lg_models else ''
         items.append(f'<li data-region="{kind}" data-menu="{menu_section(model)}">'

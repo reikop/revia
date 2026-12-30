@@ -37,8 +37,8 @@ class SignalSummaryTest(unittest.TestCase):
             self.assertEqual(models[model], '앱 연동 / Linked')
         for model in ('YGAS.S5ALN.KR', 'JFAS.S5ALN.KR', 'QLAS.S5ALN.KR', 'YGDS.S5ALC.KR', 'CKAS.S5ALN.KR'):
             self.assertEqual(models[model], '앱 연동 / Linked')
-        self.assertEqual(Counter(models.values())['앱 연동 / Linked'], 60)
-        for model in ('YGAH.S5ALN.KR', 'YGAH.S5ALC.KR', 'FEAF.P5BLC.KR', 'YPCS.S5ALC.KR'):
+        self.assertEqual(Counter(models.values())['앱 연동 / Linked'], 64)
+        for model in ('TAMAS.S5ALN.KR', 'BDAS.S5ALC.KR', 'FEAF.P5BLC.KR', 'YPCS.S5ALC.KR'):
             self.assertEqual(models[model], '자료 없음 / No record')
 
     def test_korean_lg_models_use_the_reviewed_signal_scope(self):
@@ -47,7 +47,7 @@ class SignalSummaryTest(unittest.TestCase):
         units = [model for car in cars if car['product'] == 'koecn' for model in car['models']]
         page = (ROOT / 'docs/index.html').read_text('utf-8')
         indexed = re.findall(r'<code>([^<]+)</code> <small [^>]+data-product="koecn"', page)
-        self.assertEqual(len(units), 32)
+        self.assertEqual(len(units), 36)
         self.assertCountEqual(units, indexed)
         for unit in units:
             values = data[unit]['values']
@@ -63,7 +63,7 @@ class SignalSummaryTest(unittest.TestCase):
             self.assertEqual(values['rpm'], 'raw')
             self.assertNotIn('reverse', values)
             self.assertEqual(values['selector'], 'app')
-        for other in ('YGBH.S5ALC.KR', 'YGBH.S5ALN.KR', 'JFDS.S5ALC.KR'):
+        for other in ('QLDS.S5ALC.KR', 'BDAS.S5ALN.KR', 'JFDS.S5ALC.KR'):
             self.assertNotIn(other, units)
             self.assertNotIn(other, data)
 
@@ -85,6 +85,23 @@ class SignalSummaryTest(unittest.TestCase):
             self.assertEqual(data[unit]['values']['selector'], 'app')
             counts = Counter(data[unit]['values'].values())
             self.assertEqual(counts, dict(app=59, raw=24, no=2))
+
+    def test_k7_hybrid_models_and_reverse_coverage(self):
+        data = json.loads((ROOT / 'docs/signals.json').read_text('utf-8'))['models']
+        guide = (ROOT / 'docs/GEN5_MODELS.md').read_text('utf-8')
+        for model, year, uvo in (('YGAH.S5ALN.KR', '', False), ('YGAH.S5ALC.KR', '', True),
+                                 ('YGBH.S5ALN.KR', '2018', False), ('YGBH.S5ALC.KR', '2018', True)):
+            with self.subTest(model=model):
+                entry = data[model]
+                self.assertEqual(entry['variant'], year)
+                self.assertIs(entry['uvo'], uvo)
+                self.assertIn('K7 하이브리드', next(line for line in guide.splitlines() if model in line))
+                fields = entry['values']
+                self.assertEqual(fields['selector'], 'app')
+                self.assertEqual(fields['soc'], 'raw')
+                self.assertEqual(fields['rpm'], 'raw')
+                self.assertEqual(fields.get('reverse'), None if year else 'app')
+                self.assertEqual(Counter(fields.values()), dict(app=59 if year else 60, raw=24, no=2))
 
     def test_korean_sorento_uses_lg_readings_only(self):
         models = json.loads((ROOT / 'docs/signals.json').read_text('utf-8'))['models']

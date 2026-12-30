@@ -88,6 +88,42 @@
   },
   {
     "product": "koecn",
+    "ko": "기아 올 뉴 K7 하이브리드 일반형",
+    "en": "Kia All New K7 Hybrid (non-UVO)",
+    "status": "development",
+    "models": [
+      "YGAH.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 올 뉴 K7 하이브리드 UVO",
+    "en": "Kia All New K7 Hybrid UVO",
+    "status": "development",
+    "models": [
+      "YGAH.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 K7 하이브리드 2018 일반형",
+    "en": "Kia K7 Hybrid 2018 (non-UVO)",
+    "status": "development",
+    "models": [
+      "YGBH.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 K7 하이브리드 2018 UVO",
+    "en": "Kia K7 Hybrid 2018 UVO",
+    "status": "development",
+    "models": [
+      "YGBH.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
     "ko": "기아 더 뉴 쏘렌토 UM 일반형",
     "en": "Kia Sorento UM (Korea, non-UVO)",
     "status": "development",

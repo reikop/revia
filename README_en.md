@@ -29,7 +29,7 @@ Before connecting the USB cable, enable USB debugging on the head unit. For the 
 
 [Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [Signal support by model](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
-The current source identifies **110 Korean Gen5 head units across 30 vehicle families**. For 60 of these models the app has at least one linked signal. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
+The current source identifies **110 Korean Gen5 head units across 30 vehicle families**. For 64 of these models the app has at least one linked signal. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
 
 <!-- gen5:start -->
 | Head unit | Models | Hyundai | Kia |
@@ -82,6 +82,10 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 | Kia K7 Economy (2017) | `koecn` | In development |
 | Kia K7 Standard (2019, non-UVO) | `koecn` | In development |
 | Kia K7 Standard UVO (2019) | `koecn` | In development |
+| Kia All New K7 Hybrid (non-UVO) | `koecn` | In development |
+| Kia All New K7 Hybrid UVO | `koecn` | In development |
+| Kia K7 Hybrid 2018 (non-UVO) | `koecn` | In development |
+| Kia K7 Hybrid 2018 UVO | `koecn` | In development |
 | Kia Sorento UM (Korea, non-UVO) | `koecn` | In development |
 | Kia Sorento UM (Korea, UVO) | `koecn` | In development |
 | Hyundai Grand Starex TQ Economy | `koecn` | In development |
@@ -115,7 +119,7 @@ While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus 
 
 ![Tucson TL signal details with synthetic data](docs/images/gen5-details-en.png)
 
-**[32 Korean LG head units](docs/compatibility/koecn.md#english)** have reviewed signal paths. The latest additions are the 2015 K5 and Sportage Economy units, the All New K7 Economy, the 2019 K7 UVO and the non-UVO Stinger. The LG screen reads speed, ignition, selector and climate signals. RPM is unconfirmed on Economy units and available as a raw code on Standard units. Leave export C7 profiles unselected on Korean LG units. In-car reception remains unverified.
+**[36 Korean LG head units](docs/compatibility/koecn.md#english)** have reviewed signal paths, including the non-UVO and UVO versions of the All New K7 Hybrid and the 2018 K7 Hybrid. The LG screen reads speed, ignition and gear selector signals. The battery SOC field is a raw sensor code. Traction battery charge remains unconfirmed. Leave export C7 profiles unselected on Korean LG units. In-car reception is unverified.
 
 Drive measurements continue with fresh signals while only the floating window is visible. This release also improves Korean and English in the phone web app and installers. [Usage statistics](docs/USAGE.md) are off by default and can be enabled or disabled in Settings.
 

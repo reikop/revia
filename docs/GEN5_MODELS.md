@@ -61,11 +61,11 @@ Linked means the app can read at least one signal for this model. [Compare indiv
 | 기아 K3 / Kia K3 | BDBS.S5ALC.KR | BD_19MY | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 | 기아 K5 / Kia K5 | JFCH.S5ALC.KR | JF_HEV_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 | 기아 K5 / Kia K5 | JFDS.S5ALC.KR | JF_PE | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
-| 기아 K7 / Kia K7 | YGAH.S5ALN.KR | YG_HEV | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K7 / Kia K7 | YGAH.S5ALC.KR | YG_HEV | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 올 뉴 K7 하이브리드 / Kia All New K7 Hybrid | YGAH.S5ALN.KR | YG_HEV | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 올 뉴 K7 하이브리드 / Kia All New K7 Hybrid | YGAH.S5ALC.KR | YG_HEV | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGCS.S5ALN.KR | YG_18MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K7 / Kia K7 | YGBH.S5ALN.KR | YG_HEV_18MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
-| 기아 K7 / Kia K7 | YGBH.S5ALC.KR | YG_HEV_18MY | 자료 없음 / No record | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 K7 하이브리드 / Kia K7 Hybrid | YGBH.S5ALN.KR | YG_HEV_18MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 기아 K7 하이브리드 / Kia K7 Hybrid | YGBH.S5ALC.KR | YG_HEV_18MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 K7 / Kia K7 | YGDS.S5ALC.KR | YG_18MY | 앱 연동 / Linked | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 기아 니로 / Kia Niro | DEAE.S5ALC.KR | DE_EV | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |
 | 기아 니로 / Kia Niro | DEBE.S5ALC.KR | DE_EV | 자료 없음 / No record | [공통 배포본 · 진입 미확인 / Shared package, entry unconfirmed](ENGINEERING.md#lg) |

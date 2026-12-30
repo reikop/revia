@@ -167,14 +167,25 @@ public final class UnitIdentity {
         code=match.commonCode(candidates);
     }
     private static String text(String ko,String en){return "ko".equals(UiText.language())?ko:en;}
+    private static boolean k7Hybrid(int index){
+        String variant=Models.ROWS[index][3];
+        return "YG_HEV".equals(variant)||"YG_HEV_18MY".equals(variant);
+    }
     static String label(int index){
         String[] row=Models.ROWS[index];
-        return row["ko".equals(UiText.language())?0:1]+("JSN".equals(row[3])?" N":"");
+        String name=text(row[0],row[1]);
+        if(k7Hybrid(index))return name+text(" 하이브리드"," Hybrid");
+        return name+("JSN".equals(row[3])?" N":"");
     }
     public boolean known(){return family>=0;}
     public String vehicle(){
         if(conflict)return text("차종 정보 불일치","Vehicle info conflict");
-        return known()?label(family):text("차종 미확인","Vehicle unknown");
+        if(!known())return text("차종 미확인","Vehicle unknown");
+        // A bare YG hint can match both hybrid and conventional K7 units.
+        if(k7Hybrid(family)){
+            for(int i:candidates)if(!k7Hybrid(i))return text(Models.ROWS[family][0],Models.ROWS[family][1]);
+        }
+        return label(family);
     }
     public String supplier(){
         switch(maker){

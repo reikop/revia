@@ -2,7 +2,7 @@
 
 [모델별 신호 비교](https://reikop.github.io/revia/#support) · [전체 내비 목록](../GEN5_MODELS.md) · [English](#english)
 
-**현재 소스에서 32개 내비 모델의 LG 신호 경로를 대조했습니다.** 제품명 `koecn`을 여러 차량이 공유하므로, 순정 내비의 **설정 → 일반 → SW 정보/업데이트**에서 전체 모델명을 확인하세요. 설치, 장비별 수신과 센서 정확도는 실차 검증 전입니다. 아래 표에서 차종명이 같아도 다른 내비 사양에는 결과를 적용하지 않습니다.
+**현재 소스에서 36개 내비 모델의 LG 신호 경로를 대조했습니다.** 제품명 `koecn`을 여러 차량이 공유하므로, 순정 내비의 **설정 → 일반 → SW 정보/업데이트**에서 전체 모델명을 확인하세요. 설치, 장비별 수신과 센서 정확도는 실차 검증 전입니다. 아래 표에서 차종명이 같아도 다른 내비 사양에는 결과를 적용하지 않습니다.
 
 <!-- gen5:start -->
 | 차종 / Vehicle | 내비 모델명 / Head unit |
@@ -11,6 +11,10 @@
 | 기아 K7 경제형 (2017) / Kia K7 Economy (2017) | `YGBS.S5ALN.KR` |
 | 기아 K7 표준형 일반 (2019) / Kia K7 Standard (2019, non-UVO) | `YGCS.S5ALN.KR` |
 | 기아 K7 표준형 UVO (2019) / Kia K7 Standard UVO (2019) | `YGDS.S5ALC.KR` |
+| 기아 올 뉴 K7 하이브리드 일반형 / Kia All New K7 Hybrid (non-UVO) | `YGAH.S5ALN.KR` |
+| 기아 올 뉴 K7 하이브리드 UVO / Kia All New K7 Hybrid UVO | `YGAH.S5ALC.KR` |
+| 기아 K7 하이브리드 2018 일반형 / Kia K7 Hybrid 2018 (non-UVO) | `YGBH.S5ALN.KR` |
+| 기아 K7 하이브리드 2018 UVO / Kia K7 Hybrid 2018 UVO | `YGBH.S5ALC.KR` |
 | 기아 더 뉴 쏘렌토 UM 일반형 / Kia Sorento UM (Korea, non-UVO) | `UMAS.S5ALN.KR` |
 | 기아 더 뉴 쏘렌토 UM UVO / Kia Sorento UM (Korea, UVO) | `UMAS.S5ALC.KR`, `UMBS.S5ALC.KR`, `UMCS.S5ALC.KR` |
 | 현대 그랜드 스타렉스 TQ 경제형 / Hyundai Grand Starex TQ Economy | `TQAS.S5ALN.KR`, `TQBS.S5ALN.KR` |
@@ -37,15 +41,26 @@
 | 대상 | 모델 수 | 순정 메시지 | 앱 연동 | 원시 코드 | 판정용 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 현대·기아 경제형 전체 | 22 | 12종 | 62 | 16 | 1 |
-| 더 뉴 쏘렌토 UM 일반형과 UVO | 4 | 19종 | 60 | 24 | 0 |
+| 더 뉴 쏘렌토 UM 일반형·UVO | 4 | 19종 | 60 | 24 | 0 |
+| 올 뉴 K7 하이브리드 일반형·UVO | 2 | 19종 | 60 | 24 | 0 |
+| K7 하이브리드 2018 일반형·UVO | 2 | 19종 | 59 | 24 | 0 |
 | K7 2019와 스팅어 CK 일반형·UVO | 6 | 19종 | 59 | 24 | 0 |
 
-- **이번에 추가한 경제형 3개**는 K5 2015(`JFAS.S5ALN.KR`), 스포티지 2015(`QLAS.S5ALN.KR`), 올 뉴 K7(`YGAS.S5ALN.KR`)입니다. K5와 스포티지는 같은 배포 파일에서 각각의 차량 신호를 확인했습니다.
-- **K7 2019 UVO**(`YGDS.S5ALC.KR`)와 **스팅어 일반형**(`CKAS.S5ALN.KR`)도 추가했습니다. K7 2019 일반형과 UVO는 모두 `YG_18MY`를 씁니다. 스팅어 역시 `CK`만으로는 일반형과 UVO를 구분할 수 없습니다. [모델 검색](https://reikop.github.io/revia/#support)에서 `K7 2019` 또는 `스팅어 일반형`으로 찾은 뒤 전체 모델명을 대조하세요.
-- **후진 상태**는 K7 2019 일반형·UVO와 스팅어 4개 사양의 주기 메시지에서 확인되지 않았습니다. 기존 K7 2019 일반형의 독립 후진 항목도 미확인으로 정정했습니다. 별도 메시지에서 읽는 변속 레버의 R 위치는 비교표의 변속 레버 항목에 포함됩니다.
-- **속도**는 km/h입니다. 시동과 ACC는 별도로 읽습니다. 경제형의 RPM은 미확인입니다. 표준형의 RPM과 모든 사양의 누적거리는 원시 코드로만 표시합니다. 경제형의 판정용 항목은 주행 모드를 표시할 때 씁니다.
+- **속도**는 km/h입니다. 시동과 ACC는 구분합니다. 경제형의 RPM은 미확인입니다. 표준형의 RPM과 모든 사양의 누적거리는 원시 코드로만 표시합니다. 경제형의 판정용 항목은 주행 모드를 표시할 때 씁니다.
+- **독립 후진 신호**는 K7 하이브리드 2018, K7 2019, 스팅어의 일반형·UVO에서 미확인입니다. 이들 모델도 변속 레버의 R 위치는 별도 메시지로 읽습니다.
 
-이번 5개 모델의 순정 Android API 17 시스템 4개와 차종별 마이컴 구간 5개를 대조했습니다. 모의 입력 5,620건으로 정수 필드를 29,876회 비교했습니다. 길이가 잘못된 입력 186건은 모두 거부됐습니다. 앞서 21개 모델은 모의 입력 4,922건으로 정수 필드를 28,566회 비교했습니다.
+## K7 하이브리드
+
+[모델 검색](https://reikop.github.io/revia/#support)에서 `K7 하이브리드`를 입력하면 네 사양을 비교할 수 있습니다. 차량 코드가 같은 일반형과 UVO는 전체 내비 모델명으로 구분하세요.
+
+| 사양 | 일반형 | UVO | 독립 후진 신호 |
+| --- | --- | --- | --- |
+| 올 뉴 K7 하이브리드 | `YGAH.S5ALN.KR` | `YGAH.S5ALC.KR` | 입력 경로 확인 |
+| K7 하이브리드 2018 | `YGBH.S5ALN.KR` | `YGBH.S5ALC.KR` | 미확인 |
+
+**배터리 SOC**는 공통 배터리 센서의 원시 코드입니다. 이 값으로 구동 배터리 잔량을 계산하지 않습니다. 시동 신호는 IGN을 뜻합니다. 하이브리드 시스템의 주행 준비 표시(READY)와 엔진의 실제 회전 여부는 별도로 확인해야 합니다.
+
+순정 Android API 17 시스템 4개와 하이브리드용 마이컴 구간 6개를 대조했습니다. 모의 입력 7,016건으로 정수 필드를 32,496회 비교했고, 길이가 잘못된 입력 228건은 모두 거부됐습니다. 실제 차량의 장착 사양과 수신 여부는 검증 전입니다.
 
 ## Sorento
 
@@ -141,11 +156,11 @@ REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. �
 
 ## English
 
-The current source covers **32 Korean LG Gen5 head unit models**. Search the [model list](../GEN5_MODELS.md) with the full navigation model. Several units share the Android product name `koecn`. Installation, sensor calibration and live reception remain unverified.
+The current source covers **36 Korean LG Gen5 head unit models**. Search the [model list](../GEN5_MODELS.md) with the full navigation model. Several units share the Android product name `koecn`. Installation, sensor calibration and live reception remain unverified.
 
-**Newly reviewed units.** We added the 2015 K5 and Sportage Economy units, the All New K7 Economy, the 2019 K7 UVO and the non-UVO Stinger. We compared 29,876 fields across 5,620 synthetic inputs on four API 17 systems. Search for `K7 2019` or `Stinger non-UVO` and match the entire model ID. The vehicle code alone can refer to both options.
+**K7 Hybrid.** Search for `K7 Hybrid` and check the full model ID. The All New K7 Hybrid uses `YGAH.S5ALN.KR` (non-UVO) or `YGAH.S5ALC.KR` (UVO). The 2018 units use `YGBH.S5ALN.KR` or `YGBH.S5ALC.KR`, respectively. Across four API 17 systems we checked 32,496 field values from 7,016 synthetic inputs. Battery SOC is a raw sensor code. Traction battery charge and the hybrid READY indicator remain unverified.
 
-All 22 Economy units have 62 linked readings, 16 raw codes and one internal flag. RPM is unconfirmed. The ten Standard units have 24 raw codes including RPM and odometer. Both 2019 K7 variants and all four Stinger models have 59 linked readings. Their gear selector reports R, but the separate reverse flag remains unconfirmed. We corrected the non-UVO 2019 K7 reverse status to unconfirmed. The four Sorento UM models have 60 linked readings.
+All 22 Economy units have 62 linked readings, 16 raw codes and one internal flag. RPM is unconfirmed. The 14 Standard units have 24 raw codes, including RPM and odometer. The two All New K7 Hybrid and four Sorento UM models have 60 linked readings each. The 2018 K7 Hybrid, 2019 K7 and Stinger units have 59 each. Their gear selector reports R, but the separate reverse signal remains unconfirmed.
 
 **Korean Sorento UM in the current source.** The four non-UVO and UVO models [listed above](#sorento) use the LG vehicle signals screen. The current source accepts the longer initial status reply in addition to the original 16 flags. This change is absent from release 1.3.0. The LG layouts cover 60 linked readings and 24 raw codes, including raw RPM and odometer codes. We compared 90 integer fields across 19 factory messages and checked the speed source against the factory km/h path. Actual reception and accuracy are unverified. Avoid selecting an export C7 profile on these Korean units.
 
