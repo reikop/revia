@@ -167,24 +167,27 @@ public final class UnitIdentity {
         code=match.commonCode(candidates);
     }
     private static String text(String ko,String en){return "ko".equals(UiText.language())?ko:en;}
-    private static boolean k7Hybrid(int index){
-        String variant=Models.ROWS[index][3];
-        return "YG_HEV".equals(variant)||"YG_HEV_18MY".equals(variant);
+    private static String powertrain(int index){
+        String[] row=Models.ROWS[index];
+        if(!row[2].contains(".S5AL"))return "";
+        String code="_"+row[3]+"_";
+        if(code.contains("_HEV_"))return text(" 하이브리드"," Hybrid");
+        if(code.contains("_PHEV_"))return " PHEV";
+        if(code.contains("_EV_"))return " EV";
+        return "";
     }
     static String label(int index){
         String[] row=Models.ROWS[index];
         String name=text(row[0],row[1]);
-        if(k7Hybrid(index))return name+text(" 하이브리드"," Hybrid");
-        return name+("JSN".equals(row[3])?" N":"");
+        return name+("JSN".equals(row[3])?" N":powertrain(index));
     }
     public boolean known(){return family>=0;}
     public String vehicle(){
         if(conflict)return text("차종 정보 불일치","Vehicle info conflict");
         if(!known())return text("차종 미확인","Vehicle unknown");
-        // A bare YG hint can match both hybrid and conventional K7 units.
-        if(k7Hybrid(family)){
-            for(int i:candidates)if(!k7Hybrid(i))return text(Models.ROWS[family][0],Models.ROWS[family][1]);
-        }
+        // Codes such as DE and YG can span different powertrains.
+        String kind=powertrain(family);
+        for(int i:candidates)if(!kind.equals(powertrain(i)))return text(Models.ROWS[family][0],Models.ROWS[family][1]);
         return label(family);
     }
     public String supplier(){

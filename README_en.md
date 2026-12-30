@@ -29,7 +29,7 @@ Before connecting the USB cable, enable USB debugging on the head unit. For the 
 
 [Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [Signal support by model](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
-The current source identifies **110 Korean Gen5 head units across 30 vehicle families**. For 64 of these models the app has at least one linked signal. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
+The current source identifies **110 Korean Gen5 head units across 30 vehicle families**. For 89 of these models the app has at least one linked signal. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
 
 <!-- gen5:start -->
 | Head unit | Models | Hyundai | Kia |
@@ -103,6 +103,26 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 | Kia Soul PS Economy | `koecn` | In development |
 | Kia Carnival YP Economy (2017, 2018) | `koecn` | In development |
 | Kia Carens RP Economy | `koecn` | In development |
+| Kia All New K3 BD Standard (non-UVO) | `koecn` | In development |
+| Kia All New K3 BD Standard UVO | `koecn` | In development |
+| Kia All New K3 BD 2019 Standard UVO | `koecn` | In development |
+| Kia The New K5 JF 2018 Standard UVO | `koecn` | In development |
+| Kia The New K5 Hybrid 2018 Standard UVO | `koecn` | In development |
+| Kia Niro Hybrid 2019 Standard (non-UVO) | `koecn` | In development |
+| Kia Niro Hybrid 2019 Standard UVO | `koecn` | In development |
+| Kia Niro Plug-in Hybrid 2019 Standard UVO | `koecn` | In development |
+| Kia Niro Electric Standard UVO | `koecn` | In development |
+| Kia The New Ray TAM Standard (non-UVO) | `koecn` | In development |
+| Kia Morning JA 2019 Standard (non-UVO) | `koecn` | In development |
+| Kia Morning JA 2019 Standard UVO | `koecn` | In development |
+| Kia Mohave HM 2019 Standard UVO | `koecn` | In development |
+| Kia Stonic YB 2019 Standard (non-UVO) | `koecn` | In development |
+| Kia Stonic YB 2020 Standard UVO | `koecn` | In development |
+| Kia Sportage QL 2017 Standard (non-UVO) | `koecn` | In development |
+| Kia Sportage QL 2017 Standard UVO | `koecn` | In development |
+| Kia Sportage QL Facelift Standard UVO | `koecn` | In development |
+| Kia Sportage QL 2020 Standard UVO | `koecn` | In development |
+| Kia The New Carnival YP Standard UVO | `koecn` | In development |
 <!-- vehicles:end -->
 
 The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used simulated inputs. On-device readings depend on the model year, equipment and actual signal format. [Trial scope and limitations](docs/VEHICLE_DATA.md#trial-en)
@@ -119,7 +139,7 @@ While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus 
 
 ![Tucson TL signal details with synthetic data](docs/images/gen5-details-en.png)
 
-**[36 Korean LG head units](docs/compatibility/koecn.md#english)** have reviewed signal paths, including the non-UVO and UVO versions of the All New K7 Hybrid and the 2018 K7 Hybrid. The LG screen reads speed, ignition and gear selector signals. The battery SOC field is a raw sensor code. Traction battery charge remains unconfirmed. Leave export C7 profiles unselected on Korean LG units. In-car reception is unverified.
+**[61 Korean LG head units](docs/compatibility/koecn.md#english)** have reviewed signal paths. Recent additions include four K7 Hybrid units and 25 Standard units across the K3, K5, Niro, Ray, Morning, Mohave, Stonic, Sportage and Carnival. The LG screen reads speed, ignition and gear selector signals. Battery SOC is a raw sensor code. Traction battery charge remains unconfirmed. Leave export C7 profiles unselected on Korean LG units. In-car reception is unverified.
 
 Drive measurements continue with fresh signals while only the floating window is visible. This release also improves Korean and English in the phone web app and installers. [Usage statistics](docs/USAGE.md) are off by default and can be enabled or disabled in Settings.
 

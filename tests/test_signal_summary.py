@@ -37,8 +37,8 @@ class SignalSummaryTest(unittest.TestCase):
             self.assertEqual(models[model], '앱 연동 / Linked')
         for model in ('YGAS.S5ALN.KR', 'JFAS.S5ALN.KR', 'QLAS.S5ALN.KR', 'YGDS.S5ALC.KR', 'CKAS.S5ALN.KR'):
             self.assertEqual(models[model], '앱 연동 / Linked')
-        self.assertEqual(Counter(models.values())['앱 연동 / Linked'], 64)
-        for model in ('TAMAS.S5ALN.KR', 'BDAS.S5ALC.KR', 'FEAF.P5BLC.KR', 'YPCS.S5ALC.KR'):
+        self.assertEqual(Counter(models.values())['앱 연동 / Linked'], 89)
+        for model in ('RJAS.P5BLC.KR', 'RJBS.P5BLC.KR', 'FEAF.P5BLC.KR', 'RJCS.P5BLC.KR'):
             self.assertEqual(models[model], '자료 없음 / No record')
 
     def test_korean_lg_models_use_the_reviewed_signal_scope(self):
@@ -47,7 +47,7 @@ class SignalSummaryTest(unittest.TestCase):
         units = [model for car in cars if car['product'] == 'koecn' for model in car['models']]
         page = (ROOT / 'docs/index.html').read_text('utf-8')
         indexed = re.findall(r'<code>([^<]+)</code> <small [^>]+data-product="koecn"', page)
-        self.assertEqual(len(units), 36)
+        self.assertEqual(len(units), 61)
         self.assertCountEqual(units, indexed)
         for unit in units:
             values = data[unit]['values']
@@ -63,7 +63,7 @@ class SignalSummaryTest(unittest.TestCase):
             self.assertEqual(values['rpm'], 'raw')
             self.assertNotIn('reverse', values)
             self.assertEqual(values['selector'], 'app')
-        for other in ('QLDS.S5ALC.KR', 'BDAS.S5ALN.KR', 'JFDS.S5ALC.KR'):
+        for other in ('FEAF.P5BLC.KR', 'FECF.P5BLC.KR', 'RJBS.P5BLC.KR'):
             self.assertNotIn(other, units)
             self.assertNotIn(other, data)
 
@@ -114,7 +114,25 @@ class SignalSummaryTest(unittest.TestCase):
             self.assertEqual(values['odo'], 'raw')
             self.assertNotIn('engine_speed', values)
         for model in ('BDAS.S5ALC.KR', 'YPCS.S5ALC.KR'):
-            self.assertNotIn(model, models)
+            self.assertEqual(models[model]['values']['speed'], 'app')
+            self.assertIs(models[model]['uvo'], True)
+
+    def test_shared_lg_units_keep_option_and_powertrain_boundaries(self):
+        data = json.loads((ROOT / 'docs/signals.json').read_text('utf-8'))['models']
+        for unit in ('JFDS.S5ALC.KR', 'JFCH.S5ALC.KR'):
+            self.assertNotIn('reverse', data[unit]['values'])
+            self.assertEqual(data[unit]['values']['selector'], 'app')
+        for unit in ('DEAE.S5ALC.KR', 'DEBE.S5ALC.KR'):
+            values = data[unit]['values']
+            self.assertEqual(Counter(values.values()), dict(app=59, raw=15, no=2))
+            self.assertNotIn('rpm', values)
+            self.assertNotIn('low_fuel', values)
+        for unit in ('DECH.S5ALN.KR', 'DECH.S5ALC.KR', 'DEAP.S5ALC.KR'):
+            self.assertEqual(data[unit]['values']['rpm'], 'raw')
+        for unit in ('JABS.S5ALN.KR', 'JACS.S5ALC.KR'):
+            self.assertEqual(data[unit]['values']['speed'], 'app')
+            self.assertEqual(data[unit]['values']['rpm'], 'raw')
+        self.assertNotIn('engine_speed', data['JACS.S5ALC.KR']['values'])
 
     def test_trials_match_the_summary(self):
         table = (ROOT / 'docs/SIGNALS.md').read_text('utf-8')

@@ -27,6 +27,8 @@ GPS 시험 앱의 첫 실행은 **자동 판별**입니다. GPS 계기판의 왼
 
 **LG 차량 코드** · 현재 소스의 계기판, 독립 GPS 앱과 PC 도구는 `koecn` 내비가 실제로 제공한 `misc.configuration.carType`을 LG 모델 목록과 대조합니다. 예를 들어 `CK_20MY`는 스팅어의 모델 추정에 쓰입니다. 빈 값과 `NONE`은 무시하고 같은 코드를 쓰는 여러 모델은 후보로 유지합니다. 이 표시는 설치 조건, 신호 해석이나 수동 선택을 바꾸지 않습니다.
 
+LG 내비에서 후보들의 동력 방식이 일치하면 차명 옆에 하이브리드, PHEV 또는 EV를 표시합니다. 예를 들어 `DE`만으로는 니로의 동력 방식을 구분할 수 없습니다.
+
 **K7 하이브리드**는 후보가 모두 하이브리드일 때만 차명에 표시합니다. `YG`만 있으면 K7으로 표시합니다. `YG_HEV`만으로는 2018년형도 후보에 남고, `YG_HEV_18MY`는 2018년형 일반형과 UVO가 같은 코드입니다. 정확한 사양은 내비의 전체 모델명으로 확인하세요.
 
 ### 설치 전 PC에서 판별하기
@@ -74,6 +76,8 @@ REVIA 1.3.0 supports automatic identification and a GPS trial screen. [Download 
 The app starts with **Auto-detect**. Vehicle and head unit maker are identified separately from local product fields and LG system components. Previous manual selections are preserved. Choose **Vehicle → Auto-detect** to read again, or pick a model under Hyundai or Kia. When a family has multiple matching units, **Choose detected variant** narrows the list. Model estimates are labelled. Missing or conflicting identifiers remain unresolved. The full dashboard also shows the result under **Settings → Info** and **Vehicle data**.
 
 The current source reads the optional `misc.configuration.carType` property on `koecn` units. It compares the value with LG model codes for display only. Missing or unknown values do not supply a default vehicle. Matching variants remain candidates until a full model is available.
+
+On LG units the vehicle label shows Hybrid, PHEV or EV when the candidates agree. For example, `DE` alone leaves the Niro powertrain unspecified.
 
 The K7 label includes **Hybrid** only when every candidate is a hybrid. The generic `YG` code identifies the K7 family. `YG_HEV` can also match 2018 models, and both 2018 options share `YG_HEV_18MY`. Check the complete head unit model ID to distinguish UVO from non-UVO.
 

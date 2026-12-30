@@ -151,11 +151,15 @@ def lg_table(records, vehicles):
 
 
 def display_names(ko, en, codes):
-    """Keep catalogue families intact while distinguishing K7 Hybrid search results."""
+    """Distinguish powertrains in model search without splitting catalogue families."""
     if codes == 'YG_HEV':
         return '기아 올 뉴 K7 하이브리드', 'Kia All New K7 Hybrid'
-    if codes == 'YG_HEV_18MY':
+    if 'HEV' in codes.split('_'):
         return ko + ' 하이브리드', en + ' Hybrid'
+    if codes == 'DE_PHEV':
+        return ko + ' 플러그인 하이브리드', en + ' Plug-in Hybrid'
+    if codes == 'DE_EV':
+        return ko + ' EV', en + ' EV'
     return ko, en
 
 

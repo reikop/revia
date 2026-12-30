@@ -87,6 +87,19 @@ public final class UnitIdentityTest {
         f.lgCarType="YG_HEV";
         assert new UnitIdentity(f).conflict;
     }
+    private static void niroPowertrain(){
+        Facts f=new Facts();f.device="koecn";f.lgCarType="DE";
+        UnitIdentity id=new UnitIdentity(f);
+        assert id.vehicle().equals("Kia Niro")&&!id.exactModel;
+        f.lgCarType="DE_EV";id=new UnitIdentity(f);
+        assert id.vehicle().equals("Kia Niro EV")&&id.candidates.length==2&&id.model().isEmpty();
+        f.lgCarType="DE_HEV_19MY";id=new UnitIdentity(f);
+        assert id.vehicle().equals("Kia Niro Hybrid")&&id.candidates.length==2&&id.model().isEmpty();
+        f.lgCarType="DE_PHEV";id=new UnitIdentity(f);
+        assert id.vehicle().equals("Kia Niro PHEV")&&id.model().equals("DEAP.S5ALC.KR")&&!id.exactModel;
+        f.model="DEBE.S5ALC.KR";
+        assert new UnitIdentity(f).conflict;
+    }
     private static void sharedCodes(){
         Facts f=new Facts();f.product="ad_kr";
         UnitIdentity id=new UnitIdentity(f);
@@ -171,6 +184,7 @@ public final class UnitIdentityTest {
         sharedCodes();
         lgCarType();
         k7Hybrid();
+        niroPowertrain();
         System.out.println("PASS: automatic vehicle and head-unit labels, all model codes, ambiguity and conflicts");
     }
 }

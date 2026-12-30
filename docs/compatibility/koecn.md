@@ -2,7 +2,7 @@
 
 [모델별 신호 비교](https://reikop.github.io/revia/#support) · [전체 내비 목록](../GEN5_MODELS.md) · [English](#english)
 
-**현재 소스에서 36개 내비 모델의 LG 신호 경로를 대조했습니다.** 제품명 `koecn`을 여러 차량이 공유하므로, 순정 내비의 **설정 → 일반 → SW 정보/업데이트**에서 전체 모델명을 확인하세요. 설치, 장비별 수신과 센서 정확도는 실차 검증 전입니다. 아래 표에서 차종명이 같아도 다른 내비 사양에는 결과를 적용하지 않습니다.
+**현재 소스에서 61개 내비 모델의 LG 신호 경로를 대조했습니다.** 제품명 `koecn`을 여러 차량이 공유하므로, 순정 내비의 **설정 → 일반 → SW 정보/업데이트**에서 전체 모델명을 확인하세요. 설치, 장비별 수신과 센서 정확도는 실차 검증 전입니다. 아래 표에서 차종명이 같아도 다른 내비 사양에는 결과를 적용하지 않습니다.
 
 <!-- gen5:start -->
 | 차종 / Vehicle | 내비 모델명 / Head unit |
@@ -32,6 +32,26 @@
 | 기아 더 뉴 쏘울 PS 경제형 / Kia Soul PS Economy | `PSAS.S5ALN.KR` |
 | 기아 카니발 YP 경제형 (2017·2018) / Kia Carnival YP Economy (2017, 2018) | `YPAS.S5ALN.KR`, `YPBS.S5ALN.KR` |
 | 기아 더 뉴 카렌스 RP 경제형 / Kia Carens RP Economy | `RPAS.S5ALN.KR` |
+| 기아 올 뉴 K3 BD 표준형 일반 / Kia All New K3 BD Standard (non-UVO) | `BDAS.S5ALN.KR` |
+| 기아 올 뉴 K3 BD 표준형 UVO / Kia All New K3 BD Standard UVO | `BDAS.S5ALC.KR` |
+| 기아 올 뉴 K3 BD 2019 표준형 UVO / Kia All New K3 BD 2019 Standard UVO | `BDBS.S5ALC.KR` |
+| 기아 더 뉴 K5 JF 2018 표준형 UVO / Kia The New K5 JF 2018 Standard UVO | `JFDS.S5ALC.KR` |
+| 기아 더 뉴 K5 하이브리드 2018 표준형 UVO / Kia The New K5 Hybrid 2018 Standard UVO | `JFCH.S5ALC.KR` |
+| 기아 니로 하이브리드 2019 표준형 일반 / Kia Niro Hybrid 2019 Standard (non-UVO) | `DECH.S5ALN.KR` |
+| 기아 니로 하이브리드 2019 표준형 UVO / Kia Niro Hybrid 2019 Standard UVO | `DECH.S5ALC.KR` |
+| 기아 니로 플러그인 하이브리드 2019 표준형 UVO / Kia Niro Plug-in Hybrid 2019 Standard UVO | `DEAP.S5ALC.KR` |
+| 기아 니로 EV 표준형 UVO / Kia Niro Electric Standard UVO | `DEAE.S5ALC.KR`, `DEBE.S5ALC.KR` |
+| 기아 더 뉴 레이 TAM 표준형 일반 / Kia The New Ray TAM Standard (non-UVO) | `TAMAS.S5ALN.KR`, `TAMBS.S5ALN.KR` |
+| 기아 모닝 JA 2019 표준형 일반 / Kia Morning JA 2019 Standard (non-UVO) | `JABS.S5ALN.KR` |
+| 기아 모닝 JA 2019 표준형 UVO / Kia Morning JA 2019 Standard UVO | `JACS.S5ALC.KR` |
+| 기아 모하비 HM 2019 표준형 UVO / Kia Mohave HM 2019 Standard UVO | `HMAS.S5ALC.KR`, `HMBS.S5ALC.KR` |
+| 기아 스토닉 YB 2019 표준형 일반 / Kia Stonic YB 2019 Standard (non-UVO) | `YBBS.S5ALN.KR` |
+| 기아 스토닉 YB 2020 표준형 UVO / Kia Stonic YB 2020 Standard UVO | `YBCS.S5ALC.KR` |
+| 기아 스포티지 QL 2017 표준형 일반 / Kia Sportage QL 2017 Standard (non-UVO) | `QLCS.S5ALN.KR` |
+| 기아 스포티지 QL 2017 표준형 UVO / Kia Sportage QL 2017 Standard UVO | `QLCS.S5ALC.KR` |
+| 기아 스포티지 QL 부분변경 표준형 UVO / Kia Sportage QL Facelift Standard UVO | `QLDS.S5ALC.KR`, `QLES.S5ALC.KR` |
+| 기아 스포티지 QL 2020 표준형 UVO / Kia Sportage QL 2020 Standard UVO | `QLFS.S5ALC.KR` |
+| 기아 더 뉴 카니발 YP 표준형 UVO / Kia The New Carnival YP Standard UVO | `YPCS.S5ALC.KR`, `YPDS.S5ALC.KR` |
 <!-- gen5:end -->
 
 ## 사양별로 확인한 신호
@@ -41,13 +61,30 @@
 | 대상 | 모델 수 | 순정 메시지 | 앱 연동 | 원시 코드 | 판정용 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 현대·기아 경제형 전체 | 22 | 12종 | 62 | 16 | 1 |
-| 더 뉴 쏘렌토 UM 일반형·UVO | 4 | 19종 | 60 | 24 | 0 |
-| 올 뉴 K7 하이브리드 일반형·UVO | 2 | 19종 | 60 | 24 | 0 |
-| K7 하이브리드 2018 일반형·UVO | 2 | 19종 | 59 | 24 | 0 |
-| K7 2019와 스팅어 CK 일반형·UVO | 6 | 19종 | 59 | 24 | 0 |
+| 더 뉴 쏘렌토 UM, 올 뉴 K7 하이브리드, 아래 표준형 중 K5·니로 EV 제외 | 27 | 19종 | 60 | 24 | 0 |
+| K7 하이브리드 2018, K7 2019, 스팅어, 더 뉴 K5 2018 UVO | 10 | 19종 | 59 | 24 | 0 |
+| 니로 EV 표준형 UVO | 2 | 19종 | 59 | 15 | 0 |
 
-- **속도**는 km/h입니다. 시동과 ACC는 구분합니다. 경제형의 RPM은 미확인입니다. 표준형의 RPM과 모든 사양의 누적거리는 원시 코드로만 표시합니다. 경제형의 판정용 항목은 주행 모드를 표시할 때 씁니다.
-- **독립 후진 신호**는 K7 하이브리드 2018, K7 2019, 스팅어의 일반형·UVO에서 미확인입니다. 이들 모델도 변속 레버의 R 위치는 별도 메시지로 읽습니다.
+**속도**는 km/h입니다. 시동과 ACC를 구분합니다. 경제형의 RPM은 미확인입니다. 표준형에서 확인한 RPM과 모든 사양의 누적거리는 원시 코드로만 표시합니다. 경제형의 판정용 항목은 주행 모드를 표시할 때 씁니다.
+
+## 추가로 확인한 기아 표준형 25개 모델
+
+| 차종 | 일반형 | UVO |
+| --- | ---: | ---: |
+| K3 | 1 | 2 |
+| K5 | — | 2 |
+| 니로 | 1 | 4 |
+| 레이 | 2 | — |
+| 모닝 | 1 | 1 |
+| 모하비 | — | 2 |
+| 스토닉 | 1 | 1 |
+| 스포티지 | 1 | 4 |
+| 카니발 | — | 2 |
+
+- **니로**는 [모델 검색](https://reikop.github.io/revia/#support)에서 `니로 EV`, `니로 HEV`, `니로 PHEV`로 구분합니다. EV 표에서 엔진 회전수, 연료 부족 등 엔진과 연료 관련 항목은 확인 전입니다. RPM을 모터 회전수로 환산하지 않습니다.
+- **독립 후진 상태**는 더 뉴 K5 2018 UVO 일반·하이브리드, K7 하이브리드 2018, K7 2019, 스팅어에서 미확인입니다. 변속 레버의 R 위치는 별도 메시지에서 읽습니다.
+- **모닝 2019**는 일반형과 UVO에서 모두 순정 서비스의 속도와 시동 입력을 확인했습니다. UVO의 기존 미연동 항목은 실차 수신을 확인할 때까지 그대로 둡니다.
+- 위 25개 모델은 일반형 7개, UVO 18개입니다. 두 배포본의 차량별 마이컴 구간 47개와 순정 수신 형식을 대조했습니다. 같은 파일을 사용해도 장착 옵션과 실제 수신은 차량마다 다를 수 있습니다.
 
 ## K7 하이브리드
 
@@ -156,11 +193,13 @@ REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. �
 
 ## English
 
-The current source covers **36 Korean LG Gen5 head unit models**. Search the [model list](../GEN5_MODELS.md) with the full navigation model. Several units share the Android product name `koecn`. Installation, sensor calibration and live reception remain unverified.
+The current source covers **61 Korean LG Gen5 head unit models**. Search the [model list](../GEN5_MODELS.md) with the full navigation model. Several units share the Android product name `koecn`. Installation, sensor calibration and live reception remain unverified.
 
 **K7 Hybrid.** Search for `K7 Hybrid` and check the full model ID. The All New K7 Hybrid uses `YGAH.S5ALN.KR` (non-UVO) or `YGAH.S5ALC.KR` (UVO). The 2018 units use `YGBH.S5ALN.KR` or `YGBH.S5ALC.KR`, respectively. Across four API 17 systems we checked 32,496 field values from 7,016 synthetic inputs. Battery SOC is a raw sensor code. Traction battery charge and the hybrid READY indicator remain unverified.
 
-All 22 Economy units have 62 linked readings, 16 raw codes and one internal flag. RPM is unconfirmed. The 14 Standard units have 24 raw codes, including RPM and odometer. The two All New K7 Hybrid and four Sorento UM models have 60 linked readings each. The 2018 K7 Hybrid, 2019 K7 and Stinger units have 59 each. Their gear selector reports R, but the separate reverse signal remains unconfirmed.
+**Other Kia Standard units.** We checked 25 more models across nine vehicle families, including seven non-UVO and 18 UVO units. Search for `Niro EV`, `Niro HEV` or `Niro PHEV` to distinguish the powertrains. Combustion and fuel fields are unconfirmed for the Niro EV.
+
+All 22 Economy units have 62 linked readings, 16 raw codes and one internal flag. Of the 39 Standard units, 27 have 60 linked readings and 24 raw codes. Another ten have 59 linked readings and 24 raw codes. This group includes the 2018 K5 facelift UVO, 2018 K7 Hybrid, 2019 K7 and Stinger. Their selector reports R, but the independent reverse signal is unconfirmed. The two Niro EV units have 59 linked readings and 15 raw codes.
 
 **Korean Sorento UM in the current source.** The four non-UVO and UVO models [listed above](#sorento) use the LG vehicle signals screen. The current source accepts the longer initial status reply in addition to the original 16 flags. This change is absent from release 1.3.0. The LG layouts cover 60 linked readings and 24 raw codes, including raw RPM and odometer codes. We compared 90 integer fields across 19 factory messages and checked the speed source against the factory km/h path. Actual reception and accuracy are unverified. Avoid selecting an export C7 profile on these Korean units.
 

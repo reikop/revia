@@ -285,5 +285,190 @@
     "models": [
       "RPAS.S5ALN.KR"
     ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 올 뉴 K3 BD 표준형 일반",
+    "en": "Kia All New K3 BD Standard (non-UVO)",
+    "status": "development",
+    "models": [
+      "BDAS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 올 뉴 K3 BD 표준형 UVO",
+    "en": "Kia All New K3 BD Standard UVO",
+    "status": "development",
+    "models": [
+      "BDAS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 올 뉴 K3 BD 2019 표준형 UVO",
+    "en": "Kia All New K3 BD 2019 Standard UVO",
+    "status": "development",
+    "models": [
+      "BDBS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 더 뉴 K5 JF 2018 표준형 UVO",
+    "en": "Kia The New K5 JF 2018 Standard UVO",
+    "status": "development",
+    "models": [
+      "JFDS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 더 뉴 K5 하이브리드 2018 표준형 UVO",
+    "en": "Kia The New K5 Hybrid 2018 Standard UVO",
+    "status": "development",
+    "models": [
+      "JFCH.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 니로 하이브리드 2019 표준형 일반",
+    "en": "Kia Niro Hybrid 2019 Standard (non-UVO)",
+    "status": "development",
+    "models": [
+      "DECH.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 니로 하이브리드 2019 표준형 UVO",
+    "en": "Kia Niro Hybrid 2019 Standard UVO",
+    "status": "development",
+    "models": [
+      "DECH.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 니로 플러그인 하이브리드 2019 표준형 UVO",
+    "en": "Kia Niro Plug-in Hybrid 2019 Standard UVO",
+    "status": "development",
+    "models": [
+      "DEAP.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 니로 EV 표준형 UVO",
+    "en": "Kia Niro Electric Standard UVO",
+    "status": "development",
+    "models": [
+      "DEAE.S5ALC.KR",
+      "DEBE.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 더 뉴 레이 TAM 표준형 일반",
+    "en": "Kia The New Ray TAM Standard (non-UVO)",
+    "status": "development",
+    "models": [
+      "TAMAS.S5ALN.KR",
+      "TAMBS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 모닝 JA 2019 표준형 일반",
+    "en": "Kia Morning JA 2019 Standard (non-UVO)",
+    "status": "development",
+    "models": [
+      "JABS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 모닝 JA 2019 표준형 UVO",
+    "en": "Kia Morning JA 2019 Standard UVO",
+    "status": "development",
+    "models": [
+      "JACS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 모하비 HM 2019 표준형 UVO",
+    "en": "Kia Mohave HM 2019 Standard UVO",
+    "status": "development",
+    "models": [
+      "HMAS.S5ALC.KR",
+      "HMBS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 스토닉 YB 2019 표준형 일반",
+    "en": "Kia Stonic YB 2019 Standard (non-UVO)",
+    "status": "development",
+    "models": [
+      "YBBS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 스토닉 YB 2020 표준형 UVO",
+    "en": "Kia Stonic YB 2020 Standard UVO",
+    "status": "development",
+    "models": [
+      "YBCS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 스포티지 QL 2017 표준형 일반",
+    "en": "Kia Sportage QL 2017 Standard (non-UVO)",
+    "status": "development",
+    "models": [
+      "QLCS.S5ALN.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 스포티지 QL 2017 표준형 UVO",
+    "en": "Kia Sportage QL 2017 Standard UVO",
+    "status": "development",
+    "models": [
+      "QLCS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 스포티지 QL 부분변경 표준형 UVO",
+    "en": "Kia Sportage QL Facelift Standard UVO",
+    "status": "development",
+    "models": [
+      "QLDS.S5ALC.KR",
+      "QLES.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 스포티지 QL 2020 표준형 UVO",
+    "en": "Kia Sportage QL 2020 Standard UVO",
+    "status": "development",
+    "models": [
+      "QLFS.S5ALC.KR"
+    ]
+  },
+  {
+    "product": "koecn",
+    "ko": "기아 더 뉴 카니발 YP 표준형 UVO",
+    "en": "Kia The New Carnival YP Standard UVO",
+    "status": "development",
+    "models": [
+      "YPCS.S5ALC.KR",
+      "YPDS.S5ALC.KR"
+    ]
   }
 ]

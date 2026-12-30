@@ -56,13 +56,14 @@
     const year = region === 'export' ? '' : record?.variant || '';
     const option = record?.uvo === true ? 'UVO' : record?.uvo === false ? t('일반형','Non-UVO') : '';
     const optionTerm = record?.uvo === false ? '일반형' : option;
+    const powertrain = variant.toLowerCase().match(/phev|hev|ev/)?.[0];
     // Keep variants such as JF_PE visible when a base code like JF is also a model code.
     const variants = variant.split(' / ').flatMap(code => {
       const parts = code.split('_');
       return parts.map((_, i) => fold(parts.slice(0, i + 1).join('')));
     });
     return {id, name, info, type, region, menu, brand:en.split(' ')[0], variant,
-      year, option, variants, terms:[ko,en,info,variant,type,year,optionTerm].map(fold),
+      year, option, powertrain, variants, terms:[ko,en,info,variant,type,year,optionTerm].map(fold),
       values:record?.values};
   }
   const items = Array.from(get('gen5-list').children, row => {
@@ -146,14 +147,18 @@
     return row;
   }
   function results() {
-    const raw = input.value.trim().replace(/_kr$/i, '').replace('소렌토', '쏘렌토').replace(/non[ _-]?uvo/ig, '일반형');
+    const raw = input.value.trim().replace(/_kr$/i, '').replace('소렌토', '쏘렌토')
+      .replace(/non[ _-]?uvo/ig, '일반형').replace('전기차', 'EV');
     const query = fold(raw), words = raw.split(/\s+/).map(fold);
     const scope = region.value;
     const pool = items.filter(x => (scope === 'all' || (scope === 'kr' ? x.region !== 'export' : x.region === scope))
       && (!brand || brand === x.brand) && (!reviewed.checked || x.values));
     const exact = query && pool.some(x => x.variants.includes(query));
+    // EV is also a substring of HEV and PHEV. Match separate powertrain words exactly.
+    const drive = words.find(word => ['ev','hev','phev'].includes(word));
     const rows = pool.filter(x => exact ? x.variants.includes(query) :
-      x.terms.some(term => term.includes(query)) || words.every(word => x.terms.some(term => term.includes(word))));
+      (!drive || x.powertrain === drive) &&
+      (x.terms.some(term => term.includes(query)) || words.every(word => x.terms.some(term => term.includes(word)))));
     // Keep documented matches visible when a family includes many unreviewed variants.
     if (query && !sort) rows.sort((a,b) => Number(!!b.values) - Number(!!a.values));
     if (sort) {
