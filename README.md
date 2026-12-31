@@ -19,13 +19,17 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 [차량별 설치 조건](docs/SUPPORT.md)에서 내비 모델명을 먼저 확인하세요. USB 디버깅을 지원하는 모비스 기기는 [설치 안내](INSTALL.md)를 따르세요. **국내 LG 61개 모델**은 순정 서비스와 권한을 따로 확인해야 합니다. **기존 LG SD 이미지 16개에는 1.3.0이 들어 있고 이번 앱 배포에 포함되지 않습니다.** LG에서 1.3.0을 사용 중이면 USB·OTA로 1.4.0을 설치할 수 없습니다. [LG 기능별 조건](docs/compatibility/koecn-features.md)
 
-별도 개발 중인 [LG SD카드 생성기](docs/images/lg-sd-picker-ko.png)는 모델을 선택하면 용량을 표시하고 **최종 확인 후 이미지 한 개만** 받습니다. 기존 시험 파일 기준 약 0.94~1.81 GB입니다.
-
 [차종별 엔지니어링 모드](docs/ENGINEERING.md) · [벨로스터 N 터치 위치와 SEND 순서](https://reikop.github.io/revia/#engineering) · [연결 확인과 문제 해결](INSTALL.md#connect)
 
 | 계기판 전체 목록 | REVIA 내 앱 |
 | --- | --- |
 | ![기본 20개 화면과 차량 데이터 수집](docs/images/screens-ko.png) | ![REVIA 내 앱](docs/images/my-apps-ko.png) |
+
+### LG SD카드 생성기 미리보기
+
+개발 중인 생성기에서 내비 모델을 고르면 예상 다운로드 용량이 표시됩니다. **최종 확인 후 선택한 이미지 한 개만** 받습니다. 기존 시험 파일은 모델에 따라 약 0.94~1.81 GB이며, 아래 쏘렌토 UM UVO 예시는 약 1.81 GB입니다.
+
+![LG SD카드 생성기에서 쏘렌토 UM UVO를 선택해 이미지 1개와 예상 용량 1.81 GB를 확인하는 화면](docs/images/lg-sd-picker-ko.png)
 
 ## 지원 차량 목록
 

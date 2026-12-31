@@ -19,13 +19,17 @@ This guide covers **1.4.0**. Check the [published version](https://github.com/re
 
 Check your full model in the [installation guide](docs/SUPPORT.md#english). For Mobis units with USB debugging, follow the [installer instructions](INSTALL.md#english). **61 Korean LG models** have separate service and permission requirements. The 16 existing LG SD images contain 1.3.0 and are outside this app release. **LG 1.3.0 cannot upgrade to 1.4.0 over USB or OTA.** [LG feature requirements](docs/compatibility/koecn-features.md#english)
 
-The separate [LG SD creator preview](docs/images/lg-sd-picker-en.png) shows the file size when you select a model. It downloads **one image after confirmation**, about 0.94–1.81 GB for the existing test files.
-
 [Engineering mode by model](docs/ENGINEERING.md) · [Veloster N tap diagram and SEND sequence](https://reikop.github.io/revia/?lang=en#engineering) · [Connection checks and removal](INSTALL.md#english)
 
 | Dashboard menu | REVIA My Apps |
 | --- | --- |
 | ![Dashboard menu and vehicle data](docs/images/screens-en.png) | ![My Apps](docs/images/my-apps-en.png) |
+
+### LG SD card creator preview
+
+The SD card creator is in development. Select a head unit to see the estimated download size. **After you confirm, the tool downloads only the selected image.** Test files range from about 0.94 to 1.81 GB, with 1.81 GB shown for the Sorento UM UVO below.
+
+![LG SD card creator showing one image of about 1.81 GB for the selected Sorento UM UVO head unit](docs/images/lg-sd-picker-en.png)
 
 ## Supported vehicles
 
