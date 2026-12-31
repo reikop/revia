@@ -27,7 +27,7 @@ UI="${REVIA_LANG:-}"
 if [ -z "$UI" ] && [ "$OS" = Darwin ]; then UI="$(defaults read -g AppleLocale 2>/dev/null)"; fi
 case "${UI:-${LC_ALL:-${LC_MESSAGES:-${LANG:-ko}}}}" in ko*|KO*) UI=ko ;; *) UI=en ;; esac
 ui() { if [ "$UI" = ko ]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
-INSTALLER_VERSION='1.4.0'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
+INSTALLER_VERSION='1.4.1'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
 PRODUCT='jsn_kr'                               # 벨로스터 N 국내 사양 내비
 # Google platform-tools: 맥, 리눅스 x86_64만 있다. 라즈베리파이 같은 ARM 리눅스는 배포판 adb 패키지(apt)를 쓴다.
 PT_URL=''

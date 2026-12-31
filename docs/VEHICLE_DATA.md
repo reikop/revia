@@ -22,7 +22,7 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 4. **신호 상세**에서 C7 하위 번호, CAN ID, 수신값과 단위를 순정 계기와 비교하세요. 사양에 따라 속도, RPM, 휠 속도, 페달, 스로틀 개도, 브레이크 압력, 횡·종가속, 조향각과 조향 속도, 요레이트, 변속 레버, 배터리 SOC·전압, 외기 온도가 표시됩니다. 순정 속도 서비스의 값은 시험 창에서만 비교하며 C7 상세 목록에 넣지 않습니다. 유효하지 않거나 1.5초 이상 지난 값은 시험 창에서 —로 표시합니다.
 5. **계기판 켜기**는 별도 선택입니다. 계기판과 플로팅 창은 같은 수신부를 사용합니다. 누적거리와 시동 스위치 코드는 시험 창에서만 확인합니다. 시동 코드를 엔진 가동이나 전기차 구동 가능 상태로 해석하지 않습니다. 시험을 중지하려면 두 입력을 **사용 안 함**으로 바꾸세요. 수집 일시 정지와 기록 삭제는 별도로 동작합니다.
 
-그랜저 IGBS에서 선택할 수 있는 속도 입력과 쏘나타 LF HEV에서 EMS11을 선택한 예시입니다. 1.4.0의 41개 분석 사양 중 40개에 C7 속도 입력이 있습니다. 아이오닉 AE EV는 순정 속도 서비스와 단위를 별도로 확인해야 합니다. 아래 화면은 합성 입력을 사용한 에뮬레이터 예시로 실차 수신과 단위는 검증 전입니다.
+그랜저 IGBS에서 선택할 수 있는 속도 입력과 쏘나타 LF HEV에서 EMS11을 선택한 예시입니다. 1.4.1의 41개 분석 사양 중 40개에 C7 속도 입력이 있습니다. 아이오닉 AE EV는 순정 속도 서비스와 단위를 별도로 확인해야 합니다. 아래 화면은 합성 입력을 사용한 에뮬레이터 예시로 실차 수신과 단위는 검증 전입니다.
 
 ![그랜저 IGBS 속도 입력](images/gen5-ems-ko.png)
 ![쏘나타 LF HEV 신호 상세](images/gen5-details-ko.png)
@@ -31,7 +31,7 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 
 1. `jsn_kr` 이외의 호환 D-Audio Plus 내비에서는 **설치 후 첫 실행부터** 자동으로 모읍니다. 통합 설치기가 여는 **내 앱**이나 계기판에서 시작합니다. 별도 설치 시 처음 앱을 실행해야 합니다. 화면 이동, 재부팅과 재실행 후에도 저장한 구간을 이어서 수집합니다. 수집에 휴대폰 연결은 필요 없습니다.
 2. 정차 후 **전체 목록 → 차량 데이터 수집**에서 남은 구간을 확인합니다. **일시 정지**는 다시 시작할 때까지 유지됩니다. **기록 삭제**는 자동 수집을 멈추고 내비의 원본 표본과 접수 기록을 지웁니다. 서버에 보낸 자료는 지워지지 않습니다. 이전 개발판의 60초 표본은 새 보고서에 섞지 않으며 기록 삭제 시 함께 제거됩니다.
-3. REVIA 1.4.0은 제품명이 일치하면 해당 차종을 제안합니다. 예를 들어 `pd_kr`이면 i30 PD가 표시됩니다. 차종과 연식은 선택 사항입니다. 제품명만으로 연식·사양을 알 수 없으므로 가능하면 확인해 주세요. 차대번호와 연락처는 입력하지 마세요.
+3. REVIA 1.4.1은 제품명이 일치하면 해당 차종을 제안합니다. 예를 들어 `pd_kr`이면 i30 PD가 표시됩니다. 차종과 연식은 선택 사항입니다. 제품명만으로 연식·사양을 알 수 없으므로 가능하면 확인해 주세요. 차대번호와 연락처는 입력하지 마세요.
 4. 평소 주행 중 다음 구간을 채웁니다. 표본을 얻기 위해 운전 습관을 바꾸거나 주행 중 화면을 조작할 필요는 없습니다.
 
 | 구간 | 필요한 표본 | 순정 속도 원시값에 따른 분류 |
@@ -66,9 +66,11 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 
 <a id="tm"></a>
 
-### 싼타페 TM 자동 게이지 · 개발판
+### 싼타페 TM 자동 게이지 · 1.4.1
 
-**배포판 1.4.0 이후의 변경**입니다. 내비 제품명이 `tm_kr`이고 수신 형식이 일치할 때 **전체 조망 → 자동 게이지**에서 시험할 수 있습니다. 수동 신호 사양이나 순정 속도 단위를 직접 선택했다면 그 설정이 우선합니다. 차종명을 입력하거나 보고서를 전송할 필요가 없습니다.
+내비 제품명이 `tm_kr`이고 수신 형식이 일치할 때 **전체 조망 → 자동 게이지**에서 시험할 수 있습니다. 수동 신호 사양이나 순정 속도 단위를 직접 선택했다면 그 설정이 우선합니다. 차종명을 입력하거나 보고서를 전송할 필요가 없습니다.
+
+![모의 입력으로 표시한 싼타페 TM 자동 게이지 7개](images/tm-gauges-ko.png)
 
 입력 연식이 2018년과 2019년인 두 보고서에서 각각 100개 구간, 1,200개 프레임을 확인했습니다. 두 보고서 모두 내비 전체 모델명과 순정 계기판 동시 측정값이 없습니다. 연식은 사용자가 입력한 값입니다.
 
@@ -148,9 +150,11 @@ We replayed 7,172 frames from a public i30 PD drive and obtained 3,582 readings 
 
 <a id="tm-en"></a>
 
-### Santa Fe TM auto gauges in development
+### Santa Fe TM auto gauges in 1.4.1
 
-This change follows the 1.4.0 release. On `tm_kr`, **Overview → Auto gauges** uses matching batches from the passive feed. Explicit profile and factory speed choices take priority. Gauges work without an upload. A model label or entered year cannot enable decoding.
+On `tm_kr`, **Overview → Auto gauges** uses matching batches from the passive feed. Explicit profile and factory speed choices take priority. Gauges work without an upload. A model label or entered year cannot enable decoding.
+
+![Santa Fe TM auto gauges with seven simulated readings](images/tm-gauges-en.png)
 
 Two reports labelled 2018 and 2019 each contained 100 intervals and 1,200 valid frames. Replay produced 1,098 and 1,097 updates each for battery voltage and SOC. Speed and RPM each updated once and twice respectively. Coolant and accelerator position each updated once per report. Only the 2019 report yielded oil temperature, twice. Steering and brake pressure remain unconfirmed. The reports lack exact head unit IDs and simultaneous cluster readings, so accuracy still needs in-car verification.
 

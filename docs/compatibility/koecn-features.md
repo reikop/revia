@@ -38,7 +38,7 @@
 | 기능 | 확인한 제한 |
 | --- | --- |
 | 기존 모비스용 블루투스 APK 패치 | 16개 모두 기존 패치에 필요한 실행 도구가 없습니다. LG에서는 위의 순정 서비스 설정만 제공합니다. |
-| 1.3.0에서 LG USB·OTA로 전환 | 기존 앱과 기존 업데이트 묶음은 새 LG 대상을 인식하지 못합니다. 1.4.0 두 앱을 먼저 설치해야 합니다. |
+| 1.3.0에서 LG USB·OTA로 전환 | 기존 앱과 기존 업데이트 묶음은 새 LG 대상을 인식하지 못합니다. 두 앱 모두 1.4.0 이상이어야 합니다. |
 | 내비 패치·계기판 위 순정 길 안내·시스템 글꼴 변경 | 표준형·경제형 모두 현 패치가 요구하는 순정 내비 파일이나 글꼴 적용 도구가 없습니다. |
 | 차량 공통 3밴드 EQ·전체 화면 밝기·☆ 버튼 지정·내 앱의 USB 디버깅 전환 | 현재 앱이 호출하는 모비스 전용 인터페이스가 LG 시스템에 없습니다. |
 | 모비스 신호 시험·100초 데이터 수집·벨로스터 N 전용 기능 | LG는 별도의 차량 신호 화면과 수신 경로를 사용합니다. |
@@ -54,7 +54,7 @@ CSV의 **연동 항목 수**는 현재 소스의 신호 목록에서 중복 경�
 The [model table](koecn-features.csv) covers 39 Standard and 22 Economy units. All 16 existing images contain dashboard and My Apps 1.3.0. The changes below require the 1.4.0 apps. The 16 LG test images and SD tools are included in the 1.4.0 release. Installation, PAN connectivity, readings and output remain unverified in a vehicle.
 
 - **Phone → Enable LG PAN** is offered when Android grants permission and the factory service is in its default disabled state. Restore LG PAN reverses REVIA’s own change. The Bluetooth APK and pairings stay untouched. Both connection modes use fresh LG ignition data. A working profile and assigned PAN address are still required for live web data.
-- **App updates** require the new clients and a signed bundle explicitly covering LG. USB works independently of PAN. OTA also requires a working phone internet route. Version 1.3.0 cannot bootstrap this change through USB or OTA.
+- **App updates** require both apps at 1.4.0 or later and a signed bundle explicitly covering LG. USB works independently of PAN. OTA also requires a working phone internet route. Version 1.3.0 cannot bootstrap this change through USB or OTA.
 - My Apps can open the available factory settings for display, sound, buttons and connectivity. Bundled fonts apply to dashboard text without changing system fonts or rebooting.
 - **Local features** include the LG signal screen, optional dashboard and overlay, GPS dashboard, app launcher, shortcuts, Bluetooth discovery and Android EQ. Each needs the relevant service, permissions or output path. Locally saved phone records and favourites work offline.
 - **Unsupported** features include system font and navigation patches, patched guidance cards, direct Mobis EQ and brightness controls, direct star-key assignment, the My Apps USB debugging switch and Mobis-specific signal tools.

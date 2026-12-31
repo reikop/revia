@@ -15,7 +15,7 @@
 - [이용 통계 · Usage](USAGE.md)
 - [빌드 및 검증 · Developer builds](BUILD.md)
 - [보안과 데이터 사용](../SECURITY_ko.md) · [Security and data use](../SECURITY.md)
-- [1.4.0 변경 내역 · Release notes](releases/v1.4.0.md) · [USB·OTA 업데이트](USB_UPDATE.md)
+- [1.4.1 변경 내역 · Release notes](releases/v1.4.1.md) · [1.4.0](releases/v1.4.0.md) · [USB·OTA 업데이트](USB_UPDATE.md)
 - [1.3.0](releases/v1.3.0.md) · [1.2.0](releases/v1.2.0.md) · [1.1.0 변경 내역](releases/v1.1.0.md) · [1.0.0 변경 내역](releases/v1.0.0.md)
 - [외부 자료 고지 · Notices](../NOTICE.md)
 

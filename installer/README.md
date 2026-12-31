@@ -1,4 +1,4 @@
-> **REVIA 1.4.0** · [설치와 삭제 안내](https://github.com/reikop/revia/blob/main/INSTALL.md) · 실차 검증 전입니다. 다른 프로젝트의 설치기나 업데이트 파일을 섞지 마세요.
+> **REVIA 1.4.1** · [설치와 삭제 안내](https://github.com/reikop/revia/blob/main/INSTALL.md) · 실차 검증 전입니다. 다른 프로젝트의 설치기나 업데이트 파일을 섞지 마세요.
 
 # REVIA 설치기 (Windows · macOS · 리눅스 · 안드로이드)
 
@@ -12,7 +12,7 @@
 
 ## 받기
 
-[Releases](https://github.com/reikop/revia/releases/tag/v1.4.0)에서 내 기기에 맞는 것 **하나만** 받습니다. 호환되는 내비에서 한 설치기로 두 앱을 설치합니다. LG에서 1.3.0을 사용 중이면 USB·OTA로 1.4.0을 설치할 수 없습니다. USB·OTA 묶음은 이미 설치한 차량의 업데이트용입니다.
+[Releases](https://github.com/reikop/revia/releases/tag/v1.4.1)에서 내 기기에 맞는 것 **하나만** 받습니다. 호환되는 내비에서 한 설치기로 두 앱을 설치합니다. LG에서 1.3.0을 사용 중이면 USB·OTA로 1.4.1을 설치할 수 없습니다. USB·OTA 묶음은 이미 설치한 차량의 업데이트용입니다.
 
 | 파일 | 기기 | 여는 것 |
 | --- | --- | --- |

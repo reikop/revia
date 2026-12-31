@@ -1,6 +1,6 @@
 <!-- REVIA © 2026 reikop — https://github.com/reikop/revia
      Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.reikop.revia.carplayhub" android:versionCode="5" android:versionName="1.4.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.reikop.revia.carplayhub" android:versionCode="6" android:versionName="1.4.1">
     <uses-sdk android:minSdkVersion="17" android:targetSdkVersion="17" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />

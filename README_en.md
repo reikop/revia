@@ -9,15 +9,15 @@
 
 REVIA displays driving data and music on the factory navigation screen. Open the screen list to choose a view, then use **Settings → Screens** to arrange your favourites. **REVIA My Apps** provides shortcuts, EQ and brightness controls.
 
-**[REVIA 1.4.0 release notes](docs/releases/v1.4.0.md)** · [Latest stable release](https://github.com/reikop/revia/releases/latest) · [Install or remove](INSTALL.md#english) · [USB and OTA](docs/USB_UPDATE.md#english) · [1.4.0 source ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.4.0.zip)
+**[REVIA 1.4.1 release notes](docs/releases/v1.4.1.md)** · [Latest stable release](https://github.com/reikop/revia/releases/latest) · [Install or remove](INSTALL.md#english) · [USB and OTA](docs/USB_UPDATE.md#english) · [1.4.1 source ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.4.1.zip)
 
-**First installation**　[Windows](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-android.apk)
+**First installation**　[Windows](https://github.com/reikop/revia/releases/download/v1.4.1/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.4.1/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.4.1/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.4.1/revia-installer-android.apk)
 
-This guide covers **1.4.0**. Check the [published version](https://github.com/reikop/revia/releases/latest) before downloading. One installer includes both car apps. **In-car validation of 1.4.0 is pending.** Compatible non-JSN D-Audio Plus units store raw signals locally from first launch. Upload requires confirmation. [Pause or delete samples](docs/VEHICLE_DATA.md#english)
+This guide covers **1.4.1**. Check the [published version](https://github.com/reikop/revia/releases/latest) before downloading. One installer includes both car apps. **In-car validation of 1.4.1 is pending.** Compatible non-JSN D-Audio Plus units store raw signals locally from first launch. Upload requires confirmation. [Pause or delete samples](docs/VEHICLE_DATA.md#english)
 
 ### First time installing?
 
-Check your full model in the [installation guide](docs/SUPPORT.md#english). For Mobis units with USB debugging, follow the [installer instructions](INSTALL.md#english). **61 Korean LG models** have separate service and permission requirements. The 16 existing LG SD images and the SD tools are included as test assets in the 1.4.0 release; the images contain 1.3.0. **LG 1.3.0 cannot upgrade to 1.4.0 over USB or OTA.** [LG feature requirements](docs/compatibility/koecn-features.md#english)
+Check your full model in the [installation guide](docs/SUPPORT.md#english). For Mobis units with USB debugging, follow the [installer instructions](INSTALL.md#english). **61 Korean LG models** have separate service and permission requirements. The 16 existing LG SD images and the SD tools are included as test assets in the 1.4.0 release; the images contain 1.3.0. **LG 1.3.0 cannot upgrade to 1.4.1 over USB or OTA.** [LG feature requirements](docs/compatibility/koecn-features.md#english)
 
 [Engineering mode by model](docs/ENGINEERING.md) · [Veloster N tap diagram and SEND sequence](https://reikop.github.io/revia/?lang=en#engineering) · [Connection checks and removal](INSTALL.md#english)
 
@@ -35,7 +35,7 @@ The SD card creator is in development. Select a head unit to see the estimated d
 
 [Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [Supported vehicles and installation routes](docs/SUPPORT.md#english) · [Signal support by model](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
-REVIA 1.4.0 identifies **110 Korean Gen5 head units across 30 vehicle families**. The release links at least one reading for 89 models. The current source adds a Santa Fe TM trial, bringing the total to 90. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
+REVIA 1.4.1 identifies **110 Korean Gen5 head units across 30 vehicle families**. With the Santa Fe TM trial, 90 models have at least one linked reading. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
 
 <!-- gen5:start -->
 | Head unit | Models | Hyundai | Kia |
@@ -61,13 +61,17 @@ On compatible non-JSN D-Audio Plus units, open **Overview** to see the readings 
 
 Screenshots use simulated inputs on an 800×480 emulator. Without a product profile, the app checks for a repeated, unique match among 12 reference layouts. Three layouts support additional gauges such as speed and tyre pressure. The other nine support engine speed, coolant temperature and voltage estimates. [Detection limits](docs/VEHICLE_DATA.md#trial-en)
 
-**Santa Fe TM in the current source**　Two `tm_kr` reports were replayed for trial gauges covering battery voltage and SOC, speed, RPM, coolant, accelerator position and oil temperature. Only the battery readings were frequent. Oil temperature appeared in one report and steering angle remains unconfirmed. **Gauges work without submitting a report.** [Trial limits and sampling](docs/VEHICLE_DATA.md#tm-en)
+**Santa Fe TM in 1.4.1**　Two `tm_kr` reports were replayed for trial gauges covering battery voltage and SOC, speed, RPM, coolant, accelerator position and oil temperature. Only the battery readings were frequent. Oil temperature appeared in one report and steering angle remains unconfirmed. **Gauges work without submitting a report.** [Trial limits and sampling](docs/VEHICLE_DATA.md#tm-en)
+
+![Seven simulated Santa Fe TM gauges in the emulator](docs/images/tm-gauges-en.png)
+
+This **Overview → Auto gauges** example uses simulated data. In the car, only valid, recent readings appear. When signals arrive together, 1.4.1 gives priority to fields recorded less recently. Existing reports need no resubmission.
 
 ### REVIA GPS 0.1.4 and automatic identification
 
-REVIA 1.4.0 shows the car and head unit maker separately under **Settings → Info**. It uses the LG vehicle code when available. A shared board name alone leaves the vehicle unknown. Open **Vehicle data → GPS dash** to choose between matching models, such as the two i30 PD variants. Choices affect display only. [Identify a unit from a PC](docs/GPS.md#english)
+REVIA 1.4.1 shows the car and head unit maker separately under **Settings → Info**. It uses the LG vehicle code when available. A shared board name alone leaves the vehicle unknown. Open **Vehicle data → GPS dash** to choose between matching models, such as the two i30 PD variants. Choices affect display only. [Identify a unit from a PC](docs/GPS.md#english)
 
-[Download the standalone GPS 0.1.4 trial](https://github.com/reikop/revia/releases/download/v1.4.0/REVIA-GPS-API17.apk). Use it only on units that allow app installation and launch. It requests location access only. This APK is separate from the installers and USB/OTA packages.
+[Download the standalone GPS 0.1.4 trial](https://github.com/reikop/revia/releases/download/v1.4.1/REVIA-GPS-API17.apk). Use it only on units that allow app installation and launch. It requests location access only. This APK is separate from the installers and USB/OTA packages.
 
 | Recorded Veloster N device fields | Simulated Kia K5 and LG device fields |
 | --- | --- |
@@ -140,7 +144,7 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 
 The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used simulated inputs. On-device readings depend on the model year, equipment and actual signal format. [Trial scope and limitations](docs/VEHICLE_DATA.md#trial-en)
 
-**Updating**　[USB and OTA](docs/USB_UPDATE.md#english) require both apps at 1.0.0 or later on Korean Veloster N, 1.1.0 or later on the five additional products, or 1.2.0 or later on other compatible D-Audio Plus units. LG needs both 1.4.0 apps installed before it can receive future signed LG updates. [Requirements](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
+**Updating**　[USB and OTA](docs/USB_UPDATE.md#english) require both apps at 1.0.0 or later on Korean Veloster N, 1.1.0 or later on the five additional products, or 1.2.0 or later on other compatible D-Audio Plus units. LG updates require both apps at 1.4.0 or later and a signed LG target. [Requirements](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
 
 ### Test vehicle signals
 
@@ -259,7 +263,7 @@ My Apps screenshots come from an emulator. Playback effects and brightness contr
 
 ## Development
 
-[Build and test](docs/BUILD.md) · [Installation status](INSTALL.md#english) · [Security and data use](SECURITY.md) · [1.4.0 release notes](docs/releases/v1.4.0.md) · [Third-party notices](NOTICE.md)
+[Build and test](docs/BUILD.md) · [Installation status](INSTALL.md#english) · [Security and data use](SECURITY.md) · [1.4.1 release notes](docs/releases/v1.4.1.md) · [Third-party notices](NOTICE.md)
 
 ## License and attribution
 
