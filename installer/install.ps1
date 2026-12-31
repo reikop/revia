@@ -1,4 +1,5 @@
 ﻿<#
+  REVIA changes © 2026 reikop. See LICENSE for these changes and NOTICE.md for the original MIT code.
   REVIA 설치 — PowerShell. 사용자는 "설치.cmd"를 더블클릭한다(이 파일을 직접 열 필요 없음).
   연결 확인 · 설치 · '내 앱' 실행을 대신 한다. 엔지니어링 모드 · Factory Test는 차 화면에서 사람이 해야 하므로
   안내만 한다(docs/ADB.md). 순정 내비가 아닌 기기, API 17이 아닌 내비에는 설치하지 않는다.
@@ -73,7 +74,7 @@ function Write-Host {
   foreach($part in ([string]$Object -split "`r?`n")){ foreach($l in (Fit $part)){ Microsoft.PowerShell.Utility\Write-Host $l @p } }
 }
 $ROOT = Split-Path -Parent $MyInvocation.MyCommand.Path
-$InstallerVersion = '1.3.0'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
+$InstallerVersion = '1.4.0'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
 $Product = 'jsn_kr'                              # 벨로스터 N 국내 사양 내비
 $PT_URL = 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip'
 $USB_URL = 'https://dl.google.com/android/repository/usb_driver_r13-windows.zip'

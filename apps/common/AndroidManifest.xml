@@ -1,6 +1,6 @@
 <!-- REVIA © 2026 reikop — https://github.com/reikop/revia
      Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.reikop.revia.common" android:versionCode="4" android:versionName="0.1.3">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.reikop.revia.common" android:versionCode="5" android:versionName="0.1.4">
     <uses-sdk android:minSdkVersion="17" android:targetSdkVersion="28" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />

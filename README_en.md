@@ -9,15 +9,15 @@
 
 REVIA displays driving data and music on the factory navigation screen. Open the screen list to choose a view, then use **Settings → Screens** to arrange your favourites. **REVIA My Apps** provides shortcuts, EQ and brightness controls.
 
-**[REVIA 1.3.0 release](https://github.com/reikop/revia/releases/tag/v1.3.0)** · [Install or remove](INSTALL.md#english) · [USB and OTA](docs/USB_UPDATE.md#english) · [Source ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.3.0.zip)
+**[REVIA 1.4.0 release notes](docs/releases/v1.4.0.md)** · [Latest stable release](https://github.com/reikop/revia/releases/latest) · [Install or remove](INSTALL.md#english) · [USB and OTA](docs/USB_UPDATE.md#english) · [1.4.0 source ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.4.0.zip)
 
-**First installation**　[Windows](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-android.apk)
+**First installation**　[Windows](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-android.apk)
 
-Choose one installer for your PC or phone. Both apps are bundled. In-car validation is pending. Screens use sample data. Compatible non-JSN D-Audio Plus units collect raw signals locally from first launch. Upload requires confirmation. [Pause or delete samples](docs/VEHICLE_DATA.md#english)
+This guide covers **1.4.0**. Check the [published version](https://github.com/reikop/revia/releases/latest) before downloading. One installer includes both car apps. **In-car validation of 1.4.0 is pending.** Compatible non-JSN D-Audio Plus units store raw signals locally from first launch. Upload requires confirmation. [Pause or delete samples](docs/VEHICLE_DATA.md#english)
 
 ### First time installing?
 
-Before connecting the USB cable, enable USB debugging on the head unit. For the Korean Veloster N menu layout, open **Settings → SW Info/Update → Engineering Mode → Diagnosis → Factory Test**. On compatible Mobis units with My Apps installed, use **My Apps → USB debugging → ON**. **All 61 Korean LG `koecn` models (including The New Sorento UM)** use the [Korean LG minimal firmware update guide](docs/LG_FIRMWARE.md) when the normal menu cannot enable ADB. Do not apply it to Premium P5 or Mobis units. [Installation routes by vehicle](docs/SUPPORT.md#english) · [LG head-unit investigation](docs/ENGINEERING.md#sorento)
+Check your full model in the [installation guide](docs/SUPPORT.md#english). For Mobis units with USB debugging, follow the [installer instructions](INSTALL.md#english). **61 Korean LG models** have separate service and permission requirements. The 16 existing LG SD images contain 1.3.0 and are outside this app release. **LG 1.3.0 cannot upgrade to 1.4.0 over USB or OTA.** [LG feature requirements](docs/compatibility/koecn-features.md#english)
 
 [Engineering mode by model](docs/ENGINEERING.md) · [Veloster N tap diagram and SEND sequence](https://reikop.github.io/revia/?lang=en#engineering) · [Connection checks and removal](INSTALL.md#english)
 
@@ -29,7 +29,7 @@ Before connecting the USB cable, enable USB debugging on the head unit. For the 
 
 [Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [Supported vehicles and installation routes](docs/SUPPORT.md#english) · [Signal support by model](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
-The current source identifies **110 Korean Gen5 head units across 30 vehicle families**. For 89 of these models the app has at least one linked signal. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
+REVIA 1.4.0 identifies **110 Korean Gen5 head units across 30 vehicle families**. For 89 of these models the app has at least one linked signal. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
 
 <!-- gen5:start -->
 | Head unit | Models | Hyundai | Kia |
@@ -39,9 +39,13 @@ The current source identifies **110 Korean Gen5 head units across 30 vehicle fam
 | Premium | 5 | NEXO | K9 |
 <!-- gen5:end -->
 
-The **REVIA 1.3.0** release identifies 83 Standard models. The expanded catalogue adds Economy and Premium labels for identification only. Installation requires Android API 17 and compatible factory services. Check the [installation requirements](INSTALL.md#english) and [signal trials](docs/SIGNALS.md). Live reception still needs in-car testing.
+**1.4.0** adds 22 Economy and 5 Premium models. Model selection affects labels only. Installation requires API 17 and compatible factory services. Premium P5 on K9 and NEXO and Wide Gen5 (Gen5W) are unsupported. [Signal trials](docs/SIGNALS.md)
 
-### Auto gauges in 1.3.0
+[![Grandeur IG Hybrid signal comparison with and without Bluelink](docs/images/model-compare-en.png)](https://reikop.github.io/revia/?lang=en&compare=IGAH.S5AMC.KR,IGBH.S5AMC.KR,IGAH.S5AMN.KR#support)
+
+Open the image to compare these three variants. Search for **speed** and select **Recorded signals only** and **Differences only** to see the same results.
+
+### Auto gauges
 
 On compatible non-JSN D-Audio Plus units, open **Overview** to see the readings currently available. If no signals arrive, open **GPS dash** for speed and distance. The app remembers your startup screen and any explicit choice to disable the dashboard.
 
@@ -51,11 +55,11 @@ On compatible non-JSN D-Audio Plus units, open **Overview** to see the readings 
 
 Screenshots use simulated inputs on an 800×480 emulator. Without a product profile, the app checks for a repeated, unique match among 12 reference layouts. Three layouts support additional gauges such as speed and tyre pressure. The other nine support engine speed, coolant temperature and voltage estimates. [Detection limits](docs/VEHICLE_DATA.md#trial-en)
 
-### REVIA GPS 0.1.3 and automatic identification
+### REVIA GPS 0.1.4 and automatic identification
 
-REVIA 1.3.0 shows the car and head unit maker separately under **Settings → Info**. The current source uses the LG vehicle code when available. A shared board name alone leaves the vehicle unknown. Open **Vehicle data → GPS dash** to choose between matching models, such as the two i30 PD variants. Choices affect display only. [Identify a unit from a PC](docs/GPS.md#english)
+REVIA 1.4.0 shows the car and head unit maker separately under **Settings → Info**. It uses the LG vehicle code when available. A shared board name alone leaves the vehicle unknown. Open **Vehicle data → GPS dash** to choose between matching models, such as the two i30 PD variants. Choices affect display only. [Identify a unit from a PC](docs/GPS.md#english)
 
-[Download the standalone GPS 0.1.3 trial](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk). Use it only on units that allow app installation and launch. It requests location access only. This APK is separate from the installers and USB/OTA packages.
+[Download the standalone GPS 0.1.4 trial](https://github.com/reikop/revia/releases/download/v1.4.0/REVIA-GPS-API17.apk). Use it only on units that allow app installation and launch. It requests location access only. This APK is separate from the installers and USB/OTA packages.
 
 | Recorded Veloster N device fields | Simulated Kia K5 and LG device fields |
 | --- | --- |
@@ -127,19 +131,21 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 
 The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used simulated inputs. On-device readings depend on the model year, equipment and actual signal format. [Trial scope and limitations](docs/VEHICLE_DATA.md#trial-en)
 
-**Updating**　Korean Veloster N units on 1.0.0 or later and the five additional products on 1.1.0 or later can use [USB or OTA](docs/USB_UPDATE.md#english). If the previous apps had no update menu, install both apps once using a **1.3.0 installer**. Future signed updates can target compatible D-Audio Plus units. [Requirements](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
+**Updating**　[USB and OTA](docs/USB_UPDATE.md#english) require both apps at 1.0.0 or later on Korean Veloster N, 1.1.0 or later on the five additional products, or 1.2.0 or later on other compatible D-Audio Plus units. LG needs both 1.4.0 apps installed before it can receive future signed LG updates. [Requirements](INSTALL.md#english) · [Maintaining this list](docs/VEHICLE_DATA.md#vehicle-list)
 
 ### Test vehicle signals
 
-**New in the current source** · The Grandeur IG Hybrid Bluelink models `IGAH.S5AMC.KR` and `IGBH.S5AMC.KR` share the **Grandeur · HEV** option. For speed, choose **Engine controller · EMS11**. The path for `IGAH.S5AMN.KR` remains unconfirmed. This option is absent from the 1.3.0 release.
+**New in 1.4.0** · The Grandeur IG Hybrid Bluelink models `IGAH.S5AMC.KR` and `IGBH.S5AMC.KR` share the **Grandeur · HEV** option. For speed, choose **Engine controller · EMS11**. The path for `IGAH.S5AMN.KR` remains unconfirmed.
 
 We recommend keeping your navigation firmware up to date.
 
-While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus units. Select the exact market and head unit from the [trial table for 11 Korean and 5 export models](docs/SIGNALS.md). **Signal details** pairs each live reading with its address. Of 41 configurations in the current source, 40 have a C7 speed input to try. Manual selections take precedence over automatic detection. [Instructions](docs/VEHICLE_DATA.md#english) · [Compare models](https://reikop.github.io/revia/?lang=en#support)
+While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus units. Select the exact market and head unit from the [trial table for 11 Korean and 5 export models](docs/SIGNALS.md). **Signal details** pairs each live reading with its address. Of 41 configurations grouped into 30 choices, 40 have a C7 speed input to try. Manual selections take precedence over automatic detection. [Instructions](docs/VEHICLE_DATA.md#english) · [Compare models](https://reikop.github.io/revia/?lang=en#support)
 
 ![Tucson TL signal details with synthetic data](docs/images/gen5-details-en.png)
 
-**[61 Korean LG head units](docs/compatibility/koecn.md#english)** have reviewed signal paths. Recent additions include four K7 Hybrid units and 25 Standard units across the K3, K5, Niro, Ray, Morning, Mohave, Stonic, Sportage and Carnival. The LG screen reads speed, ignition and gear selector signals. Battery SOC is a raw sensor code. Traction battery charge remains unconfirmed. Leave export C7 profiles unselected on Korean LG units. In-car reception is unverified. Sixteen model-specific minimal `upgrade.lgk` images and the installation procedure are documented in the [Korean LG minimal firmware update guide](docs/LG_FIRMWARE.md).
+**[61 Korean LG head units](docs/compatibility/koecn.md#english)** have reviewed paths for speed, ignition and selector position. The app now handles longer Sorento UM status replies. RPM is a raw code on 37 Standard units and unconfirmed on two Niro EV and 22 Economy units. Leave export C7 profiles unselected on Korean LG units. In-car reception is unverified.
+
+Under **LG vehicle signals → Phone connection**, enable or restore the factory PAN service where Android grants permission. You can change fonts within the dashboard and open available factory settings from My Apps. [Feature limits](docs/compatibility/koecn-features.md#english)
 
 Drive measurements continue with fresh signals while only the floating window is visible. This release also improves Korean and English in the phone web app and installers. [Usage statistics](docs/USAGE.md) are off by default and can be enabled or disabled in Settings.
 
@@ -244,7 +250,7 @@ My Apps screenshots come from an emulator. Playback effects and brightness contr
 
 ## Development
 
-[Build and test](docs/BUILD.md) · [Installation status](INSTALL.md#english) · [Security and data use](SECURITY.md) · [1.3.0 release notes](docs/releases/v1.3.0.md) · [Third-party notices](NOTICE.md)
+[Build and test](docs/BUILD.md) · [Installation status](INSTALL.md#english) · [Security and data use](SECURITY.md) · [1.4.0 release notes](docs/releases/v1.4.0.md) · [Third-party notices](NOTICE.md)
 
 ## License and attribution
 

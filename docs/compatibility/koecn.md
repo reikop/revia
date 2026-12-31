@@ -103,7 +103,7 @@
 
 ## Sorento
 
-**현재 소스에서 추가한 국내 더 뉴 쏘렌토 UM 사양**입니다. 배포된 REVIA 1.3.0에는 확장된 초기 상태 응답 처리가 없습니다.
+**1.4.0에 추가한 국내 더 뉴 쏘렌토 UM 사양**입니다. 배포된 REVIA 1.3.0에는 확장된 초기 상태 응답 처리가 없습니다.
 
 | 사양 | 내비 모델명 |
 | --- | --- |
@@ -203,7 +203,7 @@ The current source covers **61 Korean LG Gen5 head unit models**. Search the [mo
 
 All 22 Economy units have 62 linked readings, 16 raw codes and one internal flag. Of the 39 Standard units, 27 have 60 linked readings and 24 raw codes. Another ten have 59 linked readings and 24 raw codes. This group includes the 2018 K5 facelift UVO, 2018 K7 Hybrid, 2019 K7 and Stinger. Their selector reports R, but the independent reverse signal is unconfirmed. The two Niro EV units have 59 linked readings and 15 raw codes.
 
-**Korean Sorento UM in the current source.** The four non-UVO and UVO models [listed above](#sorento) use the LG vehicle signals screen. The current source accepts the longer initial status reply in addition to the original 16 flags. This change is absent from release 1.3.0. The LG layouts cover 60 linked readings and 24 raw codes, including raw RPM and odometer codes. We compared 90 integer fields across 19 factory messages and checked the speed source against the factory km/h path. Actual reception and accuracy are unverified. Avoid selecting an export C7 profile on these Korean units.
+**Korean Sorento UM in 1.4.0.** The four non-UVO and UVO models [listed above](#sorento) use the LG vehicle signals screen. The current source accepts the longer initial status reply in addition to the original 16 flags. This change is absent from release 1.3.0. The LG layouts cover 60 linked readings and 24 raw codes, including raw RPM and odometer codes. We compared 90 integer fields across 19 factory messages and checked the speed source against the factory km/h path. Actual reception and accuracy are unverified. Avoid selecting an export C7 profile on these Korean units.
 
 REVIA 1.3.0 for the 2017 K7 Economy and 2019 K7 Standard reads the optional LG CarInfo and IVI services on API 17. The installers require the LG library and a matching CarInfo or Micom service interface. We recommend keeping your navigation firmware up to date. The product code alone cannot identify a vehicle or year. In-car validation is pending. This read-only path does not start Veloster N decoding or the 100-second analysis upload.
 

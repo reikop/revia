@@ -1,4 +1,5 @@
 // Adapted from sung9155/i30-pd-dashboard (i30pd_port/installer/android, MIT) for the Veloster N public repo.
+// REVIA changes © 2026 reikop. See LICENSE for these changes and NOTICE.md for the original MIT code.
 package io.reikop.revia.installer;
 
 import java.io.ByteArrayOutputStream;
@@ -47,7 +48,7 @@ final class Flow {
 
     static final class Stop extends Exception { Stop(String m) { super(m); } }
 
-    static final String VERSION = "1.3.0";   // the release version (MAJOR.MINOR.PATCH), shown on screen and compared with the published source; raise on every change
+    static final String VERSION = "1.4.0";   // the release version (MAJOR.MINOR.PATCH), shown on screen and compared with the published source; raise on every change
     static final String RELEASES = "https://github.com/reikop/revia/releases";
     static final String RAW = "https://raw.githubusercontent.com/reikop/revia/";
     static final String APK_NAME = "revia-installer-android.apk";

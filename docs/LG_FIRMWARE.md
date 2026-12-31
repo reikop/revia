@@ -2,6 +2,8 @@
 
 [문서 안내](README.md) · [지원 차량과 설치 경로](SUPPORT.md) · [설치 안내](../INSTALL.md) · [English](#english)
 
+> **1.4.0 앱 배포에는 이 시험 이미지와 SD 제작 도구가 없습니다.** The 1.4.0 app release excludes these test images and SD tools.
+>
 > **국내 LG 내비 `koecn` 61개 모델 전체(쏘렌토 UM 포함)에 적용합니다.**  
 > 16개 배포본을 두 코드 세대(10개 패키지·39개 모델, 6개 패키지·22개 경제형 모델)로 전수 조사했고, 모델별 최소 `upgrade.lgk` 16개를 생성·검증했습니다.  
 > 호환 모비스 D-Audio Plus, 올 뉴 쏘렌토(S4AM), 쏘렌토 MQ4, 고급형 P5(K9·넥쏘)에는 적용하지 않습니다.
@@ -12,7 +14,7 @@
 
 설치 전 최신 순정 내비 펌웨어로 업데이트할 것을 권장합니다. 최신 버전이 필수라는 근거는 확인되지 않았습니다. 도구는 펌웨어 버전이나 빌드 번호로 설치를 제한하지 않습니다. 최초 설치용 SD카드에는 전체 펌웨어 이미지가 들어 있어 기존 버전이 바뀔 수 있습니다. 차량에서 업데이트를 승인하기 전에 화면에 표시된 현재 버전과 설치할 버전을 확인하세요.
 
-**설치 전 [LG 기능별 지원 범위](compatibility/koecn-features.md)를 확인하세요.** 아래 16개 이미지에는 계기판과 내 앱 1.3.0이 들어 있습니다. LG PAN 설정·계기판 글꼴·LG 대상 USB 및 OTA 앱 업데이트는 다음 공통 빌드의 기능입니다. 아래 1.3.0 이미지에는 포함되지 않았습니다.
+**설치 전 [LG 기능별 지원 범위](compatibility/koecn-features.md)를 확인하세요.** 아래 16개 이미지에는 계기판과 내 앱 1.3.0이 들어 있습니다. LG PAN 설정·계기판 글꼴·LG 대상 USB 및 OTA 앱 업데이트는 1.4.0 앱의 기능입니다. 1.4.0 배포 파일에는 아래 이미지가 없으며 LG 1.3.0에서는 USB·OTA로 1.4.0을 설치할 수 없습니다. 아래 1.3.0 이미지에는 포함되지 않았습니다.
 
 ## 모델별 이미지
 
@@ -20,48 +22,48 @@
 
 | 구분 | 이미지 파일 | 크기(B) | SHA-256 |
 | --- | --- | ---: | --- |
-| 국내 LG 공용 UVO (21개 모델, 쏘렌토 UM 포함) | [`revia-lg-345588-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345588-upgrade.lgk) | 1,811,654,349 | `b99bbf9193ca632f6b184fc5022c94fc9b5029a3ce0c80d82165b9e90cfd7d33` |
-| 국내 LG 공용 표준형 (8개 모델, 쏘렌토 UM 포함) | [`revia-lg-345945-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345945-upgrade.lgk) | 1,220,430,577 | `996b33a6b4790d12bb075dc397d8177b7805a6a8f0b895dc4dc608d3f6cf1ebb` |
-| 기아 스팅어 UVO (3개 모델) | [`revia-lg-345946-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345946-upgrade.lgk) | 1,741,294,433 | `023e7b209e38093deff9272fa72985ab3465c29f100ccc6bf9d14dc9ee045116` |
-| 기아 스팅어 표준형 일반 | [`revia-lg-345947-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345947-upgrade.lgk) | 1,206,704,697 | `7a0d28628bc09dc01df6ee057175031860db54bbb6145d939e9ab3333cf3feb5` |
-| 기아 K7 2019 UVO | [`revia-lg-345948-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345948-upgrade.lgk) | 1,741,294,433 | `77a061a3337c8bac4019d1ab42508f79a64393b3c927ef74aa7fc5952d59615f` |
-| 기아 K7 2018·2019 표준형 일반 | [`revia-lg-345949-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345949-upgrade.lgk) | 1,206,704,697 | `69a279bf245d42a7cb3f48015ddae37313e6c3ab164317d4a8e319ddaf73922e` |
-| 기아 K7 하이브리드 UVO | [`revia-lg-345950-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345950-upgrade.lgk) | 1,722,419,397 | `7596eb53ca732cdd1ce3419de454684fccffaeccd5c16bcca7dcc55f95828c33` |
-| 기아 K7 하이브리드 표준형 일반 | [`revia-lg-345951-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345951-upgrade.lgk) | 1,198,315,669 | `47e6b2b39a9b35a91b888df10f13963f5d28137f22fe0fb3baa663b0528d1fdf` |
-| 기아 K7 하이브리드 2018 UVO | [`revia-lg-345952-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345952-upgrade.lgk) | 1,741,294,433 | `a62decb9b4f959d5deeef65c1373b455b1bcaab5771e73ada066403f37b90bc8` |
-| 기아 K7 하이브리드 2018 표준형 일반 | [`revia-lg-345953-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345953-upgrade.lgk) | 1,206,704,697 | `8eb8809cbe545c210f0b284054e3222f32be4a3639d78c595b7374ae95fb8773` |
-| 현대 아반떼 AD·아이오닉 하이브리드 경제형 | [`revia-lg-345954-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345954-upgrade.lgk) | 938,446,423 | `8a81c4104a84c512c4946464abca428c7e9ffe0f45b7ae9ef5eb20d3c4b9de85` |
-| 기아 K5 2015·스포티지 QL 2015 경제형 | [`revia-lg-346347-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346347-upgrade.lgk) | 936,783,447 | `0cb5d062a3044568dfe07bd45ffd598d2181d9319f85d47992e29f4f2b047819` |
-| 현대 그랜드 스타렉스 2016·2018 경제형 | [`revia-lg-346348-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346348-upgrade.lgk) | 942,641,179 | `8d6710cc39b823d0defbfb60d4656649c28b77ae1304b50d34abe94810c47e02` |
-| 기아 경제형 공용 (14개 모델) | [`revia-lg-346349-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346349-upgrade.lgk) | 968,241,803 | `af4ea27711ef42f0ef0c399f3be143d9678680c6643091059b5041cab4671538` |
-| 기아 올 뉴 K7 경제형 | [`revia-lg-346350-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346350-upgrade.lgk) | 936,333,763 | `01f298af46f59c78049043a7bcb47a3b736ef36ffb03bef6a1861d2a156a5d87` |
-| 기아 K7 2017 경제형 | [`revia-lg-346351-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346351-upgrade.lgk) | 936,333,763 | `6eefc28118a879d3b7c29df188074a723672a10e83fc1ad61ab76fcf3f04ce6f` |
+| 국내 LG 공용 UVO (21개 모델, 쏘렌토 UM 포함) | `revia-lg-345588-upgrade.lgk` | 1,811,654,349 | `b99bbf9193ca632f6b184fc5022c94fc9b5029a3ce0c80d82165b9e90cfd7d33` |
+| 국내 LG 공용 표준형 (8개 모델, 쏘렌토 UM 포함) | `revia-lg-345945-upgrade.lgk` | 1,220,430,577 | `996b33a6b4790d12bb075dc397d8177b7805a6a8f0b895dc4dc608d3f6cf1ebb` |
+| 기아 스팅어 UVO (3개 모델) | `revia-lg-345946-upgrade.lgk` | 1,741,294,433 | `023e7b209e38093deff9272fa72985ab3465c29f100ccc6bf9d14dc9ee045116` |
+| 기아 스팅어 표준형 일반 | `revia-lg-345947-upgrade.lgk` | 1,206,704,697 | `7a0d28628bc09dc01df6ee057175031860db54bbb6145d939e9ab3333cf3feb5` |
+| 기아 K7 2019 UVO | `revia-lg-345948-upgrade.lgk` | 1,741,294,433 | `77a061a3337c8bac4019d1ab42508f79a64393b3c927ef74aa7fc5952d59615f` |
+| 기아 K7 2018·2019 표준형 일반 | `revia-lg-345949-upgrade.lgk` | 1,206,704,697 | `69a279bf245d42a7cb3f48015ddae37313e6c3ab164317d4a8e319ddaf73922e` |
+| 기아 K7 하이브리드 UVO | `revia-lg-345950-upgrade.lgk` | 1,722,419,397 | `7596eb53ca732cdd1ce3419de454684fccffaeccd5c16bcca7dcc55f95828c33` |
+| 기아 K7 하이브리드 표준형 일반 | `revia-lg-345951-upgrade.lgk` | 1,198,315,669 | `47e6b2b39a9b35a91b888df10f13963f5d28137f22fe0fb3baa663b0528d1fdf` |
+| 기아 K7 하이브리드 2018 UVO | `revia-lg-345952-upgrade.lgk` | 1,741,294,433 | `a62decb9b4f959d5deeef65c1373b455b1bcaab5771e73ada066403f37b90bc8` |
+| 기아 K7 하이브리드 2018 표준형 일반 | `revia-lg-345953-upgrade.lgk` | 1,206,704,697 | `8eb8809cbe545c210f0b284054e3222f32be4a3639d78c595b7374ae95fb8773` |
+| 현대 아반떼 AD·아이오닉 하이브리드 경제형 | `revia-lg-345954-upgrade.lgk` | 938,446,423 | `8a81c4104a84c512c4946464abca428c7e9ffe0f45b7ae9ef5eb20d3c4b9de85` |
+| 기아 K5 2015·스포티지 QL 2015 경제형 | `revia-lg-346347-upgrade.lgk` | 936,783,447 | `0cb5d062a3044568dfe07bd45ffd598d2181d9319f85d47992e29f4f2b047819` |
+| 현대 그랜드 스타렉스 2016·2018 경제형 | `revia-lg-346348-upgrade.lgk` | 942,641,179 | `8d6710cc39b823d0defbfb60d4656649c28b77ae1304b50d34abe94810c47e02` |
+| 기아 경제형 공용 (14개 모델) | `revia-lg-346349-upgrade.lgk` | 968,241,803 | `af4ea27711ef42f0ef0c399f3be143d9678680c6643091059b5041cab4671538` |
+| 기아 올 뉴 K7 경제형 | `revia-lg-346350-upgrade.lgk` | 936,333,763 | `01f298af46f59c78049043a7bcb47a3b736ef36ffb03bef6a1861d2a156a5d87` |
+| 기아 K7 2017 경제형 | `revia-lg-346351-upgrade.lgk` | 936,333,763 | `6eefc28118a879d3b7c29df188074a723672a10e83fc1ad61ab76fcf3f04ce6f` |
 
 ### 모델명 대조표
 
 | 구분 | 이미지 파일 | 대상 내비 모델명 |
 | --- | --- | --- |
-| 국내 LG 공용 UVO (21개 모델, 쏘렌토 UM 포함) | [`revia-lg-345588-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345588-upgrade.lgk) | `BDAS.S5ALC.KR`, `BDBS.S5ALC.KR`, `DEAE.S5ALC.KR`, `DEAP.S5ALC.KR`, `DEBE.S5ALC.KR`, `DECH.S5ALC.KR`, `HMAS.S5ALC.KR`, `HMBS.S5ALC.KR`, `JACS.S5ALC.KR`, `JFCH.S5ALC.KR`, `JFDS.S5ALC.KR`, `QLCS.S5ALC.KR`, `QLDS.S5ALC.KR`, `QLES.S5ALC.KR`, `QLFS.S5ALC.KR`, `UMAS.S5ALC.KR`, `UMBS.S5ALC.KR`, `UMCS.S5ALC.KR`, `YBCS.S5ALC.KR`, `YPCS.S5ALC.KR`, `YPDS.S5ALC.KR` |
-| 국내 LG 공용 표준형 (8개 모델, 쏘렌토 UM 포함) | [`revia-lg-345945-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345945-upgrade.lgk) | `BDAS.S5ALN.KR`, `DECH.S5ALN.KR`, `JABS.S5ALN.KR`, `QLCS.S5ALN.KR`, `TAMAS.S5ALN.KR`, `TAMBS.S5ALN.KR`, `UMAS.S5ALN.KR`, `YBBS.S5ALN.KR` |
-| 기아 스팅어 UVO (3개 모델) | [`revia-lg-345946-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345946-upgrade.lgk) | `CKAS.S5ALC.KR`, `CKBS.S5ALC.KR`, `CKCS.S5ALC.KR` |
-| 기아 스팅어 표준형 일반 | [`revia-lg-345947-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345947-upgrade.lgk) | `CKAS.S5ALN.KR` |
-| 기아 K7 2019 UVO | [`revia-lg-345948-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345948-upgrade.lgk) | `YGDS.S5ALC.KR` |
-| 기아 K7 2018·2019 표준형 일반 | [`revia-lg-345949-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345949-upgrade.lgk) | `YGCS.S5ALN.KR` |
-| 기아 K7 하이브리드 UVO | [`revia-lg-345950-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345950-upgrade.lgk) | `YGAH.S5ALC.KR` |
-| 기아 K7 하이브리드 표준형 일반 | [`revia-lg-345951-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345951-upgrade.lgk) | `YGAH.S5ALN.KR` |
-| 기아 K7 하이브리드 2018 UVO | [`revia-lg-345952-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345952-upgrade.lgk) | `YGBH.S5ALC.KR` |
-| 기아 K7 하이브리드 2018 표준형 일반 | [`revia-lg-345953-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345953-upgrade.lgk) | `YGBH.S5ALN.KR` |
-| 현대 아반떼 AD·아이오닉 하이브리드 경제형 | [`revia-lg-345954-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345954-upgrade.lgk) | `ADAS.S5ALN.KR`, `AEAH.S5ALN.KR` |
-| 기아 K5 2015·스포티지 QL 2015 경제형 | [`revia-lg-346347-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346347-upgrade.lgk) | `JFAS.S5ALN.KR`, `QLAS.S5ALN.KR` |
-| 현대 그랜드 스타렉스 2016·2018 경제형 | [`revia-lg-346348-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346348-upgrade.lgk) | `TQAS.S5ALN.KR`, `TQBS.S5ALN.KR` |
-| 기아 경제형 공용 (14개 모델) | [`revia-lg-346349-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346349-upgrade.lgk) | `DEAH.S5ALN.KR`, `DEBH.S5ALN.KR`, `JAAS.S5ALN.KR`, `JFAH.S5ALN.KR`, `JFBH.S5ALN.KR`, `JFBS.S5ALN.KR`, `JFCS.S5ALN.KR`, `PSAS.S5ALN.KR`, `QLBS.S5ALN.KR`, `RPAS.S5ALN.KR`, `YBAS.S5ALN.KR`, `YDAS.S5ALN.KR`, `YPAS.S5ALN.KR`, `YPBS.S5ALN.KR` |
-| 기아 올 뉴 K7 경제형 | [`revia-lg-346350-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346350-upgrade.lgk) | `YGAS.S5ALN.KR` |
-| 기아 K7 2017 경제형 | [`revia-lg-346351-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-346351-upgrade.lgk) | `YGBS.S5ALN.KR` |
+| 국내 LG 공용 UVO (21개 모델, 쏘렌토 UM 포함) | `revia-lg-345588-upgrade.lgk` | `BDAS.S5ALC.KR`, `BDBS.S5ALC.KR`, `DEAE.S5ALC.KR`, `DEAP.S5ALC.KR`, `DEBE.S5ALC.KR`, `DECH.S5ALC.KR`, `HMAS.S5ALC.KR`, `HMBS.S5ALC.KR`, `JACS.S5ALC.KR`, `JFCH.S5ALC.KR`, `JFDS.S5ALC.KR`, `QLCS.S5ALC.KR`, `QLDS.S5ALC.KR`, `QLES.S5ALC.KR`, `QLFS.S5ALC.KR`, `UMAS.S5ALC.KR`, `UMBS.S5ALC.KR`, `UMCS.S5ALC.KR`, `YBCS.S5ALC.KR`, `YPCS.S5ALC.KR`, `YPDS.S5ALC.KR` |
+| 국내 LG 공용 표준형 (8개 모델, 쏘렌토 UM 포함) | `revia-lg-345945-upgrade.lgk` | `BDAS.S5ALN.KR`, `DECH.S5ALN.KR`, `JABS.S5ALN.KR`, `QLCS.S5ALN.KR`, `TAMAS.S5ALN.KR`, `TAMBS.S5ALN.KR`, `UMAS.S5ALN.KR`, `YBBS.S5ALN.KR` |
+| 기아 스팅어 UVO (3개 모델) | `revia-lg-345946-upgrade.lgk` | `CKAS.S5ALC.KR`, `CKBS.S5ALC.KR`, `CKCS.S5ALC.KR` |
+| 기아 스팅어 표준형 일반 | `revia-lg-345947-upgrade.lgk` | `CKAS.S5ALN.KR` |
+| 기아 K7 2019 UVO | `revia-lg-345948-upgrade.lgk` | `YGDS.S5ALC.KR` |
+| 기아 K7 2018·2019 표준형 일반 | `revia-lg-345949-upgrade.lgk` | `YGCS.S5ALN.KR` |
+| 기아 K7 하이브리드 UVO | `revia-lg-345950-upgrade.lgk` | `YGAH.S5ALC.KR` |
+| 기아 K7 하이브리드 표준형 일반 | `revia-lg-345951-upgrade.lgk` | `YGAH.S5ALN.KR` |
+| 기아 K7 하이브리드 2018 UVO | `revia-lg-345952-upgrade.lgk` | `YGBH.S5ALC.KR` |
+| 기아 K7 하이브리드 2018 표준형 일반 | `revia-lg-345953-upgrade.lgk` | `YGBH.S5ALN.KR` |
+| 현대 아반떼 AD·아이오닉 하이브리드 경제형 | `revia-lg-345954-upgrade.lgk` | `ADAS.S5ALN.KR`, `AEAH.S5ALN.KR` |
+| 기아 K5 2015·스포티지 QL 2015 경제형 | `revia-lg-346347-upgrade.lgk` | `JFAS.S5ALN.KR`, `QLAS.S5ALN.KR` |
+| 현대 그랜드 스타렉스 2016·2018 경제형 | `revia-lg-346348-upgrade.lgk` | `TQAS.S5ALN.KR`, `TQBS.S5ALN.KR` |
+| 기아 경제형 공용 (14개 모델) | `revia-lg-346349-upgrade.lgk` | `DEAH.S5ALN.KR`, `DEBH.S5ALN.KR`, `JAAS.S5ALN.KR`, `JFAH.S5ALN.KR`, `JFBH.S5ALN.KR`, `JFBS.S5ALN.KR`, `JFCS.S5ALN.KR`, `PSAS.S5ALN.KR`, `QLBS.S5ALN.KR`, `RPAS.S5ALN.KR`, `YBAS.S5ALN.KR`, `YDAS.S5ALN.KR`, `YPAS.S5ALN.KR`, `YPBS.S5ALN.KR` |
+| 기아 올 뉴 K7 경제형 | `revia-lg-346350-upgrade.lgk` | `YGAS.S5ALN.KR` |
+| 기아 K7 2017 경제형 | `revia-lg-346351-upgrade.lgk` | `YGBS.S5ALN.KR` |
 
 - 모든 이미지는 원본과 같은 크기이며 파티션을 늘리지 않습니다. 두 REVIA 앱, `/system/etc/install-recovery.sh`, setuid root 도우미 `/system/bin/reviasu`와 호환용 `/system/bin/amossu -> reviasu` 심볼릭 링크가 추가됩니다.
-- [`revia-lg-345945-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345945-upgrade.lgk)에는 일반형 8개 모델(쏘렌토 UM 일반형 포함), [`revia-lg-345588-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345588-upgrade.lgk)에는 UVO 21개 모델(쏘렌토 UM UVO 포함)이 포함됩니다.
+- `revia-lg-345945-upgrade.lgk`에는 일반형 8개 모델(쏘렌토 UM 일반형 포함), `revia-lg-345588-upgrade.lgk`에는 UVO 21개 모델(쏘렌토 UM UVO 포함)이 포함됩니다.
 - 나머지 14개 이미지는 나머지 32개 모델을 덮습니다. 모델명이 다르면 다른 이미지를 쓰지 마세요.
-- [SHA256SUMS.txt](https://github.com/reikop/revia/releases/latest/download/SHA256SUMS.txt)와 위 해시를 대조하세요.
+- 위 표는 1.3.0 기반 시험 자료의 기록입니다. 1.4.0 앱 배포용 SHA256SUMS.txt에는 이 파일들이 없습니다.
 
 ## reviasu 루트 도우미
 
@@ -82,7 +84,7 @@ reviasu pm list packages
 - 정확한 내비 모델명 확인: **SETUP → 일반 → SW 정보/업데이트**
 - **FAT32** 별도 SD카드 (4GB 이상 권장, 원래 지도 SD카드와 다른 카드)
 - USB 카드 리더. 도구가 인터넷으로 선택한 모델의 이미지 한 개를 받으므로 이미지를 미리 받을 필요는 없습니다.
-- REVIA USB 도구 ([Windows](https://github.com/reikop/revia/releases/latest/download/revia-usb-tool-windows.zip) · [macOS](https://github.com/reikop/revia/releases/latest/download/revia-usb-tool-mac.zip)) — 내장 SD 슬롯이 도구 목록에 보이지 않으면 USB SD카드 리더를 사용하세요.
+- REVIA USB 도구 (Windows · macOS) — 내장 SD 슬롯이 도구 목록에 보이지 않으면 USB SD카드 리더를 사용하세요.
   - 도구의 **국내 LG 내비 · 최초 설치 → 최초 설치 SD 만들기**를 엽니다. 차종명이나 내비 모델명으로 검색합니다. 예를 들어 쏘렌토 UM 일반형 `UMAS.S5ALN.KR`과 UVO `UMAS.S5ALC.KR`은 다른 이미지를 사용합니다. 전체 모델명을 대조한 뒤 확인란을 선택하세요.
   - 도구를 쓰지 않을 때는 표의 이미지 파일을 내려받아 이름을 `upgrade.lgk`로 바꿔 FAT32 SD카드 **맨 루트**에 복사하고, PC에서 SHA-256을 대조하세요.
 
@@ -128,11 +130,11 @@ This route preinstalls the two REVIA apps in a minimal `upgrade.lgk` for product
 
 We recommend updating to the latest factory navigation firmware first. We have not established that the latest version is required. The tool does not restrict installation by firmware version or build number. The first-install SD card contains a full firmware image that may change the installed version. Review the current and proposed versions shown by the head unit before confirming.
 
-Read the [LG feature overview](compatibility/koecn-features.md#english) before installation. The 16 images contain the dashboard and My Apps 1.3.0. The next common build adds LG PAN settings, dashboard fonts and LG update support. The 1.3.0 images below do not include these changes.
+Read the [LG feature overview](compatibility/koecn-features.md#english) before installation. The 16 images contain the dashboard and My Apps 1.3.0. The 1.4.0 app release excludes these images. LG 1.3.0 cannot upgrade by USB or OTA. Version 1.4.0 adds LG PAN settings, dashboard fonts and LG update support. The 1.3.0 images below do not include these changes.
 
 ### Image selection
 
-Check the exact full model under **SETUP → General → SW Info/Update**, then match it to the table above. Never use an image whose model list does not match. The shared standard image ([`revia-lg-345945-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345945-upgrade.lgk), 8 models) includes Sorento UM non-UVO; the shared UVO image ([`revia-lg-345588-upgrade.lgk`](https://github.com/reikop/revia/releases/latest/download/revia-lg-345588-upgrade.lgk), 21 models) includes Sorento UM UVO. The other 14 images cover the remaining 32 models. Compare every download with [SHA256SUMS.txt](https://github.com/reikop/revia/releases/latest/download/SHA256SUMS.txt).
+Check the exact full model under **SETUP → General → SW Info/Update**, then match it to the table above. Never use an image whose model list does not match. The shared standard image (`revia-lg-345945-upgrade.lgk`, 8 models) includes Sorento UM non-UVO; the shared UVO image (`revia-lg-345588-upgrade.lgk`, 21 models) includes Sorento UM UVO. The other 14 images cover the remaining 32 models. Compare every download with [SHA256SUMS.txt](https://github.com/reikop/revia/releases/latest/download/SHA256SUMS.txt).
 
 Search by vehicle or model code. Match the full identifier on the head unit and check the confirmation box. The tool checks for the exact release filename beside `REVIA-USB.exe` or `REVIA USB.app`. If absent, it downloads one image from a published release and removes its temporary download after the job. Map file detection is a precaution. Keep the original map card out of the reader.
 
@@ -142,7 +144,7 @@ Search by vehicle or model code. Match the full identifier on the head unit and 
 
 1. Check the exact navigation model and keep the original map SD card safe.
 2. Prepare a separate **FAT32** SD card (4 GB or larger recommended).
-3. Use the REVIA USB tool ([Windows](https://github.com/reikop/revia/releases/latest/download/revia-usb-tool-windows.zip) / [macOS](https://github.com/reikop/revia/releases/latest/download/revia-usb-tool-mac.zip)): connect the separate FAT32 card via a USB reader → **Create first-install SD** → search and select the exact model → confirm → **Create with selected image** → **Eject** after verification. The tool verifies size/SHA-256, writes the root `upgrade.lgk`, and reads it back. Alternatively download the matching image, rename it to `upgrade.lgk`, and copy it alone to the FAT32 root; verify its SHA-256 on the PC.
+3. Use the REVIA USB tool (Windows / macOS): connect the separate FAT32 card via a USB reader → **Create first-install SD** → search and select the exact model → confirm → **Create with selected image** → **Eject** after verification. The tool verifies size/SHA-256, writes the root `upgrade.lgk`, and reads it back. Alternatively download the matching image, rename it to `upgrade.lgk`, and copy it alone to the FAT32 root; verify its SHA-256 on the PC.
 4. Park the vehicle, keep stable power, insert the update SD card, and confirm the factory update prompt. If no prompt appears, open **SETUP → General → SW Info/Update** and press **Update** (not **Check Updates**).
 5. Confirm the variant/version shown by the head unit and start the update. Stop and record the on-screen message if rejected or if an error occurs.
 6. Do not remove the card or cut power during the update. Wait for the automatic reboot; the first boot may take longer.

@@ -9,15 +9,15 @@
 
 REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계기판의 **전체 목록**에서 화면을 고르고 **설정 → 화면**에서 즐겨찾기를 정하세요. **REVIA 내 앱**에서 음장과 밝기를 조절하고 자주 쓰는 앱을 열 수 있습니다.
 
-**[REVIA 1.3.0 정식 릴리즈](https://github.com/reikop/revia/releases/tag/v1.3.0)** · [설치 방법과 삭제](INSTALL.md) · [USB·OTA 업데이트](docs/USB_UPDATE.md) · [소스 ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.3.0.zip)
+**[REVIA 1.4.0 변경 내역](docs/releases/v1.4.0.md)** · [최신 정식판](https://github.com/reikop/revia/releases/latest) · [설치 방법과 삭제](INSTALL.md) · [USB·OTA 업데이트](docs/USB_UPDATE.md) · [1.4.0 소스 ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.4.0.zip)
 
-**첫 설치**　[Windows](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.3.0/revia-installer-android.apk)
+**첫 설치**　[Windows](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.4.0/revia-installer-android.apk)
 
-설치할 PC나 휴대폰에 맞는 파일 하나만 받으세요. 계기판과 내 앱이 함께 설치됩니다. **실차 검증 전**이며 아래 화면은 예시 데이터입니다. D-Audio Plus의 미확인 차량은 첫 실행부터 원본 신호를 내비에 저장하며 사용자가 확인해야 전송됩니다. [수집 중지와 삭제 방법](docs/VEHICLE_DATA.md)
+아래 설명은 **1.4.0** 기준입니다. 다운로드 전에 [정식판](https://github.com/reikop/revia/releases/latest)의 버전을 확인하세요. 호환되는 내비에는 설치기 하나로 계기판과 내 앱을 함께 설치합니다. **1.4.0은 실차 검증 전입니다.** JSN 외의 호환 D-Audio Plus는 첫 실행부터 원본 신호를 내비에 저장합니다. 전송 전에는 사용자가 확인합니다. [수집 중지와 삭제](docs/VEHICLE_DATA.md)
 
 ### 내비에 처음 설치하시나요?
 
-케이블을 연결하기 전에 내비에서 USB 디버깅을 켜세요. 국내 벨로스터 N 예시는 **설정 → SW 정보/업데이트 → 엔지니어링 모드 → Diagnosis → Factory Test** 순서입니다. 호환 모비스 내비에 이미 내 앱이 있으면 **내 앱 → USB 디버깅 → ON**을 사용하세요. **국내 LG `koecn` 61개 모델(더 뉴 쏘렌토 UM 포함)**은 일반 메뉴로 ADB를 열 수 없는 양산 펌웨어용 [국내 LG 최소 펌웨어 업데이트 안내](docs/LG_FIRMWARE.md)를 따릅니다. 고급형 P5와 다른 차종에는 적용하지 않습니다. [차량별 설치 경로 정리](docs/SUPPORT.md) · [LG 내비 조사](docs/ENGINEERING.md#sorento)
+[차량별 설치 조건](docs/SUPPORT.md)에서 내비 모델명을 먼저 확인하세요. USB 디버깅을 지원하는 모비스 기기는 [설치 안내](INSTALL.md)를 따르세요. **국내 LG 61개 모델**은 순정 서비스와 권한을 따로 확인해야 합니다. **기존 LG SD 이미지 16개에는 1.3.0이 들어 있고 이번 앱 배포에 포함되지 않습니다.** LG에서 1.3.0을 사용 중이면 USB·OTA로 1.4.0을 설치할 수 없습니다. [LG 기능별 조건](docs/compatibility/koecn-features.md)
 
 [차종별 엔지니어링 모드](docs/ENGINEERING.md) · [벨로스터 N 터치 위치와 SEND 순서](https://reikop.github.io/revia/#engineering) · [연결 확인과 문제 해결](INSTALL.md#connect)
 
@@ -29,7 +29,7 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 [차종·내비 모델명 검색](https://reikop.github.io/revia/#support) · [지원 차량과 설치 경로](docs/SUPPORT.md) · [모델별 신호 지원 현황](docs/GEN5_MODELS.md) · [자동 판별 방식과 시험 결과](docs/GPS.md)
 
-현재 소스에서 **국내 30개 차종군의 5세대 내비 110개**를 구분합니다. 이 중 89개 모델에 앱과 연결된 신호가 하나 이상 있습니다. 같은 차종도 내비 사양에 따라 읽을 수 있는 신호가 다릅니다. 순정 내비의 **설정 → SW 정보/업데이트**에서 모델명을 확인하세요.
+REVIA 1.4.0은 **국내 30개 차종군의 5세대 내비 110개**를 구분합니다. 이 중 89개 모델에 앱과 연결된 신호가 하나 이상 있습니다. 같은 차종도 내비 사양에 따라 읽을 수 있는 신호가 다릅니다. 순정 내비의 **설정 → SW 정보/업데이트**에서 모델명을 확인하세요.
 
 <!-- gen5:start -->
 | 내비 사양 | 모델 수 | 현대 | 기아 |
@@ -39,9 +39,13 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 | 고급형 | 5 | 넥쏘 | K9 |
 <!-- gen5:end -->
 
-**정식 REVIA 1.3.0**의 차종 판별 목록은 표준형 83개입니다. 경제형·고급형을 추가한 목록은 표시용입니다. 설치에는 Android API 17과 호환되는 순정 차량 서비스가 필요합니다. [설치 조건](INSTALL.md)과 [신호 시험 대상](docs/SIGNALS.md)을 확인하세요. 실차 수신은 검증 전입니다.
+**1.4.0**에서 경제형 22개와 고급형 5개를 추가했습니다. 모델을 고르면 표시만 바뀝니다. 설치에는 Android API 17과 호환되는 순정 차량 서비스가 필요합니다. K9·넥쏘의 고급형 P5와 5세대 와이드(Gen5W)는 설치를 지원하지 않습니다. [신호 시험 대상](docs/SIGNALS.md)
 
-### 1.3.0 자동 게이지
+[![그랜저 IG 하이브리드의 블루링크 유무에 따른 신호 차이](docs/images/model-compare-ko.png)](https://reikop.github.io/revia/?compare=IGAH.S5AMC.KR,IGBH.S5AMC.KR,IGAH.S5AMN.KR#support)
+
+그림을 누르면 세 사양의 비교표가 열립니다. **속도**를 검색하고 **기록 있는 항목만**과 **차이만 보기**를 켜면 위 화면과 같은 결과를 볼 수 있습니다.
+
+### 자동 게이지
 
 벨로스터 N(`jsn_kr`) 외의 호환 기기에서 **전체 조망**을 열면 지금 받을 수 있는 값만 보입니다. 신호가 없으면 **GPS 계기판**으로 속도와 거리를 확인하세요. 직접 꺼 둔 계기판과 저장한 시작 화면은 그대로 유지합니다.
 
@@ -51,11 +55,11 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 두 화면은 800×480 에뮬레이터의 모의 입력입니다. 제품별 프로필이 없어도 C7 신호가 12가지 참조 형식 중 하나와 반복해서 맞으면 시험값을 표시합니다. 3가지 형식은 속도·공기압 등을 포함한 계기를, 9가지 형식은 회전수·냉각수 온도·전압을 지원합니다. [판별 기준과 한계](docs/VEHICLE_DATA.md#trial)
 
-### REVIA GPS 0.1.3와 자동 판별
+### REVIA GPS 0.1.4와 자동 판별
 
-REVIA 1.3.0은 **설정 → 정보**에서 차종과 내비 제조사를 따로 표시합니다. 현재 소스에서는 LG 내비가 순정 차량 코드를 제공하면 차종 판별에 사용합니다. 공통 기기명만 확인되면 미확인으로 남깁니다. **차량 데이터 수집 → GPS 계기판**에서는 i30 PD처럼 후보가 여러 개일 때 직접 모델을 선택할 수 있습니다. 선택은 표시용입니다. [PC에서 판별하기](docs/GPS.md)
+REVIA 1.4.0은 **설정 → 정보**에서 차종과 내비 제조사를 따로 표시합니다. LG 내비가 순정 차량 코드를 제공하면 차종 판별에 사용합니다. 공통 기기명만 확인되면 미확인으로 남깁니다. **차량 데이터 수집 → GPS 계기판**에서는 i30 PD처럼 후보가 여러 개일 때 직접 모델을 선택할 수 있습니다. 선택은 표시용입니다. [PC에서 판별하기](docs/GPS.md)
 
-[독립 GPS 시험 앱 0.1.3 다운로드](https://github.com/reikop/revia/releases/download/v1.3.0/REVIA-GPS-API17.apk) · 내비에서 일반 앱 설치와 실행이 허용된 경우에만 사용하세요. 위치 권한만 요청합니다. 전체 설치기와 USB·OTA에 별도 APK가 들어 있지는 않습니다.
+[독립 GPS 시험 앱 0.1.4 다운로드](https://github.com/reikop/revia/releases/download/v1.4.0/REVIA-GPS-API17.apk) · 내비에서 일반 앱 설치와 실행이 허용된 경우에만 사용하세요. 위치 권한만 요청합니다. 전체 설치기와 USB·OTA에 별도 APK가 들어 있지는 않습니다.
 
 | 벨로스터 N · 실차 기기 정보 재생 | 기아 K5 · LG 기기 정보 모의 입력 |
 | --- | --- |
@@ -127,19 +131,21 @@ REVIA 1.3.0은 **설정 → 정보**에서 차종과 내비 제조사를 따로 
 
 i30 PD는 공개 주행 기록을 재생했고 JS·AD PE·TL FL·QX는 모의 신호로 시험했습니다. 연식과 사양, 실제 수신 형식에 따라 표시값이 달라질 수 있습니다. [시험 범위와 한계](docs/VEHICLE_DATA.md#trial)
 
-**업데이트**　벨로스터 N 국내용은 1.0.0부터, 추가 5개 제품은 1.1.0부터 [USB·OTA](docs/USB_UPDATE.md)로 갱신할 수 있습니다. 기존 버전에서 업데이트 메뉴가 없던 호환 D-Audio Plus 기기는 **1.3.0 설치기**로 두 앱을 한 번 함께 설치하세요. 이후 호환 기기용 서명 업데이트를 받을 수 있습니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
+**업데이트**　두 앱이 모두 벨로스터 N 국내용 1.0.0 이상, 추가 5개 제품 1.1.0 이상, 기타 호환 D-Audio Plus 1.2.0 이상이면 [USB·OTA](docs/USB_UPDATE.md)를 사용할 수 있습니다. LG는 두 앱 1.4.0을 먼저 설치해야 이후 LG 대상 서명이 있는 새 버전을 받을 수 있습니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
 
 ### 차량 신호 시험하기
 
-**현재 소스에 추가한 사양** · 그랜저 IG 하이브리드 블루링크 `IGAH.S5AMC.KR`와 `IGBH.S5AMC.KR`은 **그랜저 · HEV**를 선택하면 됩니다. 속도는 **엔진 제어기 · EMS11**을 직접 선택하세요. 일반형 `IGAH.S5AMN.KR`의 전달 경로는 미확인입니다. 정식 1.3.0에는 이 선택 항목이 없습니다.
+**1.4.0에서 추가** · 그랜저 IG 하이브리드 블루링크 `IGAH.S5AMC.KR`와 `IGBH.S5AMC.KR`은 **그랜저 · HEV**를 선택하세요. 속도는 **엔진 제어기 · EMS11**을 직접 선택하세요. 일반형 `IGAH.S5AMN.KR`의 전달 경로는 미확인입니다.
 
 내비게이션 펌웨어를 최신 버전으로 업데이트하시길 권장합니다.
 
-호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 여세요. [국내 11개·해외 5개 차종의 시험표](docs/SIGNALS.md)에서 지역과 내비 사양이 맞는 항목을 선택하면 **신호 상세**에서 수신값과 주소를 함께 볼 수 있습니다. 현재 소스의 41개 분석 사양 중 40개에서 C7 속도 입력을 시험할 수 있습니다. 자동 게이지와 별개로 직접 선택한 입력을 우선합니다. [사용법](docs/VEHICLE_DATA.md) · [차종별 비교](https://reikop.github.io/revia/#support)
+호환 D-Audio Plus 내비에서 정차 후 **전체 목록 → 차량 데이터 수집 → 신호 시험**을 여세요. [국내 11개·해외 5개 차종의 시험표](docs/SIGNALS.md)에서 지역과 내비 사양이 맞는 항목을 선택하면 **신호 상세**에서 수신값과 주소를 함께 볼 수 있습니다. 30개 선택 항목으로 묶은 41개 분석 사양 중 40개에서 C7 속도 입력을 시험할 수 있습니다. 자동 게이지와 별개로 직접 선택한 입력을 우선합니다. [사용법](docs/VEHICLE_DATA.md) · [차종별 비교](https://reikop.github.io/revia/#support)
 
 ![합성 입력으로 시험한 쏘나타 LF HEV의 신호 상세](docs/images/gen5-details-ko.png)
 
-**[국내 LG 내비 61개 모델](docs/compatibility/koecn.md)**의 신호 경로를 대조했습니다. K7 하이브리드 4개 사양과 K3·K5·니로·레이·모닝·모하비·스토닉·스포티지·카니발의 표준형 25개 사양을 추가했습니다. **LG 차량 신호**에서 속도, 시동, 변속 레버 등을 확인합니다. 배터리 SOC는 공통 센서의 원시 코드이며 구동 배터리 잔량은 미확인입니다. 국내 LG 내비에서는 해외형 C7 프로필을 선택하지 마세요. 실차 수신은 검증 전입니다. 모델별 최소 `upgrade.lgk` 이미지 16개와 설치 절차는 [국내 LG 최소 펌웨어 업데이트](docs/LG_FIRMWARE.md)에 정리했습니다.
+**[국내 LG 내비 61개 모델](docs/compatibility/koecn.md)**에서 속도·시동·변속 레버 등을 읽는 경로를 대조했습니다. 쏘렌토 UM의 긴 초기 응답도 처리합니다. RPM은 표준형 37개에서 원시 코드이며 니로 EV 2개와 경제형 22개에서는 미확인입니다. 국내 LG에서는 해외형 C7 프로필을 선택하지 마세요. 실차 수신은 검증 전입니다.
+
+**LG 차량 신호 → 휴대폰 연결**에서 시스템 권한이 있는 경우 순정 PAN 서비스를 켜거나 복원할 수 있습니다. 계기판 글꼴을 앱에서 변경하고 내 앱에서 지원되는 순정 설정 화면을 열 수 있습니다. [기능별 제한](docs/compatibility/koecn-features.md)
 
 플로팅 창만 쓰는 동안에도 수신값을 바탕으로 주행을 측정합니다. 휴대폰 웹앱과 설치기의 한·영 표시를 보완했습니다. [이용 통계](docs/USAGE.md)는 기본으로 꺼져 있으며 설정에서 참여하거나 중단할 수 있습니다.
 
@@ -244,7 +250,7 @@ Winamp와 제트오디오는 **EQ**를 누르면 차량 게이지와 10밴드 �
 
 ## 개발과 문서
 
-[빌드·검사](docs/BUILD.md) · [설치 가이드](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [1.3.0 변경 내역](docs/releases/v1.3.0.md) · [외부 자료와 라이선스](NOTICE.md)
+[빌드·검사](docs/BUILD.md) · [설치 가이드](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [1.4.0 변경 내역](docs/releases/v1.4.0.md) · [외부 자료와 라이선스](NOTICE.md)
 
 ## 라이선스와 출처
 

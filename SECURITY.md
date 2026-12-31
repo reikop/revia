@@ -4,7 +4,7 @@
 
 ## 1. Distribution
 
-REVIA 1.3.0 includes four installers, a separate GPS trial, signed updates and optional report delivery. Signed updates cover the existing six product names and eligible D-Audio Plus units with the automotive library on API 17. The latter require both apps at version 1.2.0 or newer. Signal detection and manual labels do not authorize updates. Other online services are described for development. In-car use is unverified. Compatible non-jsn_kr D-Audio Plus units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
+REVIA 1.4.0 includes four installers, a separate GPS trial, signed updates and optional report delivery. Signed updates cover the existing six product names and eligible D-Audio Plus units with the automotive library on API 17. Additional D-Audio Plus devices require both apps at 1.2.0 or later. LG updates require both 1.4.0 clients, koecn product and device, API 17, the LG IVI library and a separate signed LG target. LG 1.3.0 cannot install 1.4.0 over USB or OTA. Signal detection and manual labels do not authorize updates. Other online services are described for development. In-car use is unverified. Compatible non-jsn_kr D-Audio Plus units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
 
 ## 2. Verification
 

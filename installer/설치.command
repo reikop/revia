@@ -1,4 +1,5 @@
 #!/bin/bash
+# REVIA changes © 2026 reikop. See LICENSE for these changes and NOTICE.md for the original MIT code.
 # REVIA 설치 — macOS·리눅스(라즈베리파이 포함). 맥은 Finder에서 더블클릭, 리눅스는 터미널에서  bash install.sh
 # (리눅스 ZIP의 install.sh는 이 파일과 같다). 맥은  bash 설치.command 로도 된다.
 # install.ps1(Windows)과 같은 일을 한다: adb 준비 → 동봉 APK 확인(bundle.txt의 SHA-256) → 차 화면 안내 → 순정 내비 연결 대기 →
@@ -26,7 +27,7 @@ UI="${REVIA_LANG:-}"
 if [ -z "$UI" ] && [ "$OS" = Darwin ]; then UI="$(defaults read -g AppleLocale 2>/dev/null)"; fi
 case "${UI:-${LC_ALL:-${LC_MESSAGES:-${LANG:-ko}}}}" in ko*|KO*) UI=ko ;; *) UI=en ;; esac
 ui() { if [ "$UI" = ko ]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
-INSTALLER_VERSION='1.3.0'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
+INSTALLER_VERSION='1.4.0'   # 릴리스 버전(MAJOR.MINOR.PATCH). 화면 맨 위에 찍혀, 스크린샷만으로 옛 설치기인지 알 수 있다. 고칠 때마다 올린다.
 PRODUCT='jsn_kr'                               # 벨로스터 N 국내 사양 내비
 # Google platform-tools: 맥, 리눅스 x86_64만 있다. 라즈베리파이 같은 ARM 리눅스는 배포판 adb 패키지(apt)를 쓴다.
 PT_URL=''
