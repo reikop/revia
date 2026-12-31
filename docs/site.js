@@ -35,7 +35,7 @@ const label = i => pages[i][en ? 2 : 1];
 const number = i => String(i + 1).padStart(2, '0');
 if (en) {
   document.documentElement.lang = 'en';
-  document.querySelectorAll('#gen5-list span').forEach(el => el.dataset.ko = el.textContent);
+  document.querySelectorAll('#gen5-list li > span:first-child').forEach(el => el.dataset.ko = el.textContent);
   document.title = 'REVIA · Hyundai and Kia factory Gen5 navigation';
   document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset.en);
   document.querySelectorAll('article img').forEach(el => {

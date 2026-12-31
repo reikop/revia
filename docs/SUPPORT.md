@@ -9,7 +9,7 @@
 | 묶음 | 모델 수 | 현재 확인 범위 | 설치 방법 |
 | --- | ---: | --- | --- |
 | 모비스 D-Audio Plus | 44 | 제품·서비스 확인 필요 | **A.** USB 디버깅이 가능한 호환 내비에서 PC·휴대폰 설치기 사용 |
-| 국내 LG `koecn` (쏘렌토 UM 포함) | 61 | 서비스·권한과 실차 설치 확인 필요 | **B.** 기존 1.3.0에서 USB·OTA로 1.4.0 설치 불가 |
+| 국내 LG `koecn` (쏘렌토 UM 포함) | 61 | 서비스·권한과 실차 설치 확인 필요 | **B.** SD카드(시험) · 내장 앱 1.3.0에서 USB·OTA로 1.4.0 설치 불가 |
 | 고급형 P5 (K9·넥쏘) | 5 | 별도 Teruten 패키지, 메뉴·ADB 미확인 | **C.** 미지원 — `.lgk` 적용 금지 |
 
 <a id="mobis"></a>
@@ -64,7 +64,7 @@ The 110 Korean Gen5 models fall into three groups. Check model identification, i
 | Group | Models | Current scope | Installation route |
 | --- | ---: | --- | --- |
 | Mobis D-Audio Plus | 44 | Check product and factory services | **A.** PC or phone installer on compatible units with USB debugging |
-| Korean LG `koecn` (includes Sorento UM) | 61 | Service, permission and in-car checks pending | **B.** No USB or OTA upgrade from LG 1.3.0 to 1.4.0 |
+| Korean LG `koecn` (includes Sorento UM) | 61 | Service, permission and in-car checks pending | **B.** SD card (test) · No USB or OTA upgrade from LG 1.3.0 to 1.4.0 |
 | Premium P5 (K9 and NEXO) | 5 | Separate Teruten package; menus and ADB unverified | **C.** Not supported — do not apply `.lgk` |
 
 ### A. Compatible Mobis D-Audio Plus

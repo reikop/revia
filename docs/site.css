@@ -65,7 +65,7 @@ footer small{margin-right:auto}
 .vehicles{width:100%;margin:22px 0 30px;border-collapse:collapse;text-align:left;font-size:clamp(13px,1.6vw,16px)}
 .vehicles th,.vehicles td{padding:13px 7px;border-bottom:1px solid var(--line)}
 .vehicles th{font-size:.88em;color:var(--muted);background:#0b182d}
-.vehicles td:nth-child(2){font-family:monospace;white-space:nowrap}
+.vehicles code{display:block;margin-top:2px;color:var(--muted);font-size:.88em}
 .vehicles td:last-child{min-width:8em;color:var(--a);font-weight:600}
 .mobileShow{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
 .mobileShow h2{margin:14px 0}
@@ -139,8 +139,7 @@ footer small{margin-right:auto}
 .gen5 label,.gen5 output{display:block;color:var(--muted);font-size:14px}
 .gen5 input[type=search]{width:100%;margin:6px 0;padding:10px 12px;border:1px solid #425a78;border-radius:7px;background:var(--bg);font:inherit;color:inherit}
 #gen5-list{margin:4px 0;padding:0;max-height:17rem;overflow:auto;list-style:none}
-#gen5-list li:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding:10px 0;border-top:1px solid var(--line)}
-#gen5-list span{min-width:10em}
+#gen5-list li:not([hidden]){display:grid;grid-template-columns:1fr 1fr .85fr 1.15fr;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 #gen5-list code{font-size:15px;color:var(--a)}
 #gen5-list small{color:var(--muted)}
 .lookupLink{display:block;width:fit-content;margin-top:16px;font-weight:600;color:var(--a)}
@@ -155,7 +154,6 @@ footer small{margin-right:auto}
 :is(#support,#vehicle-info) button:hover,#support input:focus{border-color:var(--a)}
 :is(#support,#vehicle-info) :focus-visible{outline:2px solid var(--a);outline-offset:3px}
 #support .scopeNote{font-size:15px;border-left:3px solid var(--a);padding-left:15px;margin:0}
-#gen5-list li:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,1.1fr) minmax(0,.85fr);gap:4px 12px;align-items:center}
 #gen5-list span{min-width:0}
 #gen5-list code,#gen5-list small{overflow-wrap:anywhere}
 @media(max-width:980px){
@@ -174,7 +172,7 @@ footer small{margin-right:auto}
  .vehicles{table-layout:fixed;font-size:12px}
  .vehicles th,.vehicles td{padding:11px 4px;overflow-wrap:anywhere}
  .vehicles th:first-child{width:41%}
- .vehicles td:nth-child(2){white-space:normal}
+ .vehicles th:nth-child(2){width:32%}
  .vehicles td:last-child{min-width:0}
 }
 
@@ -183,7 +181,7 @@ footer small{margin-right:auto}
 .gen5{padding:20px 22px 16px;background:#081323}
 .gen5 [hidden]{display:none!important}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.model-tools{display:grid;grid-template-columns:1fr minmax(170px,20%) minmax(196px,24%);gap:14px}
+.model-tools{display:grid;grid-template-columns:1fr minmax(120px,15%) minmax(150px,18%) minmax(155px,21%);gap:14px}
 .model-tools>div{min-width:0}
 .model-tools label{font-weight:600}
 .model-tools select,.model-tools input[type=search]{display:block;width:100%;height:46px;font:inherit;line-height:1.35;color:inherit;background-color:#040c1b;border:1px solid #36506d;padding:0 12px;border-radius:8px;margin:5px 0 0}
@@ -237,6 +235,13 @@ footer small{margin-right:auto}
 #signal-table .model-title{font-weight:650;display:block;color:#eef5ff}
 #signal-table .model-title small{display:inline-block;margin-left:6px;color:#a5b7cb;font-size:12px;font-weight:400}
 #signal-table code{font:500 13px/1.3 ui-monospace,monospace;color:#73d4fc;display:block;margin-top:4px}
+.install-heading{display:block;font-size:12px;font-weight:400}
+.unit-install{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;font-size:13px;line-height:1.35;color:#cdd9eb;font-weight:500}
+.unit-install b{padding:2px 7px;border-radius:5px;background:#273548;color:#c2cede;white-space:nowrap;font-size:12px}
+.unit-install[data-maker="mobis"] b{background:#103760;color:#8dd4ff}
+.unit-install[data-maker="lg"] b{background:#3b2345;color:#ffb7dc}
+#signal-table .unit-install{margin-top:6px;font-size:12px}
+#signal-table.details .unit-install{justify-content:center}
 #signal-table tbody tr:hover>*{background:#10223a}
 #signal-table tr.picked>*{background:#102943}
 #signal-table tr.picked th{box-shadow:inset 3px 0 var(--a),1px 0 #263a55}
@@ -250,8 +255,10 @@ footer small{margin-right:auto}
 #gen5-empty{padding:16px;color:var(--muted);text-align:center}
 @media(max-width:800px){
  .gen5{padding:14px}
- .model-tools{grid-template-columns:1fr 1fr;gap:9px}
- .model-query{grid-column:1/-1}
+ .model-tools{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+ .model-tools>div{grid-column:span 3}
+ .model-tools .model-query{grid-column:span 4}
+ .model-tools .model-maker{grid-column:span 2}
  .model-tools select{font-size:14px;padding:0 5px}
  #support .filterRow,#support #detail-filters{gap:10px 12px}
  #signal-table{--frozen:186px}
@@ -286,6 +293,10 @@ footer small{margin-right:auto}
  #signal-table thead th button{font-size:13px}
  #signal-table code{font-size:11px}
  #signal-table .model-title small{font-size:11px;margin-left:4px}
+ .unit-install,.unit-install b,#signal-table .unit-install,.install-heading{font-size:11px}
+ .unit-install{gap:3px 5px}
+ .unit-install b{padding:2px 5px}
+ .vehicles .unit-install{align-items:flex-start;flex-direction:column}
  #signal-table .model-cell{gap:6px}
  #signal-table tr>*:first-child{padding:9px 6px}
  .matrix{max-height:55vh}

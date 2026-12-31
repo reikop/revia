@@ -4,6 +4,7 @@
 import json
 import re
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
 BRANDS = {'hyundai': ('현대', 'Hyundai', 'M'), 'kia': ('기아', 'Kia', 'L')}
@@ -34,6 +35,38 @@ MENU_LABELS = {
     'premium': '설정 화면만 확인 / Settings screen only',
     'unconfirmed': '미확인 / Unconfirmed',
 }
+
+
+class Installation(NamedTuple):
+    """Bilingual catalogue labels. They never grant installation or update eligibility."""
+    maker: tuple[str, str]
+    method: tuple[str, str]
+
+    def html(self):
+        return (f'<span class="unit-install" data-maker="{self.maker[1].lower()}">'
+                f'<b data-en="{self.maker[1]}">{self.maker[0]}</b> '
+                f'<span data-en="{self.method[1]}">{self.method[0]}</span></span>')
+
+
+MOBIS = Installation(('모비스', 'Mobis'), ('PC·휴대폰 설치기', 'PC or phone installer'))
+LG = Installation(('LG', 'LG'), ('SD카드(시험)', 'SD card (test)'))
+P5 = Installation(('미확인', 'Unknown'), ('설치 미지원', 'Unsupported'))
+UNCONFIRMED = Installation(('미확인', 'Unknown'), ('설치 미확인', 'Unconfirmed'))
+
+
+def model_installation(model, lg_models):
+    """Use the full Korean catalogue ID, since one vehicle can have both suppliers."""
+    parts = model.split('.')
+    if len(parts) != 3 or not parts[2].endswith('KR'):
+        return UNCONFIRMED
+    series = parts[1]
+    if series in ('S5AMN', 'S5AMC'):
+        return MOBIS
+    if series in ('S5ALN', 'S5ALC'):
+        return LG if model in lg_models else Installation(LG.maker, UNCONFIRMED.method)
+    if series == 'P5BLC':
+        return P5
+    return UNCONFIRMED
 
 
 def menu_section(model):
@@ -172,6 +205,7 @@ def generate(check, stale):
     signals = comparison(groups)
     vehicles = json.loads((ROOT / 'docs/vehicles.json').read_text(encoding='utf8'))
     lg_models, lg_rows = lg_table(records, vehicles)
+    installations = {model: model_installation(model, lg_models) for _, _, model, _, _ in records}
     java = '''// REVIA © 2026 reikop — https://github.com/reikop/revia
 // Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 // Generated from docs/gen5.json. Display labels only, never a decoder or update target.
@@ -190,6 +224,8 @@ final class Models {
     md = ['# REVIA · 국내 5세대 내비 / Korean Gen5 models', '',
           f'차종군 {len(rows)}개 · 내비 모델명 {len(records)}개. 모델 선택은 화면 표시에만 적용됩니다. 설치와 실차 수신은 검증 전입니다.',
           'Model selection affects labels only. Installation and live readings are unverified. [판별 범위 / Identification](GPS.md)', '',
+          '같은 차종도 내비 모델명에 따라 제조사와 첫 설치 방법이 다릅니다. 모비스 설치기에는 USB 디버깅 연결이 필요합니다. LG SD카드는 실차 검증 전인 시험용입니다.',
+          'Check the full model ID for the supplier and first installation method. Mobis installers require USB debugging. LG SD images are for testing and remain unverified in a vehicle.', '',
           '앱 연동은 하나 이상의 신호를 읽는 경로가 있다는 뜻입니다. 모델별 지원 항목은 [신호 비교표](https://reikop.github.io/revia/#support)에서 확인하세요.',
           'Linked means the app can read at least one signal for this model. [Compare individual signals](https://reikop.github.io/revia/?lang=en#support)', '',
           '[현대 / Hyundai](https://update.hyundai.com/KR/KO/updateNoticeView/software-version) · '
@@ -197,15 +233,18 @@ final class Models {
     for kind, models in groups.items():
         _, label, english = TYPES[kind]
         md += ['', f'## {label} / {english} · {len(models)}', '',
-               '| 차종 / Vehicle | 내비 모델명 / Model | 차량 코드 / Variant | 신호 / Signals | 엔지니어링 모드 / Engineering mode |',
-               '| --- | --- | --- | --- | --- |']
+               '| 차종 / Vehicle | 내비 모델명 / Model | 차량 코드 / Variant | 신호 / Signals | 내비 제조사 / Maker | 첫 설치 방법 / First install | 엔지니어링 모드 / Engineering mode |',
+               '| --- | --- | --- | --- | --- | --- | --- |']
         for ko, en, model, codes in models:
             ko, en = display_names(ko, en, codes)
             status = signal_status(signals['models'].get(model))
             section = menu_section(model)
             menu = MENU_LABELS[section]
             suffix = ' N' if codes == 'JSN' else ''
-            md.append(f'| {ko}{suffix} / {en}{suffix} | {model} | {codes} | {status} | [{menu}](ENGINEERING.md#{section}) |')
+            maker, method = installations[model]
+            supplier = ' / '.join(dict.fromkeys(maker))
+            md.append(f'| {ko}{suffix} / {en}{suffix} | {model} | {codes} | {status} | {supplier} | '
+                      f'{method[0]} / {method[1]} | [{menu}](ENGINEERING.md#{section}) |')
     # Keep the static lookup usable even without JavaScript. Input characters are restricted by catalogue().
     page = (ROOT / 'docs/index.html').read_text(encoding='utf8')
     items = []
@@ -215,7 +254,8 @@ final class Models {
         product = ' data-product="koecn"' if model in lg_models else ''
         items.append(f'<li data-region="{kind}" data-menu="{menu_section(model)}">'
                      f'<span data-en="{en}">{ko}</span> <code>{model}</code> '
-                     f'<small data-en="{english} · {codes}" data-codes="{codes}"{product}>{label} · {codes}</small></li>')
+                     f'<small data-en="{english} · {codes}" data-codes="{codes}"{product}>{label} · {codes}</small> '
+                     f'{installations[model].html()}</li>')
     page = replace_list(page, items)
     marker = '<script type="application/json" id="signal-data">'
     if page.count(marker) != 1:

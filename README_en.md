@@ -47,9 +47,9 @@ REVIA 1.4.0 identifies **110 Korean Gen5 head units across 30 vehicle families**
 
 **1.4.0** adds 22 Economy and 5 Premium models. Model selection affects labels only. Installation requires API 17 and compatible factory services. Premium P5 on K9 and NEXO and Wide Gen5 (Gen5W) are unsupported. [Signal trials](docs/SIGNALS.md)
 
-[![Grandeur IG Hybrid signal comparison with and without Bluelink](docs/images/model-compare-en.png)](https://reikop.github.io/revia/?lang=en&compare=IGAH.S5AMC.KR,IGBH.S5AMC.KR,IGAH.S5AMN.KR#support)
+[![First installation methods and RPM support for the Standard Mobis and Economy LG units on the Avante AD](docs/images/model-compare-en.png)](https://reikop.github.io/revia/?lang=en&compare=ADAS.S5AMN.KR,ADAS.S5ALN.KR#support)
 
-Open the image to compare these three variants. Search for **speed** and select **Recorded signals only** and **Differences only** to see the same results.
+Open the image to compare the two Avante AD variants. The **Unit maker** filter distinguishes Mobis and LG. The table shows a PC or phone installer for Mobis and a test SD card for LG. [Compare three Grandeur IG Hybrid variants](https://reikop.github.io/revia/?lang=en&compare=IGAH.S5AMC.KR,IGBH.S5AMC.KR,IGAH.S5AMN.KR#support)
 
 ### Auto gauges
 
@@ -80,59 +80,59 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 <!-- vehicles:start -->
 **REVIA in-car verifications · 0**
 
-| Vehicle | Head unit | Status |
-| --- | --- | --- |
-| Hyundai Veloster N (JSN) | `jsn_kr` | In development |
-| Hyundai i30 (PD) | `pd_kr` | In development |
-| Hyundai Veloster 2018 (JS) | `js_kr` | In development · Product unconfirmed |
-| Hyundai Avante 2019 (AD PE) | `adpe_kr` | In development · Product unconfirmed |
-| Hyundai Tucson 2018 (TL FL) | `tlfl_kr` | In development · Product unconfirmed |
-| Hyundai Venue (QX) | `qx_kr` | In development · Product unconfirmed |
-| Kia All New K7 Economy | `koecn` | In development |
-| Kia K7 Economy (2017) | `koecn` | In development |
-| Kia K7 Standard (2019, non-UVO) | `koecn` | In development |
-| Kia K7 Standard UVO (2019) | `koecn` | In development |
-| Kia All New K7 Hybrid (non-UVO) | `koecn` | In development |
-| Kia All New K7 Hybrid UVO | `koecn` | In development |
-| Kia K7 Hybrid 2018 (non-UVO) | `koecn` | In development |
-| Kia K7 Hybrid 2018 UVO | `koecn` | In development |
-| Kia Sorento UM (Korea, non-UVO) | `koecn` | In development |
-| Kia Sorento UM (Korea, UVO) | `koecn` | In development |
-| Hyundai Grand Starex TQ Economy | `koecn` | In development |
-| Hyundai Avante AD Economy | `koecn` | In development |
-| Hyundai IONIQ Hybrid Economy | `koecn` | In development |
-| Kia K3 YD Economy | `koecn` | In development |
-| Kia K5 JF Economy (2015, 2017, 2018) | `koecn` | In development |
-| Kia K5 Hybrid Economy (2016, 2018) | `koecn` | In development |
-| Kia Niro Hybrid Economy | `koecn` | In development |
-| Kia Morning JA Economy (2017) | `koecn` | In development |
-| Kia Stonic YB Economy | `koecn` | In development |
-| Kia Stinger CK Standard (non-UVO) | `koecn` | In development |
-| Kia Stinger CK Standard UVO | `koecn` | In development |
-| Kia Sportage QL Economy (2015, 2017) | `koecn` | In development |
-| Kia Soul PS Economy | `koecn` | In development |
-| Kia Carnival YP Economy (2017, 2018) | `koecn` | In development |
-| Kia Carens RP Economy | `koecn` | In development |
-| Kia All New K3 BD Standard (non-UVO) | `koecn` | In development |
-| Kia All New K3 BD Standard UVO | `koecn` | In development |
-| Kia All New K3 BD 2019 Standard UVO | `koecn` | In development |
-| Kia The New K5 JF 2018 Standard UVO | `koecn` | In development |
-| Kia The New K5 Hybrid 2018 Standard UVO | `koecn` | In development |
-| Kia Niro Hybrid 2019 Standard (non-UVO) | `koecn` | In development |
-| Kia Niro Hybrid 2019 Standard UVO | `koecn` | In development |
-| Kia Niro Plug-in Hybrid 2019 Standard UVO | `koecn` | In development |
-| Kia Niro Electric Standard UVO | `koecn` | In development |
-| Kia The New Ray TAM Standard (non-UVO) | `koecn` | In development |
-| Kia Morning JA 2019 Standard (non-UVO) | `koecn` | In development |
-| Kia Morning JA 2019 Standard UVO | `koecn` | In development |
-| Kia Mohave HM 2019 Standard UVO | `koecn` | In development |
-| Kia Stonic YB 2019 Standard (non-UVO) | `koecn` | In development |
-| Kia Stonic YB 2020 Standard UVO | `koecn` | In development |
-| Kia Sportage QL 2017 Standard (non-UVO) | `koecn` | In development |
-| Kia Sportage QL 2017 Standard UVO | `koecn` | In development |
-| Kia Sportage QL Facelift Standard UVO | `koecn` | In development |
-| Kia Sportage QL 2020 Standard UVO | `koecn` | In development |
-| Kia The New Carnival YP Standard UVO | `koecn` | In development |
+| Vehicle | Product | Head unit maker | First install | Status |
+| --- | --- | --- | --- | --- |
+| Hyundai Veloster N (JSN) | `jsn_kr` | Mobis | PC or phone installer | In development |
+| Hyundai i30 (PD) | `pd_kr` | Mobis | PC or phone installer | In development |
+| Hyundai Veloster 2018 (JS) | `js_kr` | Mobis | PC or phone installer | In development · Product unconfirmed |
+| Hyundai Avante 2019 (AD PE) | `adpe_kr` | Mobis | PC or phone installer | In development · Product unconfirmed |
+| Hyundai Tucson 2018 (TL FL) | `tlfl_kr` | Mobis | PC or phone installer | In development · Product unconfirmed |
+| Hyundai Venue (QX) | `qx_kr` | Mobis | PC or phone installer | In development · Product unconfirmed |
+| Kia All New K7 Economy | `koecn` | LG | SD card (test) | In development |
+| Kia K7 Economy (2017) | `koecn` | LG | SD card (test) | In development |
+| Kia K7 Standard (2019, non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia K7 Standard UVO (2019) | `koecn` | LG | SD card (test) | In development |
+| Kia All New K7 Hybrid (non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia All New K7 Hybrid UVO | `koecn` | LG | SD card (test) | In development |
+| Kia K7 Hybrid 2018 (non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia K7 Hybrid 2018 UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Sorento UM (Korea, non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia Sorento UM (Korea, UVO) | `koecn` | LG | SD card (test) | In development |
+| Hyundai Grand Starex TQ Economy | `koecn` | LG | SD card (test) | In development |
+| Hyundai Avante AD Economy | `koecn` | LG | SD card (test) | In development |
+| Hyundai IONIQ Hybrid Economy | `koecn` | LG | SD card (test) | In development |
+| Kia K3 YD Economy | `koecn` | LG | SD card (test) | In development |
+| Kia K5 JF Economy (2015, 2017, 2018) | `koecn` | LG | SD card (test) | In development |
+| Kia K5 Hybrid Economy (2016, 2018) | `koecn` | LG | SD card (test) | In development |
+| Kia Niro Hybrid Economy | `koecn` | LG | SD card (test) | In development |
+| Kia Morning JA Economy (2017) | `koecn` | LG | SD card (test) | In development |
+| Kia Stonic YB Economy | `koecn` | LG | SD card (test) | In development |
+| Kia Stinger CK Standard (non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia Stinger CK Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Sportage QL Economy (2015, 2017) | `koecn` | LG | SD card (test) | In development |
+| Kia Soul PS Economy | `koecn` | LG | SD card (test) | In development |
+| Kia Carnival YP Economy (2017, 2018) | `koecn` | LG | SD card (test) | In development |
+| Kia Carens RP Economy | `koecn` | LG | SD card (test) | In development |
+| Kia All New K3 BD Standard (non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia All New K3 BD Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia All New K3 BD 2019 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia The New K5 JF 2018 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia The New K5 Hybrid 2018 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Niro Hybrid 2019 Standard (non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia Niro Hybrid 2019 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Niro Plug-in Hybrid 2019 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Niro Electric Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia The New Ray TAM Standard (non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia Morning JA 2019 Standard (non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia Morning JA 2019 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Mohave HM 2019 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Stonic YB 2019 Standard (non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia Stonic YB 2020 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Sportage QL 2017 Standard (non-UVO) | `koecn` | LG | SD card (test) | In development |
+| Kia Sportage QL 2017 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Sportage QL Facelift Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia Sportage QL 2020 Standard UVO | `koecn` | LG | SD card (test) | In development |
+| Kia The New Carnival YP Standard UVO | `koecn` | LG | SD card (test) | In development |
 <!-- vehicles:end -->
 
 The i30 PD tests used a public drive recording. JS, AD PE, TL FL and QX used simulated inputs. On-device readings depend on the model year, equipment and actual signal format. [Trial scope and limitations](docs/VEHICLE_DATA.md#trial-en)

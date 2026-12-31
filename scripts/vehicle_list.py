@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# REVIA © 2026 reikop — https://github.com/reikop/revia
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 """Publish the same vehicle list in both READMEs and the static Pages site."""
 import argparse
 import json
@@ -6,10 +8,17 @@ from html import escape
 from pathlib import Path
 import re
 
+if __package__:
+    from . import gen5_list
+else:
+    import gen5_list
+
 ROOT = Path(__file__).resolve().parents[1]
 START = '<!-- vehicles:start -->'
 END = '<!-- vehicles:end -->'
-HEAD = ('차종', '내비 제품명', '지원 상태'), ('Vehicle', 'Head unit', 'Status')
+HEAD = (('차종', '내비 제품명', '내비 제조사', '첫 설치 방법', '지원 상태'),
+        ('Vehicle', 'Product', 'Head unit maker', 'First install', 'Status'))
+MOBIS_PRODUCTS = {'jsn_kr', 'pd_kr', 'js_kr', 'adpe_kr', 'tlfl_kr', 'qx_kr'}
 STATUS = {
     'samples_needed': ('데이터 수집 필요', 'Samples needed'),
     'development': ('개발 중', 'In development'),
@@ -17,6 +26,14 @@ STATUS = {
     'verified': ('실차 확인', 'Verified in vehicle'),
     'full': ('완벽 호환', 'Fully compatible'),
 }
+
+
+def product_installation(product):
+    if product == 'koecn':
+        return gen5_list.LG
+    if product in MOBIS_PRODUCTS:
+        return gen5_list.MOBIS
+    return gen5_list.UNCONFIRMED
 
 
 def rows(vehicles):
@@ -43,7 +60,7 @@ def rows(vehicles):
             if car['status'] in ('verified', 'full'):
                 raise ValueError('Confirm the Android product before verification')
             label = (label[0] + ' · 제품명 추정', label[1] + ' · Product unconfirmed')
-        yield [names, (code, code), label]
+        yield [names, (code, code), *product_installation(code), label]
 
 
 def render(table, target):
@@ -53,11 +70,14 @@ def render(table, target):
     if target == 'html':
         lines.append(f'<strong data-en="{counts[1]}">{counts[0]}</strong>')
         lines.append('<table class="vehicles">')
-        for i, row in enumerate(table):
-            tag = 'th' if i == 0 else 'td'
-            cells = ''.join(f'<{tag} data-en="{escape(en)}">{escape(ko)}</{tag}>'
-                            for ko, en in row)
-            lines.append('<tr>' + cells + '</tr>')
+        lines.append('<tr><th scope="col" data-en="Vehicle / product">차종 / 내비 제품명</th>'
+                     '<th scope="col" data-en="Head unit maker / first install">내비 제조사 / 첫 설치 방법</th>'
+                     '<th scope="col" data-en="Status">지원 상태</th></tr>')
+        for names, code, maker, method, status in table[1:]:
+            route = gen5_list.Installation(maker, method)
+            lines.append(f'<tr><td><span data-en="{escape(names[1])}">{escape(names[0])}</span>'
+                         f'<code>{escape(code[0])}</code></td><td>{route.html()}</td>'
+                         f'<td data-en="{escape(status[1])}">{escape(status[0])}</td></tr>')
         lines.append('</table>')
     else:
         lines.extend([f'**{counts[target]}**', ''])
@@ -67,7 +87,7 @@ def render(table, target):
                 values[1] = '`' + values[1] + '`'
             lines.append('| ' + ' | '.join(values) + ' |')
             if not i:
-                lines.append('| --- | --- | --- |')
+                lines.append('|' + ' --- |' * len(values))
     return '\n'.join(lines + [END])
 
 
@@ -97,9 +117,8 @@ def main():
     args = parser.parse_args()
     vehicles = json.loads((ROOT / 'docs/vehicles.json').read_text(encoding='utf-8'))
     table = list(rows(vehicles))
-    from gen5_list import generate
     stale = []
-    generate(args.check, stale)
+    gen5_list.generate(args.check, stale)
     picker = ROOT / 'installer/usb-tool/firmware/models_gen.go'
     names = lg_model_names(vehicles)
     if not picker.is_file() or picker.read_text(encoding='utf-8') != names:

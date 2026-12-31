@@ -8,6 +8,7 @@
   const {groups, labels, overview, models} = JSON.parse(get('signal-data').textContent);
   const ui = get('compare-ui'), table = get('signal-table'), frame = table.parentElement;
   const input = get('gen5-search'), region = get('gen5-region'), category = get('gen5-group');
+  const makerFilter = get('gen5-maker');
   const brands = Array.from(get('gen5-brands').children), reviewed = get('gen5-reviewed');
   const compare = get('show-selection'), clear = get('clear-selection'), chosen = get('chosen-models');
   const signalSearch = get('signal-search');
@@ -47,7 +48,7 @@
     return result;
   }
   for (const code of rank) get('signal-legend').lastElementChild.before(status(code, true));
-  function model(id, ko, en, variant, region, record, menu) {
+  function model(id, ko, en, variant, region, record, menu, installation) {
     const name = t(ko, en);
     const info = region === 'export' ? variant : id;
     const type = region === 'export' ? t('해외','Export') :
@@ -62,8 +63,11 @@
       const parts = code.split('_');
       return parts.map((_, i) => fold(parts.slice(0, i + 1).join('')));
     });
-    return {id, name, info, type, region, menu, brand:en.split(' ')[0], variant,
-      year, option, powertrain, variants, terms:[ko,en,info,variant,type,year,optionTerm].map(fold),
+    // Export records have signals but no confirmed head unit or installation route.
+    const maker = installation?.dataset.maker || 'unknown';
+    const alias = maker === 'mobis' ? '모비스' : maker === 'lg' ? '엘지' : '미확인';
+    return {id, name, info, type, region, menu, brand:en.split(' ')[0], variant, maker, installation,
+      year, option, powertrain, variants, terms:[ko,en,info,variant,type,year,optionTerm,maker,alias].map(fold),
       values:record?.values};
   }
   const items = Array.from(get('gen5-list').children, row => {
@@ -72,7 +76,7 @@
     const suffix = variant === 'JSN' ? ' N' : '';
     const id = row.querySelector('code').textContent;
     const item = model(id, (title.dataset.ko || title.textContent) + suffix, title.dataset.en + suffix,
-      variant, row.dataset.region, models[id], row.dataset.menu);
+      variant, row.dataset.region, models[id], row.dataset.menu, row.querySelector('.unit-install'));
     if (meta.product) item.terms.push(fold(meta.product));
     return item;
   });
@@ -83,11 +87,13 @@
   category.add(new Option(t('주요 신호','Key signals'), '0'));
   groups.forEach((g,i) => category.add(new Option(g[lang], String(i+1))));
   if (lang) signalSearch.placeholder = 'Find a signal';
-  if (lang) input.placeholder = 'Grandeur, IGBS.S5AMC.KR, koecn';
+  if (lang) input.placeholder = 'Avante, ADAS.S5AMN.KR';
   function nameBlock(item) {
     const name = el('span', item.name, 'model-title');
     name.append(el('small', item.region === 'export' ? item.type : [item.type, item.option, item.variant, item.year].filter(Boolean).join(' · ')));
-    return [name, el('code', item.info)];
+    const route = item.installation ? item.installation.cloneNode(true) :
+      el('span', t('제조사·설치 미확인','Maker and install unconfirmed'), 'unit-install');
+    return [name, el('code', item.info), route];
   }
   function stateOf(item,key) {
     return item.values?.[key] || 'unknown';
@@ -152,7 +158,8 @@
     const query = fold(raw), words = raw.split(/\s+/).map(fold);
     const scope = region.value;
     const pool = items.filter(x => (scope === 'all' || (scope === 'kr' ? x.region !== 'export' : x.region === scope))
-      && (!brand || brand === x.brand) && (!reviewed.checked || x.values));
+      && (!brand || brand === x.brand) && (!makerFilter.value || makerFilter.value === x.maker)
+      && (!reviewed.checked || x.values));
     const exact = query && pool.some(x => x.variants.includes(query));
     // EV is also a substring of HEV and PHEV. Match separate powertrain words exactly.
     const drive = words.find(word => ['ev','hev','phev'].includes(word));
@@ -183,6 +190,7 @@
     get('matrix-tip').textContent = t('항목 이름을 누르면 연동 상태순으로 정렬됩니다.','Select a column heading to sort by status.');
     const header = resetTable(t('내비 모델별 신호 비교','Signals by navigation model'));
     const title = el('th', t('차종 / 내비 모델명','Vehicle / navigation model'));
+    title.append(el('small', t('내비 제조사 · 첫 설치 방법','Unit maker · first install'), 'install-heading'));
     title.scope = 'col';
     header.append(title);
     for (const key of keys) {
@@ -312,6 +320,7 @@
   }));
   input.addEventListener('input',list);
   reviewed.addEventListener('change',list);
+  makerFilter.addEventListener('change',list);
   region.addEventListener('change',list);
   category.addEventListener('change', () => {sort = ''; list();});
   syncSelection();

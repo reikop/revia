@@ -4,7 +4,10 @@ import importlib.util
 import json
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
+
+from scripts import vehicle_list
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("gen5_list", ROOT / "scripts/gen5_list.py")
@@ -58,6 +61,46 @@ class ModelTest(unittest.TestCase):
                 catalog.lg_table(records, [dict(car, models=models)])
         with self.assertRaises(ValueError):
             catalog.lg_table(records, [car, dict(car)])
+
+    def test_model_specific_installation_labels(self):
+        page = (ROOT / 'docs/index.html').read_text('utf8')
+        models = page.split('<!-- gen5:start -->')[1].split('<!-- gen5:end -->')[0]
+        rows = {model: (maker, row) for row in models.splitlines()
+                for model, maker in re.findall(r'<code>([^<]+)</code>.*?data-maker="([^"]+)"', row)}
+        self.assertEqual(Counter(maker for maker, _ in rows.values()), {'mobis': 44, 'lg': 61, 'unknown': 5})
+        for mobis, lg in [('ADAS.S5AMN.KR', 'ADAS.S5ALN.KR'), ('TQAS.S5AMN.D5KR', 'TQAS.S5ALN.KR'),
+                          ('AEAH.S5AMC.KR', 'AEAH.S5ALN.KR')]:
+            self.assertEqual(rows[mobis][0], 'mobis')
+            self.assertEqual(rows[lg][0], 'lg')
+        for model, (maker, row) in rows.items():
+            if maker == 'unknown':
+                self.assertIn('.P5BLC.', model)
+                self.assertIn('설치 미지원', row)
+                self.assertIn('Unsupported', row)
+            elif maker == 'lg':
+                self.assertIn('data-product="koecn"', row)
+                self.assertIn('SD카드(시험)', row)
+                self.assertIn('SD card (test)', row)
+            else:
+                self.assertIn('.S5AM', model)
+                self.assertIn('PC·휴대폰 설치기', row)
+                self.assertIn('PC or phone installer', row)
+
+    def test_unknown_routes_and_product_table(self):
+        self.assertEqual(catalog.model_installation('ADAS.S5AMN.US', set()), catalog.UNCONFIRMED)
+        self.assertEqual(catalog.model_installation('AD', set()), catalog.UNCONFIRMED)
+        unassigned = catalog.model_installation('ADAS.S5ALN.KR', set())
+        self.assertEqual(unassigned.maker, catalog.LG.maker)
+        self.assertEqual(unassigned.method, catalog.UNCONFIRMED.method)
+        self.assertEqual(vehicle_list.product_installation('new_product'), catalog.UNCONFIRMED)
+        cars = json.loads((ROOT / 'docs/vehicles.json').read_text('utf8'))
+        table = list(vehicle_list.rows(cars))
+        self.assertEqual(Counter(row[2][1] for row in table[1:]), {'Mobis': 6, 'LG': 45})
+        for _, product, maker, method, _ in table[1:]:
+            expected = catalog.LG if product[0] == 'koecn' else catalog.MOBIS
+            self.assertEqual((maker, method), expected)
+        for path, target in [('docs/index.html', 'html'), ('README.md', 0), ('README_en.md', 1)]:
+            self.assertIn(vehicle_list.render(table, target), (ROOT / path).read_text('utf8'))
 
     def test_menu_evidence_is_scoped_to_exact_units(self):
         page = (ROOT / "docs/index.html").read_text("utf8")
