@@ -2,9 +2,9 @@
 
 [61개 모델별 결과 CSV](koecn-features.csv) · [차량 신호](koecn.md) · [모델과 이미지 대조표](../LG_FIRMWARE.md) · [English](#english)
 
-**REVIA 1.4.0에는 LG 순정 PAN 서비스 켜기·복원 기능이 있습니다.** 61개 모델 중 실제 휴대폰 인터넷 연결을 실차에서 확인한 모델은 아직 없습니다. SD 이미지도 릴리즈마다 최신 앱으로 자동 갱신되며 현재 이미지에는 1.4.2가 들어 있습니다. 기존 1.3.0 이미지에는 이 기능이 없습니다.
+**REVIA 1.4.0에는 LG 순정 PAN 서비스 켜기·복원 기능이 있습니다.** 61개 모델 중 실제 휴대폰 인터넷 연결을 실차에서 확인한 모델은 아직 없습니다. SD 이미지도 릴리즈마다 최신 앱으로 자동 갱신되며 현재 이미지에는 1.4.3이 들어 있습니다. 기존 1.3.0 이미지에는 이 기능이 없습니다.
 
-2026-12-31에 표준형 39개 모델의 이미지 10개와 경제형 22개 모델의 이미지 6개를 확인했습니다. 이미지 16개는 릴리즈마다 현재 두 앱으로 자동 갱신되며 현재 1.4.2 이미지가 제공됩니다. 순정 PAN 서비스는 기본으로 꺼져 있습니다. 차량에서의 설치, 첫 실행, 센서 수신 및 실제 출력은 검증 전입니다.
+2026-12-31에 표준형 39개 모델의 이미지 10개와 경제형 22개 모델의 이미지 6개를 확인했습니다. 이미지 16개는 릴리즈마다 현재 두 앱으로 자동 갱신되며 현재 1.4.3 이미지가 제공됩니다. 순정 PAN 서비스는 기본으로 꺼져 있습니다. 차량에서의 설치, 첫 실행, 센서 수신 및 실제 출력은 검증 전입니다.
 
 ## 1.4.0에서 달라지는 기능
 
@@ -47,15 +47,15 @@
 
 CSV의 **연동 항목 수**는 현재 소스의 신호 목록에서 중복 경로를 합친 값입니다. 61개 모델 공통 58개, 모델별 59~62개입니다. 실제 수신 개수는 장착 옵션과 서비스 응답에 따라 달라집니다. 누적 거리는 모두 원시 코드입니다. 엔진 RPM은 표준형 37개에서 원시 코드이며 니로 EV 2개와 경제형 22개에서는 미확인입니다.
 
-기존 1.3.0 이미지의 모델명 표시 목록에는 표준형 39개가 있습니다. 현재 1.4.2 이미지와 소스는 경제형 22개를 더하고 쏘렌토 UM의 확장된 초기 상태 응답도 처리합니다. 모델명 목록은 표시용이며 기능을 허용하거나 차단하지 않습니다.
+기존 1.3.0 이미지의 모델명 표시 목록에는 표준형 39개가 있습니다. 현재 1.4.3 이미지와 소스는 경제형 22개를 더하고 쏘렌토 UM의 확장된 초기 상태 응답도 처리합니다. 모델명 목록은 표시용이며 기능을 허용하거나 차단하지 않습니다.
 
 ## English
 
-The [model table](koecn-features.csv) covers 39 Standard and 22 Economy units. The 16 LG test images are refreshed automatically with the current apps on every release; the current images contain both 1.4.2 apps. Installation, PAN connectivity, readings and output remain unverified in a vehicle.
+The [model table](koecn-features.csv) covers 39 Standard and 22 Economy units. The 16 LG test images are refreshed automatically with the current apps on every release; the current images contain both 1.4.3 apps. Installation, PAN connectivity, readings and output remain unverified in a vehicle.
 
 - **Phone → Enable LG PAN** is offered when Android grants permission and the factory service is in its default disabled state. Restore LG PAN reverses REVIA’s own change. The Bluetooth APK and pairings stay untouched. Both connection modes use fresh LG ignition data. A working profile and assigned PAN address are still required for live web data.
 - **App updates** require both apps at 1.4.0 or later and a signed bundle explicitly covering LG. USB works independently of PAN. OTA also requires a working phone internet route. Version 1.3.0 cannot bootstrap this change through USB or OTA; install a current LG test image or both apps together once.
 - My Apps can open the available factory settings for display, sound, buttons and connectivity. Bundled fonts apply to dashboard text without changing system fonts or rebooting.
 - **Local features** include the LG signal screen, optional dashboard and overlay, GPS dashboard, app launcher, shortcuts, Bluetooth discovery and Android EQ. Each needs the relevant service, permissions or output path. Locally saved phone records and favourites work offline.
 - **Unsupported** features include system font and navigation patches, patched guidance cards, direct Mobis EQ and brightness controls, direct star-key assignment, the My Apps USB debugging switch and Mobis-specific signal tools.
-- Current source lists 59–62 linked signals per model, with 58 in common. Odometer values and any available engine RPM remain raw. The 1.4.2 images cover the extended 22 Economy labels and handle extended initial status replies on Sorento UM; the 1.3.0 image labels covered 39 Standard units. Labels do not control features.
+- Current source lists 59–62 linked signals per model, with 58 in common. Odometer values and any available engine RPM remain raw. The 1.4.3 images cover the extended 22 Economy labels and handle extended initial status replies on Sorento UM; the 1.3.0 image labels covered 39 Standard units. Labels do not control features.

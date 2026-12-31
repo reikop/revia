@@ -2,7 +2,7 @@
 
 [문서 안내](README.md) · [지원 차량과 설치 경로](SUPPORT.md) · [설치 안내](../INSTALL.md) · [English](#english)
 
-> **최신 릴리즈의 LG 시험 이미지 16개와 SD 제작 도구는 릴리즈마다 현재 두 앱을 자동으로 넣어 갱신합니다. 현재 소스 기준 이미지에는 계기판과 내 앱 1.4.2가 들어 있습니다.** The 16 LG test images and SD tools are refreshed automatically with the current release apps; the current source images contain both 1.4.2 apps.
+> **최신 릴리즈의 LG 시험 이미지 16개와 SD 제작 도구는 릴리즈마다 현재 두 앱을 자동으로 넣어 갱신합니다. 현재 소스 기준 이미지에는 계기판과 내 앱 1.4.3이 들어 있습니다.** The 16 LG test images and SD tools are refreshed automatically with the current release apps; the current source images contain both 1.4.3 apps.
 >
 > **국내 LG 내비 `koecn` 61개 모델 전체(쏘렌토 UM 포함)에 적용합니다.**  
 > 16개 배포본을 두 코드 세대(10개 패키지·39개 모델, 6개 패키지·22개 경제형 모델)로 전수 조사했고, 모델별 최소 `upgrade.lgk` 16개를 생성·검증했습니다.  
@@ -14,7 +14,7 @@
 
 설치 전 최신 순정 내비 펌웨어로 업데이트할 것을 권장합니다. 최신 버전이 필수라는 근거는 확인되지 않았습니다. 도구는 펌웨어 버전이나 빌드 번호로 설치를 제한하지 않습니다. 최초 설치용 SD카드에는 전체 펌웨어 이미지가 들어 있어 기존 버전이 바뀔 수 있습니다. 차량에서 업데이트를 승인하기 전에 화면에 표시된 현재 버전과 설치할 버전을 확인하세요.
 
-**설치 전 [LG 기능별 지원 범위](compatibility/koecn-features.md)를 확인하세요.** 아래 16개 이미지는 릴리즈마다 현재 두 앱으로 자동 갱신되며 현재 1.4.2 앱이 들어 있습니다. LG PAN 설정·계기판 글꼴·LG 대상 USB 및 OTA 앱 업데이트는 1.4.0 이상 앱의 기능입니다. 1.3.0 앱이 이미 설치된 차량은 USB·OTA로 바로 전환할 수 없으므로, 최신 LG 시험 이미지를 한 번 설치하거나 두 앱을 함께 다시 설치하세요.
+**설치 전 [LG 기능별 지원 범위](compatibility/koecn-features.md)를 확인하세요.** 아래 16개 이미지는 릴리즈마다 현재 두 앱으로 자동 갱신되며 현재 1.4.3 앱이 들어 있습니다. LG PAN 설정·계기판 글꼴·LG 대상 USB 및 OTA 앱 업데이트는 1.4.0 이상 앱의 기능입니다. 1.3.0 앱이 이미 설치된 차량은 USB·OTA로 바로 전환할 수 없으므로, 최신 LG 시험 이미지를 한 번 설치하거나 두 앱을 함께 다시 설치하세요.
 
 ## 모델별 이미지
 
@@ -22,22 +22,22 @@
 
 | 구분 | 이미지 파일 | 크기(B) | SHA-256 |
 | --- | --- | ---: | --- |
-| 국내 LG 공용 UVO (21개 모델, 쏘렌토 UM 포함) | `revia-lg-345588-upgrade.lgk` | 1,811,654,349 | `1c5fe787304901fdedfa1a6ccc3cea137cb5b44d76ba5f4d44c4339b178534d9` |
-| 국내 LG 공용 표준형 (8개 모델, 쏘렌토 UM 포함) | `revia-lg-345945-upgrade.lgk` | 1,220,430,577 | `be3f286139e89b60d5bcdf5abf1532ba05065b036aa561dfc0b0496e78038adc` |
-| 기아 스팅어 UVO (3개 모델) | `revia-lg-345946-upgrade.lgk` | 1,741,294,433 | `d6973efbdb0a144c7dafefcfc8f5c82206be334361950155bfba68ca8dcc4a55` |
-| 기아 스팅어 표준형 일반 | `revia-lg-345947-upgrade.lgk` | 1,206,704,697 | `e6769ab26c3356b91a4a204e97c900792378b5fdb6462e214d4d70de45b31b5c` |
-| 기아 K7 2019 UVO | `revia-lg-345948-upgrade.lgk` | 1,741,294,433 | `d16adc370b22b6a2a6f6ab6df5f753429c21c5c537ee28f0917b2403958206c2` |
-| 기아 K7 2018·2019 표준형 일반 | `revia-lg-345949-upgrade.lgk` | 1,206,704,697 | `0c51ea084cc462b1c37eaf69ceeba883cc9eba7f74abf96e9e1f8b8078c04ac7` |
-| 기아 K7 하이브리드 UVO | `revia-lg-345950-upgrade.lgk` | 1,722,419,397 | `5d6d00bdc0f3082858bf8e18e52b5615864f4328e5776777d1d305f7084ff6fc` |
-| 기아 K7 하이브리드 표준형 일반 | `revia-lg-345951-upgrade.lgk` | 1,198,315,669 | `341883cac35f7613832a859670fe364a11289d2d1b64ab5fb6c308ea35830edb` |
-| 기아 K7 하이브리드 2018 UVO | `revia-lg-345952-upgrade.lgk` | 1,741,294,433 | `b5942aee0efc2a1ec37e7401461672eb4e9342722106a8e3989370aafa7502e9` |
-| 기아 K7 하이브리드 2018 표준형 일반 | `revia-lg-345953-upgrade.lgk` | 1,206,704,697 | `bdf9062aa79833a0eaefcbb4318f5e81d4caf23675fb3d7042e98e6452db6dfe` |
-| 현대 아반떼 AD·아이오닉 하이브리드 경제형 | `revia-lg-345954-upgrade.lgk` | 938,446,423 | `ffe7ff3de6b70edda210bb075eb13795f16483298c566992be2de2b2b27d318e` |
-| 기아 K5 2015·스포티지 QL 2015 경제형 | `revia-lg-346347-upgrade.lgk` | 936,783,447 | `14a1b5337372d5fbf6fb6e1ad7ac7015e9cd1042aac827d29b372a90e498d9f5` |
-| 현대 그랜드 스타렉스 2016·2018 경제형 | `revia-lg-346348-upgrade.lgk` | 942,641,179 | `7fa8e21a42cd1156f052730ac8b0e3ad4cf873131bf1bf1f31ddd567311339f4` |
-| 기아 경제형 공용 (14개 모델) | `revia-lg-346349-upgrade.lgk` | 968,241,803 | `2cc4e0e905fddd6ec58aef50740d82874f189419dff686f0997d5315a0c9eef5` |
-| 기아 올 뉴 K7 경제형 | `revia-lg-346350-upgrade.lgk` | 936,333,763 | `eb8ab09b43c33eec8bda54efca46bab39b1911ef58d7ac171631af1ece14d70f` |
-| 기아 K7 2017 경제형 | `revia-lg-346351-upgrade.lgk` | 936,333,763 | `a8845a4964ad30704677afd1820b8f7d3edb15811b659e7c1071d7bf8ef3391f` |
+| 국내 LG 공용 UVO (21개 모델, 쏘렌토 UM 포함) | `revia-lg-345588-upgrade.lgk` | 1,811,654,349 | `adecc41bfa30c8f76f15dfcfd1583cd6701fde7f53de6250e95ad56c25936e87` |
+| 국내 LG 공용 표준형 (8개 모델, 쏘렌토 UM 포함) | `revia-lg-345945-upgrade.lgk` | 1,220,430,577 | `bb5aea7605efbcf15a87b364019afe29ca00c862b743447c4859ecab9d191301` |
+| 기아 스팅어 UVO (3개 모델) | `revia-lg-345946-upgrade.lgk` | 1,741,294,433 | `9ca53293df3bc2cd4ab6631578ea1f5fadfa02491acacdd86c49e7f9144faba3` |
+| 기아 스팅어 표준형 일반 | `revia-lg-345947-upgrade.lgk` | 1,206,704,697 | `571593a813a066854fe35a990c00b28bd1cb841c2eaffc93cbdc9674c65e237c` |
+| 기아 K7 2019 UVO | `revia-lg-345948-upgrade.lgk` | 1,741,294,433 | `9e51b6f645744c6f12e04cfd54e32273bb775c2a5aa0842dcf2b3e39fc71a0ec` |
+| 기아 K7 2018·2019 표준형 일반 | `revia-lg-345949-upgrade.lgk` | 1,206,704,697 | `445af9b30535732885b105c9417be8f2d69b2d17abd3083c25dbe2c982d56014` |
+| 기아 K7 하이브리드 UVO | `revia-lg-345950-upgrade.lgk` | 1,722,419,397 | `5facef445e2e8fdb4fd9c06b1e022aae9cec9b4eeb0a6cbcce0b9c411f30a805` |
+| 기아 K7 하이브리드 표준형 일반 | `revia-lg-345951-upgrade.lgk` | 1,198,315,669 | `5817500f15275435b669237fb4ac6fd140bced21582a5f174fc9dfbf90bdb118` |
+| 기아 K7 하이브리드 2018 UVO | `revia-lg-345952-upgrade.lgk` | 1,741,294,433 | `436ff3e1e0d9332f70b086a0f08b2f943561184d8b3e935af6c4998e204f380c` |
+| 기아 K7 하이브리드 2018 표준형 일반 | `revia-lg-345953-upgrade.lgk` | 1,206,704,697 | `f9635c6a614512d3ee27ede4d6cd713c9a83b4d7d5c38586c185af5899d851b2` |
+| 현대 아반떼 AD·아이오닉 하이브리드 경제형 | `revia-lg-345954-upgrade.lgk` | 938,446,423 | `857b474d1ec0d9ba85040de895791d5fd086a3cd2f8d49100e9727ce1e958c41` |
+| 기아 K5 2015·스포티지 QL 2015 경제형 | `revia-lg-346347-upgrade.lgk` | 936,783,447 | `9085000ade5a249fbab2e10e575523794c7ae0f2798b051c6356912c073c2da2` |
+| 현대 그랜드 스타렉스 2016·2018 경제형 | `revia-lg-346348-upgrade.lgk` | 942,641,179 | `2d7784da00626921fa7ea6fbe5800faf906b5c48dc1d03c944c7882926b8a039` |
+| 기아 경제형 공용 (14개 모델) | `revia-lg-346349-upgrade.lgk` | 968,241,803 | `1320093a4c58bab001d070138fc6b501401929e642f711a14608941268c1680c` |
+| 기아 올 뉴 K7 경제형 | `revia-lg-346350-upgrade.lgk` | 936,333,763 | `f2b1d94129cdf4834b30038a1d231df44667b32e089cb73362e7800edf58aee7` |
+| 기아 K7 2017 경제형 | `revia-lg-346351-upgrade.lgk` | 936,333,763 | `2a34cf03fad6ff87eb252e38dffa4adf26fcafd2f28440e817542b56fc89f264` |
 
 ### 모델명 대조표
 
@@ -63,7 +63,7 @@
 - 모든 이미지는 원본과 같은 크기이며 파티션을 늘리지 않습니다. 두 REVIA 앱, `/system/etc/install-recovery.sh`, setuid root 도우미 `/system/bin/reviasu`와 호환용 `/system/bin/amossu -> reviasu` 심볼릭 링크가 추가됩니다.
 - `revia-lg-345945-upgrade.lgk`에는 일반형 8개 모델(쏘렌토 UM 일반형 포함), `revia-lg-345588-upgrade.lgk`에는 UVO 21개 모델(쏘렌토 UM UVO 포함)이 포함됩니다.
 - 나머지 14개 이미지는 나머지 32개 모델을 덮습니다. 모델명이 다르면 다른 이미지를 쓰지 마세요.
-- 위 표는 현재 1.4.2 이미지 기준입니다. 16개 파일과 SD 제작 도구는 각 릴리즈와 SHA256SUMS.txt에 포함되며, 새 릴리즈를 만들 때 이미지 안의 두 앱도 최신 빌드로 자동 교체됩니다.
+- 위 표는 현재 1.4.3 이미지 기준입니다. 16개 파일과 SD 제작 도구는 각 릴리즈와 SHA256SUMS.txt에 포함되며, 새 릴리즈를 만들 때 이미지 안의 두 앱도 최신 빌드로 자동 교체됩니다.
 
 ## reviasu 루트 도우미
 
@@ -132,7 +132,7 @@ This route preinstalls the two REVIA apps in a minimal `upgrade.lgk` for product
 
 We recommend updating to the latest factory navigation firmware first. We have not established that the latest version is required. The tool does not restrict installation by firmware version or build number. The first-install SD card contains a full firmware image that may change the installed version. Review the current and proposed versions shown by the head unit before confirming.
 
-Read the [LG feature overview](compatibility/koecn-features.md#english) before installation. The 16 images are refreshed on each release with the current apps and the current 1.4.2 images contain both 1.4.2 apps. Version 1.4.0 and later add LG PAN settings, dashboard fonts and LG update support. An LG unit still on 1.3.0 cannot switch to USB or OTA updates directly; install a current LG test image or both apps together once.
+Read the [LG feature overview](compatibility/koecn-features.md#english) before installation. The 16 images are refreshed on each release with the current apps and the current 1.4.3 images contain both 1.4.3 apps. Version 1.4.0 and later add LG PAN settings, dashboard fonts and LG update support. An LG unit still on 1.3.0 cannot switch to USB or OTA updates directly; install a current LG test image or both apps together once.
 
 ### Image selection
 

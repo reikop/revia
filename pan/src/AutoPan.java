@@ -334,9 +334,7 @@ public final class AutoPan extends Service implements Runnable {
             stage("PAN_CONNECT","휴대폰 연결 중 · 개인용 핫스팟을 확인하세요");break;
         case ADDRESS:
             if(online)lost();
-            if(manual&&loop.remaining(now)<(iface==null?5000:14000)){
-                recover("휴대폰 다시 연결 중",now,true);break;
-            }
+            // A refresh wakes the retry loop. Only DriveLoop's TIMEOUT ends the device or DHCP wait.
             guard.configure(iface,null,0,now);
             String what=iface==null?"휴대폰 응답 대기":PanAddress.iface==null?"인터넷 연결 준비 중":PanAddress.stage;
             stage(iface==null?"PAN_DEVICE":"PAN_DHCP",what+"  ·  "+((loop.remaining(now)+999)/1000)+"초 남음");

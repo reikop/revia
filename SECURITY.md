@@ -4,11 +4,13 @@
 
 ## 1. Distribution
 
-REVIA 1.4.2 includes four installers, a separate GPS trial, signed updates and optional report delivery. Signed updates cover the existing six product names and eligible D-Audio Plus units with the automotive library on API 17. Additional D-Audio Plus devices require both apps at 1.2.0 or later. LG updates require both clients at 1.4.0 or later, koecn product and device, API 17, the LG IVI library and a separate signed LG target. LG 1.3.0 cannot install 1.4.2 over USB or OTA. Signal detection and manual labels do not authorize updates. Other online services are described for development. In-car use is unverified. Compatible non-jsn_kr D-Audio Plus units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
+REVIA 1.4.3 includes four installers, a separate GPS trial, signed updates and optional report delivery. Signed updates cover the existing six product names and eligible D-Audio Plus units with the automotive library on API 17. Additional D-Audio Plus devices require both apps at 1.2.0 or later. LG updates require both clients at 1.4.0 or later, koecn product and device, API 17, the LG IVI library and a separate signed LG target. LG 1.3.0 cannot install 1.4.3 over USB or OTA. Signal detection and manual labels do not authorize updates. Other online services are described for development. In-car use is unverified. Compatible non-jsn_kr D-Audio Plus units automatically store raw signals and speed locally from first launch. Owners can pause or delete data in Vehicle data. Upload requires explicit confirmation. See [vehicle data](docs/VEHICLE_DATA.md#english) for identifier risks and deletion limits.
 
 ## 2. Verification
 
 [Build instructions](docs/BUILD.md) cover the two car APKs and the separate GPS trial. A dedicated key signs REVIA update bundles and release notes. The separate public AOSP platform test certificate used on the APKs for head unit compatibility cannot establish publisher identity.
+
+The dashboard includes the public AOSP platform test key and certificate for its navigation patch feature. Their hashes are pinned in the [build inputs](scripts/ci_tools.sh). The private keys for REVIA USB and OTA updates and the Android installer stay outside the release.
 
 Android phone installer signing certificate, SHA-256　`68c4c0228cc8498831e39fab669292f62de4107f9c6d4f8a4c04dbffb84c5e8f`
 

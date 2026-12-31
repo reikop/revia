@@ -9,15 +9,15 @@
 
 REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계기판의 **전체 목록**에서 화면을 고르고 **설정 → 화면**에서 즐겨찾기를 정하세요. **REVIA 내 앱**에서 음장과 밝기를 조절하고 자주 쓰는 앱을 열 수 있습니다.
 
-**[REVIA 1.4.2 변경 내역](docs/releases/v1.4.2.md)** · [최신 정식판](https://github.com/reikop/revia/releases/latest) · [설치 방법과 삭제](INSTALL.md) · [USB·OTA 업데이트](docs/USB_UPDATE.md) · [1.4.2 소스 ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.4.2.zip)
+**[REVIA 1.4.3 변경 내역](docs/releases/v1.4.3.md)** · [최신 정식판](https://github.com/reikop/revia/releases/latest) · [설치 방법과 삭제](INSTALL.md) · [USB·OTA 업데이트](docs/USB_UPDATE.md) · [1.4.3 소스 ZIP](https://github.com/reikop/revia/archive/refs/tags/v1.4.3.zip)
 
-**첫 설치**　[Windows](https://github.com/reikop/revia/releases/download/v1.4.2/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.4.2/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.4.2/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.4.2/revia-installer-android.apk)
+**첫 설치**　[Windows](https://github.com/reikop/revia/releases/download/v1.4.3/revia-installer-windows.zip) · [macOS](https://github.com/reikop/revia/releases/download/v1.4.3/revia-installer-mac.zip) · [Linux](https://github.com/reikop/revia/releases/download/v1.4.3/revia-installer-linux.zip) · [Android](https://github.com/reikop/revia/releases/download/v1.4.3/revia-installer-android.apk)
 
-아래 설명은 **1.4.2** 기준입니다. 다운로드 전에 [정식판](https://github.com/reikop/revia/releases/latest)의 버전을 확인하세요. 호환되는 내비에는 설치기 하나로 계기판과 내 앱을 함께 설치합니다. **1.4.2는 실차 검증 전입니다.** JSN 외의 호환 D-Audio Plus는 첫 실행부터 원본 신호를 내비에 저장합니다. 전송 전에는 사용자가 확인합니다. [수집 중지와 삭제](docs/VEHICLE_DATA.md)
+아래 설명은 **1.4.3** 기준입니다. 다운로드 전에 [정식판](https://github.com/reikop/revia/releases/latest)의 버전을 확인하세요. 호환되는 내비에는 설치기 하나로 계기판과 내 앱을 함께 설치합니다. **1.4.3은 실차 검증 전입니다.** JSN 외의 호환 D-Audio Plus는 첫 실행부터 원본 신호를 내비에 저장합니다. 전송 전에는 사용자가 확인합니다. [수집 중지와 삭제](docs/VEHICLE_DATA.md)
 
 ### 내비에 처음 설치하시나요?
 
-[차량별 설치 조건](docs/SUPPORT.md)에서 내비 모델명을 먼저 확인하세요. USB 디버깅을 지원하는 모비스 기기는 [설치 안내](INSTALL.md)를 따르세요. **국내 LG 61개 모델**은 순정 서비스와 권한을 따로 확인해야 합니다. **LG SD 시험 이미지 16개와 SD 제작 도구는 릴리즈마다 최신 두 앱을 자동으로 넣어 갱신합니다.** 현재 이미지에는 1.4.2가 들어 있으며, LG 1.3.0에서 USB·OTA로 바로 1.4.2를 설치할 수는 없으므로 최신 이미지를 한 번 설치하거나 두 앱을 함께 설치하세요. [LG 기능별 조건](docs/compatibility/koecn-features.md)
+[차량별 설치 조건](docs/SUPPORT.md)에서 내비 모델명을 먼저 확인하세요. USB 디버깅을 지원하는 모비스 기기는 [설치 안내](INSTALL.md)를 따르세요. **국내 LG 61개 모델**은 순정 서비스와 권한을 따로 확인해야 합니다. **LG SD 시험 이미지 16개와 SD 제작 도구는 릴리즈마다 최신 두 앱을 자동으로 넣어 갱신합니다.** 현재 이미지에는 1.4.3이 들어 있으며, LG 1.3.0에서 USB·OTA로 바로 1.4.3을 설치할 수는 없으므로 최신 이미지를 한 번 설치하거나 두 앱을 함께 설치하세요. [LG 기능별 조건](docs/compatibility/koecn-features.md)
 
 [차종별 엔지니어링 모드](docs/ENGINEERING.md) · [벨로스터 N 터치 위치와 SEND 순서](https://reikop.github.io/revia/#engineering) · [연결 확인과 문제 해결](INSTALL.md#connect)
 
@@ -35,7 +35,7 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 [차종·내비 모델명 검색](https://reikop.github.io/revia/#support) · [지원 차량과 설치 경로](docs/SUPPORT.md) · [모델별 신호 지원 현황](docs/GEN5_MODELS.md) · [자동 판별 방식과 시험 결과](docs/GPS.md)
 
-REVIA 1.4.2는 **국내 30개 차종군의 5세대 내비 110개**를 구분합니다. 싼타페 TM 시험 표시를 포함해 90개 모델에서 신호를 하나 이상 읽는 경로가 있습니다. 같은 차종도 내비 사양에 따라 읽을 수 있는 신호가 다릅니다. 순정 내비의 **설정 → SW 정보/업데이트**에서 모델명을 확인하세요.
+REVIA 1.4.3은 **국내 30개 차종군의 5세대 내비 110개**를 구분합니다. 싼타페 TM 시험 표시를 포함해 90개 모델에서 신호를 하나 이상 읽는 경로가 있습니다. 같은 차종도 내비 사양에 따라 읽을 수 있는 신호가 다릅니다. 순정 내비의 **설정 → SW 정보/업데이트**에서 모델명을 확인하세요.
 
 <!-- gen5:start -->
 | 내비 사양 | 모델 수 | 현대 | 기아 |
@@ -69,9 +69,9 @@ REVIA 1.4.2는 **국내 30개 차종군의 5세대 내비 110개**를 구분합�
 
 ### REVIA GPS 0.1.4와 자동 판별
 
-REVIA 1.4.2는 **설정 → 정보**에서 차종과 내비 제조사를 따로 표시합니다. LG 내비가 순정 차량 코드를 제공하면 차종 판별에 사용합니다. 공통 기기명만 확인되면 미확인으로 남깁니다. **차량 데이터 수집 → GPS 계기판**에서는 i30 PD처럼 후보가 여러 개일 때 직접 모델을 선택할 수 있습니다. 선택은 표시용입니다. [PC에서 판별하기](docs/GPS.md)
+REVIA 1.4.3은 **설정 → 정보**에서 차종과 내비 제조사를 따로 표시합니다. LG 내비가 순정 차량 코드를 제공하면 차종 판별에 사용합니다. 공통 기기명만 확인되면 미확인으로 남깁니다. **차량 데이터 수집 → GPS 계기판**에서는 i30 PD처럼 후보가 여러 개일 때 직접 모델을 선택할 수 있습니다. 선택은 표시용입니다. [PC에서 판별하기](docs/GPS.md)
 
-[독립 GPS 시험 앱 0.1.4 다운로드](https://github.com/reikop/revia/releases/download/v1.4.2/REVIA-GPS-API17.apk) · 내비에서 일반 앱 설치와 실행이 허용된 경우에만 사용하세요. 위치 권한만 요청합니다. 전체 설치기와 USB·OTA에 별도 APK가 들어 있지는 않습니다.
+[독립 GPS 시험 앱 0.1.4 다운로드](https://github.com/reikop/revia/releases/download/v1.4.3/REVIA-GPS-API17.apk) · 내비에서 일반 앱 설치와 실행이 허용된 경우에만 사용하세요. 위치 권한만 요청합니다. 전체 설치기와 USB·OTA에 별도 APK가 들어 있지는 않습니다.
 
 | 벨로스터 N · 실차 기기 정보 재생 | 기아 K5 · LG 기기 정보 모의 입력 |
 | --- | --- |
@@ -145,6 +145,12 @@ REVIA 1.4.2는 **설정 → 정보**에서 차종과 내비 제조사를 따로 
 i30 PD는 공개 주행 기록을 재생했고 JS·AD PE·TL FL·QX는 모의 신호로 시험했습니다. 연식과 사양, 실제 수신 형식에 따라 표시값이 달라질 수 있습니다. [시험 범위와 한계](docs/VEHICLE_DATA.md#trial)
 
 **업데이트**　두 앱이 모두 벨로스터 N 국내용 1.0.0 이상, 추가 5개 제품 1.1.0 이상, 기타 호환 D-Audio Plus 1.2.0 이상이면 [USB·OTA](docs/USB_UPDATE.md)를 사용할 수 있습니다. LG는 두 앱 모두 1.4.0 이상이고 LG용 서명이 있는 경우에 갱신할 수 있습니다. [호환성 확인](INSTALL.md) · [목록 관리 방법](docs/VEHICLE_DATA.md#vehicle-list)
+
+### 1.4.3에서 달라진 휴대폰 연결
+
+**연결 다시 확인**을 눌러도 내비가 IP 주소를 받는 동안 연결을 유지합니다. 장치 생성은 최대 6초, 이후 주소 할당은 최대 18초 기다립니다. 이전 버전에서 테더링이 계속 끊겨 업데이트를 받기 어렵다면 [USB 업데이트](docs/USB_UPDATE.md#usb-메모리로-업데이트)를 이용하세요.
+
+![블루투스 인터넷 주소 할당을 기다리는 휴대폰 연결 화면, 에뮬레이터 모의 입력](docs/images/pan-dhcp-ko.png)
 
 ### 차량 신호 시험하기
 
@@ -263,7 +269,7 @@ Winamp와 제트오디오는 **EQ**를 누르면 차량 게이지와 10밴드 �
 
 ## 개발과 문서
 
-[빌드·검사](docs/BUILD.md) · [설치 가이드](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [1.4.2 변경 내역](docs/releases/v1.4.2.md) · [외부 자료와 라이선스](NOTICE.md)
+[빌드·검사](docs/BUILD.md) · [설치 가이드](INSTALL.md) · [보안과 데이터 사용](SECURITY_ko.md) · [1.4.3 변경 내역](docs/releases/v1.4.3.md) · [외부 자료와 라이선스](NOTICE.md)
 
 ## 라이선스와 출처
 

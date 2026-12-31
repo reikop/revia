@@ -20,6 +20,8 @@ on:
       - '!v1.4.2'   # first local full release with refreshed LG images
 permissions:
   contents: write
+env:
+  GH_REPO: ${{ github.repository }}
 jobs:
   check:
     runs-on: ubuntu-latest
