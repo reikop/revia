@@ -45,7 +45,7 @@ var Supported = []Variant{
 		Label:  display.Text("국내 LG 공용 표준형 8모델 (쏘렌토 UM 포함)", "Korean LG shared standard 8 models (includes Sorento UM)"),
 		Asset:  "revia-lg-345945-upgrade.lgk",
 		Bytes:  1220430577,
-		SHA256: "996b33a6b4790d12bb075dc397d8177b7805a6a8f0b895dc4dc608d3f6cf1ebb",
+		SHA256: "be3f286139e89b60d5bcdf5abf1532ba05065b036aa561dfc0b0496e78038adc",
 		Models: "BDAS.S5ALN.KR, DECH.S5ALN.KR, JABS.S5ALN.KR, QLCS.S5ALN.KR, TAMAS.S5ALN.KR, TAMBS.S5ALN.KR, UMAS.S5ALN.KR, YBBS.S5ALN.KR",
 	},
 	{
@@ -53,7 +53,7 @@ var Supported = []Variant{
 		Label:  display.Text("국내 LG 공용 UVO 21모델 (쏘렌토 UM 포함)", "Korean LG shared UVO 21 models (includes Sorento UM)"),
 		Asset:  "revia-lg-345588-upgrade.lgk",
 		Bytes:  1811654349,
-		SHA256: "b99bbf9193ca632f6b184fc5022c94fc9b5029a3ce0c80d82165b9e90cfd7d33",
+		SHA256: "1c5fe787304901fdedfa1a6ccc3cea137cb5b44d76ba5f4d44c4339b178534d9",
 		Models: "BDAS.S5ALC.KR, BDBS.S5ALC.KR, DEAE.S5ALC.KR, DEAP.S5ALC.KR, DEBE.S5ALC.KR, DECH.S5ALC.KR, HMAS.S5ALC.KR, HMBS.S5ALC.KR, JACS.S5ALC.KR, JFCH.S5ALC.KR, JFDS.S5ALC.KR, QLCS.S5ALC.KR, QLDS.S5ALC.KR, QLES.S5ALC.KR, QLFS.S5ALC.KR, UMAS.S5ALC.KR, UMBS.S5ALC.KR, UMCS.S5ALC.KR, YBCS.S5ALC.KR, YPCS.S5ALC.KR, YPDS.S5ALC.KR",
 	},
 	{
@@ -61,7 +61,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 스팅어 UVO 3모델", "Kia Stinger UVO 3 models"),
 		Asset:  "revia-lg-345946-upgrade.lgk",
 		Bytes:  1741294433,
-		SHA256: "023e7b209e38093deff9272fa72985ab3465c29f100ccc6bf9d14dc9ee045116",
+		SHA256: "d6973efbdb0a144c7dafefcfc8f5c82206be334361950155bfba68ca8dcc4a55",
 		Models: "CKAS.S5ALC.KR, CKBS.S5ALC.KR, CKCS.S5ALC.KR",
 	},
 	{
@@ -69,7 +69,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 스팅어 표준형 일반 1모델", "Kia Stinger standard non-UVO"),
 		Asset:  "revia-lg-345947-upgrade.lgk",
 		Bytes:  1206704697,
-		SHA256: "7a0d28628bc09dc01df6ee057175031860db54bbb6145d939e9ab3333cf3feb5",
+		SHA256: "e6769ab26c3356b91a4a204e97c900792378b5fdb6462e214d4d70de45b31b5c",
 		Models: "CKAS.S5ALN.KR",
 	},
 	{
@@ -77,7 +77,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 K7 2019 UVO 1모델", "Kia K7 2019 UVO"),
 		Asset:  "revia-lg-345948-upgrade.lgk",
 		Bytes:  1741294433,
-		SHA256: "77a061a3337c8bac4019d1ab42508f79a64393b3c927ef74aa7fc5952d59615f",
+		SHA256: "d16adc370b22b6a2a6f6ab6df5f753429c21c5c537ee28f0917b2403958206c2",
 		Models: "YGDS.S5ALC.KR",
 	},
 	{
@@ -85,7 +85,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 K7 2018·2019 표준형 일반 1모델", "Kia K7 2018/2019 standard non-UVO"),
 		Asset:  "revia-lg-345949-upgrade.lgk",
 		Bytes:  1206704697,
-		SHA256: "69a279bf245d42a7cb3f48015ddae37313e6c3ab164317d4a8e319ddaf73922e",
+		SHA256: "0c51ea084cc462b1c37eaf69ceeba883cc9eba7f74abf96e9e1f8b8078c04ac7",
 		Models: "YGCS.S5ALN.KR",
 	},
 	{
@@ -93,7 +93,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 K7 하이브리드 UVO 1모델", "Kia K7 Hybrid UVO"),
 		Asset:  "revia-lg-345950-upgrade.lgk",
 		Bytes:  1722419397,
-		SHA256: "7596eb53ca732cdd1ce3419de454684fccffaeccd5c16bcca7dcc55f95828c33",
+		SHA256: "5d6d00bdc0f3082858bf8e18e52b5615864f4328e5776777d1d305f7084ff6fc",
 		Models: "YGAH.S5ALC.KR",
 	},
 	{
@@ -101,7 +101,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 K7 하이브리드 표준형 일반 1모델", "Kia K7 Hybrid standard non-UVO"),
 		Asset:  "revia-lg-345951-upgrade.lgk",
 		Bytes:  1198315669,
-		SHA256: "47e6b2b39a9b35a91b888df10f13963f5d28137f22fe0fb3baa663b0528d1fdf",
+		SHA256: "341883cac35f7613832a859670fe364a11289d2d1b64ab5fb6c308ea35830edb",
 		Models: "YGAH.S5ALN.KR",
 	},
 	{
@@ -109,7 +109,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 K7 하이브리드 2018 UVO 1모델", "Kia K7 Hybrid 2018 UVO"),
 		Asset:  "revia-lg-345952-upgrade.lgk",
 		Bytes:  1741294433,
-		SHA256: "a62decb9b4f959d5deeef65c1373b455b1bcaab5771e73ada066403f37b90bc8",
+		SHA256: "b5942aee0efc2a1ec37e7401461672eb4e9342722106a8e3989370aafa7502e9",
 		Models: "YGBH.S5ALC.KR",
 	},
 	{
@@ -117,7 +117,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 K7 하이브리드 2018 표준형 일반 1모델", "Kia K7 Hybrid 2018 standard non-UVO"),
 		Asset:  "revia-lg-345953-upgrade.lgk",
 		Bytes:  1206704697,
-		SHA256: "8eb8809cbe545c210f0b284054e3222f32be4a3639d78c595b7374ae95fb8773",
+		SHA256: "bdf9062aa79833a0eaefcbb4318f5e81d4caf23675fb3d7042e98e6452db6dfe",
 		Models: "YGBH.S5ALN.KR",
 	},
 	{
@@ -125,7 +125,7 @@ var Supported = []Variant{
 		Label:  display.Text("현대 아반떼 AD·아이오닉 하이브리드 경제형 2모델", "Hyundai Avante AD / IONIQ Hybrid economy 2 models"),
 		Asset:  "revia-lg-345954-upgrade.lgk",
 		Bytes:  938446423,
-		SHA256: "8a81c4104a84c512c4946464abca428c7e9ffe0f45b7ae9ef5eb20d3c4b9de85",
+		SHA256: "ffe7ff3de6b70edda210bb075eb13795f16483298c566992be2de2b2b27d318e",
 		Models: "ADAS.S5ALN.KR, AEAH.S5ALN.KR",
 	},
 	{
@@ -133,7 +133,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 K5 2015·스포티지 QL 2015 경제형 2모델", "Kia K5 2015 / Sportage QL 2015 economy 2 models"),
 		Asset:  "revia-lg-346347-upgrade.lgk",
 		Bytes:  936783447,
-		SHA256: "0cb5d062a3044568dfe07bd45ffd598d2181d9319f85d47992e29f4f2b047819",
+		SHA256: "14a1b5337372d5fbf6fb6e1ad7ac7015e9cd1042aac827d29b372a90e498d9f5",
 		Models: "JFAS.S5ALN.KR, QLAS.S5ALN.KR",
 	},
 	{
@@ -141,7 +141,7 @@ var Supported = []Variant{
 		Label:  display.Text("현대 그랜드 스타렉스 2016·2018 경제형 2모델", "Hyundai Grand Starex 2016/2018 economy 2 models"),
 		Asset:  "revia-lg-346348-upgrade.lgk",
 		Bytes:  942641179,
-		SHA256: "8d6710cc39b823d0defbfb60d4656649c28b77ae1304b50d34abe94810c47e02",
+		SHA256: "7fa8e21a42cd1156f052730ac8b0e3ad4cf873131bf1bf1f31ddd567311339f4",
 		Models: "TQAS.S5ALN.KR, TQBS.S5ALN.KR",
 	},
 	{
@@ -149,7 +149,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 경제형 공용 14모델", "Kia shared economy 14 models"),
 		Asset:  "revia-lg-346349-upgrade.lgk",
 		Bytes:  968241803,
-		SHA256: "af4ea27711ef42f0ef0c399f3be143d9678680c6643091059b5041cab4671538",
+		SHA256: "2cc4e0e905fddd6ec58aef50740d82874f189419dff686f0997d5315a0c9eef5",
 		Models: "DEAH.S5ALN.KR, DEBH.S5ALN.KR, JAAS.S5ALN.KR, JFAH.S5ALN.KR, JFBH.S5ALN.KR, JFBS.S5ALN.KR, JFCS.S5ALN.KR, PSAS.S5ALN.KR, QLBS.S5ALN.KR, RPAS.S5ALN.KR, YBAS.S5ALN.KR, YDAS.S5ALN.KR, YPAS.S5ALN.KR, YPBS.S5ALN.KR",
 	},
 	{
@@ -157,7 +157,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 올 뉴 K7 경제형 1모델", "Kia All New K7 economy"),
 		Asset:  "revia-lg-346350-upgrade.lgk",
 		Bytes:  936333763,
-		SHA256: "01f298af46f59c78049043a7bcb47a3b736ef36ffb03bef6a1861d2a156a5d87",
+		SHA256: "eb8ab09b43c33eec8bda54efca46bab39b1911ef58d7ac171631af1ece14d70f",
 		Models: "YGAS.S5ALN.KR",
 	},
 	{
@@ -165,7 +165,7 @@ var Supported = []Variant{
 		Label:  display.Text("기아 K7 2017 경제형 1모델", "Kia K7 2017 economy"),
 		Asset:  "revia-lg-346351-upgrade.lgk",
 		Bytes:  936333763,
-		SHA256: "6eefc28118a879d3b7c29df188074a723672a10e83fc1ad61ab76fcf3f04ce6f",
+		SHA256: "a8845a4964ad30704677afd1820b8f7d3edb15811b659e7c1071d7bf8ef3391f",
 		Models: "YGBS.S5ALN.KR",
 	},
 }

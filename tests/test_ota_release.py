@@ -72,7 +72,9 @@ class OtaReleaseTest(unittest.TestCase):
         for path in workflows.glob("*.yml"):
             for line in path.read_text().splitlines():
                 if line.strip().startswith("runs-on:"):
-                    self.assertEqual(line.strip(), "runs-on: ubuntu-latest", path)
+                    # The OTA builds stay on Linux; the USB tool needs macOS for
+                    # its native window and universal binary.
+                    self.assertIn(line.strip(), ("runs-on: ubuntu-latest", "runs-on: macos-latest"), path)
         release = (workflows / "release.yml").read_text()
         build = (ROOT / "scripts/build_release.sh").read_text()
         for forbidden in ["INSTALLER_KEYSTORE", "build_usb_tool.sh", "package_installer.py", "installer/android/build.sh"]:

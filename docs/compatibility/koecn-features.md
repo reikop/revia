@@ -2,9 +2,9 @@
 
 [61개 모델별 결과 CSV](koecn-features.csv) · [차량 신호](koecn.md) · [모델과 이미지 대조표](../LG_FIRMWARE.md) · [English](#english)
 
-**REVIA 1.4.0에는 LG 순정 PAN 서비스 켜기·복원 기능이 있습니다.** 61개 모델 중 실제 휴대폰 인터넷 연결을 실차에서 확인한 모델은 아직 없습니다. 기존 SD 이미지에 포함된 1.3.0에는 이 기능이 없습니다.
+**REVIA 1.4.0에는 LG 순정 PAN 서비스 켜기·복원 기능이 있습니다.** 61개 모델 중 실제 휴대폰 인터넷 연결을 실차에서 확인한 모델은 아직 없습니다. SD 이미지도 릴리즈마다 최신 앱으로 자동 갱신되며 현재 이미지에는 1.4.2가 들어 있습니다. 기존 1.3.0 이미지에는 이 기능이 없습니다.
 
-2026-12-31에 표준형 39개 모델의 이미지 10개와 경제형 22개 모델의 이미지 6개를 확인했습니다. 16개 모두 같은 계기판·내 앱 1.3.0을 포함하며 순정 PAN 서비스가 기본으로 꺼져 있습니다. 차량에서의 설치, 첫 실행, 센서 수신 및 실제 출력은 검증 전입니다.
+2026-12-31에 표준형 39개 모델의 이미지 10개와 경제형 22개 모델의 이미지 6개를 확인했습니다. 이미지 16개는 릴리즈마다 현재 두 앱으로 자동 갱신되며 현재 1.4.2 이미지가 제공됩니다. 순정 PAN 서비스는 기본으로 꺼져 있습니다. 차량에서의 설치, 첫 실행, 센서 수신 및 실제 출력은 검증 전입니다.
 
 ## 1.4.0에서 달라지는 기능
 
@@ -38,7 +38,7 @@
 | 기능 | 확인한 제한 |
 | --- | --- |
 | 기존 모비스용 블루투스 APK 패치 | 16개 모두 기존 패치에 필요한 실행 도구가 없습니다. LG에서는 위의 순정 서비스 설정만 제공합니다. |
-| 1.3.0에서 LG USB·OTA로 전환 | 기존 앱과 기존 업데이트 묶음은 새 LG 대상을 인식하지 못합니다. 두 앱 모두 1.4.0 이상이어야 합니다. |
+| 1.3.0에서 LG USB·OTA로 전환 | 1.3.0 앱과 기존 업데이트 묶음은 새 LG 대상을 인식하지 못합니다. 최신 LG 시험 이미지를 한 번 설치하거나 두 앱을 모두 1.4.0 이상으로 함께 설치하세요. |
 | 내비 패치·계기판 위 순정 길 안내·시스템 글꼴 변경 | 표준형·경제형 모두 현 패치가 요구하는 순정 내비 파일이나 글꼴 적용 도구가 없습니다. |
 | 차량 공통 3밴드 EQ·전체 화면 밝기·☆ 버튼 지정·내 앱의 USB 디버깅 전환 | 현재 앱이 호출하는 모비스 전용 인터페이스가 LG 시스템에 없습니다. |
 | 모비스 신호 시험·100초 데이터 수집·벨로스터 N 전용 기능 | LG는 별도의 차량 신호 화면과 수신 경로를 사용합니다. |
@@ -47,15 +47,15 @@
 
 CSV의 **연동 항목 수**는 현재 소스의 신호 목록에서 중복 경로를 합친 값입니다. 61개 모델 공통 58개, 모델별 59~62개입니다. 실제 수신 개수는 장착 옵션과 서비스 응답에 따라 달라집니다. 누적 거리는 모두 원시 코드입니다. 엔진 RPM은 표준형 37개에서 원시 코드이며 니로 EV 2개와 경제형 22개에서는 미확인입니다.
 
-이미지에 포함된 1.3.0의 모델명 표시 목록에는 표준형 39개가 있습니다. 현재 소스는 경제형 22개를 추가했고 쏘렌토 UM의 확장된 초기 상태 응답도 처리합니다. 모델명 목록은 표시용이며 기능을 허용하거나 차단하지 않습니다.
+기존 1.3.0 이미지의 모델명 표시 목록에는 표준형 39개가 있습니다. 현재 1.4.2 이미지와 소스는 경제형 22개를 더하고 쏘렌토 UM의 확장된 초기 상태 응답도 처리합니다. 모델명 목록은 표시용이며 기능을 허용하거나 차단하지 않습니다.
 
 ## English
 
-The [model table](koecn-features.csv) covers 39 Standard and 22 Economy units. All 16 existing images contain dashboard and My Apps 1.3.0. The changes below require the 1.4.0 apps. The 16 LG test images and SD tools are included in the 1.4.0 release. Installation, PAN connectivity, readings and output remain unverified in a vehicle.
+The [model table](koecn-features.csv) covers 39 Standard and 22 Economy units. The 16 LG test images are refreshed automatically with the current apps on every release; the current images contain both 1.4.2 apps. Installation, PAN connectivity, readings and output remain unverified in a vehicle.
 
 - **Phone → Enable LG PAN** is offered when Android grants permission and the factory service is in its default disabled state. Restore LG PAN reverses REVIA’s own change. The Bluetooth APK and pairings stay untouched. Both connection modes use fresh LG ignition data. A working profile and assigned PAN address are still required for live web data.
-- **App updates** require both apps at 1.4.0 or later and a signed bundle explicitly covering LG. USB works independently of PAN. OTA also requires a working phone internet route. Version 1.3.0 cannot bootstrap this change through USB or OTA.
+- **App updates** require both apps at 1.4.0 or later and a signed bundle explicitly covering LG. USB works independently of PAN. OTA also requires a working phone internet route. Version 1.3.0 cannot bootstrap this change through USB or OTA; install a current LG test image or both apps together once.
 - My Apps can open the available factory settings for display, sound, buttons and connectivity. Bundled fonts apply to dashboard text without changing system fonts or rebooting.
 - **Local features** include the LG signal screen, optional dashboard and overlay, GPS dashboard, app launcher, shortcuts, Bluetooth discovery and Android EQ. Each needs the relevant service, permissions or output path. Locally saved phone records and favourites work offline.
 - **Unsupported** features include system font and navigation patches, patched guidance cards, direct Mobis EQ and brightness controls, direct star-key assignment, the My Apps USB debugging switch and Mobis-specific signal tools.
-- Current source lists 59–62 linked signals per model, with 58 in common. Odometer values and any available engine RPM remain raw. The bundled 1.3.0 model labels cover 39 Standard units. Current source adds 22 Economy labels and handles extended initial status replies on Sorento UM. Labels do not control features.
+- Current source lists 59–62 linked signals per model, with 58 in common. Odometer values and any available engine RPM remain raw. The 1.4.2 images cover the extended 22 Economy labels and handle extended initial status replies on Sorento UM; the 1.3.0 image labels covered 39 Standard units. Labels do not control features.

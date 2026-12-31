@@ -1,6 +1,6 @@
 # 글꼴 관리 / Font manager
 
-REVIA 1.4.1의 LG 내비에서는 **계기판 → 설정 → 글꼴**로 앱 안의 글꼴만 바꿉니다. 순정 화면의 글꼴은 유지됩니다. [LG 기능별 조건](compatibility/koecn-features.md)
+REVIA 1.4.2의 LG 내비에서는 **계기판 → 설정 → 글꼴**로 앱 안의 글꼴만 바꿉니다. 순정 화면의 글꼴은 유지됩니다. [LG 기능별 조건](compatibility/koecn-features.md)
 
 **N 계기판 → 설정(톱니) → 글꼴**에서 내비 전체의 기본 글꼴(순정 화면·내비·대부분의 앱)을 바꿉니다.
 

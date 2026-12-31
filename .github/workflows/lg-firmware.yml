@@ -1,0 +1,210 @@
+# REVIA © 2026 reikop — https://github.com/reikop/revia
+# Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
+# Keep the 16 Korean LG test images on the current release's APKs. The large
+# base images live in the v1.4.0 release; each image is patched in place and
+# uploaded one at a time, so the runner never holds all 16 at once.
+name: LG firmware images
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag to update (for example v1.4.2)
+        required: true
+      base_tag:
+        description: Release carrying the 16 base LG images
+        required: true
+        default: v1.4.0
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - '!v1.4.2'   # first local full release with refreshed LG images
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      complete: ${{ steps.release.outputs.complete }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release_tag || github.ref_name }}
+    steps:
+      - name: Check whether the release already has all LG assets
+        id: release
+        run: |
+          for attempt in $(seq 1 60); do
+            if gh release view "$RELEASE_TAG" --json assets >/dev/null 2>&1; then break; fi
+            sleep 10
+          done
+          names="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' 2>/dev/null || true)"
+          complete=true
+          for pid in 345588 345945 345946 345947 345948 345949 345950 345951 345952 345953 345954 346347 346348 346349 346350 346351; do
+            echo "$names" | grep -qx "revia-lg-${pid}-upgrade.lgk" || complete=false
+          done
+          for asset in revia-usb-tool-windows.zip revia-usb-tool-mac.zip; do
+            echo "$names" | grep -qx "$asset" || complete=false
+          done
+          echo "complete=$complete" >> "$GITHUB_OUTPUT"
+          echo "LG release assets complete=$complete"
+  apks:
+    needs: check
+    if: needs.check.outputs.complete != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref_name || github.sha }}
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'build-tools;34.0.0' }
+      - name: Build the current signed car APKs
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release_tag || github.ref_name }}
+        run: |
+          python3 scripts/check_versions.py --tag "$RELEASE_TAG"
+          bash scripts/ci_tools.sh build/ci-tools
+          for app in dashboard hub; do
+            python3 scripts/build.py "$app" --android-jar build/ci-tools/android.jar \
+              --r8-jar build/ci-tools/r8.jar --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" \
+              --java "$JAVA_HOME/bin/java" --out "build/lg-apks/build-$app" \
+              --platform-key build/ci-tools/platform.pk8 --platform-cert build/ci-tools/platform.x509.pem
+          done
+          python3 scripts/sign_apk_v1_legacy.py --key build/ci-tools/platform.pk8 \
+            --cert build/ci-tools/platform.x509.pem build/lg-apks/build-dashboard/dashboard-UNSIGNED.apk \
+            build/lg-apks/REVIA-API17.apk
+          python3 scripts/sign_apk_v1_legacy.py --key build/ci-tools/platform.pk8 \
+            --cert build/ci-tools/platform.x509.pem build/lg-apks/build-hub/hub-UNSIGNED.apk \
+            build/lg-apks/REVIA-My-Apps-API17.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lg-apks
+          path: build/lg-apks/REVIA-*.apk
+          if-no-files-found: error
+  images:
+    needs: [check, apks]
+    if: needs.check.outputs.complete != 'true'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release_tag || github.ref_name }}
+      BASE_TAG: ${{ github.event.inputs.base_tag || 'v1.4.0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref_name || github.sha }}
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - uses: actions/download-artifact@v4
+        with: { name: lg-apks, path: work/apks }
+      - name: Install e2fsprogs and wait for the release
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends e2fsprogs
+          for attempt in $(seq 1 60); do
+            if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then exit 0; fi
+            sleep 10
+          done
+          echo "Release $RELEASE_TAG was not found" >&2
+          exit 1
+      - name: Refresh all 16 LG images with the current APKs
+        run: |
+          set -euo pipefail
+          mkdir -p work/base work/receipts work/out
+          gh release download "$BASE_TAG" -p SHA256SUMS.txt -D work/base --clobber
+          python3 - <<'PY' > work/pids.txt
+          import sys
+          sys.path.insert(0, 'scripts')
+          import package_lg_firmware
+          print('\n'.join(sorted(package_lg_firmware.VARIANTS, key=int)))
+          PY
+          while read -r pid; do
+            asset="revia-lg-${pid}-upgrade.lgk"
+            echo "Refreshing $asset"
+            rm -f "work/base/$asset" "work/out/$asset"
+            gh release download "$BASE_TAG" -p "$asset" -D work/base --clobber
+            (cd work/base && grep -E "[[:space:]]$asset\$" SHA256SUMS.txt | sha256sum -c -)
+            python3 scripts/refresh_lg_firmware.py --base "work/base/$asset" \
+              --out "work/out/$asset" --dashboard work/apks/REVIA-API17.apk \
+              --hub work/apks/REVIA-My-Apps-API17.apk --receipt "work/receipts/$pid.json" >/dev/null
+            gh release upload "$RELEASE_TAG" "work/out/$asset" --clobber
+            rm -f "work/base/$asset" "work/out/$asset"
+          done < work/pids.txt
+          python3 - <<'PY' > work/lg-images-manifest.json
+          import glob, json
+          print(json.dumps([json.load(open(p)) for p in sorted(glob.glob('work/receipts/*.json'))], ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lg-images-manifest
+          path: work/lg-images-manifest.json
+          if-no-files-found: error
+  tools:
+    needs: [check, images]
+    if: needs.check.outputs.complete != 'true'
+    runs-on: macos-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release_tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref_name || github.sha }}
+      - uses: actions/setup-go@v5
+        with: { go-version-file: installer/usb-tool/go.mod, cache: false }
+      - uses: actions/download-artifact@v4
+        with: { name: lg-images-manifest, path: work }
+      - name: Update the USB tool image catalog
+        run: python3 scripts/set_lg_firmware_hashes.py --manifest work/lg-images-manifest.json
+      - name: Rebuild both USB tools with the new image hashes
+        run: |
+          VERSION="$(python3 scripts/check_versions.py)"
+          export VERSION
+          OUT=build/usb-tool-lg bash scripts/build_usb_tool.sh
+          python3 - <<'PY' > work/lg-tools-manifest.json
+          import hashlib, json
+          from pathlib import Path
+          out = {}
+          for p in sorted(Path('build/usb-tool-lg').glob('revia-usb-tool-*.zip')):
+              out[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+          print(json.dumps(out))
+          PY
+          gh release upload "$RELEASE_TAG" build/usb-tool-lg/revia-usb-tool-windows.zip \
+            build/usb-tool-lg/revia-usb-tool-mac.zip --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lg-tools-manifest
+          path: work/lg-tools-manifest.json
+          if-no-files-found: error
+  sums:
+    needs: [check, images, tools]
+    if: needs.check.outputs.complete != 'true'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release_tag || github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: lg-images-manifest, path: work-images }
+      - uses: actions/download-artifact@v4
+        with: { name: lg-tools-manifest, path: work-tools }
+      - name: Update SHA256SUMS.txt with the refreshed images and tools
+        run: |
+          mkdir -p work
+          gh release download "$RELEASE_TAG" -p SHA256SUMS.txt -D work --clobber
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          sums = Path('work/SHA256SUMS.txt')
+          lines = {}
+          for line in sums.read_text().splitlines():
+              parts = line.split()
+              if len(parts) == 2:
+                  lines[parts[1]] = parts[0]
+          for r in json.load(open('work-images/lg-images-manifest.json')):
+              name = Path(r['output']['path']).name
+              lines[name] = r['output']['sha256']
+          for name, digest in json.load(open('work-tools/lg-tools-manifest.json')).items():
+              lines[name] = digest
+          sums.write_text(''.join(f'{digest}  {name}\n' for name, digest in sorted(lines.items())))
+          PY
+          gh release upload "$RELEASE_TAG" work/SHA256SUMS.txt --clobber

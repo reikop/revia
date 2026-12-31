@@ -22,15 +22,15 @@ python3 scripts/apk_info.py build/local/*.apk
 
 ## 공통 GPS 시험판 · Standalone GPS trial
 
-`--include-common`을 지정하면 위 두 앱과 함께 API 17 이상용 [REVIA GPS](GPS.md)를 만듭니다. 새 출력 폴더를 사용하세요. 공개 AOSP 테스트 인증서로 서명합니다. v1.4.1 공개 후 같은 태그 소스에서 마지막 명령으로 APK 3개의 일치 여부를 확인할 수 있습니다. 기아 LG 기기의 설치와 서비스는 실차 확인 전입니다.
+`--include-common`을 지정하면 위 두 앱과 함께 API 17 이상용 [REVIA GPS](GPS.md)를 만듭니다. 새 출력 폴더를 사용하세요. 공개 AOSP 테스트 인증서로 서명합니다. v1.4.2 공개 후 같은 태그 소스에서 마지막 명령으로 APK 3개의 일치 여부를 확인할 수 있습니다. 기아 LG 기기의 설치와 서비스는 실차 확인 전입니다.
 
-This optional local build adds `io.reikop.revia.common` to the two APKs above. The GPS trial is separate from the two-app installer and OTA bundle. After publication, run the last command from the v1.4.1 tag to verify all three APKs.
+This optional local build adds `io.reikop.revia.common` to the two APKs above. The GPS trial is separate from the two-app installer and OTA bundle. After publication, run the last command from the v1.4.2 tag to verify all three APKs.
 
 ```sh
 python3 scripts/vehicle_list.py --check
 python3 scripts/reproduce.py --include-common --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --out build/gen5-gps
 python3 scripts/apk_info.py build/gen5-gps/REVIA-GPS-API17.apk
-python3 scripts/reproduce.py --include-common --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release v1.4.1
+python3 scripts/reproduce.py --include-common --aapt2 "$ANDROID_HOME/build-tools/34.0.0/aapt2" --release v1.4.2
 ```
 
 ## Tests
@@ -46,7 +46,7 @@ python3 webapp/build.py
 
 ## 배포 경계 · Release boundaries
 
-- [Ubuntu 워크플로](../.github/workflows/release.yml)는 REVIA 전용 `REVIA_OTA_KEY`가 설정된 경우에만 서명할 수 있습니다. 버전 태그는 정식 배포용이고 수동 실행은 시험 산출물만 만듭니다. 전체 설치판 v1.0.0, v1.1.0, v1.2.0, v1.3.0, v1.4.0, v1.4.1은 아래 macOS 빌드를 사용하며 태그 자동 배포에서 제외합니다.
+- [Ubuntu 워크플로](../.github/workflows/release.yml)는 REVIA 전용 `REVIA_OTA_KEY`가 설정된 경우에만 서명할 수 있습니다. 버전 태그는 정식 배포용이고 수동 실행은 시험 산출물만 만듭니다. 전체 설치판 v1.0.0, v1.1.0, v1.2.0, v1.3.0, v1.4.0, v1.4.1, v1.4.2는 아래 macOS 빌드를 사용하며 태그 자동 배포에서 제외합니다.
 - The OTA workflow requires REVIA's own update signing key. It produces `revia-usb-update.zip`, `revia-release-notes.bin` and `SHA256SUMS.txt`. It never deploys the original project's website. Tag publication is separate from a source push.
 - A signed local build via `scripts/build_release.sh` creates `build/release/release.json`. `scripts/verify_release.py` and the legacy command-line installer read that local inventory. This project does not ship historical installation APKs in the current tree.
 
@@ -61,19 +61,26 @@ export KS_PASS_FILE="$HOME/.config/revia/phone-installer.pass"
 bash scripts/build_full_release.sh
 ```
 
-The last line prints the verified folder. The script compares both embedded APKs in all four installers with the signed USB bundle, verifies the phone and standalone GPS signatures and writes one checksum list for all seven downloads. The v1.0.0, v1.1.0, v1.2.0, v1.3.0, v1.4.0 and v1.4.1 full releases are signed locally on macOS and have no GitHub Actions build attestation. Publishing is separate.
+The last line prints the verified folder. The script compares both embedded APKs in all four installers with the signed USB bundle, verifies the phone and standalone GPS signatures and writes one checksum list for all seven downloads. The v1.0.0, v1.1.0, v1.2.0, v1.3.0, v1.4.0, v1.4.1 and v1.4.2 full releases are signed locally on macOS and have no GitHub Actions build attestation. Publishing is separate.
 
 ## 별도 LG 시험 자료 · Separate LG test assets
 
-기존 LG 시험 이미지 16개는 1.3.0 기반이며 SD 제작 도구 2종과 함께 1.4.0 릴리즈와 SHA256SUMS.txt에 포함됩니다. 제조사 자료의 재배포 조건과 실차 동작은 별도 확인이 필요합니다.
+LG 시험 이미지 16개는 릴리즈마다 현재 두 앱을 자동으로 넣어 갱신합니다. 기준 이미지는 1.4.0 릴리즈에 있는 16개이고, `.github/workflows/lg-firmware.yml`이 현재 소스의 APK를 빌드해 기준 이미지에서 두 APK만 교체하고 USB 도구 2종도 새 해시로 다시 빌드해 릴리즈와 SHA256SUMS.txt를 갱신합니다. 제조사 자료의 재배포 조건과 실차 동작은 별도 확인이 필요합니다.
 
-The 16 existing LG test images contain 1.3.0 and, together with both SD tool ZIPs, are part of the 1.4.0 release and its SHA256SUMS.txt. Redistribution terms and in-car operation require separate review.
+The 16 LG test images are refreshed automatically on every release. The base images are the 16 in the v1.4.0 release; `.github/workflows/lg-firmware.yml` builds the current APKs, replaces only the two APKs inside each base image, rebuilds both USB tools with the new hashes, and updates the release and SHA256SUMS.txt. Redistribution terms and in-car operation require separate review.
 
 ```sh
+python3 scripts/refresh_lg_firmware.py --base-dir build/lg-release --out-dir build/lg-release \
+  --dashboard build/revia-current/car/apks/REVIA-API17.apk \
+  --hub build/revia-current/car/apks/REVIA-My-Apps-API17.apk \
+  --receipt build/lg-refresh.json
+python3 scripts/set_lg_firmware_hashes.py --manifest build/lg-refresh.json
 OUT=build/usb-tool-lg bash scripts/build_usb_tool.sh
 python3 scripts/package_lg_firmware.py --from-build --tools build/usb-tool-lg \
   --out build/lg-release --sums build/lg-release/SHA256SUMS.txt
 ```
+
+`scripts/refresh_lg_firmware.py`는 기존 이미지의 `/app/REVIA-API17.apk`, `/app/REVIA-My-Apps-API17.apk`만 현재 빌드 APK로 교체하고 기존 `install-recovery.sh`, `reviasu`, 파티션 크기와 LGU 암호화·FNV를 유지한 채 검증합니다. `scripts/set_lg_firmware_hashes.py`는 16개 이미지의 새 크기·SHA-256을 `firmware.go`, `package_lg_firmware.py`, `docs/LG_FIRMWARE.md`에 반영합니다. 기준 이미지와 APK는 릴리즈에 커밋하지 않고 빌드 산출물로만 다룹니다.
 
 이미지에 들어가는 setuid root 도우미는 다음처럼 빌드합니다.
 
@@ -84,11 +91,11 @@ bash scripts/build_reviasu.sh
 `scripts/package_lg_firmware.py`는 16개 이미지의 크기와 SHA-256을 확인하고 `revia-lg-<패키지>-upgrade.lgk`로 복사하며, 도구 ZIP도 같은 디렉터리에 넣습니다. 다른 빌드 환경에서는 `--source <패키지번호>=/path/to/upgrade.lgk`를 반복해 16개를 지정합니다. 도구 ZIP도 같은 릴리스에 올리고 체크섬 목록에 포함하세요. 모델별 파일명·SHA-256·대상 차종과 설치 절차는 [국내 LG 최소 펌웨어 업데이트](LG_FIRMWARE.md)에 정리합니다.
 
 Build the setuid helper with `bash scripts/build_reviasu.sh`; its source is in `installer/reviasu/`.
-The 16 Korean LG minimal firmware images are release assets, not committed binaries. The staging script verifies every exact image size/SHA-256 value before copying, adds the USB tool ZIPs and writes `SHA256SUMS.txt`. Publish all 16 images, both USB tool ZIPs, the installers and the OTA files together in the same release. The model-to-image table and procedure are in the [Korean LG firmware guide](LG_FIRMWARE.md).
+The 16 Korean LG minimal firmware images are release assets, not committed binaries. The refresh script replaces only the two APKs inside existing images, verifies the filesystem and re-encrypts the LGK container; the hash-update script writes the new sizes/hashes into the tool catalog, staging verifier and firmware tables. The staging script then verifies every exact image size/SHA-256 value, adds the USB tool ZIPs and writes `SHA256SUMS.txt`. Publish all 16 images, both USB tool ZIPs, the installers and the OTA files together in the same release. The model-to-image table and procedure are in the [Korean LG firmware guide](LG_FIRMWARE.md).
 
-최초 설치 이미지를 변경하지 않는 앱 릴리스에서는 이미지를 다시 올릴 필요가 없습니다. 도구는 최신 릴리스에 선택한 이미지가 없을 때 이전 정식 릴리스를 검색합니다. 도구에 등록된 이미지의 해시와 같아야 합니다. 수동 다운로드 링크는 실제 이미지가 올라간 태그를 사용하세요. USB 도구의 모델명은 `docs/vehicles.json`에서 `python3 scripts/vehicle_list.py`로 갱신합니다.
+태그 릴리즈에서는 `lg-firmware.yml` 워크플로가 같은 작업을 자동으로 실행합니다. 수동 실행 시 `release_tag`(갱신할 릴리즈)와 `base_tag`(기본 `v1.4.0`)를 지정합니다. USB 도구는 최신 릴리스에 선택한 이미지가 없을 때 이전 정식 릴리즈를 검색하며, 도구에 등록된 이미지의 해시와 같아야 합니다. 수동 다운로드 링크는 실제 이미지가 올라간 태그를 사용하세요. USB 도구의 모델명은 `docs/vehicles.json`에서 `python3 scripts/vehicle_list.py`로 갱신합니다.
 
-App-only releases can omit unchanged first-install images. The tool checks earlier published releases for the selected file if it is absent from the latest release. Only images matching the built-in digest are accepted. Pin manual links to the tag containing the images.
+On tag releases, the `lg-firmware.yml` workflow performs the same refresh automatically. Manual runs take `release_tag` (the release to update) and `base_tag` (default `v1.4.0`). The USB tool checks earlier published releases for the selected file if it is absent from the latest release. Only images matching the built-in digest are accepted. Pin manual links to the tag containing the images.
 
 ## 빌드한 소스 · Source for a build
 
