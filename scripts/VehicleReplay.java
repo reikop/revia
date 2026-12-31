@@ -4,6 +4,7 @@ package io.reikop.revia.dashboard;
 
 import io.reikop.revia.vehicle.Telemetry;
 import java.io.*;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.zip.GZIPInputStream;
@@ -14,8 +15,11 @@ public final class VehicleReplay {
     private final AdaptiveSignals trial;
     private final String product;
     private final HscanFrameDecoder parser;
-    private final int[] channels={7,0,2,9,10,11,12,13,18,19,20,21,26,27,29};
+    private final int[] channels={7,0,1,2,9,10,11,12,13,18,19,20,21,Telemetry.BAT_SOC,26,27,29};
     private final Map<Integer,DoubleSummaryStatistics> stats=new LinkedHashMap<>();
+    private final Map<String,Integer> shapes=new HashMap<>();
+    private final Set<ByteBuffer> unique=new HashSet<>();
+    private int dominant,freshReferences;
     private int total,valid,matched,paired,disagree;
     private long last=-1;
     private final DoubleSummaryStatistics speedDifference=new DoubleSummaryStatistics();
@@ -25,6 +29,14 @@ public final class VehicleReplay {
     // Compare it with the cluster reading but never recalibrate the dashboard.
     private void frame(byte[] bytes,long now){
         valid++;
+        // Count ordered shapes separately from duplicate payloads. Never print identifiers or bytes.
+        StringBuilder shape=new StringBuilder();
+        for(int i=0,p=11;i<(bytes[9]&255);i++){
+            int size=bytes[p+1]&255;
+            shape.append((char)(((bytes[p]&255)<<4)|size));
+            p+=2+size;
+        }
+        dominant=Math.max(dominant,shapes.merge(shape.toString(),1,Integer::sum));
         trial.valid(bytes,now);
         if(!"pd_kr".equals(product)||now>=trial.readyUntil())return;
         for(int i=0,p=11;i<(bytes[9]&255);i++){
@@ -53,6 +65,8 @@ public final class VehicleReplay {
         int before=valid;
         parser.accept(bytes,0,264,now);
         if(valid==before){trial.reset();return;}
+        unique.add(ByteBuffer.wrap(bytes));
+        if(reference>=0)freshReferences++;
         if(now>=trial.readyUntil())return;
         matched++;
         for(int id:channels){
@@ -118,6 +132,8 @@ public final class VehicleReplay {
         }
         System.out.printf("frames=%d valid=%d matched=%d speedPairs=%d stopDisagreements=%d%n",
             replay.total,replay.valid,replay.matched,replay.paired,replay.disagree);
+        System.out.printf("batchShapes=%d dominantFrames=%d duplicateFrames=%d freshSpeedRefs=%d%n",
+            replay.shapes.size(),replay.dominant,replay.valid-replay.unique.size(),replay.freshReferences);
         DoubleSummaryStatistics diff=replay.speedDifference;
         if(diff.getCount()>0)System.out.printf(Locale.ROOT,
             "PD CLU11 - EMS11 VS (km/h) n=%d min=%.3f mean=%.3f max=%.3f%n",

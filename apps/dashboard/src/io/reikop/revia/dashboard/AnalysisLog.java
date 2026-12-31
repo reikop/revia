@@ -26,6 +26,7 @@ final class AnalysisLog implements HscanFrameDecoder.Frames {
     }
     void disconnect(){
         decoder.reset();count=0;start=-1;received=false;
+        Arrays.fill(sampledAt,0);
         speed(-1,-1);
     }
     synchronized int remaining(int group){return REQUIRED[group]-collected[group];}
@@ -52,6 +53,10 @@ final class AnalysisLog implements HscanFrameDecoder.Frames {
     private final File dir;
     private final byte[][] samples=new byte[MAX][SIZE];
     private final int[] ms=new int[MAX];
+    // One socket read can contain several different batches with the same timestamp.
+    // Keep one intact frame per time bucket, favouring the least recently sampled slots.
+    private final long[] sampledAt=new long[256];
+    private long bucketStart;
     private final Stats total=new Stats();
     private int count;
     private long start=-1,last;
@@ -90,22 +95,49 @@ final class AnalysisLog implements HscanFrameDecoder.Frames {
     public void valid(byte[] frame,long now){
         if(ready()||failed)return;
         received=true;
-        if(start<0||now<last||now-last>400){start=now;count=0;}
+        // The gap limit applies to the samples that will actually be saved, not a discarded neighbour.
+        if(start<0||now<last||now-last>400||(count>0&&now-start-ms[count-1]>400)){start=now;count=0;}
         last=now;
         if(now-start>=1000){
+            if(count>0)markSampled(samples[count-1],start+ms[count-1]);
             // Require four spread-out reads. Empty time, a single burst and a frozen feed do not count.
             if(count>=4 && ms[count-1]>=700 && (phase=classify())>=0 && remaining(phase)>0 && varied()){
                 try{save();}catch(IOException e){failed=true;return;}
             }
             start=now;count=0;
         }
-        if(!ready()&&count<MAX&&(count==0||now-start-ms[count-1]>=32)){
-            System.arraycopy(frame,0,samples[count],0,SIZE);
-            synchronized(this){
-                speed[count]=reference(now);
-                age[count]=speed[count]<0?-1:(int)(now-speedAt);
-            }
-            ms[count++]=(int)(now-start);
+        if(ready())return;
+        int elapsed=(int)(now-start);
+        if(count==0||elapsed-ms[count-1]>=32){
+            if(count==MAX)return;
+            if(count>0)markSampled(samples[count-1],start+ms[count-1]);
+            bucketStart=now;
+            count++;
+        }else{
+            // Preserve the zero origin, real sample times and the existing 32..400 ms spacing.
+            if(now-bucketStart>=32 || (count==1?elapsed!=0:elapsed-ms[count-2]>400))return;
+            if(oldest(frame)>=oldest(samples[count-1]))return;
+        }
+        int i=count-1;
+        System.arraycopy(frame,0,samples[i],0,SIZE);
+        synchronized(this){
+            speed[i]=reference(now);
+            age[i]=speed[i]<0?-1:(int)(now-speedAt);
+        }
+        ms[i]=elapsed;
+    }
+    private long oldest(byte[] frame){
+        long oldest=Long.MAX_VALUE;
+        for(int i=0,p=11;i<(frame[9]&255);i++){
+            oldest=Math.min(oldest,sampledAt[frame[p]&255]);
+            p+=2+(frame[p+1]&255);
+        }
+        return oldest;
+    }
+    private void markSampled(byte[] frame,long time){
+        for(int i=0,p=11;i<(frame[9]&255);i++){
+            sampledAt[frame[p]&255]=time+1;
+            p+=2+(frame[p+1]&255);
         }
     }
     private boolean varied(){

@@ -21,7 +21,7 @@ public final class Telemetry {
     /** Stable ID range used for saved telemetry selections. ELSD is reserved. */
     public static final int CORE=30;
     // Speed, engine, temperatures, chassis, tyres. Preserve the same ordering on every frame.
-    private static final int[] LIVE={7,0,2,BAT_VOLTAGE,INTAKE,9,10,STEERING,STEERING_SPEED,11,12,
+    private static final int[] LIVE={7,0,2,1,BAT_VOLTAGE,BAT_SOC,INTAKE,9,10,STEERING,STEERING_SPEED,11,12,
         TPMS_FL,TPMS_FR,TPMS_RL,TPMS_RR,3,4,5,6,TIRE_TEMP_FL,TIRE_TEMP_FR,TIRE_TEMP_RL,TIRE_TEMP_RR};
     static final int LIVE_COUNT=LIVE.length;
     public static int liveIds(Sample[] samples,int[] ids){
@@ -248,6 +248,33 @@ public final class Telemetry {
         put(2,temp,temp>=-40&&temp<144,now);
         put(BAT_VOLTAGE,volts,volts>=6&&volts<=20,now);
     }
+    // The TM preview only updates readings from the current validated group.
+    public synchronized void tmBattery(byte[] battery,long now,boolean supplement){
+        // Keep a single voltage source while the full automatic reader is active.
+        if(!supplement)gen5Value(BAT_VOLTAGE,Gen5Can.batteryVolts(battery),now);
+        gen5Value(BAT_SOC,Gen5Can.batterySoc(battery),now);
+    }
+    public synchronized void tmDrive(byte[] cluster,byte[] engine,byte[] oil,long now,boolean supplement){
+        float rpm=Gen5Can.rpm(engine);
+        boolean running=populated(engine)&&rpm>0&&rpm<=9000;
+        if(!supplement){
+            // The controller is a consistency check, never a fallback speed source.
+            float speed=Gen5Can.speedKmh(cluster),ref=Gen5Can.controllerKmh(0x316,engine);
+            boolean agrees=populated(cluster)&&populated(engine)&&Math.abs(speed-ref)<=5+ref*.1f;
+            put(7,agrees?speed:0,agrees,now);
+            put(0,running?rpm:0,running,now);
+        }
+        // A zero temperature code in a submitted report is unconfirmed, not a measured -40 °C.
+        int raw=oil[4]&255;
+        boolean available=running&&raw>0&&raw<255;
+        put(1,available?raw*.75f-40:0,available,now);
+    }
+    public synchronized void tmEngine(byte[] engine,long now){
+        boolean available=populated(engine);
+        int temp=engine[1]&255;
+        put(2,temp*.75f-48,available&&temp>=11&&temp<255,now);
+        gen5Value(9,available?Gen5Can.pedalPercent(engine):Float.NaN,now);
+    }
     // Losing a signal layout must not clear a separately received reversing-camera state.
     public synchronized void resetTrial(){
         int camera=rearView;
@@ -273,7 +300,8 @@ public final class Telemetry {
         valuesOut[3]=carValue(STEERING,now,1000);
     }
     private float carValue(int id,long now,long lifetime){
-        return seen[id]&&valid[id]&&now-times[id]<lifetime?displayValue(id,values[id]):Float.NaN;
+        return seen[id]&&valid[id]&&now>=times[id]&&now<trialUntil&&now-times[id]<lifetime?
+            displayValue(id,values[id]):Float.NaN;
     }
     /** Sent only when it changes (the N-mode service's notice): it holds until the next notice or a reset, not an age. */
     private static boolean onChange(int i){return i==DRIVE_MODE;}

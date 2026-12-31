@@ -35,7 +35,7 @@ The SD card creator is in development. Select a head unit to see the estimated d
 
 [Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [Supported vehicles and installation routes](docs/SUPPORT.md#english) · [Signal support by model](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
-REVIA 1.4.0 identifies **110 Korean Gen5 head units across 30 vehicle families**. For 89 of these models the app has at least one linked signal. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
+REVIA 1.4.0 identifies **110 Korean Gen5 head units across 30 vehicle families**. The release links at least one reading for 89 models. The current source adds a Santa Fe TM trial, bringing the total to 90. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
 
 <!-- gen5:start -->
 | Head unit | Models | Hyundai | Kia |
@@ -60,6 +60,8 @@ On compatible non-JSN D-Audio Plus units, open **Overview** to see the readings 
 | ![15 valid readings](docs/images/auto-gauges-en.png) | ![Waiting for signals with a GPS shortcut](docs/images/auto-wait-en.png) |
 
 Screenshots use simulated inputs on an 800×480 emulator. Without a product profile, the app checks for a repeated, unique match among 12 reference layouts. Three layouts support additional gauges such as speed and tyre pressure. The other nine support engine speed, coolant temperature and voltage estimates. [Detection limits](docs/VEHICLE_DATA.md#trial-en)
+
+**Santa Fe TM in the current source**　Two `tm_kr` reports were replayed for trial gauges covering battery voltage and SOC, speed, RPM, coolant, accelerator position and oil temperature. Only the battery readings were frequent. Oil temperature appeared in one report and steering angle remains unconfirmed. **Gauges work without submitting a report.** [Trial limits and sampling](docs/VEHICLE_DATA.md#tm-en)
 
 ### REVIA GPS 0.1.4 and automatic identification
 
@@ -88,6 +90,7 @@ The product names for JS, AD PE, TL FL and QX are provisional. The catalogue abo
 | Hyundai Avante 2019 (AD PE) | `adpe_kr` | Mobis | PC or phone installer | In development · Product unconfirmed |
 | Hyundai Tucson 2018 (TL FL) | `tlfl_kr` | Mobis | PC or phone installer | In development · Product unconfirmed |
 | Hyundai Venue (QX) | `qx_kr` | Mobis | PC or phone installer | In development · Product unconfirmed |
+| Hyundai Santa Fe TM | `tm_kr` | Mobis | PC or phone installer | In development |
 | Kia All New K7 Economy | `koecn` | LG | SD card (test) | In development |
 | Kia K7 Economy (2017) | `koecn` | LG | SD card (test) | In development |
 | Kia K7 Standard (2019, non-UVO) | `koecn` | LG | SD card (test) | In development |

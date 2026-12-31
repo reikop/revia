@@ -36,7 +36,7 @@ Linked means the app can read at least one signal for this model. [Compare indiv
 | 현대 베뉴 / Hyundai Venue | QXAS.S5AMC.KR | QX | 앱 연동 / Linked | 모비스 / Mobis | PC·휴대폰 설치기 / PC or phone installer | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 현대 벨로스터 / Hyundai Veloster | JSAS.S5AMC.KR | JS | 앱 연동 / Linked | 모비스 / Mobis | PC·휴대폰 설치기 / PC or phone installer | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 현대 벨로스터 N / Hyundai Veloster N | JSNAS.S5AMC.KR | JSN | 앱 연동 / Linked | 모비스 / Mobis | PC·휴대폰 설치기 / PC or phone installer | [STDGEN5 한정 / STDGEN5 only](ENGINEERING.md#stdgen5) |
-| 현대 싼타페 / Hyundai Santa Fe | TMAS.S5AMC.KR | TM | 미연동 / Not linked | 모비스 / Mobis | PC·휴대폰 설치기 / PC or phone installer | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
+| 현대 싼타페 / Hyundai Santa Fe | TMAS.S5AMC.KR | TM | 앱 연동 / Linked | 모비스 / Mobis | PC·휴대폰 설치기 / PC or phone installer | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 현대 쏘나타 / Hyundai Sonata | LFAS.S5AMN.KR | LFFL | 미연동 / Not linked | 모비스 / Mobis | PC·휴대폰 설치기 / PC or phone installer | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 현대 쏘나타 / Hyundai Sonata | LFAH.S5AMN.KR | LFFLHEV | 앱 연동 / Linked | 모비스 / Mobis | PC·휴대폰 설치기 / PC or phone installer | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |
 | 현대 쏘나타 / Hyundai Sonata | LFAS.S5AMC.KR | LFFL | 미연동 / Not linked | 모비스 / Mobis | PC·휴대폰 설치기 / PC or phone installer | [미확인 / Unconfirmed](ENGINEERING.md#unconfirmed) |

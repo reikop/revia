@@ -8,6 +8,8 @@ These configurations are selectable under **Vehicle data → Test signals**. ○
 
 그랜저 HEV 블루링크 두 사양은 현재 소스에 추가했습니다. 1.3.0에는 이 선택 항목이 없습니다. The two Grandeur HEV Bluelink variants are new in the current source and unavailable in release 1.3.0.
 
+싼타페 TM(`tm_kr`)은 현재 소스의 [자동 게이지](VEHICLE_DATA.md#tm)에서 시험합니다. 아래 수동 선택 목록에는 없습니다. The Santa Fe TM trial uses [auto gauges](VEHICLE_DATA.md#tm-en) in the current source. It has no manual profile.
+
 누적거리와 시동 코드는 시험 창에서만 확인할 수 있습니다. [차종별 전체 항목 비교 · Compare all signals](https://reikop.github.io/revia/#support)
 
 ## 국내 · Korea

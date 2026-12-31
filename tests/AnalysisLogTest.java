@@ -20,6 +20,26 @@ public final class AnalysisLogTest {
         log.decoder.accept(data,0,23,ms);
         log.decoder.accept(data,23,data.length-23,ms);
     }
+    private static void bursts(File dir,int offset)throws IOException{
+        AnalysisLog log=new AnalysisLog(dir);
+        for(int n=0;n<12;n++){
+            long now=n*85L;
+            log.speed(0,now);
+            for(int group=0;group<5;group++){
+                byte[] b=packet(n);
+                for(int i=11;i<=17;i+=3)b[i]=(byte)(i+group*10);
+                HscanFrameDecoderTest.checksum(b);
+                feed(log,b,now+group*offset);
+            }
+        }
+        feed(log,packet(13),1020);
+        assert log.seconds==1&&log.frames==12;
+        assert log.slots==15&&log.changes==10:log.slots+" "+log.changes;
+        AnalysisLog restored=new AnalysisLog(dir);
+        restored.restore();
+        assert restored.frames==12&&restored.slots==15;
+        restored.clear();
+    }
     private static void collect(AnalysisLog a,int speed,int delta,int duration){
         a.disconnect();
         for(int i=0;i<=duration*100;i++){
@@ -89,6 +109,8 @@ public final class AnalysisLogTest {
             try{new AnalysisLog(dir).restore();throw new AssertionError();}catch(IOException expected){}
             a.clear();a=new AnalysisLog(dir);a.restore();
             assert a.seconds==0&&dir.list().length==0;
+            bursts(dir,0);
+            bursts(dir,1);
         }finally{a.clear();dir.delete();}
         System.out.println("Analysis: validated samples, pause, restore, receipt payload, corruption and deletion passed");
     }

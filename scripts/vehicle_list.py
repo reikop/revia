@@ -18,7 +18,7 @@ START = '<!-- vehicles:start -->'
 END = '<!-- vehicles:end -->'
 HEAD = (('차종', '내비 제품명', '내비 제조사', '첫 설치 방법', '지원 상태'),
         ('Vehicle', 'Product', 'Head unit maker', 'First install', 'Status'))
-MOBIS_PRODUCTS = {'jsn_kr', 'pd_kr', 'js_kr', 'adpe_kr', 'tlfl_kr', 'qx_kr'}
+MOBIS_PRODUCTS = {'jsn_kr', 'pd_kr', 'js_kr', 'adpe_kr', 'tlfl_kr', 'qx_kr', 'tm_kr'}
 STATUS = {
     'samples_needed': ('데이터 수집 필요', 'Samples needed'),
     'development': ('개발 중', 'In development'),
@@ -131,7 +131,8 @@ def main():
     layouts = {}
     for v in vehicles:
         code, layout, name = v['product'], v.get('layout', 'NONE'), v.get('suggest', '')
-        if layout not in ('NONE', 'JSN', 'PD', 'JS', 'JFPE') or (code == 'jsn_kr') != (layout == 'JSN'):
+        if (layout not in ('NONE', 'JSN', 'PD', 'JS', 'JFPE', 'TM')
+                or (code == 'jsn_kr') != (layout == 'JSN') or (code == 'tm_kr') != (layout == 'TM')):
             raise ValueError('Invalid signal layout for ' + code)
         if not re.fullmatch(r'[a-zA-Z0-9가-힣 ._()+/-]{0,32}', name):
             raise ValueError('Invalid model suggestion for ' + code)

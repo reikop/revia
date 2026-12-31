@@ -95,7 +95,9 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(vehicle_list.product_installation('new_product'), catalog.UNCONFIRMED)
         cars = json.loads((ROOT / 'docs/vehicles.json').read_text('utf8'))
         table = list(vehicle_list.rows(cars))
-        self.assertEqual(Counter(row[2][1] for row in table[1:]), {'Mobis': 6, 'LG': 45})
+        self.assertEqual(Counter(row[2][1] for row in table[1:]), {'Mobis': 7, 'LG': 45})
+        tm, = (row for row in table[1:] if row[1][0] == 'tm_kr')
+        self.assertEqual((tm[2][1], tm[4][1]), ('Mobis', 'In development'))
         for _, product, maker, method, _ in table[1:]:
             expected = catalog.LG if product[0] == 'koecn' else catalog.MOBIS
             self.assertEqual((maker, method), expected)

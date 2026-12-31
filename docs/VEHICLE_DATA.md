@@ -64,6 +64,25 @@ D-Audio Plus 계기판은 기본으로 켜지며 사용자가 직접 꺼 둔 설
 
 ![15개 게이지 모의 입력, 800×480 에뮬레이터](images/auto-gauges-ko.png)
 
+<a id="tm"></a>
+
+### 싼타페 TM 자동 게이지 · 개발판
+
+**배포판 1.4.0 이후의 변경**입니다. 내비 제품명이 `tm_kr`이고 수신 형식이 일치할 때 **전체 조망 → 자동 게이지**에서 시험할 수 있습니다. 수동 신호 사양이나 순정 속도 단위를 직접 선택했다면 그 설정이 우선합니다. 차종명을 입력하거나 보고서를 전송할 필요가 없습니다.
+
+입력 연식이 2018년과 2019년인 두 보고서에서 각각 100개 구간, 1,200개 프레임을 확인했습니다. 두 보고서 모두 내비 전체 모델명과 순정 계기판 동시 측정값이 없습니다. 연식은 사용자가 입력한 값입니다.
+
+| 항목 | 2018년 입력분 | 2019년 입력분 |
+| --- | ---: | ---: |
+| 배터리 전압·SOC | 각 1,098회 | 각 1,097회 |
+| 차량 속도·엔진 회전수 | 각 1회 | 각 2회 |
+| 냉각수 온도·가속 페달 | 각 1회 | 각 1회 |
+| 오일 온도 | 유효값 없음 | 2회 |
+
+표는 재생 중 갱신한 횟수입니다. 실제 수신 주기나 정확도를 뜻하지 않습니다. 속도는 같은 묶음의 제어기 속도와 대조하고, 오일 온도는 유효한 엔진 회전수와 온도 코드가 있을 때만 표시합니다. 조향각과 브레이크 압력은 이 자료로 확인하지 못했습니다. 수신이 끊기거나 형식이 바뀌면 시험값을 숨깁니다. 타이어 온도 조회나 N 모드 구독, 업데이트 대상은 추가하지 않습니다.
+
+두 보고서의 2,400개 프레임 중 2,395개가 같은 구성입니다. 한꺼번에 들어온 묶음 중 첫 프레임만 남기던 편향을 줄이기 위해, 같은 시간대에 여러 프레임이 들어오면 최근에 기록하지 못한 항목을 우선합니다. 시각과 속도는 선택한 프레임의 값을 유지합니다. 기존 100개 구간, 초당 최대 32개, 사용자 확인 후 전송 조건은 그대로입니다. 기존 기록을 지우거나 같은 보고서를 다시 보낼 필요가 없습니다.
+
 ### 제품별 신호표가 없는 기기
 
 이미 실행 중인 로컬 서비스에서 신호를 읽습니다. 264바이트 C7 프레임의 길이·체크섬·패딩과 슬롯별 길이를 검사합니다. [참조 형식 12가지](GPS.md) 중 하나만 일치하고 최근 2초 안의 전체 단서가 세 차례 독립적으로 확인돼야 합니다. PD·JS·JF PE 형식이면 속도·공기압 등 추가 항목도 별도 검사합니다. 나머지 아홉 형식은 회전수·냉각수 온도·전압 추정값만 표시합니다. 형식이 모순되거나 연결이 끊기면 재판별합니다. 타이어 온도를 요청하거나 N 모드 서비스를 사용하지 않습니다.
@@ -127,6 +146,16 @@ The five trial products above check four recent C7 message shapes. Other product
 
 We replayed 7,172 frames from a public i30 PD drive and obtained 3,582 readings per channel for 15 channels. The displayed cluster speed averaged 4.80 km/h above the engine ECU speed. The wheel order for pressure needs confirmation. The PD temperature query is off by default. If enabled under **Settings → Drive mode → Tyre temperature**, it requires valid pressure and a matching BCM response. The PD temperature order is front left, front right, rear right, rear left, following the correction dated 2026-11-18. The four other trial models use provisional product names, have synthetic tests only and send no temperature queries. All five need in-car checks.
 
+<a id="tm-en"></a>
+
+### Santa Fe TM auto gauges in development
+
+This change follows the 1.4.0 release. On `tm_kr`, **Overview → Auto gauges** uses matching batches from the passive feed. Explicit profile and factory speed choices take priority. Gauges work without an upload. A model label or entered year cannot enable decoding.
+
+Two reports labelled 2018 and 2019 each contained 100 intervals and 1,200 valid frames. Replay produced 1,098 and 1,097 updates each for battery voltage and SOC. Speed and RPM each updated once and twice respectively. Coolant and accelerator position each updated once per report. Only the 2019 report yielded oil temperature, twice. Steering and brake pressure remain unconfirmed. The reports lack exact head unit IDs and simultaneous cluster readings, so accuracy still needs in-car verification.
+
+One batch shape accounted for 2,395 of 2,400 frames. The sampler now favours less recently recorded fields when several frames arrive together and keeps each chosen frame's own timing and speed reference. The 100 intervals, 32-frame-per-second limit and explicit upload confirmation are unchanged. Existing reports need no resubmission.
+
 ## 오프라인 표본 비교 · Offline replay
 
 [개발용 빌드](BUILD.md)를 만든 뒤 저장소 루트에서 JDK 17로 실행합니다. `pd_kr`을 보고서의 실제 제품명으로 바꾸세요. 원본은 저장소 밖에 보관하세요.
@@ -137,12 +166,23 @@ After a [local build](BUILD.md), use JDK 17 and the exact product from the repor
 classes=build/local/build-dashboard/classes
 javac -cp "$classes" -d build/replay scripts/VehicleReplay.java
 java -cp "build/replay:$classes" io.reikop.revia.dashboard.VehicleReplay pd_kr /path/to/report.txt.gz
+java -cp "build/replay:$classes" io.reikop.revia.dashboard.VehicleReplay tm_kr /path/to/report.txt.gz
 java -cp "build/replay:$classes" io.reikop.revia.dashboard.VehicleReplay auto /path/to/report.txt.gz
 ```
 
 `VNDIAG1 HSCAN2` 보고서(일반 텍스트 또는 gzip)는 100개 구간별로 수신 상태를 초기화합니다. 500ms 이내에 받은 순정 속도 원시값과 정차·이동 여부를 비교합니다. `speedPairs`는 비교 쌍 수이고 `stopDisagreements`는 한쪽이 0이고 다른 쪽이 2 이상인 횟수입니다. 순정 원시값에 특정 단위를 가정하지 않습니다. PD 공개 `RAW` 로그의 시각은 재생용으로 80ms 간격을 부여합니다. 자동 보정이나 지원 상태 변경은 하지 않습니다.
 
 The tool reads plain or gzipped HSCAN2 reports and prints aggregates. Each interval starts a fresh match. It compares stopped versus moving with recent OEM speed samples, without assuming their unit. PD RAW logs use synthetic 80 ms spacing and lack OEM callbacks. A separate comparison uses the PD engine ECU vehicle speed in km/h from the same frame. No changes are made to profiles, calibration or verification status.
+
+| 재생 결과 / Replay field | 의미 / Meaning |
+| --- | --- |
+| `batchShapes` | 항목 순서와 길이가 다른 묶음 수 / Distinct ordered layouts |
+| `dominantFrames` | 가장 흔한 묶음의 프레임 수 / Frames with the most frequent layout |
+| `duplicateFrames` | 전체 바이트가 같은 프레임의 중복 횟수 / Repeated byte-identical frames after the first occurrence |
+| `freshSpeedRefs` | 순정 속도값을 받은 지 500ms 이내인 프레임 수 / Frames with a factory speed reference at most 500 ms old |
+| `matched` | 판독 조건이 충족된 시점의 프레임 수 / Frames while the reader was ready |
+
+각 항목의 `n`은 그 프레임에서 실제로 값이 갱신된 횟수입니다. 판독 조건이 충족돼도 모든 항목이 갱신되는 것은 아닙니다. Each signal’s `n` counts only fresh updates for that signal.
 
 <a id="vehicle-list"></a>
 

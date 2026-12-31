@@ -159,7 +159,16 @@ final class HscanDataClient {
         private void decode() {
             HscanFrameDecoder parser = profile != null
                 ? HscanFrameDecoder.analysis(new Gen5Stream(profile, VehicleDash.webTelemetry(), speedAddress))
-                : trial!=null ? HscanFrameDecoder.analysis(new HscanFrameDecoder.Frames(){
+                : trial!=null ? HscanFrameDecoder.analysis(new HscanFrameDecoder.ContinuousFrames(){
+                public void gap(){
+                    if(layout!=VehicleProduct.Layout.TM)return;
+                    synchronized(delivery){
+                        if(active&&gate.accepts()){
+                            trial.gap();
+                            trialReadyUntil=trial.readyUntil();
+                        }
+                    }
+                }
                 public void valid(byte[] frame,long now){
                     synchronized(delivery){
                         if(!active||!gate.accepts())return;

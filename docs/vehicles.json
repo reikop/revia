@@ -51,6 +51,14 @@
     "suggest": "Venue QX"
   },
   {
+    "product": "tm_kr",
+    "ko": "현대 싼타페 TM",
+    "en": "Hyundai Santa Fe TM",
+    "status": "development",
+    "layout": "TM",
+    "suggest": "싼타페 TM"
+  },
+  {
     "product": "koecn",
     "ko": "기아 올 뉴 K7 경제형",
     "en": "Kia All New K7 Economy",

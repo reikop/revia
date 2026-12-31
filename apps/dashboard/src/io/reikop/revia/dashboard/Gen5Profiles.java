@@ -5,6 +5,17 @@ package io.reikop.revia.dashboard;
 
 final class Gen5Profiles {
     private Gen5Profiles() {}
+    static final class TM {
+        static final String LENGTHS = "88182288288888884488888828888348888888880000000000000000000000000000000000000000000000000080848886388864888884888888486";
+        static final int[] BASE = {118,90,118,90,118,90,118,90,118,90,118,90,118,90,118,90,0,1,2,3,4,5,6,7,8,9,10,11,12};
+        static final int[] DRIVE = {13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39};
+        static final int[] ENGINE = {92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118};
+        static final int BATTERY = 7;
+        static final int CLUSTER = 16;
+        static final int RPM = 32;
+        static final int OIL = 38;
+        static final int COOLANT_PEDAL = 115;
+    }
     static final Gen5Profile[] ALL = {
         new Gen5Profile("grandeur-ig-bluelink", "그랜저", "IGAS.S5AMC.KR", 0x22,
             "86862168888888888888788858848886868",

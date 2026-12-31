@@ -37,9 +37,19 @@ class SignalSummaryTest(unittest.TestCase):
             self.assertEqual(models[model], '앱 연동 / Linked')
         for model in ('YGAS.S5ALN.KR', 'JFAS.S5ALN.KR', 'QLAS.S5ALN.KR', 'YGDS.S5ALC.KR', 'CKAS.S5ALN.KR'):
             self.assertEqual(models[model], '앱 연동 / Linked')
-        self.assertEqual(Counter(models.values())['앱 연동 / Linked'], 89)
+        self.assertEqual(models['TMAS.S5AMC.KR'], '앱 연동 / Linked')
+        self.assertEqual(Counter(models.values())['앱 연동 / Linked'], 90)
         for model in ('RJAS.P5BLC.KR', 'RJBS.P5BLC.KR', 'FEAF.P5BLC.KR', 'RJCS.P5BLC.KR'):
             self.assertEqual(models[model], '자료 없음 / No record')
+
+    def test_tm_replay_does_not_grant_unobserved_signals(self):
+        record = json.loads((ROOT / 'docs/signals.json').read_text('utf8'))['models']['TMAS.S5AMC.KR']
+        signals = record['values']
+        self.assertEqual({k for k, v in signals.items() if v == 'app'},
+                         {'speed', 'rpm', 'oil', 'coolant', 'pedal', 'soc', 'battery_v'})
+        self.assertEqual(signals['engine_speed'], 'check')
+        self.assertNotIn('steer', signals)
+        self.assertNotIn('brake_pressure', signals)
 
     def test_korean_lg_models_use_the_reviewed_signal_scope(self):
         data = json.loads((ROOT / 'docs/signals.json').read_text('utf-8'))['models']

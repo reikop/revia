@@ -5,7 +5,7 @@ package io.reikop.revia.dashboard;
 /** Product names are exact hints. A label typed on the collection screen never selects a layout. */
 public final class VehicleProduct {
     private VehicleProduct(){}
-    enum Layout { NONE, JSN, PD, JS, JFPE }
+    enum Layout { NONE, JSN, PD, JS, JFPE, TM }
     static boolean lg(String product){return "koecn".equals(product);}
     static boolean collect(String product){return analysis(product)&&!lg(product);}
     public static boolean analysis(String product){return !"jsn_kr".equals(product);}
@@ -13,7 +13,11 @@ public final class VehicleProduct {
         Layout layout=layout(product);
         return layout!=Layout.NONE && layout!=Layout.JSN;
     }
-    static boolean listed(String product){return layout(product)!=Layout.NONE;}
+    // Only the original six OTA targets. A display layout never expands that list.
+    static boolean listed(String product){
+        Layout l=layout(product);
+        return l==Layout.JSN||l==Layout.PD||l==Layout.JS||l==Layout.JFPE;
+    }
     public static boolean tyreQuery(String product){
         Layout layout=layout(product);
         return layout==Layout.JSN || layout==Layout.PD;
@@ -31,6 +35,7 @@ public final class VehicleProduct {
         if ("adpe_kr".equals(product)) return Layout.JFPE;
         if ("tlfl_kr".equals(product)) return Layout.JFPE;
         if ("qx_kr".equals(product)) return Layout.JFPE;
+        if ("tm_kr".equals(product)) return Layout.TM;
         if ("koecn".equals(product)) return Layout.NONE;
         return Layout.NONE;
     }
@@ -40,6 +45,7 @@ public final class VehicleProduct {
         if ("adpe_kr".equals(product)) return "Avante AD PE";
         if ("tlfl_kr".equals(product)) return "Tucson TL FL";
         if ("qx_kr".equals(product)) return "Venue QX";
+        if ("tm_kr".equals(product)) return "싼타페 TM";
         return "";
     }
     // vehicles:end

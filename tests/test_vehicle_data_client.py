@@ -182,7 +182,7 @@ public class VehicleDataClientHarness {
   check(NModeManager.adds==0&&HscanDataClient.creates==0,"do not decode other cars as JSN");
   check(VehicleInfoManager.creates==1&&PgsManager.adds==1&&Handler.jobs.isEmpty(),"regular subscriptions remain available");
   c.stop();DashboardActivity.show=true;
-  for(String p:new String[]{"pd_kr","js_kr","adpe_kr","tlfl_kr","qx_kr","other_kr","pd_kr2"}){
+  for(String p:new String[]{"pd_kr","js_kr","adpe_kr","tlfl_kr","qx_kr","tm_kr","other_kr","pd_kr2"}){
    android.os.Build.PRODUCT=p;c=fresh();c.start();
    check(NModeManager.adds==0&&HscanDataClient.starts==1,"trial start "+p);
    VehicleInfoManager.current.onVehicleSpeedChanged(100);

@@ -28,6 +28,7 @@ def main():
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/HscanFrameDecoder.java",
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/TrialSignals.java",
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/AdaptiveSignals.java",
+               ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/TmSignals.java",
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/AnalysisLog.java",
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/VehicleProduct.java",
                ROOT / "apps/dashboard/src/io/reikop/revia/dashboard/TyrePoll.java",

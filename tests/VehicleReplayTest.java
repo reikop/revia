@@ -53,6 +53,8 @@ public final class VehicleReplayTest {
             String result=run("pd_kr",text);
             assert result.equals(run("pd_kr",gz));
             assert result.contains("valid=400 matched=400 speedPairs=400 stopDisagreements=80"):result;
+            // Each group starts at sequence zero. The longest contains 160 distinct packets.
+            assert result.contains("batchShapes=1 dominantFrames=400 duplicateFrames=240 freshSpeedRefs=400"):result;
             assert result.contains("n=400 min=1.125 mean=1.125 max=1.125"):result;
             assert !result.contains("abcd2345")&&!result.contains("private")&&!result.contains("ff0b8e");
             reject("js_kr",gz);
