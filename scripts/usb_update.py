@@ -68,10 +68,10 @@ def additional_targets():
         raise ValueError("invalid update targets")
     # v1.1.0 readers still recognize the five original names. A v1.2+ reader also
     # checks D-Audio Plus and the automotive library before using this signed selector.
-    selector = "revia_daudioplus_api17"
-    if selector in targets:
+    selectors = ["revia_daudioplus_api17", "revia_koecn_api17"]
+    if set(selectors).intersection(targets) or "koecn" in targets:
         raise ValueError("reserved update selector")
-    return sorted(targets + [selector])
+    return sorted(targets + selectors)
 
 
 def sign(key, text):

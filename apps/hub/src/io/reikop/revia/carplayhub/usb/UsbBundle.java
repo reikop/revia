@@ -118,12 +118,20 @@ public final class UsbBundle {
 
     // Reserved signed selector, compatible with the v1.1.0 reader's product list syntax.
     private static final String PLATFORM="revia_daudioplus_api17";
+    private static final String LG_PLATFORM="revia_koecn_api17";
+
+    private static boolean reserved(String name){
+        return PLATFORM.equals(name)||LG_PLATFORM.equals(name);
+    }
 
     /** Same product and shared-library conditions as the four full installers. */
     public static boolean compatible(String product,int sdk,String model,String device,String[] libraries){
-        if(sdk!=17||product==null||product.trim().isEmpty()||"unknown".equals(product)||PLATFORM.equals(product))return false;
-        if(!"daudioplus".equals(model)&&(device==null||!device.startsWith("daudioplus_")))return false;
-        if(libraries!=null)for(String lib:libraries)if("automotive".equals(lib))return true;
+        if(sdk!=17||product==null||product.trim().isEmpty()||"unknown".equals(product)||reserved(product))return false;
+        boolean lg="koecn".equals(product);
+        if(lg!="koecn".equals(device))return false;
+        if(!lg&&!"daudioplus".equals(model)&&(device==null||!device.startsWith("daudioplus_")))return false;
+        String required=lg?"com.lge.ivi":"automotive";
+        if(libraries!=null)for(String lib:libraries)if(required.equals(lib))return true;
         return false;
     }
 
@@ -133,9 +141,10 @@ public final class UsbBundle {
         checkTarget(liveProduct,liveSdk,authorization,false);
     }
     public void checkTarget(String liveProduct,int liveSdk,byte[] authorization,boolean compatible) throws IOException,GeneralSecurityException {
-        if(product.equals(liveProduct)){checkDevice(liveProduct,liveSdk);return;}
         require(liveProduct!=null&&!liveProduct.trim().isEmpty()&&!"unknown".equals(liveProduct)
-                &&!PLATFORM.equals(liveProduct),"missing product");
+                &&!reserved(liveProduct),"missing product");
+        boolean lg="koecn".equals(liveProduct);
+        if(!lg&&product.equals(liveProduct)){checkDevice(liveProduct,liveSdk);return;}
         require(sdk==liveSdk && sdk==17 && "jsn_kr".equals(product),"target platform");
         require(authorization!=null&&authorization.length>256&&authorization.length<=MAX_TARGETS,"target size");
         Signature check=Signature.getInstance("SHA256withRSA");
@@ -149,7 +158,9 @@ public final class UsbBundle {
         boolean found=false;
         for(String name:lines[2].split(",",-1)){
             require(name.matches("[a-z0-9_]{1,32}") && !product.equals(name) && previous.compareTo(name)<0,"target list");
-            if(PLATFORM.equals(name)?compatible:name.equals(liveProduct))found=true;
+            // A D-Audio Plus authorization from a previous release never covers LG.
+            if(lg ? LG_PLATFORM.equals(name)&&compatible :
+                    PLATFORM.equals(name)?compatible:name.equals(liveProduct))found=true;
             previous=name;
         }
         require(found,"device not listed");

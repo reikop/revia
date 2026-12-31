@@ -30,6 +30,7 @@ def executable(value):
 def legal_files(app):
     files = {
         "LICENSE.txt": "LICENSE",
+        "ADDITIONAL_PERMISSION.md": "ADDITIONAL_PERMISSION.md",
         "NOTICE.md": "NOTICE.md",
         "MIT-Veloster-N-and-i30-PD.txt": "third_party/veloster-n-dashboard/LICENSE",
     }

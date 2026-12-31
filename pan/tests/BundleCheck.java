@@ -45,11 +45,17 @@ public final class BundleCheck {
                 boolean compatible=UsbBundle.compatible(product,17,"daudioplus","",new String[]{"automotive"});
                 release.authorize(ranges,running,product,17,compatible);
             }
+            boolean lg=UsbBundle.compatible("koecn",17,"TCC893X_EVM","koecn",new String[]{"com.lge.ivi"});
+            release.authorize(ranges,running,"koecn",17,lg);
+            try{
+                release.authorize(ranges,running,"koecn",17,false);
+                throw new AssertionError("LG without required library accepted");
+            }catch(ReleaseFile.Failure expected){ReleaseFile.need("DEVICE".equals(expected.code),"DEVICE");}
             try{
                 release.authorize(ranges,running,"pd_kr2",17);
                 throw new AssertionError("wrong product accepted");
             }catch(ReleaseFile.Failure expected){ReleaseFile.need("DEVICE".equals(expected.code),"DEVICE");}
-            System.out.println("Verified signed USB/OTA release "+args[1]+", six legacy products, compatible D-Audio Plus and both APK ranges");
+            System.out.println("Verified signed USB/OTA release "+args[1]+", six legacy products, D-Audio Plus, LG and both APK ranges");
             if(args.length>4){
                 // the notes asset: the update key, this release, and the same text the new dashboard APK carries
                 String text=ReleaseNotes.verify(args[1],java.nio.file.Files.readAllBytes(new File(args[4]).toPath()));

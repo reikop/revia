@@ -266,6 +266,7 @@ public final class VehicleDash extends View implements Runnable {
             for(int k=0;k<modeTargets.length;k++)modeTargets[k]=DriveModes.validTarget(p.getInt(modeKey(k),DriveModes.DEFAULT[k]));
         }
         catch(ClassCastException e){Theme.select("n");}
+        DashboardFonts.load(a);
         Fonts.loadBold(a);
         try{
             int saved=prefs.getInt("dashboard_page",DashboardPage.OVERVIEW);
@@ -1081,6 +1082,11 @@ public final class VehicleDash extends View implements Runnable {
         if(activity==null)return;
         SettingsPanel.State st=settingsState;
         io.reikop.revia.navipatch.NaviPatchStatus p=io.reikop.revia.navipatch.NaviPatchStatus.read(activity);
+        st.naviUnavailable=(p.state==io.reikop.revia.navipatch.NaviPatchStatus.NO_NAVI||
+                (p.state==io.reikop.revia.navipatch.NaviPatchStatus.NOT_PATCHED&&
+                (!new java.io.File(io.reikop.revia.navipatch.NaviPatchStatus.FACTORY_APK).isFile()
+                ||!new java.io.File(io.reikop.revia.navipatch.NaviPatchStatus.FACTORY_ODEX).isFile()
+                ||!new java.io.File(FontManager.AMOSSU).canExecute())));
         st.naviPatch=p.state;st.naviPatchVersion=p.version;st.naviPatchPath=p.path==null?"":p.path;st.naviFactory=io.reikop.revia.navipatch.NaviPatchStatus.FACTORY_APK;SettingsPanel.naviPatchLatest=io.reikop.revia.navipatch.NaviPatcher.VERSION;
         st.naviBusy=io.reikop.revia.navipatch.NaviPatchService.busy(activity);st.naviError=io.reikop.revia.navipatch.NaviPatchService.failed(activity);
         st.naviStep=io.reikop.revia.navipatch.NaviPatchService.step(activity);st.naviDetail=io.reikop.revia.navipatch.NaviPatchService.detail(activity);
@@ -1215,6 +1221,7 @@ public final class VehicleDash extends View implements Runnable {
         if(a==SettingsPanel.N_OSD_ON||a==SettingsPanel.N_OSD_OFF){naviOsd=a==SettingsPanel.N_OSD_ON;ui().edit().putBoolean("navi_osd",naviOsd).apply();syncNaviState();return;}
         if(a>=SettingsPanel.N_ALPHA&&a<SettingsPanel.N_ALPHA+SettingsPanel.NAVI_ALPHAS.length){naviAlpha=a-SettingsPanel.N_ALPHA;ui().edit().putInt("navi_alpha",naviAlpha).apply();syncNaviState();return;}
         if(a==SettingsPanel.N_PATCH_INSTALL||a==SettingsPanel.N_PATCH_REMOVE){
+            if(settingsState.naviUnavailable)return;
             final boolean install=a==SettingsPanel.N_PATCH_INSTALL;
             if(io.reikop.revia.navipatch.NaviPatchService.busy(activity)){Toast.makeText(activity,UiText.t("내비 패치 작업이 진행 중입니다"),Toast.LENGTH_SHORT).show();return;}
             if(!install&&settingsState.naviPatch==io.reikop.revia.navipatch.NaviPatchStatus.NOT_PATCHED){Toast.makeText(activity,UiText.t("이미 순정 내비입니다"),Toast.LENGTH_SHORT).show();return;}
@@ -1270,6 +1277,7 @@ public final class VehicleDash extends View implements Runnable {
     private int previewGeneration;
     private void fontFirstScan(){
         fontPane=true;
+        settingsState.localFonts=DashboardFonts.local();
         if(settingsState.fonts==null)fontScan();else fontLoadPicked();
     }
     private void releaseFontPreview(){
@@ -1282,7 +1290,7 @@ public final class VehicleDash extends View implements Runnable {
         FontManager.Entry was=st.fonts!=null&&st.fontPick>=0&&st.fontPick<st.fonts.entries.size()?st.fonts.entries.get(st.fontPick):null;
         final String wasKey=was==null?null:was.key();
         new Thread(new Runnable(){public void run(){FontManager.Snapshot r=null;
-            try{r=fonts().scan();}catch(RuntimeException e){android.util.Log.w("VehicleDash","font scan",e);}
+            try{r=st.localFonts?DashboardFonts.scan(activity):fonts().scan();}catch(RuntimeException e){android.util.Log.w("VehicleDash","font scan",e);}
             final FontManager.Snapshot result=r;
             activity.runOnUiThread(new Runnable(){public void run(){st.fontBusy=false;
                 if(result!=null){
@@ -1299,6 +1307,10 @@ public final class VehicleDash extends View implements Runnable {
         final SettingsPanel.State st=settingsState;
         if(!fontPane||st.fonts==null||st.fontPick<0||st.fontPick>=st.fonts.entries.size())return;
         final FontManager.Entry e=st.fonts.entries.get(st.fontPick);
+        if(st.localFonts&&e.stock()){
+            e.regular=android.graphics.Typeface.DEFAULT;
+            e.bold=android.graphics.Typeface.DEFAULT_BOLD;
+        }
         if(previewRow!=e){
             if(previewRow!=null)previewRow.release();
             previewRow=e;previewGeneration++;
@@ -1328,6 +1340,10 @@ public final class VehicleDash extends View implements Runnable {
         if(a==SettingsPanel.FONT_DOWN){if(st.fontTop+SettingsPanel.FONT_ROWS<n)st.fontTop+=SettingsPanel.FONT_ROWS;return;}
         if(a>=SettingsPanel.FONT_PICK){int k=st.fontTop+a-SettingsPanel.FONT_PICK;if(k<n){st.fontPick=k;fontLoadPicked();}return;}
         if(st.fontBusy){Toast.makeText(activity,UiText.t("작업 중…"),Toast.LENGTH_SHORT).show();return;}
+        if(a==SettingsPanel.FONT_REBOOT&&st.localFonts){
+            if(n==0)return;
+            st.fontPick=0;a=SettingsPanel.FONT_APPLY;
+        }
         if(a==SettingsPanel.FONT_REBOOT){fontRebootAsk(UiText.t("내비를 재부팅할까요? 화면·음악·PC 연결이 잠시 끊깁니다."));return;}
         if(a!=SettingsPanel.FONT_APPLY)return;
         if(st.fontPick<0||st.fontPick>=n){Toast.makeText(activity,UiText.t("왼쪽에서 글꼴을 고르세요"),Toast.LENGTH_SHORT).show();return;}
@@ -1339,6 +1355,7 @@ public final class VehicleDash extends View implements Runnable {
         final FontManager.Entry e=picked.copy();
         if(!e.usable){Toast.makeText(activity,UiText.t("이 글꼴은 적용할 수 없습니다"),Toast.LENGTH_SHORT).show();return;}
         if(st.fontPick==st.fonts.current){Toast.makeText(activity,UiText.t("이미 설정된 글꼴입니다"),Toast.LENGTH_SHORT).show();return;}
+        if(st.localFonts){fontApply(e);return;}
         StringBuilder m=new StringBuilder(e.name).append(UiText.t(" 글꼴을 내비 기본 글꼴로 바꿉니다."))
             .append("\n\n").append(UiText.t("루트 권한으로 시스템 글꼴 설정(/system/etc/system_fonts.xml)을 바꾸며, 재부팅해야 반영됩니다. 처음 바꾸기 전 설정은 /data/local/tmp/vn-fonts에 보관됩니다."));
         if(!e.stock()&&!e.hangul())m.append("\n\n").append(UiText.t("이 글꼴은 한글이 모자라 빠진 글자는 기존 대체 글꼴로 보입니다."));
@@ -1348,14 +1365,20 @@ public final class VehicleDash extends View implements Runnable {
             .setNegativeButton(UiText.t("취소"),null).show();
     }
     private void fontApply(final FontManager.Entry e){
+        final boolean local=settingsState.localFonts;
         settingsState.fontBusy=true;invalidate();
         new Thread(new Runnable(){public void run(){String r;boolean ok=false;
-            try{r=fonts().apply(e);ok=true;}
+            try{
+                if(local){DashboardFonts.select(activity,e.bundled,true);r=UiText.t("계기판에만 적용");}
+                else r=fonts().apply(e);
+                ok=true;
+            }
             catch(Exception x){android.util.Log.w("VehicleDash","font apply",x);r=UiText.t("글꼴을 바꾸지 못했습니다: ")+(x.getMessage()!=null?x.getMessage():x.getClass().getSimpleName());}
             final String answer=r;final boolean done=ok;
             activity.runOnUiThread(new Runnable(){public void run(){settingsState.fontBusy=false;fontScan();
                 if(activity.isFinishing())return;
-                if(done)fontRebootAsk(answer);
+                if(done&&local)Toast.makeText(activity,answer,Toast.LENGTH_SHORT).show();
+                else if(done)fontRebootAsk(answer);
                 else new android.app.AlertDialog.Builder(activity).setMessage(answer).setPositiveButton(UiText.t("확인"),null).show();}});
         }},"vn-font-apply").start();
     }

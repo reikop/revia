@@ -8,6 +8,8 @@ v1.19.2부터 내비의 계기판 앱에 자동 연결과 앱 업데이트 화�
 
 ## 처음 연결할 때
 
+국내 LG `koecn`은 [LG 기능별 안내](../docs/compatibility/koecn-features.md)를 먼저 확인하세요. 다음 공통 빌드에서는 **LG 차량 신호 → 휴대폰 연결**에서 순정 PAN 서비스 상태를 확인합니다. Android가 권한을 부여한 경우 **LG PAN 켜기**와 **LG PAN 복원**을 사용합니다. 아래의 블루투스 APK 패치는 기존 모비스 경로에만 해당합니다.
+
 1. 순정 Bluetooth에 휴대폰을 페어링합니다. iPhone에서는 개인용 핫스팟의 다른 사람의 연결 허용을 켜고, Android에서는 블루투스 테더링을 켭니다.
 2. 계기판 상단 **휴대폰 아이콘 → 연결 설정**에서 페어링한 기기 하나를 선택합니다. 첫 선택 시 **시동 시 자동 연결**이 켜집니다.
 3. 휴대폰 아이콘을 누르면 휴대폰 연결, 인터넷, 웹 계기판 전송 상태와 QR 코드가 표시됩니다. 필요하면 **다시 확인**을 누릅니다.
@@ -46,6 +48,8 @@ GitHub와 릴리스 CDN 모두에 연결할 수 없는 상태가 별도 검사�
 실차에서 시동 후 자동 연결, 인터넷 확인과 업데이트 정보 확인을 확인했습니다. 다운로드와 실제 앱 교체는 실차 확인이 남아 있습니다.
 
 ## English
+
+On Korean LG units the next common build uses the [LG PAN controls](../docs/compatibility/koecn-features.md#english) and the LG ignition feed. Enable LG PAN requires an Android system grant and local confirmation. Restore LG PAN is available only for a change made by REVIA. The Bluetooth APK patch described below applies to the existing Mobis path.
 
 **Mobile data charges may apply to automatic version checks, downloads and resumed downloads.** Check the total or remaining size above the download button.
 

@@ -1,8 +1,10 @@
 # 국내 5세대 LG 내비의 차량 신호 · Korean LG Gen5
 
-[모델별 신호 비교](https://reikop.github.io/revia/#support) · [전체 내비 목록](../GEN5_MODELS.md) · [English](#english)
+[모델별 신호 비교](https://reikop.github.io/revia/#support) · [PAN과 기능별 지원 범위](koecn-features.md) · [전체 내비 목록](../GEN5_MODELS.md) · [English](#english)
 
 **현재 소스에서 61개 내비 모델의 LG 신호 경로를 대조했습니다.** 제품명 `koecn`을 여러 차량이 공유하므로, 순정 내비의 **설정 → 일반 → SW 정보/업데이트**에서 전체 모델명을 확인하세요. 설치, 장비별 수신과 센서 정확도는 실차 검증 전입니다. 아래 표에서 차종명이 같아도 다른 내비 사양에는 결과를 적용하지 않습니다.
+
+설치 경로는 [지원 차량과 설치 경로](../SUPPORT.md)와 [국내 LG 내비 최소 펌웨어 업데이트](../LG_FIRMWARE.md)를 확인하세요. 61개 모델의 16개 배포본을 두 코드 세대로 전수 조사했으며, 두 세대 모두 정상 메뉴 ADB 경로가 없고 같은 최소 `upgrade.lgk` SD 업데이트 방식을 적용할 수 있음을 확인했습니다. 모델별 최소 이미지 16개를 생성·검증했고, 모델명 대조표와 SHA-256은 [LG 최소 펌웨어 안내](../LG_FIRMWARE.md)에 있습니다. 실차 확인 전에는 다른 모델용 이미지를 혼용하지 마세요.
 
 <!-- gen5:start -->
 | 차종 / Vehicle | 내비 모델명 / Head unit |
@@ -193,7 +195,7 @@ REVIA는 설치된 LG 라이브러리로 두 종류의 콜백을 받습니다. �
 
 ## English
 
-The current source covers **61 Korean LG Gen5 head unit models**. Search the [model list](../GEN5_MODELS.md) with the full navigation model. Several units share the Android product name `koecn`. Installation, sensor calibration and live reception remain unverified.
+The current source covers **61 Korean LG Gen5 head unit models**. Search the [model list](../GEN5_MODELS.md) with the full navigation model. Several units share the Android product name `koecn`. Installation, sensor calibration and live reception remain unverified. See [Supported vehicles and installation routes](../SUPPORT.md) and the [Korean LG minimal firmware update guide](../LG_FIRMWARE.md): all 61 LG models were surveyed across 16 packages and two code generations. Neither generation exposes a normal-menu ADB path, and both support the same minimal `upgrade.lgk` SD route. Sixteen model-specific minimal images have been built and verified; match the exact full model before flashing. Do not mix images between models before in-car verification.
 
 **K7 Hybrid.** Search for `K7 Hybrid` and check the full model ID. The All New K7 Hybrid uses `YGAH.S5ALN.KR` (non-UVO) or `YGAH.S5ALC.KR` (UVO). The 2018 units use `YGBH.S5ALN.KR` or `YGBH.S5ALC.KR`, respectively. Across four API 17 systems we checked 32,496 field values from 7,016 synthetic inputs. Battery SOC is a raw sensor code. Traction battery charge and the hybrid READY indicator remain unverified.
 

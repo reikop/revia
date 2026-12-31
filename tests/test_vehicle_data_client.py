@@ -203,6 +203,7 @@ public class VehicleDataClientHarness {
   com.lge.ivi.carinfo.ICarIFListener old=m.listener;
   old.onACCInfo(1);old.onETCStatusChangeInfo(12,1);old.onPeriodicAVNStatusInfo(0,50);
   check(info.accessory==1&&info.ignition==-1&&info.rawSpeed()==-1,"ACC and IGN3 are not IGN");
+  check(info.currentIgnition(android.os.SystemClock.elapsedRealtime())==-1,"no PAN power from ACC");
   for(String invalid:new String[]{"000000000000001","00000000000000200000","00000000000000100",
        "0000000000000010010","000000000000001000001","0000000000000010x300",
        "00000000000000100800","000000000000001000null","000000000000001000nullnullx"}){
@@ -218,6 +219,8 @@ public class VehicleDataClientHarness {
   }
   m.snapshot="0101000000000010";Handler.next();
   check(info.ignition==1&&info.illumination==1&&info.reverse==1&&VehicleDash.transitions==0,"snapshot does not restart drive");
+  long phoneAt=android.os.SystemClock.elapsedRealtime();
+  check(info.currentIgnition(phoneAt)==1&&info.currentIgnition(phoneAt+11000)==-1,"PAN expires stale power");
   check(info.readings.value(LIGHT_SENSOR,android.os.SystemClock.elapsedRealtime())==0,"snapshot key 17 last character");
   old.onETCStatusChangeInfo(17,1);old.onETCStatusChangeInfo(9,1);
   check(info.readings.value(LIGHT_SENSOR,android.os.SystemClock.elapsedRealtime())==1&&
@@ -234,6 +237,7 @@ public class VehicleDataClientHarness {
   old.onETCStatusChangeInfo(16,1);old.onETCStatusChangeInfo(16,1);
   check(VehicleDash.transitions==2,"one new drive");
   m.snapshot=null;Handler.next();check(!info.responding&&m.listener==null&&info.ignition==-1,"disconnect");
+  check(info.currentIgnition(android.os.SystemClock.elapsedRealtime())==-1,"PAN loses power information on disconnect");
   m.snapshot="0000000000000010";Handler.next();
   old.onPeriodicAVNStatusInfo(5,0);check(info.rawSpeed()==-1&&VehicleDash.transitions==2,"old generation rejected");
   c.stop();check(m.listener!=null,"status screen keeps subscription");
@@ -326,10 +330,22 @@ public class VehicleDataClientHarness {
   check(!info.responding&&info.ignition==1&&info.rawSpeed()==60&&VehicleDash.writes==before+1,"IVI alone feeds speed");
   Handler.next();
   check(info.ignition==1&&info.rawSpeed()==60,"absent CarInfo does not clear a live IVI subscription");
+  check(c.phonePower(true,false)==info,"PAN borrows the current subscription");
+  c.lgScreen(false);c.stop();
+  check(info.currentIgnition(android.os.SystemClock.elapsedRealtime())==1&&
+         com.lge.ivi.IVIMessageManager.INSTANCE.listener==iv,"PAN remains subscribed after screen closes");
   periodic.carIf2=0;iv.onIVIMessage(periodic);
-  check(info.ignition==0&&info.rawSpeed()==-1,"IVI alone sees ignition off");
-  c.lgScreen(false);m.missing=false;
+  check(info.currentIgnition(android.os.SystemClock.elapsedRealtime())==0&&info.rawSpeed()==-1,"IVI alone sees ignition off");
+  c.phonePower(false,false);m.missing=false;
+  check(info.currentIgnition(android.os.SystemClock.elapsedRealtime())==-1&&
+        com.lge.ivi.IVIMessageManager.INSTANCE.listener==null,"PAN releases the last listener");
+  info=c.phonePower(true,false);
+  check(info!=null&&c.lgScreen(true)==info,"PAN cold start shares the screen subscription");
+  c.phonePower(false,false);
+  check(m.listener!=null,"screen remains after PAN stops");
+  c.lgScreen(false);
   android.os.Build.PRODUCT="jsn_kr";
+  check(c.phonePower(true,false)==null,"Mobis does not use LG ignition");
  }
  public static void main(String[] a){lg();other();trial();web();ready();delayedRear();delayedHscan();failedRegistration();failedCleanup();powerFailure();stopInvalidates();boundedRetry();ignitionGate();missedIgnition();System.out.println("PASS 14 vehicle subscription lifecycle scenarios");}
 }'''

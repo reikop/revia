@@ -2,7 +2,7 @@
 
 **REVIA © 2026 reikop — https://github.com/reikop/revia**
 
-reikop이 작성한 부분에는 2026년 12월 30일 전환한 이 버전부터 [REVIA 라이선스](LICENSE)(PolyForm Strict 1.0.0과 개인 수정 허용)를 적용합니다. 개인 사용은 무료이며 판매, 유료 설치, 재배포는 허용하지 않습니다. 이전에 GPLv3로 공개한 버전과 아래에 명시한 원본 코드, 외부 자료의 기존 허가는 유지됩니다.
+2026년 12월 30일 전환한 버전부터 reikop이 작성한 부분에는 [PolyForm Strict License 1.0.0](LICENSE)과 [개인 수정 허용 고지](ADDITIONAL_PERMISSION.md)를 적용합니다. 이전에 GPLv3로 공개한 버전과 아래에 명시한 원본 코드, 외부 자료의 기존 허가는 유지됩니다.
 
 차종별 신호와 마이컴 분석 가운데 reikop이 작성한 글, 표와 도구에도 같은 라이선스를 적용합니다. 이 저장소에는 [읽을 수 있는 항목의 요약](docs/SIGNALS.md)과 앱에 필요한 표만 둡니다. 제조사 펌웨어와 디컴파일한 코드는 포함하지 않으며 그 권리는 제조사에 있습니다. CAN ID나 주소 같은 사실 자체에는 권리를 주장하지 않습니다.
 
@@ -85,7 +85,7 @@ N 계기판의 플로팅 창(`FloatPanel`·`FloatSkin`·`FloatLayouts`·`FloatMu
 
 ## F1 핸들
 
-핸들 본체와 미리보기(`apps/dashboard/assets/formula/*.jpg`, `thumb/`)는 OpenAI 이미지 생성 도구로 제작한 비공식 디자인입니다. 계기와 변속등, 버튼 기호는 앱에서 그립니다. `marks/`의 팀 로고 11개는 [Formula 1의 2026년 팀 목록](https://www.formula1.com/en/teams)에 실린 흰색 로고를 구형 Android에서 표시하도록 PNG로 변환했습니다. 각 로고의 원본은 [Ferrari 예시](https://media.formula1.com/image/upload/c_lfill,w_128/q_auto/v1740000001/common/f1/2026/ferrari/2026ferrarilogowhite.webp)에서 두 곳의 `ferrari`를 해당 PNG의 확장자를 뺀 파일명으로 바꾸면 됩니다. 팀 로고의 권리는 각 권리자에게 있으며 프로그램의 GPLv3에 포함되지 않습니다. Formula 1이나 각 팀이 후원하거나 승인한 앱이 아닙니다.
+핸들 본체와 미리보기(`apps/dashboard/assets/formula/*.jpg`, `thumb/`)는 OpenAI 이미지 생성 도구로 제작한 비공식 디자인입니다. 계기와 변속등, 버튼 기호는 앱에서 그립니다. `marks/`의 팀 로고 11개는 [Formula 1의 2026년 팀 목록](https://www.formula1.com/en/teams)에 실린 흰색 로고를 구형 Android에서 표시하도록 PNG로 변환했습니다. 각 로고의 원본은 [Ferrari 예시](https://media.formula1.com/image/upload/c_lfill,w_128/q_auto/v1740000001/common/f1/2026/ferrari/2026ferrarilogowhite.webp)에서 두 곳의 `ferrari`를 해당 PNG의 확장자를 뺀 파일명으로 바꾸면 됩니다. 팀 로고의 권리는 각 권리자에게 있으며 REVIA의 라이선스와 추가 허가는 로고에 적용되지 않습니다. Formula 1이나 각 팀이 후원하거나 승인한 앱이 아닙니다.
 
 ## Optional native HTTPS build
 

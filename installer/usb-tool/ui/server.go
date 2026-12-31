@@ -1,3 +1,4 @@
+// REVIA © 2026 reikop. See LICENSE.
 // Package ui is the tool's window: a page on 127.0.0.1 opened in the default browser.
 //
 // Only this computer can reach it (127.0.0.1, Host checked) and only with the random token in the URL; changes are
@@ -25,6 +26,7 @@ import (
 
 	"github.com/reikop/revia/installer/usb-tool/bundle"
 	"github.com/reikop/revia/installer/usb-tool/drives"
+	"github.com/reikop/revia/installer/usb-tool/firmware"
 	"github.com/reikop/revia/installer/usb-tool/job"
 	"github.com/reikop/revia/installer/usb-tool/release"
 )
@@ -63,8 +65,9 @@ type Job struct {
 type latest struct {
 	Version   string `json:"version,omitempty"`
 	HasBundle bool   `json:"hasBundle"`
-	Error     string `json:"error,omitempty"`
-	Checking  bool   `json:"checking"`
+
+	Error    string `json:"error,omitempty"`
+	Checking bool   `json:"checking"`
 }
 
 type driveState struct {
@@ -332,13 +335,14 @@ func (s *Server) state(w http.ResponseWriter, r *http.Request) {
 	s.ping()
 	list, err := s.cachedList()
 	out := struct {
-		Version string       `json:"version"`
-		Update  string       `json:"update,omitempty"`
-		Latest  latest       `json:"latest"`
-		Drives  []driveState `json:"drives"`
-		Error   string       `json:"error,omitempty"`
-		Job     *Job         `json:"job,omitempty"`
-	}{Version: s.opt.Version, Update: s.opt.Update, Drives: []driveState{}}
+		Version  string            `json:"version"`
+		Update   string            `json:"update,omitempty"`
+		Latest   latest            `json:"latest"`
+		Firmware []firmware.Option `json:"firmware"`
+		Drives   []driveState      `json:"drives"`
+		Error    string            `json:"error,omitempty"`
+		Job      *Job              `json:"job,omitempty"`
+	}{Version: s.opt.Version, Update: s.opt.Update, Firmware: firmware.Options(), Drives: []driveState{}}
 	if err != nil {
 		out.Error = err.Error()
 	}
@@ -370,6 +374,8 @@ type request struct {
 	Size    int64  `json:"size"`
 	Confirm string `json:"confirm"`
 	Deep    bool   `json:"deep"`
+	Model   string `json:"model"`
+	Mount   string `json:"mount"`
 }
 
 func (s *Server) action(w http.ResponseWriter, r *http.Request) {
@@ -385,6 +391,8 @@ func (s *Server) action(w http.ResponseWriter, r *http.Request) {
 		run = func(j *Job, d drives.Drive) error { return s.check(j, d, req.Deep) }
 	case "write":
 		run = s.write
+	case "firmware":
+		run = func(j *Job, d drives.Drive) error { return s.writeFirmware(j, d, req) }
 	case "format":
 		if req.Confirm != display.Text("포맷", "FORMAT") {
 			reply(w, nil, fmt.Errorf("%s", display.Text("확인 문구가 맞지 않습니다", "Confirmation does not match")))
@@ -518,6 +526,29 @@ func (s *Server) write(j *Job, d drives.Drive) error {
 		return err
 	}
 	j.add(fmt.Sprintf(display.Text("완료: USB에 버전 %s 파일을 넣었습니다. [꺼내기]를 누른 뒤 차에 꽂으세요.", "Version %s written. Select Eject before plugging into the car."), m.Release))
+	return nil
+}
+
+func (s *Server) writeFirmware(j *Job, d drives.Drive, req request) error {
+	if req.Confirm != display.Text("쓰기", "WRITE") {
+		return fmt.Errorf("%s", display.Text("확인 문구가 맞지 않습니다", "Confirmation does not match"))
+	}
+	if req.Size <= 0 || req.Size != d.Size || req.Mount == "" || req.Mount != d.Mount {
+		return fmt.Errorf("%s", display.Text("저장 장치가 바뀌었습니다. 다시 선택하세요.", "Storage device changed. Select it again."))
+	}
+	v, err := firmware.Select(req.Model)
+	if err != nil {
+		return err
+	}
+	j.add(display.Text("선택한 내비 · ", "Selected head unit · ") + req.Model + " · " + v.Asset)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Hour)
+	defer cancel()
+	task := firmware.CardJob{Latest: s.opt.Latest, Find: s.find, Cache: s.opt.Cache, Log: j.add, Progress: j.set}
+	if err = task.Run(ctx, d, v, ""); err != nil {
+		return err
+	}
+	j.set(1, display.Text("확인 완료", "Verified"))
+	j.add(fmt.Sprintf(display.Text("%s 최초 설치 SD카드가 준비됐습니다. [꺼내기]를 누르세요.", "First-install SD card ready for %s. Select Eject."), req.Model))
 	return nil
 }
 

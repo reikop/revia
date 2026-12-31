@@ -274,3 +274,15 @@ footer small{margin-right:auto}
  .matrix-help::before{content:"↔  표 안에서 좌우로 밀어 보세요.";display:block;width:100%;color:var(--a)}
  :lang(en) .matrix-help::before{content:"↔  Swipe across the table to see more."}
 }
+
+/* Installation routes by vehicle */
+#routes h2{margin:10px 0 14px}
+#routes>p{max-width:860px;color:var(--muted)}
+.routeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin:28px 0 10px}
+.routeCard{border:1px solid #2b4562;background:#081323;border-radius:12px;padding:20px 22px}
+.routeCard h3{margin:0 0 10px;font-size:clamp(18px,2vw,22px)}
+.routeCard p{font-size:15px;margin:0 0 10px}
+.routeCard a{display:inline-block;color:var(--a);font-weight:600;margin:4px 18px 0 0}
+.routeSteps{margin:10px 0 12px;padding-left:1.3em;color:var(--muted);font-size:14px}
+.routeSteps li{padding:3px 0}
+@media(max-width:760px){.routeGrid{grid-template-columns:1fr}.routeCard{padding:16px}}

@@ -12,7 +12,8 @@ STUBS = {
     'android/content/Context.java': '''package android.content;
 public class Context {
  public Context getApplicationContext(){return this;}
- public SharedPreferences getSharedPreferences(String name,int mode){return null;}
+ public final SharedPreferences preferences=new SharedPreferences();
+ public SharedPreferences getSharedPreferences(String name,int mode){return preferences;}
  public Context getAssets(){return this;}
  public static boolean missing,corrupt;
  public static int attempts,streams;
@@ -29,7 +30,14 @@ public class Context {
   };
  }
 }''',
-    'android/content/SharedPreferences.java': 'package android.content; public interface SharedPreferences {}',
+    'android/content/SharedPreferences.java': '''package android.content; public class SharedPreferences {
+ public String saved="";
+ public String getString(String key,String fallback){return saved;}
+ public SharedPreferences edit(){return this;}
+ public SharedPreferences putString(String key,String value){saved=value;return this;}
+ public boolean commit(){return true;}
+}''',
+    'android/os/Build.java': 'package android.os; public class Build {public static String PRODUCT="jsn_kr";}',
     'android/graphics/Bitmap.java': '''package android.graphics;
 public class Bitmap {
  public static int decoded;
@@ -52,6 +60,11 @@ public class BitmapFactory {
 }''',
     'android/graphics/Typeface.java': '''package android.graphics;
 public class Typeface {
+ public static final Typeface DEFAULT=new Typeface(),DEFAULT_BOLD=new Typeface();
+ public static Typeface createFromAsset(android.content.Context c,String path){
+  assert path.startsWith("fonts/")&&new java.io.File(System.getProperty("assets"),path).isFile();
+  return new Typeface();
+ }
  public static boolean fail;public static int reads;
  public static Typeface createFromFile(String path){
   reads++;if(fail)throw new RuntimeException("unreadable");return new Typeface();
@@ -73,9 +86,10 @@ import android.graphics.Typeface;
 import io.reikop.revia.i18n.UiText;
 import java.nio.file.*;
 import java.util.concurrent.*;
+class ThemedPaint {static Typeface normal,bold;}
 class SettingsPanel {
  static final int FONT_ROWS=5;
- static class State {FontManager.Snapshot fonts;int fontPick=-1,fontTop;boolean fontBusy;}
+ static class State {FontManager.Snapshot fonts;int fontPick=-1,fontTop;boolean fontBusy,localFonts;}
 }
 class Toast {
  static final int LENGTH_SHORT=0;
@@ -157,6 +171,14 @@ public class PreviewHarness {
   releaseFontPreview();
   for(FontManager.Entry e:s.entries)assert e.regular==null&&e.bold==null&&e.image==null;
   assert queue.isEmpty()&&!fontLoading;
+  android.os.Build.PRODUCT="koecn";
+  assert DashboardFonts.local();
+  assert DashboardFonts.scan(activity).current==0;
+  DashboardFonts.select(activity,BundledFonts.FONTS[0],true);
+  assert DashboardFonts.scan(activity).current==1&&ThemedPaint.normal!=null&&ThemedPaint.bold!=null;
+  assert DashboardFonts.load(activity)==ThemedPaint.normal;
+  DashboardFonts.select(activity,null,true);
+  assert ThemedPaint.normal==null&&ThemedPaint.bold==null&&DashboardFonts.scan(activity).current==0;
  }
  public static void main(String[] args)throws Exception{new PreviewHarness().check();}
 }'''
@@ -177,7 +199,8 @@ class FontPreviewTests(unittest.TestCase):
                    'SystemFontsTest.java': 'package io.reikop.revia.vehicle;\n' + fixtures + '}',
                    'PreviewHarness.java': HARNESS.replace('// PICKER', picker)}
         with tempfile.TemporaryDirectory() as tmp:
-            files = [VEHICLE / 'FontFile.java', VEHICLE / 'BundledFonts.java', VEHICLE.parent / 'i18n/UiText.java']
+            files = [VEHICLE / 'FontFile.java', VEHICLE / 'BundledFonts.java', VEHICLE / 'DashboardFonts.java',
+                     VEHICLE.parent / 'i18n/UiText.java']
             for name, source in sources.items():
                 path = Path(tmp) / name
                 path.parent.mkdir(parents=True, exist_ok=True)

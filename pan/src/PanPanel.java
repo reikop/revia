@@ -1,3 +1,5 @@
+// REVIA © 2026 reikop — https://github.com/reikop/revia
+// Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 package io.reikop.revia.dashboard;
 
 import static io.reikop.revia.i18n.UiText.t;
@@ -84,7 +86,50 @@ public final class PanPanel extends Activity implements Runnable {
     }
     public void run(){draw();ui.postDelayed(this,750);}
 
-    private void openPatch(){handoff=true;startActivity(new Intent(this,BtPatchScreen.class));}
+    private void openPatch(){
+        if(VehicleProduct.lg(Build.PRODUCT)){draw();return;}
+        handoff=true;startActivity(new Intent(this,BtPatchScreen.class));
+    }
+    private static boolean updating(){return Ota.busy()||Ota.state==Ota.State.FETCH;}
+    private void confirmLgPan(final boolean enable){
+        if(updating())return;
+        AlertDialog dialog=new AlertDialog.Builder(this)
+            .setTitle(t(enable?"LG PAN 켜기":"LG PAN 복원"))
+            .setMessage(enable?t("정차 후 순정 블루투스의 PAN 서비스만 켭니다. 휴대폰 연결과 인터넷은 따로 확인합니다."):
+                    t("PAN을 기본 설정으로 돌립니다. 휴대폰 인터넷 연결이 끊길 수 있습니다. 페어링은 유지됩니다."))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(android.R.string.ok,new DialogInterface.OnClickListener(){
+                public void onClick(DialogInterface dialog,int which){
+                    if(updating()||isFinishing())return;
+                    boolean ok=LgPan.change(PanPanel.this,enable);
+                    if(ok&&enable)Wake.ensure(PanPanel.this);
+                    if(ok&&!enable)stopService(new Intent(PanPanel.this,AutoPan.class));
+                    Toast.makeText(PanPanel.this,!ok?t("PAN 설정을 확인할 수 없습니다."):
+                            enable?t("PAN 서비스 켜짐 · 휴대폰 연결을 확인하세요."):t("PAN 기본 설정을 복원했습니다."),
+                            Toast.LENGTH_LONG).show();
+                    draw();
+                }
+            }).create();
+        dialog.show();
+        dialog.getButton(DialogInterface.BUTTON_POSITIVE).setFilterTouchesWhenObscured(true);
+    }
+    private void lgUnavailable(LgPan.State state){
+        PhoneFace f=face;
+        boolean offer=state==LgPan.State.OFFER,restore=state==LgPan.State.OWNED;
+        f.headline=t("LG 블루투스 인터넷 공유");
+        f.detail=offer?t("순정 PAN 서비스가 꺼져 있습니다."):
+            state==LgPan.State.NO_PERMISSION?t("내비에서 PAN 설정 변경 권한을 허용하지 않았습니다."):
+            t("순정 PAN 서비스를 사용할 수 없습니다.");
+        f.caption=t("인터넷 공유");f.value="OFF";f.sub="PAN";f.level=0;f.busy=false;
+        f.accent=f.detailColor=OtaFace.AMBER;f.warn=true;
+        f.rows[0].set(t("블루투스 인터넷 공유"),t("꺼짐"),OtaFace.AMBER,0);f.count=1;
+        f.note=t("LG 차량 신호와 GPS 계기판은 PAN 없이 사용할 수 있습니다.");
+        List<String> labels=new ArrayList<String>();
+        if(!last.isEmpty())labels.add("기기 선택 해제"+(updating()?"~":""));
+        labels.add("목록 다시 확인");
+        if(offer||restore)labels.add((offer?"*LG PAN 켜기":"LG PAN 복원")+(updating()?"~":""));
+        showActions(labels.toArray(new String[labels.size()]));
+    }
     private static boolean on(BluetoothAdapter a){try{return a!=null&&a.isEnabled();}catch(RuntimeException e){return false;}}
     /** The patch has this screen's attention while it runs and while internet sharing is off. */
     private boolean patchNeeded(BluetoothAdapter adapter){
@@ -93,6 +138,8 @@ public final class PanPanel extends Activity implements Runnable {
     }
     /** The 블루투스 패치 row: its value and colour, and whether it opens the patch screen. */
     private PhoneFace.Row patchRow(PhoneFace.Row r,BluetoothAdapter adapter){
+        if(VehicleProduct.lg(Build.PRODUCT))
+            return r.set(t("LG PAN 서비스"),on(adapter)?t("켜짐"):t("꺼짐"),OtaFace.WHITE,0);
         BluetoothPatchStatus s;
         try{s=BluetoothPatchStatus.read(this);}catch(RuntimeException systemGone){return r.set(t("블루투스 패치"),t("확인 중"),OtaFace.ICE,0);}
         if(BluetoothPatchService.busy(this)){
@@ -115,7 +162,9 @@ public final class PanPanel extends Activity implements Runnable {
         try{adapter=BluetoothAdapter.getDefaultAdapter();}catch(RuntimeException ignored){}
         Arrays.fill(taps,null);
         PhoneFace f=face;
+        LgPan.State lg=VehicleProduct.lg(Build.PRODUCT)?LgPan.inspect(this):null;
         boolean need=patchNeeded(adapter),busy=BluetoothPatchService.busy(this);
+        if(lg!=null&&need){lgUnavailable(lg);return;}
         Runnable patch=new Runnable(){public void run(){openPatch();}};
         String[] labels;
         if(!last.isEmpty()){
@@ -182,7 +231,14 @@ public final class PanPanel extends Activity implements Runnable {
             }
             labels=need?new String[]{DIAG,"목록 다시 확인","*"+(busy?"진행 상황 보기":"블루투스 패치")}:new String[]{DIAG,"*목록 다시 확인"};
         }
-        f.refresh();
+        if(lg==LgPan.State.OWNED){
+            labels=Arrays.copyOf(labels,labels.length+1);
+            labels[labels.length-1]="LG PAN 복원"+(updating()?"~":"");
+        }
+        showActions(labels);
+    }
+    private void showActions(String[] labels){
+        face.refresh();
         String key=Arrays.toString(labels);
         if(!key.equals(buttons)){buttons=key;actions(labels);}
     }
@@ -229,6 +285,8 @@ public final class PanPanel extends Activity implements Runnable {
     private void act(String label){
         boolean pause=Ota.busy()||Ota.state==Ota.State.FETCH;
         if(label.equals(DIAG)){handoff=true;startActivity(new Intent(this,DiagScreen.class));}
+        else if(label.equals("LG PAN 켜기"))confirmLgPan(true);
+        else if(label.equals("LG PAN 복원"))confirmLgPan(false);
         else if(label.equals("블루투스 패치")||label.equals("진행 상황 보기"))openPatch();
         else if(label.equals("목록 다시 확인"))draw();
         else if(label.equals("기기 선택 해제")){if(!pause&&Wake.disable(this))draw();}

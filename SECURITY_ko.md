@@ -54,6 +54,7 @@ REVIA (`io.reikop.revia.dashboard`)
 |---|---|
 | `INTERNET` | REVIA와 앱 업데이트 |
 | `BLUETOOTH`, `BLUETOOTH_ADMIN` | 페어링한 기기 조회와 선택한 PAN 연결·재시도 |
+| `CHANGE_COMPONENT_ENABLED_STATE` | API 17에서 Android가 부여 여부를 결정하는 선택적 시스템 권한입니다. 다른 앱의 구성 요소 상태도 바꿀 수 있는 권한입니다. REVIA에서는 호환 LG 기기의 순정 블루투스 PAN 서비스에만 사용하며 내비 화면에서 직접 확인해야 합니다. 명시적으로 변경된 상태는 보존하고 REVIA가 켠 경우에만 복원을 제공합니다. |
 | `INSTALL_PACKAGES` | 시동이 켜진 상태에서 내비의 설치를 누른 경우 검증한 계기판·내 앱 업데이트 |
 | `RECORD_AUDIO` | 카세트나 레트로오디오가 화면에 보일 때 선택한 음악 세션의 파형과 주파수 값을 받는 데 Android가 요구하는 권한입니다. 마이크를 열거나 소리를 저장·전송하지 않습니다. |
 | `ACCESS_FINE_LOCATION` | 택시 지역 요금, 서킷 랩 타이머, 주야간, 공통 GPS 계기판 |

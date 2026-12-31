@@ -17,7 +17,7 @@ Choose one installer for your PC or phone. Both apps are bundled. In-car validat
 
 ### First time installing?
 
-Before connecting the USB cable, enable USB debugging on the head unit. For the Korean Veloster N menu layout, open **Settings → SW Info/Update → Engineering Mode → Diagnosis → Factory Test**. On compatible Mobis units with My Apps installed, use **My Apps → USB debugging → ON**. ADB access from the normal [Sorento UM LG menus](docs/ENGINEERING.md#sorento) remains unconfirmed.
+Before connecting the USB cable, enable USB debugging on the head unit. For the Korean Veloster N menu layout, open **Settings → SW Info/Update → Engineering Mode → Diagnosis → Factory Test**. On compatible Mobis units with My Apps installed, use **My Apps → USB debugging → ON**. **All 61 Korean LG `koecn` models (including The New Sorento UM)** use the [Korean LG minimal firmware update guide](docs/LG_FIRMWARE.md) when the normal menu cannot enable ADB. Do not apply it to Premium P5 or Mobis units. [Installation routes by vehicle](docs/SUPPORT.md#english) · [LG head-unit investigation](docs/ENGINEERING.md#sorento)
 
 [Engineering mode by model](docs/ENGINEERING.md) · [Veloster N tap diagram and SEND sequence](https://reikop.github.io/revia/?lang=en#engineering) · [Connection checks and removal](INSTALL.md#english)
 
@@ -27,7 +27,7 @@ Before connecting the USB cable, enable USB debugging on the head unit. For the 
 
 ## Supported vehicles
 
-[Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [Signal support by model](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
+[Search by vehicle or model](https://reikop.github.io/revia/?lang=en#support) · [Supported vehicles and installation routes](docs/SUPPORT.md#english) · [Signal support by model](docs/GEN5_MODELS.md) · [How detection works](docs/GPS.md#english)
 
 The current source identifies **110 Korean Gen5 head units across 30 vehicle families**. For 89 of these models the app has at least one linked signal. Signals vary by head unit even within a single family. Check the exact model under **Settings → SW Info/Update**.
 
@@ -139,7 +139,7 @@ While parked, open **Vehicle data → Test signals** on compatible D-Audio Plus 
 
 ![Tucson TL signal details with synthetic data](docs/images/gen5-details-en.png)
 
-**[61 Korean LG head units](docs/compatibility/koecn.md#english)** have reviewed signal paths. Recent additions include four K7 Hybrid units and 25 Standard units across the K3, K5, Niro, Ray, Morning, Mohave, Stonic, Sportage and Carnival. The LG screen reads speed, ignition and gear selector signals. Battery SOC is a raw sensor code. Traction battery charge remains unconfirmed. Leave export C7 profiles unselected on Korean LG units. In-car reception is unverified.
+**[61 Korean LG head units](docs/compatibility/koecn.md#english)** have reviewed signal paths. Recent additions include four K7 Hybrid units and 25 Standard units across the K3, K5, Niro, Ray, Morning, Mohave, Stonic, Sportage and Carnival. The LG screen reads speed, ignition and gear selector signals. Battery SOC is a raw sensor code. Traction battery charge remains unconfirmed. Leave export C7 profiles unselected on Korean LG units. In-car reception is unverified. Sixteen model-specific minimal `upgrade.lgk` images and the installation procedure are documented in the [Korean LG minimal firmware update guide](docs/LG_FIRMWARE.md).
 
 Drive measurements continue with fresh signals while only the floating window is visible. This release also improves Korean and English in the phone web app and installers. [Usage statistics](docs/USAGE.md) are off by default and can be enabled or disabled in Settings.
 
@@ -250,6 +250,6 @@ My Apps screenshots come from an emulator. Playback effects and brightness contr
 
 **REVIA © 2026 reikop — https://github.com/reikop/revia**
 
-REVIA is free for personal use, and you may change it privately for your own car. Selling it, installing it for payment and redistributing original or changed copies are not permitted. See the [license](LICENSE) for the full terms.
+[PolyForm Strict License 1.0.0](LICENSE) · [Additional permission for private changes](ADDITIONAL_PERMISSION.md)
 
 Read the notices offline under **Settings → About → Licenses** or **My Apps → Help → Licenses**. Versions published earlier under GPLv3 or MIT keep those terms. Map data, fonts and logos have [separate terms](NOTICE.md). REVIA is independent of Hyundai and Kia.

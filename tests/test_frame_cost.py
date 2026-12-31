@@ -31,7 +31,7 @@ PAINT = '''public class Paint {
  public Paint(){}public Paint(int f){}
  public void setTextAlign(Align a){}public void setStrokeCap(Cap c){cap=c;}public void setStrokeJoin(Join j){join=j;}
  public void setAntiAlias(boolean b){}public void setFilterBitmap(boolean b){}public void setAlpha(int a){color=(color&0xffffff)|(a<<24);}
- public int getColor(){return color;}public void setColor(int c){color=c;}public void setTextSize(float s){size=s;}public void setTypeface(Typeface t){type=t;}
+ public int getColor(){return color;}public void setColor(int c){color=c;}public void setTextSize(float s){size=s;}public Typeface setTypeface(Typeface t){Typeface old=type;type=t;return old;}
  public void setColorFilter(ColorMatrixColorFilter f){}public void setShader(Shader s){}public void setStyle(Style s){style=s;}public void setStrokeWidth(float w){width=w;}
  public float ascent(){return -.8f*size;}public float descent(){return .2f*size;}
  public float measureText(String s){Canvas.measures++;float n=0;for(int i=0;i<s.length();i++)n+=s.charAt(i)>0x2e80?1:s.charAt(i)==' '?.3f:.56f;return n*size;}

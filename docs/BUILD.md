@@ -63,9 +63,34 @@ bash scripts/build_full_release.sh
 
 The last line prints the verified folder. The script compares both embedded APKs in all four installers with the signed USB bundle, verifies the phone and standalone GPS signatures and writes one checksum list for all seven downloads. The v1.0.0, v1.1.0, v1.2.0 and v1.3.0 full releases are signed locally on macOS and have no GitHub Actions build attestation. Publishing is separate.
 
+## 국내 LG 최소 펌웨어 배포 자산 · Korean LG minimal firmware release assets
+
+국내 LG `koecn` 61개 모델용 최소 펌웨어 16개는 저장소에 큰 이미지를 넣지 않고 릴리스 자산으로 배포합니다. 빌드한 USB 도구 ZIP과 검증한 이미지 16개를 준비하려면:
+
+```sh
+OUT=build/usb-tool-lg bash scripts/build_usb_tool.sh
+python3 scripts/package_lg_firmware.py --from-build --tools build/usb-tool-lg \
+  --out build/lg-release --sums build/lg-release/SHA256SUMS.txt
+```
+
+이미지에 들어가는 setuid root 도우미는 다음처럼 빌드합니다.
+
+```sh
+bash scripts/build_reviasu.sh
+```
+
+`scripts/package_lg_firmware.py`는 16개 이미지의 크기와 SHA-256을 확인하고 `revia-lg-<패키지>-upgrade.lgk`로 복사하며, 도구 ZIP도 같은 디렉터리에 넣습니다. 다른 빌드 환경에서는 `--source <패키지번호>=/path/to/upgrade.lgk`를 반복해 16개를 지정합니다. 도구 ZIP도 같은 릴리스에 올리고 체크섬 목록에 포함하세요. 모델별 파일명·SHA-256·대상 차종과 설치 절차는 [국내 LG 최소 펌웨어 업데이트](LG_FIRMWARE.md)에 정리합니다.
+
+Build the setuid helper with `bash scripts/build_reviasu.sh`; its source is in `installer/reviasu/`.
+The 16 Korean LG minimal firmware images are release assets, not committed binaries. The staging script verifies every exact image size/SHA-256 value before copying, adds the USB tool ZIPs and writes `SHA256SUMS.txt`. Publish all 16 images, both USB tool ZIPs, the installers and the OTA files together in the same release. The model-to-image table and procedure are in the [Korean LG firmware guide](LG_FIRMWARE.md).
+
+최초 설치 이미지를 변경하지 않는 앱 릴리스에서는 이미지를 다시 올릴 필요가 없습니다. 도구는 최신 릴리스에 선택한 이미지가 없을 때 이전 정식 릴리스를 검색합니다. 도구에 등록된 이미지의 해시와 같아야 합니다. 수동 다운로드 링크는 실제 이미지가 올라간 태그를 사용하세요. USB 도구의 모델명은 `docs/vehicles.json`에서 `python3 scripts/vehicle_list.py`로 갱신합니다.
+
+App-only releases can omit unchanged first-install images. The tool checks earlier published releases for the selected file if it is absent from the latest release. Only images matching the built-in digest are accepted. Pin manual links to the tag containing the images.
+
 ## 빌드한 소스 · Source for a build
 
-실행 파일과 동일한 커밋의 소스를 사용하세요. 릴리즈 본문에 해당 커밋의 소스 ZIP과 빌드 안내를 함께 게시합니다. [라이선스](../LICENSE)와 [외부 자료](../NOTICE.md)의 개별 조건도 확인하세요. 소스 ZIP에는 아래 Java 라이브러리의 빌드된 JAR 파일이 들어갑니다. 라이브러리의 원본 소스도 같은 버전으로 보존해 제공해야 합니다.
+실행 파일과 동일한 커밋의 소스를 사용하세요. 릴리즈 본문에 해당 커밋의 소스 ZIP과 빌드 안내를 함께 게시합니다. [라이선스](../LICENSE), [개인 수정 허용 고지](../ADDITIONAL_PERMISSION.md)와 [외부 자료](../NOTICE.md)의 개별 조건도 확인하세요. 소스 ZIP에는 아래 Java 라이브러리의 빌드된 JAR 파일이 들어갑니다. 라이브러리의 원본 소스도 같은 버전으로 보존해 제공해야 합니다.
 
 Use the source ZIP linked with the binary for the exact revision. The APK build uses the pinned Java libraries below. These links point to their matching Maven source archives.
 
@@ -74,4 +99,4 @@ Use the source ZIP linked with the binary for the exact revision. The APK build 
 - [failureaccess 1.0.1](https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1-sources.jar)
 - [Native HTTPS helper source versions, URLs and notices](../third_party/vnnet/THIRD_PARTY_NOTICES.txt)
 
-The [license](../LICENSE) does not permit redistribution. Before publishing an official APK, check the rights and source materials for each dependency and each asset. A source-only publication does not verify the suitability of the combined binary for distribution.
+The [additional permission for private changes](../ADDITIONAL_PERMISSION.md) supplements the [PolyForm Strict License](../LICENSE). Neither permits redistribution. Before publishing an official APK, check the rights and source materials for each dependency and each asset. A source-only publication does not verify the suitability of the combined binary for distribution.

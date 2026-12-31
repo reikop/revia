@@ -21,7 +21,7 @@ final class VehicleDataClient implements Runnable {
     private final Context context;
     private final Handler handler=new Handler();
     private volatile boolean active,ignition;
-    private boolean webViewer,updateScreen,lgScreen,trialScreen;
+    private boolean webViewer,updateScreen,lgScreen,trialScreen,lgPhone;
     private LgCarInfo lg;
     static String profileKey(){return "gen5.profile."+android.os.Build.PRODUCT;}
     static String speedKey(){return "gen5.speed."+android.os.Build.PRODUCT;}
@@ -51,6 +51,12 @@ final class VehicleDataClient implements Runnable {
     synchronized LgCarInfo lgScreen(boolean visible){
         lgScreen=visible;
         if(visible)start();else stop();
+        return lg;
+    }
+    synchronized LgCarInfo phonePower(boolean needed,boolean local){
+        if(!VehicleProduct.lg(android.os.Build.PRODUCT))return null;
+        lgPhone=needed;
+        if(needed)start();else if(!local)stop();
         return lg;
     }
     synchronized void lgDisconnected(){
@@ -235,7 +241,7 @@ final class VehicleDataClient implements Runnable {
         }
     }
     synchronized void stop(){
-        if(!active||webViewer||updateScreen||lgScreen||trialScreen)return;active=false;feedback=null;generation++;handler.removeCallbacks(this);
+        if(!active||webViewer||updateScreen||lgScreen||trialScreen||lgPhone)return;active=false;feedback=null;generation++;handler.removeCallbacks(this);
         if(lg!=null){lg.stop();lg=null;lgDisconnected();return;}
         if(hscan!=null){hscan.stop();hscan=null;}
         releaseNmode();releaseVehicle();releasePower();releaseRear();releaseVideo();retryMs=2000;

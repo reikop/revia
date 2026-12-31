@@ -31,7 +31,9 @@ final class LgCarInfo {
     private boolean reported,extraReported;
     boolean responding,metric;
     volatile boolean additional;
-    int ignition=-1,illumination=-1,reverse=-1,accessory=-1;
+    volatile int ignition=-1;
+    private volatile long ignitionAt=-1;
+    int illumination=-1,reverse=-1,accessory=-1;
     private int speed=-1;
     private final int[] flags=new int[18];
     private long speedAt,periodicAt=-1,lastFlags=-1;
@@ -58,6 +60,12 @@ final class LgCarInfo {
     int rawSpeed(){
         return SystemClock.elapsedRealtime()-speedAt<Telemetry.LG_SPEED_MS?speed:-1;
     }
+    // CarIF snapshots are polled every five seconds. An ACC or lighting event
+    // must never extend a previous ignition reading across a lost connection.
+    int currentIgnition(long now){
+        long at=ignitionAt;
+        return !closed&&at>=0&&now>=at&&now-at<11000?ignition:-1;
+    }
     boolean periodicFresh(){
         return periodicAt>=0&&SystemClock.elapsedRealtime()-periodicAt<Telemetry.LG_SPEED_MS;
     }
@@ -79,6 +87,7 @@ final class LgCarInfo {
         }});
     }
     private void clear(){
+        ignitionAt=-1;
         speed=illumination=reverse=ignition=-1;
         lastFlags=periodicAt=-1;
         java.util.Arrays.fill(flags,-1);
@@ -119,6 +128,7 @@ final class LgCarInfo {
                 }
                 for(int key:KEYS)flags[key]=state.charAt(key-2)-'0';
                 update(at);
+                ignitionAt=at;
             }});
         }catch(RuntimeException e){unavailable(e);}
         catch(LinkageError e){unavailable(e);}
@@ -144,6 +154,7 @@ final class LgCarInfo {
         int bits=(first<<8)|second;
         for(int key:KEYS)flags[key]=(bits>>(17-key))&1;
         update(at);
+        ignitionAt=at;
         if(ignition!=1)return false;
         readings.pwm(pwm,at);
         if(!handover)sample(value,at);
@@ -166,7 +177,10 @@ final class LgCarInfo {
                 }
             }else if(value==0||value==1){
                 if(key==ACC)accessory=value;
-                else if(at>=lastFlags){flags[key]=value;update(at);}
+                else if(at>=lastFlags){
+                    flags[key]=value;update(at);
+                    if(key==IGN)ignitionAt=at;
+                }
             }
         }});
     }

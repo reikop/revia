@@ -1,6 +1,6 @@
 # 국내 5세대 엔지니어링 모드 · Engineering mode in Korea
 
-[모델별 조사 결과 / All 110 models](GEN5_MODELS.md) · [차종 검색 / Find your model](https://reikop.github.io/revia/#support) · [설치 안내 / Installation](../INSTALL.md)
+[모델별 조사 결과 / All 110 models](GEN5_MODELS.md) · [차종 검색 / Find your model](https://reikop.github.io/revia/#support) · [지원 차량과 설치 경로 / Supported vehicles](../SUPPORT.md) · [설치 안내 / Installation](../INSTALL.md)
 
 **국내 더 뉴 쏘렌토 UM**의 순정 일반형·UVO 앱에서 [딜러 키패드 요청과 ADB 메뉴](#sorento)를 확인했습니다. 벨로스터 N의 조작으로는 이 두 앱에서 엔지니어링 모드가 열리지 않습니다. 일반 운전자가 처음부터 USB 디버깅을 켤 수 있는 절차는 아직 확인하지 못했습니다.
 
@@ -43,7 +43,9 @@
 
 정식 절차로 USB 연결이 허용된 경우 PC의 [Android 플랫폼 도구](https://developer.android.com/tools/adb?hl=ko)에서 `adb devices -l`로 상태를 확인하세요. 내비가 `device`로 표시돼야 ADB가 연결된 상태입니다. `unauthorized`는 내비에서 해당 PC를 승인해야 하는 상태이며 `offline`은 아직 통신할 수 없는 상태입니다. USB 충전이나 화면의 선택 표시만으로는 연결을 확인할 수 없습니다.
 
-[국내 쏘렌토 LG 신호 범위](compatibility/koecn.md#sorento) · [설치 조건](../INSTALL.md)
+**설치 경로:** 일반 메뉴로 ADB를 열 수 없는 양산 국내 LG 내비 61개 모델에는 [국내 LG 내비 최소 펌웨어 업데이트 안내](LG_FIRMWARE.md)를 사용합니다. 16개 배포본·두 코드 세대 전수 조사에서 정상 메뉴 ADB 경로는 확인되지 않았고, 같은 최소 `upgrade.lgk` SD 방식이 적용 가능했습니다. 모델별 최소 이미지 16개를 생성·검증했으며, 실차 확인 전까지 다른 모델용 이미지를 혼용하지 않습니다. [지원 차량과 설치 경로](SUPPORT.md)
+
+[국내 쏘렌토 LG 신호 범위](compatibility/koecn.md#sorento) · [국내 LG 최소 펌웨어](LG_FIRMWARE.md) · [지원 차량과 설치 경로](SUPPORT.md)
 
 The two Korean Sorento UM packages have identical Settings layouts and executable code. The Veloster N sequence produces no request here. The reviewed production configuration also stops the basic engineering launch even if its audio checks pass.
 
@@ -53,14 +55,14 @@ The two Korean Sorento UM packages have identical Settings layouts and executabl
 
 ### LG
 
-배포 목록에서 아래 25개 모델은 해당 쏘렌토 사양과 **같은 LG 시스템 파일**을 가리킵니다. 차량에 실제로 설치된 설정 앱과 옵션, 해당 모델의 진입 성공 여부는 미확인입니다. 이 목록만으로 차량 신호나 설치 지원을 추가하지 않습니다.
+배포 목록에서 아래 25개 모델은 해당 쏘렌토 사양과 **같은 LG 시스템 파일**을 가리킵니다. 쏘렌토 UM 2개 공용 패키지(일반형 8개, UVO 21개)에는 29개 모델이 포함됩니다. 나머지 32개 모델은 14개 별도 패키지이며, 61개 전체 배포본 조사에서도 두 코드 세대 모두 정상 메뉴 ADB 경로가 확인되지 않았습니다. 차량에 실제로 설치된 설정 앱과 옵션, 해당 모델의 실차 업데이트 수락 여부는 별도 확인 전까지 미확인입니다. 모델별 최소 이미지 16개는 [국내 LG 최소 펌웨어 안내](LG_FIRMWARE.md)에 정리했습니다.
 
 | 공통 배포본 / Shared download | 해당 차종 / Vehicle | 내비 모델명 앞부분 / Model prefix |
 | --- | --- | --- |
 | 일반형 · `S5ALN.KR` | K3, 니로, 레이, 모닝, 스토닉, 스포티지 | BDAS, DECH, TAMAS, TAMBS, JABS, YBBS, QLCS |
 | UVO · `S5ALC.KR` | K3, K5, 니로, 모닝, 모하비, 스토닉, 스포티지, 카니발 | BDAS, BDBS, JFCH, JFDS, DEAE, DEAP, DEBE, DECH, JACS, HMAS, HMBS, YBCS, QLCS, QLDS, QLES, QLFS, YPCS, YPDS |
 
-These 25 Korean units point to the same two LG downloads as the Sorento. The installed configuration, menu behaviour and vehicle data need separate evidence for each unit. Match the full model in the [catalogue](GEN5_MODELS.md).
+These 25 Korean units point to the same two LG downloads as the Sorento (29 models across the two shared packages). The other 32 models use 14 separate packages. The full 61-model package survey found no normal-menu ADB path in either of the two code generations. Installed configuration, option handling, in-car update acceptance and vehicle data still need separate evidence for each model. Match the full model in the [catalogue](GEN5_MODELS.md).
 
 ### Stinger
 
@@ -75,7 +77,9 @@ An external report confirms entry on one CKCS unit. It does not publish the firs
 
 두 차종 모두 인증창 진입 동작은 미확인입니다. 하단 버튼 수만으로 진입 방법을 판단할 수 없습니다.
 
-For Korean Premium Gen5, open **Home → Settings → General**, then **Software Information** on the K9 or **SW Info/Update** on the NEXO. The manuals establish the visible settings screens only.
+2026-12-31 · K9의 국내 P5 배포본 전체(152개 파일)를 검산했습니다. `.lgk` 항목은 없고 `AppUpgrade`, `mango-rootfs.tar`, `mango-rwdata.tar`, `HU/firmware/update.tar.gz` 등으로 구성됩니다. 152개 중 148개가 Teruten `TER` 꼬리로 덮여 있고, 꼬리는 5세대W TE2와 같은 메타데이터 계열이지만 본문 AES 키는 차량 키 파일(CredMan)에서 공급되어 배포본만으로는 해제하지 못했습니다. 패키지 구성은 LGE Mango 계열과 일치하나 내부 설정 앱과 메뉴 구성은 아직 확인하지 못했습니다. 기존 `.lgk` SD 업데이트 절차를 P5에 적용하지 않습니다. 넥쏘는 같은 배포 목록만 대조했습니다.
+
+For Korean Premium Gen5, open **Home → Settings → General**, then **Software Information** on the K9 or **SW Info/Update** on the NEXO. The manuals establish the visible settings screens only. The K9 P5 package was verified as 152 files; 148 carry a Teruten `TER` trailer of the same metadata family as Gen5W TE2, but the body AES key is supplied from the vehicle key file (CredMan) and is absent from the public package. The package layout matches LGE Mango, while the internal settings apps and menus remain unverified. Do not apply the `.lgk` SD update procedure to P5.
 
 ### STDGEN5
 

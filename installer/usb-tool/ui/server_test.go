@@ -11,11 +11,13 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/reikop/revia/installer/usb-tool/drives"
+	"github.com/reikop/revia/installer/usb-tool/firmware"
 	"github.com/reikop/revia/installer/usb-tool/internal/testbundle"
 	"github.com/reikop/revia/installer/usb-tool/job"
 	"github.com/reikop/revia/installer/usb-tool/release"
@@ -64,12 +66,15 @@ func newFixture(t *testing.T) *fixture {
 			defer resp.Body.Close()
 			var b struct {
 				Tag    string `json:"tag_name"`
-				Assets []struct{ Name, Browser_download_url string }
+				Assets []struct {
+					Name string `json:"name"`
+					URL  string `json:"browser_download_url"`
+				} `json:"assets"`
 			}
 			json.NewDecoder(resp.Body).Decode(&b)
 			r := &release.Release{Tag: b.Tag, Version: strings.TrimPrefix(b.Tag, "v"), Assets: map[string]string{}}
 			for _, a := range b.Assets {
-				r.Assets[a.Name] = a.Browser_download_url
+				r.Assets[a.Name] = a.URL
 			}
 			return r, nil
 		},
@@ -191,5 +196,108 @@ func TestWriteFlowAndState(t *testing.T) {
 	}
 	if j := f.wait(); !strings.Contains(j.Error, display.Text("찾지 못했습니다", "removed or changed")) {
 		t.Fatal(j.Error)
+	}
+}
+
+func TestFirmwareAction(t *testing.T) {
+	old := firmware.Supported
+	defer func() { firmware.Supported = old }()
+	data := []byte("fake-sorento-um-image")
+	sum := sha256.Sum256(data)
+	firmware.Supported = []firmware.Variant{{
+		Kind: "standard", Label: "test", Asset: "revia-sorento-um-standard-upgrade.lgk",
+		Bytes: int64(len(data)), SHA256: hex.EncodeToString(sum[:]), Models: "UMAS.S5ALN.KR",
+	}}
+	asset := data
+	var gh *httptest.Server
+	gh = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/latest":
+			fmt.Fprintf(w, `{"tag_name":"v1.16.0","assets":[{"name":"revia-sorento-um-standard-upgrade.lgk","browser_download_url":"%s/a"},{"name":"SHA256SUMS.txt","browser_download_url":"%s/s"}]}`, gh.URL, gh.URL)
+		case "/a":
+			w.Write(asset)
+		case "/s":
+			d := sha256.Sum256(asset)
+			fmt.Fprintf(w, "%s  revia-sorento-um-standard-upgrade.lgk\n", hex.EncodeToString(d[:]))
+		}
+	}))
+	defer gh.Close()
+	mount := t.TempDir()
+	oldLatest := release.API
+	release.API = gh.URL
+	defer func() { release.API = oldLatest }()
+	fs := New(Options{
+		Version: "test", Cache: t.TempDir(),
+		List: func() ([]drives.Drive, error) {
+			return []drives.Drive{{ID: "disk9", Mount: mount, FS: "FAT32", Scheme: "MBR", Partitions: 1, Size: 8 << 30, Free: 4 << 30}}, nil
+		},
+		Latest: func(ctx context.Context) (*release.Release, error) {
+			req, _ := http.NewRequestWithContext(ctx, "GET", gh.URL+"/latest", nil)
+			resp, err := http.DefaultClient.Do(req)
+			if err != nil {
+				return nil, err
+			}
+			defer resp.Body.Close()
+			var b struct {
+				Tag    string `json:"tag_name"`
+				Assets []struct {
+					Name string `json:"name"`
+					URL  string `json:"browser_download_url"`
+				} `json:"assets"`
+			}
+			json.NewDecoder(resp.Body).Decode(&b)
+			r := &release.Release{Tag: b.Tag, Version: strings.TrimPrefix(b.Tag, "v"), Assets: map[string]string{}}
+			for _, a := range b.Assets {
+				r.Assets[a.Name] = a.URL
+			}
+			return r, nil
+		},
+		Eject: func(drives.Drive) error { return nil },
+	})
+	h := fs.Handler("127.0.0.1:5555")
+	do := func(path, body string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest("POST", "http://127.0.0.1:5555"+path, strings.NewReader(body))
+		r.Host = "127.0.0.1:5555"
+		r.Header.Set("Content-Type", "application/json")
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w
+	}
+	path := "/" + fs.token + "/api/firmware"
+	card := fmt.Sprintf(`{"id":"disk9","size":8589934592,"mount":%q,"model":"UMAS.S5ALN.KR","confirm":"`, mount)
+	if w := do(path, card+`WRONG"}`); w.Code != 200 {
+		t.Fatal(w.Code)
+	}
+	for i := 0; i < 200; i++ {
+		fs.mu.Lock()
+		j := fs.job
+		done := j != nil && !j.Running
+		fs.mu.Unlock()
+		if done {
+			if j.Error == "" {
+				t.Fatal("wrong confirm accepted")
+			}
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	if w := do(path, card+display.Text("쓰기", "WRITE")+`"}`); w.Code != 200 {
+		t.Fatal(w.Code)
+	}
+	for i := 0; i < 400; i++ {
+		fs.mu.Lock()
+		j := fs.job
+		done := j != nil && !j.Running
+		fs.mu.Unlock()
+		if done {
+			if j.Error != "" {
+				t.Fatal(j.Error, j.Log)
+			}
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	if b, _ := os.ReadFile(filepath.Join(mount, "upgrade.lgk")); string(b) != string(data) {
+		t.Fatalf("not written: %q", b)
 	}
 }

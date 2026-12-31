@@ -64,6 +64,12 @@ public class FontPanePreview {
    if(state==3)check(c.texts.contains(UiText.t("이 글꼴을 열지 못했습니다"))&&c.texts.contains("Installed Font 4"),"second page and unusable preview");
    for(String t:c.texts){check(!t.contains("NaN")&&!t.contains("null"),"bad text: "+t);if(language.equals("en")&&!SAMPLE.contains(t))check(!t.matches(".*[가-힣].*"),"English: "+t);}
    c.write(args[0]+"/fonts-"+language+"-"+state+".png");rendered++;
+   if(state==1){
+    s.localFonts=true;
+    PreviewCanvas lg=new PreviewCanvas();new SettingsPanel().draw(lg,s,1000);
+    check(lg.texts.contains(UiText.t("기본 글꼴"))&&lg.texts.contains(UiText.t("계기판에만 적용")),"LG dashboard fonts");
+    check(!lg.texts.contains(UiText.t("재부팅"))&&!lg.texts.contains(UiText.t("루트 도구 없음")),"no system actions for local fonts");
+   }
   }
   check(SettingsPanel.revealCat(SettingsPanel.LANGUAGE,0)==0,"Language is visible without scrolling settings");
   for(String ui:new String[]{"ko","en"})for(String selection:SettingsPanel.LANGUAGE_CODES){

@@ -229,12 +229,12 @@ public final class SettingsPanel {
         /** 사운드: switches, voices and volumes (percent). */
         public boolean engineOn,beepOn,floatEngine,floatBeep,enginePack;public String packState="",packSize="";public int packPercent=-1;public int engine,yield,boost,engineVol=70,beep,beepVol=70,chimeKmh,chime,fxVol=70;public int[] modeTargets=new int[DriveModes.NAMES.length];public int modeNow=-1;
         /** 글꼴: the last scan (null before the first one ends), the row picked, the first row shown, and work in progress. */
-        public FontManager.Snapshot fonts;public int fontPick=-1,fontTop;public boolean fontBusy;
+        public FontManager.Snapshot fonts;public int fontPick=-1,fontTop;public boolean fontBusy,localFonts;
         /** 내비: the navigation's OSDs on the dashboard, and the turn card (both need the patched navigation). */
         public boolean naviOsd=true,naviTurn=true,naviMini=true,naviSafety=true;public int naviAlpha;public Bitmap naviSample;
         /** 내비 패치: state (NAVI_PATCH_STATES), version, the navigation's APK in use, the factory APK, and the install in
          *  progress (step: a UiText key; detail: an error) — set by VehicleDash from NaviPatchStatus / NaviPatchService. */
-        public int naviPatch=1,naviPatchVersion;public String naviPatchPath="",naviFactory="",naviStep="",naviDetail="";public boolean naviBusy,naviError;
+        public int naviPatch=1,naviPatchVersion;public String naviPatchPath="",naviFactory="",naviStep="",naviDetail="";public boolean naviBusy,naviError,naviUnavailable;
         /** 0..100 of the install in progress, -1 unknown. */
         public int naviPercent=-1;}
 
@@ -337,6 +337,12 @@ public final class SettingsPanel {
         fitted(c,UiText.t("순정 알림: 카메라는 계기판이 다시 그림 · 그 밖의 알림은 순정 그림"),PANE_L+4,fRow(5)+F_ROW_H/2+14,12,w,MUTED);
         // 내비 패치: needed for all of the above; made and installed on the car from its own factory navigation
         label(c,6,UiText.t("내비 패치"));
+        if(s.naviUnavailable){
+            fitted(c,UiText.t("호환되는 순정 내비와 설치 도구가 필요합니다."),F_CTRL_L,fRow(6)+F_ROW_H/2+5,14,PANE_R-F_CTRL_L,MUTED);
+            fitted(c,UiText.t("순정 내비 화면에서 길 안내를 확인하세요."),PANE_L+4,fRow(7)+F_ROW_H/2+5,14,w,MUTED);
+            naviPreview(c,s);
+            return;
+        }
         int st=Math.max(0,Math.min(NAVI_PATCH_STATES.length-1,s.naviPatch));
         String state=UiText.t(NAVI_PATCH_STATES[st])+((st==2||st==3)&&s.naviPatchVersion>0?" · v"+s.naviPatchVersion:"")
                 +(st==3&&naviPatchLatest>0?" → v"+naviPatchLatest:"");
@@ -519,8 +525,8 @@ public final class SettingsPanel {
         button(c,"▲",PANE_L,FB_T,58,FB_H,false,15);button(c,"▼",PANE_L+64,FB_T,58,FB_H,false,15);
         if(!up||!down){p.setColor(0x99040506);if(!up)c.drawRect(PANE_L,FB_T,PANE_L+58,FB_T+FB_H,p);if(!down)c.drawRect(PANE_L+64,FB_T,PANE_L+122,FB_T+FB_H,p);}
         button(c,UiText.t("새로고침"),PANE_L+128,FB_T,FL_R-PANE_L-128,FB_H,false,14);
-        fitted(c,UiText.t("순정 · 앱에 포함된 글꼴 · 내비에 설치된 글꼴"),PANE_L+2,FA_T+18,11,FL_R-PANE_L-4,MUTED);
-        fitted(c,UiText.t("적용하면 재부팅 뒤에 화면에 반영됩니다"),PANE_L+2,FA_T+36,11,FL_R-PANE_L-4,MUTED);
+        fitted(c,UiText.t(s.localFonts?"계기판에만 적용":"순정 · 앱에 포함된 글꼴 · 내비에 설치된 글꼴"),PANE_L+2,FA_T+18,11,FL_R-PANE_L-4,MUTED);
+        fitted(c,UiText.t(s.localFonts?"내비 기본 글꼴은 유지됩니다":"적용하면 재부팅 뒤에 화면에 반영됩니다"),PANE_L+2,FA_T+36,11,FL_R-PANE_L-4,MUTED);
         // Bundled samples are prepared offline. Only device fonts need live text.
         panel(c,FP_L,TOP+2,PANE_R-FP_L,FP_B-TOP-2,0xff0b0f12,LINE);
         text(c,UiText.t("미리보기"),FP_L+10,TOP+20,11,MUTED,true,Paint.Align.LEFT);
@@ -537,7 +543,7 @@ public final class SettingsPanel {
             float y=TOP+60,bw=PANE_R-FP_L-20;float[] sizes={26,21,16,16};
             for(int i=0;i<FONT_SAMPLE.length;i++){
                 boolean bold=i==1;Typeface tf=bold?(pick.bold!=null?pick.bold:pick.regular):pick.regular;
-                p.setStyle(Paint.Style.FILL);p.setColor(WHITE);p.setTypeface(tf);p.setFakeBoldText(bold&&pick.bold==null);p.setTextSize(sizes[i]);
+                p.setStyle(Paint.Style.FILL);p.setColor(WHITE);p.previewFace(tf);p.setFakeBoldText(bold&&pick.bold==null);p.setTextSize(sizes[i]);
                 float m=p.measureText(FONT_SAMPLE[i]);if(m>bw)p.setTextSize(sizes[i]*bw/m);
                 c.drawText(FONT_SAMPLE[i],FP_L+10,y,p);p.setFakeBoldText(false);y+=sizes[i]+22;
             }
@@ -550,11 +556,11 @@ public final class SettingsPanel {
             fitted(c,UiText.t("설정된 글꼴")+"  "+f.currentName,FP_L+10,FS_T+24,13,sw,WHITE);
             fitted(c,f.pending?UiText.t("재부팅하면 화면에 반영됩니다"):UiText.t("지금 화면의 글꼴과 같습니다"),FP_L+10,FS_T+48,12,sw,f.pending?0xffffc24a:MUTED);
             String space=f.free>=0?String.format(Locale.US,UiText.t("시스템 남은 공간")+" %.1f MB",f.free/1048576.0):"",tool=f.root?"":UiText.t("루트 도구 없음");
-            fitted(c,space+(space.length()>0&&tool.length()>0?"  ·  ":"")+tool,FP_L+10,FS_T+72,11,sw,f.root?MUTED:0xffffc24a);
+            if(!s.localFonts)fitted(c,space+(space.length()>0&&tool.length()>0?"  ·  ":"")+tool,FP_L+10,FS_T+72,11,sw,f.root?MUTED:0xffffc24a);
         }
         if(s.fontBusy)text(c,UiText.t("작업 중…"),PANE_R-10,FS_T+24,12,BLUE,true,Paint.Align.RIGHT);
         button(c,UiText.t("선택한 글꼴 적용"),FP_L,FA_T,FA_SPLIT-4-FP_L,FA_H,false,14);
-        button(c,UiText.t("재부팅"),FA_SPLIT+4,FA_T,PANE_R-FA_SPLIT-4,FA_H,f!=null&&f.pending,14);
+        button(c,UiText.t(s.localFonts?"기본 글꼴":"재부팅"),FA_SPLIT+4,FA_T,PANE_R-FA_SPLIT-4,FA_H,f!=null&&f.pending,14);
     }
     private void language(Canvas c,State s){
         text(c,"Language",PANE_L+16,TOP+34,24,WHITE,true,Paint.Align.LEFT);

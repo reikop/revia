@@ -2,7 +2,7 @@
 
 # REVIA USB 도구
 
-[USB 업데이트](../../docs/USB_UPDATE.md)용 USB 메모리를 준비하는 Windows·맥 프로그램입니다.
+[USB 업데이트](../../docs/USB_UPDATE.md)용 USB 메모리와 **국내 LG 내비 61개 모델용 최소 펌웨어 SD카드**를 준비하는 Windows·맥 프로그램입니다.
 
 ## 기능
 - 꽂힌 USB 메모리 목록 (내장 디스크는 나오지 않음)
@@ -10,7 +10,19 @@
 - 검사: FAT32·MBR·남은 공간·쓰기, 디스크 오류 검사
 - FAT32 포맷: `포맷`을 입력해야 진행됩니다. 256 GB보다 큰 디스크는 포맷하지 않습니다. Windows에서 32 GB보다 큰 USB는 32 GB만 씁니다.
 - 최신 버전 넣기: 서명·해시를 확인한 뒤에만 USB에 씁니다. USB의 다른 파일은 그대로 둡니다.
+- **LG 최초 설치 SD 만들기**에서는 61개 내비 모델 중 하나를 선택하면 해당하는 이미지 한 개만 받습니다. 앱 전용 릴리스가 나온 뒤에도 이전 정식 릴리스에서 해당 파일을 찾습니다. 도구에 등록한 크기와 SHA-256, 릴리스의 SHA-256을 대조합니다.
 - 꺼내기, 자동 업데이트(시작할 때 새 버전 확인)
+
+## 국내 LG 최초 설치 SD
+
+1. 원래 지도 카드는 따로 보관하고 별도 FAT32 SD카드를 USB 카드 리더에 넣습니다.
+2. 도구에서 카드를 선택하고 **최초 설치 SD 만들기**를 누릅니다.
+3. 차종명 또는 내비 모델명으로 검색합니다. 순정 **설정 → 일반 → SW 정보/업데이트**의 전체 모델명과 같은 행을 선택하고 확인합니다.
+4. **선택한 이미지로 만들기**를 누릅니다. 도구는 카드 루트의 `upgrade.lgk`만 교체합니다. 검증이 끝나면 **꺼내기**를 누릅니다.
+
+이미 받아 둔 파일은 배포 파일명을 유지한 채 Windows의 `REVIA-USB.exe` 또는 macOS의 `REVIA USB.app`과 같은 폴더에 두세요. 해당 모델의 파일이 있을 때는 크기와 SHA-256을 확인해 사용합니다. 잘못된 파일이면 쓰기를 중단합니다.
+
+지도 파일이 감지되면 SD 이미지 쓰기를 중단합니다. 별도 포맷 기능은 파일을 모두 지우므로 원본 카드는 연결하지 마세요. [모델 대조표와 화면 예시](../../docs/LG_FIRMWARE.md)
 
 ## 실행
 [릴리스](https://github.com/reikop/revia)에서 받습니다.
@@ -24,6 +36,9 @@
 revia-usb-tool list                      USB 목록
 revia-usb-tool check ID                  검사
 revia-usb-tool write ID [--zip FILE]     최신 버전 넣기
+revia-usb-tool firmware list                              지원 모델·이미지 목록
+revia-usb-tool firmware ID --kind MODEL_OR_CODE --yes [--image FILE]
+                                                          국내 LG 최소 업데이트 SD카드 만들기
 revia-usb-tool format ID --size N --yes  FAT32 포맷 (N: list의 size=)
 revia-usb-tool eject ID                  꺼내기
 ```

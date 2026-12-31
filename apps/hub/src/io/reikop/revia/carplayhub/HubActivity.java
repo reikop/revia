@@ -151,7 +151,10 @@ public final class HubActivity extends Activity {
         else title.setPadding(8,0,0,0);
         bar.addView(title,cell(-2,0,0));
         if(home)control(bar,Kind.EQ,"EQ",null,new Runnable(){public void run(){go("eq");}});
-        if(home)control(bar,Kind.SUN,word("화면 밝기","Brightness"),null,new Runnable(){public void run(){go("brightness");}});
+        if(home)control(bar,Kind.SUN,word("화면 밝기","Brightness"),null,new Runnable(){public void run(){
+            if(lgUnit())openLg(LG_DISPLAY,word("순정 화면 설정","Factory display"));
+            else go("brightness");
+        }});
         if(home)control(bar,Kind.HELP,word("사용 안내","Help"),null,new Runnable(){public void run(){guide();}});
         control(bar,Kind.WORLD,"Language / 언어",null,new Runnable(){public void run(){
             language();
@@ -167,7 +170,9 @@ public final class HubActivity extends Activity {
         setContentView(root);
         entryState=null;
         if(home)appsPage(entering);
-        else if("eq".equals(page))equalizerPanel=new EqualizerPanel(this,content);
+        else if("eq".equals(page))equalizerPanel=new EqualizerPanel(this,content,lgUnit()?new Runnable(){
+            public void run(){openLg(LG_SOUND,word("순정 음향 설정","Factory sound"));}
+        }:null);
         else if("brightness".equals(page))brightnessPanel=new BrightnessPanel(this,content);
         else if("radio".equals(page))radioPage();
         else if("android".equals(page))androidAppsPage();
@@ -291,10 +296,17 @@ public final class HubActivity extends Activity {
         left.addView(dash,new LinearLayout.LayoutParams(-1,0,2.45f));
         entryState=setting(left,Kind.EDGE,UiText.t("바로가기 버튼"),new Runnable(){public void run(){quickEntry();}});
         refreshEntry();
-        TextView star=setting(left,Kind.STAR,word("별 버튼으로 계기판 열기","Star key shortcut"),new Runnable(){public void run(){starKey();}});
-        boolean lost=StarKey.lost(this);
-        star.setText(lost?word("연결 풀림 · 눌러서 복구","Unlinked · tap to restore"):StarKey.status(this));
-        star.setTextColor(lost?RED:StarKey.on(this)?ON:MUT);
+        if(lgUnit()){
+            TextView star=setting(left,Kind.STAR,word("순정 버튼 설정","Factory buttons"),new Runnable(){
+                public void run(){openLg(LG_STAR,word("순정 버튼 설정","Factory buttons"));}
+            });
+            star.setText(lgIntent(LG_STAR)==null?word("사용 불가","Unavailable"):word("열기","Open"));
+        }else{
+            TextView star=setting(left,Kind.STAR,word("별 버튼으로 계기판 열기","Star key shortcut"),new Runnable(){public void run(){starKey();}});
+            boolean lost=StarKey.lost(this);
+            star.setText(lost?word("연결 풀림 · 눌러서 복구","Unlinked · tap to restore"):StarKey.status(this));
+            star.setTextColor(lost?RED:StarKey.on(this)?ON:MUT);
+        }
 
         final List<ResolveInfo> all=new ArrayList<ResolveInfo>(), visible=new ArrayList<ResolveInfo>();
         Set<String> hidden=prefs.getStringSet("hidden",new HashSet<String>());
@@ -318,8 +330,17 @@ public final class HubActivity extends Activity {
         tool(first,Kind.BT,UiText.t("블루투스"),ICE,new Runnable(){public void run(){go("bluetooth");}});
         tool(first,Kind.RADIO,UiText.t("연결 점검"),ON,new Runnable(){public void run(){go("radio");}});
         tool(first,Kind.UPDATE,UiText.t("USB 업데이트"),ICE,new Runnable(){public void run(){startActivity(new Intent(HubActivity.this,UsbUpdateActivity.class));}});
-        tool(second,Kind.USB,UiText.t("USB 디버깅"),ICE,new Runnable(){public void run(){usbDebug();}});
-        tool(second,Kind.ENGINEER,UiText.t("엔지니어링"),ICE,new Runnable(){public void run(){openEngineering();}});
+        if(lgUnit()){
+            tool(second,Kind.SETTINGS,word("순정 설정","Factory settings"),ICE,new Runnable(){public void run(){
+                openLg("com.lge.ivi.action.SETTING",word("순정 설정","Factory settings"));
+            }});
+            tool(second,Kind.BT,word("기기 연결","Connections"),ICE,new Runnable(){public void run(){
+                openLg("com.lge.ivi.action.connectivitysetting",word("기기 연결","Connections"));
+            }});
+        }else{
+            tool(second,Kind.USB,UiText.t("USB 디버깅"),ICE,new Runnable(){public void run(){usbDebug();}});
+            tool(second,Kind.ENGINEER,UiText.t("엔지니어링"),ICE,new Runnable(){public void run(){openEngineering();}});
+        }
         tool(second,Kind.POWER,UiText.t("강제 재시작"),RED,new Runnable(){public void run(){confirmReboot();}});
     }
 
@@ -516,6 +537,28 @@ public final class HubActivity extends Activity {
         Intent intent=getPackageManager().getLaunchIntentForPackage(name);
         if(intent==null){fail(UiText.t("실행 가능한 액티비티가 없습니다: ")+name);return;}
         try{startActivity(intent);}catch(Exception e){fail(UiText.t("실행 실패: ")+e.getClass().getSimpleName());}
+    }
+    private static final String LG_SETTINGS="com.lge.ivi.setting",LG_DISPLAY="com.lgcar.displaysetting.DISPLAY",
+        LG_SOUND="com.lge.ivi.action.soundsetting.DEFAULT",LG_STAR="com.lge.ivi.action.customkeysetting";
+    private boolean lgUnit(){
+        return "koecn".equals(android.os.Build.PRODUCT)&&io.reikop.revia.carplayhub.usb.UsbInstaller.compatible(this);
+    }
+    // Ask the factory UI to present its own options. Equipment varies even within one model.
+    private Intent lgIntent(String action){
+        String[] choices=LG_STAR.equals(action)?new String[]{action,"com.lge.ivi.action.KEY_SETTINGS"}:new String[]{action};
+        for(String choice:choices)try{
+            Intent i=new Intent(choice).setPackage(LG_SETTINGS);
+            ResolveInfo r=getPackageManager().resolveActivity(i,PackageManager.MATCH_DEFAULT_ONLY);
+            ActivityInfo a=r==null?null:r.activityInfo;
+            if(accessible(a)&&LG_SETTINGS.equals(a.packageName)&&(a.applicationInfo.flags&ApplicationInfo.FLAG_SYSTEM)!=0)
+                return i.setClassName(a.packageName,a.name);
+        }catch(RuntimeException unavailable){/* Another advertised settings action may be available. */}
+        return null;
+    }
+    private void openLg(String action,String label){
+        Intent i=lgIntent(action);
+        if(i==null){fail(label+UiText.t(" 화면이 없거나 현재 앱에서 실행할 수 없습니다."));return;}
+        open(i,label);
     }
     private boolean accessible(ActivityInfo info){
         return info!=null&&info.enabled&&info.exported&&info.applicationInfo.enabled&&

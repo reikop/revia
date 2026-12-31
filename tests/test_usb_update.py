@@ -32,7 +32,21 @@ public class UsbHarness {
      ||UsbBundle.compatible("new_kr",17,"daudioplus","",null)
      ||UsbBundle.compatible("new_kr",17,"daudioplus","",new String[]{"automotive2"})
      ||UsbBundle.compatible("new_kr",18,"daudioplus","",libs))throw new AssertionError();
-  for(String bad:new String[]{"","unknown",null,"revia_daudioplus_api17"}){
+  String[] lg={"com.lge.ivi"};
+  if(!UsbBundle.compatible("koecn",17,"TCC893X_EVM","koecn",lg)
+     ||UsbBundle.compatible("koecn",17,"daudioplus","daudioplus_x",libs)
+     ||UsbBundle.compatible("koecn",17,"","other",lg)
+     ||UsbBundle.compatible("other",17,"","koecn",lg)
+     ||UsbBundle.compatible("koecn",17,"","koecn",libs)
+     ||UsbBundle.compatible("koecn",18,"","koecn",lg))throw new AssertionError("LG compatibility");
+  b.checkTarget("koecn",17,extra,true);
+  try{b.checkTarget("koecn",17,extra,false);throw new AssertionError("LG missing prerequisites");}catch(java.io.IOException expected){}
+  if(a.length==3){
+   byte[] legacy=UsbBundle.read(new File(dir,"legacy.bin"),UsbBundle.MAX_TARGETS);
+   b.checkTarget("new-car",17,legacy,true);
+   try{b.checkTarget("koecn",17,legacy,true);throw new AssertionError("Mobis-only scope on LG");}catch(java.io.IOException expected){}
+  }
+  for(String bad:new String[]{"","unknown",null,"revia_daudioplus_api17","revia_koecn_api17"}){
    try{b.checkTarget(bad,17,extra,true);throw new AssertionError("bad platform");}catch(java.io.IOException expected){}
   }
   try{b.checkTarget("new-car",18,extra,true);throw new AssertionError("wrong API");}catch(java.io.IOException expected){}
@@ -111,6 +125,13 @@ class UsbUpdateTests(unittest.TestCase):
             self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
             with zipfile.ZipFile(out) as z:
                 payload = z.read("revia-update/targets.bin")
+            legacy = payload[256:].replace(b",revia_koecn_api17", b"")
+            self.assertNotEqual(payload[256:], legacy)
+            # Sign a genuine older scope for the very same manifest. LG must still refuse it.
+            self.assertLessEqual(len(payload), 448)
+            (stick / "legacy.bin").write_bytes(usb.sign(t / "update.pem", legacy) + legacy)
+            scoped = run(java, "-cp", classes, "UsbHarness", stick, pub_hex, "legacy")
+            self.assertEqual(scoped.returncode, 0, scoped.stderr)
             modified = out.read_bytes().replace(payload, bytes([payload[0] ^ 1]) + payload[1:])
             out.write_bytes(modified)
             self.assertNotEqual(run(*check).returncode, 0)

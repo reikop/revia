@@ -54,6 +54,7 @@ REVIA (`io.reikop.revia.dashboard`)
 |---|---|
 | `INTERNET` | REVIA and app updates |
 | `BLUETOOTH`, `BLUETOOTH_ADMIN` | List bonded devices and reconnect the selected PAN |
+| `CHANGE_COMPONENT_ENABLED_STATE` | Optional Android system permission on API 17. Android controls the grant. This permission can affect other apps. REVIA only uses it for the stock Bluetooth PAN service on compatible LG units, after local confirmation. It records its own change for restoration and respects explicit user or system overrides. |
 | `INSTALL_PACKAGES` | Apply verified dashboard and My Apps updates after a local tap with the ignition on |
 | `RECORD_AUDIO` | Android requires this for the Cassette and Retro Audio meters. The player reads waveform and frequency data from the selected playback session while visible. It never opens a microphone, saves audio or sends audio over the network. |
 | `ACCESS_FINE_LOCATION` | Regional taxi fares, circuit lap timer, day/night and the GPS dashboard |

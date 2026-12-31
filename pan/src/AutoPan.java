@@ -1,3 +1,5 @@
+// REVIA © 2026 reikop — https://github.com/reikop/revia
+// Free for personal use, no redistribution: see LICENSE. Work by others: see NOTICE.md.
 package io.reikop.revia.dashboard;
 
 import static io.reikop.revia.i18n.UiText.t;
@@ -23,6 +25,7 @@ public final class AutoPan extends Service implements Runnable {
     private volatile int ign=-2;
     private int prevRoute=-3;
     private Ignition power;
+    private volatile LgCarInfo lgPower;
     private volatile boolean disposed;
     private PanAddress address;
     private InternetUsage usage;
@@ -30,7 +33,12 @@ public final class AutoPan extends Service implements Runnable {
     private String step="",targetId;
     private static volatile AutoPan active;
     static boolean running(){return active!=null;}
-    static boolean ignitionOn(){AutoPan instance=active;return instance!=null&&instance.ign==1;}
+    static boolean ignitionOn(){
+        AutoPan instance=active;
+        if(instance==null||instance.disposed||instance.ign!=1)return false;
+        LgCarInfo car=instance.lgPower;
+        return !VehicleProduct.lg(Build.PRODUCT)||(car!=null&&car.currentIgnition(SystemClock.elapsedRealtime())==1);
+    }
     private static volatile PanPeer selectedPeer;
     static String message="시동 신호 확인 중",health="",result="";
     static boolean online;
@@ -68,7 +76,7 @@ public final class AutoPan extends Service implements Runnable {
     static boolean trusted(Context c,PanPeer session){
         if(session==null||session!=selectedPeer)return false;
         AutoPan a=active;
-        if(a==null||a.disposed||a.ign!=1)return false;
+        if(a==null||!ignitionOn())return false;
         try{
             BluetoothDevice phone=a.target;
             BluetoothProfile pan=a.profile;
@@ -80,7 +88,7 @@ public final class AutoPan extends Service implements Runnable {
             boolean bonded=phone.getBondState()==BluetoothDevice.BOND_BONDED;
             boolean connected=pan.getConnectionState(phone)==BluetoothProfile.STATE_CONNECTED;
             PanAddress current=PanAddress.current();
-            return active==a&&!a.disposed&&a.ign==1&&pan==a.profile&&saved.equals(Wake.phone(c))&&
+            return active==a&&ignitionOn()&&pan==a.profile&&saved.equals(Wake.phone(c))&&
                 session.allows(selectedPeer,saved,current,bonded,devices.size(),only,connected);
         }catch(Exception|LinkageError unavailable){return false;}
     }
@@ -138,6 +146,10 @@ public final class AutoPan extends Service implements Runnable {
     }
     private int power(long now){
         try{
+            if(VehicleProduct.lg(Build.PRODUCT)){
+                if(lgPower==null)lgPower=VehicleDataClient.shared(this).phonePower(true,false);
+                return lgPower==null?-1:lgPower.currentIgnition(now);
+            }
             if(power==null)power=new Ignition(new Runnable(){
                 public void run(){handler.post(new Runnable(){public void run(){schedule(0);}});}
             });
@@ -149,6 +161,12 @@ public final class AutoPan extends Service implements Runnable {
     }
     private void bind(long now){
         if(binding!=null&&now<bindLimit)return;
+        if(binding!=null&&VehicleProduct.lg(Build.PRODUCT)){
+            binding=null;
+            bindAt=now+5000;
+            stage("PAN_DISABLED","PAN 서비스 응답 없음 · 휴대폰 연결을 다시 확인하세요.");
+            return;
+        }
         if(now<bindAt)return;
         binding=new BluetoothProfile.ServiceListener(){
             public void onServiceConnected(int id,BluetoothProfile service){
@@ -253,6 +271,11 @@ public final class AutoPan extends Service implements Runnable {
     }
     private void tick(long now)throws Exception{
         if(!targetId.equals(Wake.phone(this))){stopSelf();return;}
+        if(VehicleProduct.lg(Build.PRODUCT)&&!supported(this)){
+            ign=-1;
+            hold("PAN_DISABLED","이 내비의 블루투스 인터넷 기능을 확인하세요");
+            stopSelf();return;
+        }
         // Deep sleep may swallow both IGN edges. Retest the path even if IGN is still on.
         if(loop.resumed(now,SystemClock.uptimeMillis())){
             if(!Wake.automatic(this)){stopSelf();return;}
@@ -341,6 +364,10 @@ public final class AutoPan extends Service implements Runnable {
         disposed=true;handler.removeCallbacksAndMessages(null);
         disconnect();unbind();dashboardName.close();guard.close();
         if(power!=null)power.close();
+        if(lgPower!=null){
+            VehicleDataClient.shared(this).phonePower(false,DashboardActivity.resumed||FloatService.wanted);
+            lgPower=null;
+        }
         if(active==this)active=null;
         stopForeground(true);
         Log.i("N-PAN","auto=END");

@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- REVIA © 2026 reikop. See LICENSE. -->
 <html ⟦lang="ko"|lang="en"⟧>
 <head>
 <meta charset="utf-8">
@@ -36,18 +37,39 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);max-width:440px}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+#fwdialog{width:min(580px,94vw);max-width:94vw;padding:22px;max-height:92vh}
+#fwdialog h3{margin:0 0 6px}
+#fwdialog p{margin:8px 0}
+#fwselect{display:block;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;margin:6px 0}
+#fwselect option{padding:6px 10px}
+#fwkind{padding:10px;background:var(--bg);border-radius:8px;overflow-wrap:anywhere}
+#fwconfirm{display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+#fwconfirm input{width:16px;height:16px;accent-color:var(--accent);flex:none}
 </style>
 </head>
 <body>
 <main>
-<header><h1>⟦REVIA USB 업데이트|REVIA USB Update⟧</h1><span class="mute small" id="ver"></span><span class="spacer"></span><button id="quit">⟦종료|Quit⟧</button></header>
+<header><h1>⟦REVIA USB · SD 만들기|REVIA USB · SD Creator⟧</h1><span class="mute small" id="ver"></span><span class="spacer"></span><button id="quit">⟦종료|Quit⟧</button></header>
 <div class="card small" id="top"></div>
 <div id="err" class="card fail" hidden></div>
 <div id="drives"></div>
 <div id="detail" class="card" hidden></div>
 <div id="jobcard" class="card" hidden></div>
-<p class="mute small">⟦USB를 꽂으면 목록에 나타납니다. 내장 디스크는 보이지 않습니다. 업데이트 파일은 GitHub 릴리스에서 받아 서명·해시를 확인한 뒤에만 USB에 씁니다.|Insert a USB drive to list it. Internal disks are hidden. Files from GitHub Releases are written only after signature and hash verification.⟧</p>
+<p class="mute small">⟦외장 USB 저장 장치만 표시합니다. 앱 업데이트는 서명과 해시를, LG 최초 설치 이미지는 크기와 SHA-256을 확인합니다.|Only external USB storage is listed. App updates are checked by signature and hash. LG installation images are checked by size and SHA-256.⟧</p>
 </main>
+<dialog id="fwdialog" aria-labelledby="fwtitle">
+<h3 id="fwtitle">⟦LG 최초 설치 SD카드 만들기|Create LG first-install SD card⟧</h3>
+<p id="fwwho" class="small"></p>
+<p>⟦내비의 <b>설정 → 일반 → SW 정보/업데이트</b>에서 전체 모델명을 확인하세요. 차종이 같아도 모델명에 따라 이미지가 다릅니다.|Check the full head unit model under <b>Settings → General → SW Info/Update</b>. The same vehicle may have several head units.⟧</p>
+<p class="small">⟦설치 전 최신 순정 내비 펌웨어로 업데이트할 것을 권장합니다. 전체 이미지 설치로 펌웨어가 바뀔 수 있으니 차량 화면에서 설치할 버전을 확인하세요.|We recommend updating to the latest factory navigation firmware first. This full image can change the firmware. Check the proposed version on the head unit.⟧</p>
+<label for="fwsearch" class="small mute">⟦차종 또는 내비 모델명 검색|Search by vehicle or head unit model⟧</label>
+<input id="fwsearch" type="search" autocomplete="off" spellcheck="false" placeholder="⟦예: 쏘렌토, UMAS.S5ALC.KR|e.g. Sorento, UMAS.S5ALC.KR⟧">
+<select id="fwselect" size="5" aria-label="⟦전체 내비 모델명|Full head unit model⟧"></select>
+<p class="small" id="fwkind" aria-live="polite"></p>
+<p class="warn small">⟦실차 검증 전입니다. 원래 지도 SD카드는 보관하세요. 선택한 카드의 upgrade.lgk는 교체됩니다.|Not yet verified in a vehicle. Keep the original map card separate. The selected card’s upgrade.lgk will be replaced.⟧</p>
+<label id="fwconfirm"><input type="checkbox" id="fwmatch">⟦전체 모델명이 일치하며 별도 SD카드를 선택했습니다.|I matched the full model and selected a separate SD card.⟧</label>
+<div class="row" style="margin-top:14px"><span class="spacer"></span><button id="fwcancel">⟦취소|Cancel⟧</button><button id="fwyes" class="primary" disabled>⟦선택한 이미지로 만들기|Create with selected image⟧</button></div>
+</dialog>
 <dialog id="fmt">
 <h3 style="margin-top:0">⟦FAT32로 포맷|Format as FAT32⟧</h3>
 <p id="fmtwho"></p>
@@ -94,10 +116,11 @@ function render() {
       <div class="row"><b>${esc(d.name || d.model || "USB")}</b><span class="mute small">${esc(d.mount || "⟦마운트 안 됨|Unmounted⟧")}</span><span class="spacer"></span>
       <span class="badge ${d.fs==="FAT32"?"ok":"warn"}">${esc(d.fs || "⟦파일 시스템 없음|No file system⟧")}</span></div>
       <div class="mute small">${esc(d.model)} · ${gb(d.size)}${d.image?" · ⟦시험용 이미지|Test image⟧":""} · ⟦업데이트 파일|Update⟧: ${stickText(d)}</div>
-    </div>`).join("") : `<div class="card mute">⟦USB를 꽂아 주세요…|Insert a USB drive…⟧</div>`;
+    </div>`).join("") : `<div class="card mute">⟦앱 업데이트용 USB 또는 LG 최초 설치용 SD카드를 넣은 USB 카드 리더를 연결하세요.|Connect a USB drive for app updates or a USB card reader with the SD card for LG first install.⟧</div>`;
   for (const el of document.querySelectorAll(".drive")) el.onclick = () => { sel = el.dataset.id; render(); };
   renderDetail(ds.find(d => d.id === sel));
   renderJob();
+  if ($("fwdialog").open) showFirmwareChoice();
 }
 function renderDetail(d) {
   const box = $("detail");
@@ -127,18 +150,26 @@ function renderDetail(d) {
       <button class="danger" id="bformat" ${busy || d.noFormat?"disabled":""}>⟦FAT32 포맷|Format FAT32⟧</button>
     </div>
     ${d.noFormat ? `<p class="warn small">${esc(d.noFormat)}</p>` : ""}
-    ${d.fs!=="FAT32" ? `<p class="warn small">⟦FAT32가 아니어서 쓸 수 없습니다. 먼저 [FAT32 포맷]을 하세요.|Writing requires FAT32. Select Format FAT32 first.⟧</p>` : ""}`;
+    ${d.fs!=="FAT32" ? `<p class="warn small">⟦FAT32가 아니어서 쓸 수 없습니다. 먼저 [FAT32 포맷]을 하세요.|Writing requires FAT32. Select Format FAT32 first.⟧</p>` : ""}
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <b>⟦국내 LG 내비 · 최초 설치|Korean LG head units · First install⟧</b>
+    <p class="mute small">⟦차종과 내비 모델명을 고르면 도구 옆에서 일치하는 이미지를 찾습니다. 없으면 한 개만 받습니다. USB 리더에 별도 FAT32 SD카드를 넣어 주세요.|Select the full model. The tool checks for a matching local file beside the app or downloads just that image. Use a separate FAT32 SD card in a USB reader.⟧</p>
+    <div class="row">
+      <button class="primary" id="bfw" ${busy || d.fs!=="FAT32" || !d.mount ? "disabled" : ""}>⟦최초 설치 SD 만들기|Create first-install SD⟧</button>
+    </div>`;
   $("bwrite").onclick = () => run("write", {id:d.id});
   $("bcheck").onclick = () => run("check", {id:d.id});
   $("bdeep").onclick = () => run("check", {id:d.id, deep:true});
   $("beject").onclick = () => run("eject", {id:d.id});
   $("bformat").onclick = () => askFormat(d);
+  const bfw = $("bfw");
+  if (bfw) bfw.onclick = () => askFirmware(d);
 }
 function renderJob() {
   const j = state.job, box = $("jobcard");
   if (!j) { box.hidden = true; return; }
   box.hidden = false;
-  const name = {write:"⟦USB에 넣기|Write to USB⟧", check:"⟦검사|Verify⟧", format:"⟦포맷|FORMAT⟧", eject:"⟦꺼내기|Eject⟧"}[j.kind] || j.kind;
+  const name = {write:"⟦USB에 넣기|Write to USB⟧", check:"⟦검사|Verify⟧", format:"⟦포맷|FORMAT⟧", eject:"⟦꺼내기|Eject⟧", firmware:"⟦LG 최초 설치 SD 만들기|Create LG first-install SD⟧"}[j.kind] || j.kind;
   const head = j.running ? `<b>${name} ⟦진행 중…|in progress…⟧</b>` : j.error ? `<b class="fail">${name} ⟦실패|failed⟧</b>` : `<b class="ok">${name} ⟦완료|complete⟧</b>`;
   const find = (j.findings||[]).map(f => `<li><b>${esc(f.item)}</b><span class="${f.status}">${{ok:"⟦정상|OK⟧",warn:"⟦주의|Warning⟧",fail:"⟦문제|Problem⟧"}[f.status]}</span><span>${esc(f.message)}</span></li>`).join("");
   const secs = Math.max(0, Math.round((Date.now() - new Date(j.started)) / 1000));
@@ -155,6 +186,46 @@ async function run(kind, body) {
   refresh();
 }
 function alertBox(msg) { $("err").hidden = false; $("err").textContent = msg; }
+let fwDrive = null;
+function filterModels() {
+  const normalize = s => s.toLowerCase().replace(/[.\s_-]/g, "");
+  const q = normalize($("fwsearch").value);
+  const matches = state.firmware.filter(v => normalize(v.label + " " + v.model).includes(q));
+  const select = $("fwselect");
+  select.innerHTML = matches.map(v => `<option value="${esc(v.model)}">${esc(v.label)} · ${esc(v.model)}</option>`).join("");
+  select.selectedIndex = -1;
+  resetFirmwareChoice();
+}
+function resetFirmwareChoice() {
+  $("fwmatch").checked = false;
+  showFirmwareChoice();
+}
+function showFirmwareChoice() {
+  const select = $("fwselect");
+  const v = state.firmware.find(x => x.model === select.value);
+  const d = state.drives.find(x => x.id === fwDrive.id && x.mount === fwDrive.mount && x.size === fwDrive.size);
+  let msg = "";
+  if (!d || d.fs !== "FAT32") msg = "⟦카드가 바뀌었습니다. 닫고 다시 선택하세요.|The card changed. Close and select it again.⟧";
+  else if (!select.options.length) msg = "⟦일치하는 모델이 없습니다. 전체 모델명을 확인하세요.|No matches. Check the full head unit model.⟧";
+  else if (!v) msg = "⟦목록에서 내비 모델명을 선택하세요.|Select the full head unit model in the list.⟧";
+  else if (d.free > 0 && d.free < v.bytes + (16<<20)) msg = "⟦SD카드 공간이 부족합니다.|Not enough free space on this SD card.⟧";
+  $("fwkind").innerHTML = (v ? `<b>${esc(v.model)}</b> · ${esc(v.label)}<br><span class="mute">${esc(v.asset)} · ${gb(v.bytes)}</span>` : "")
+    + (msg ? `<div>${esc(msg)}</div>` : "");
+  $("fwmatch").disabled = !!msg;
+  if (msg) $("fwmatch").checked = false;
+  $("fwyes").disabled = !!msg || !$("fwmatch").checked || !!(state.job && state.job.running);
+}
+function askFirmware(d) {
+  fwDrive = d;
+  $("fwwho").innerHTML = `<b>${esc(d.name || d.model)}</b> · ${gb(d.volSize || d.size)} · ${esc(d.mount)}`;
+  $("fwsearch").value = "";
+  filterModels();
+  $("fwdialog").showModal();
+  $("fwsearch").focus();
+}
+$("fwsearch").oninput = filterModels;
+$("fwselect").onchange = resetFirmwareChoice;
+$("fwmatch").onchange = showFirmwareChoice;
 function askFormat(d) {
   const dlg = $("fmt");
   $("fmtwho").innerHTML = `<b>${esc(d.name || d.model)}</b> · ${esc(d.model)} · ${gb(d.size)}` + (d.size > 32000*1048576 ? `<br><span class="mute small">⟦32 GB보다 큰 USB입니다. Windows에서는 앞쪽 32 GB만 FAT32로 만듭니다(업데이트에는 충분합니다).|This drive exceeds 32 GB. Windows formats only the first 32 GB as FAT32, enough for updates.⟧</span>` : "");
@@ -173,6 +244,14 @@ async function refresh() {
     $("top").innerHTML = `<span class="fail">⟦도구가 종료됐습니다. 이 창을 닫아도 됩니다.|Tool closed. You may close this window.⟧</span>`;
   }
 }
+$("fwcancel").onclick = () => $("fwdialog").close();
+$("fwyes").onclick = () => {
+  showFirmwareChoice();
+  if ($("fwyes").disabled) return;
+  const model = $("fwselect").value;
+  $("fwdialog").close();
+  run("firmware", {id: fwDrive.id, mount: fwDrive.mount, size: fwDrive.size, model, confirm: "⟦쓰기|WRITE⟧"});
+};
 $("quit").onclick = async () => {
   try { await post("quit"); document.body.innerHTML = `<main><h1>⟦종료했습니다|Tool closed⟧</h1><p class="mute">⟦이 창을 닫아도 됩니다.|You may close this window.⟧</p></main>`; clearTimeout(timer); timer = -1; }
   catch (e) { alertBox(e.message); }

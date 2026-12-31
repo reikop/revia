@@ -9,6 +9,10 @@ See [Language settings](LANGUAGES.md) for Korean/English selection. Button label
 
 **English** | [한국어](INSTALL.md)
 
+> **Installation routes by vehicle:** see [Supported vehicles and installation routes](SUPPORT.md) for compatible Mobis D-Audio Plus, all 61 Korean LG `koecn` models (including Sorento UM) and Premium P5. This installer procedure targets compatible Mobis D-Audio Plus units; Korean LG models use the [minimal firmware update](LG_FIRMWARE.md).
+
+> **Korean LG `koecn` models, including the four Sorento UM models:** if the normal menu cannot enable ADB on production firmware, follow the [Korean LG minimal firmware update guide](LG_FIRMWARE.md). It covers 61 Korean LG models with 16 model-specific images; do not apply to Mobis or Premium P5.
+
 **Installing the apps and enabling a way to reopen them are separate steps.** The APKs do not automatically appear in the factory home menu. The recommended path is installation → first ADB launch → enable the v10 [quick-entry shortcut](QUICK_ENTRY.md) → verify reopening from HOME. OEM menu modification is an optional fallback, not a requirement for every user.
 
 The installer checks **product `jsn_kr` and Android API `17`**. We recommend keeping your navigation firmware up to date. Factory-menu modification additionally requires matching original APK and ODEX files. Similar vehicle names, Android versions, or hardware do not establish compatibility.

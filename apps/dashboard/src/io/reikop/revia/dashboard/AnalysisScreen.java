@@ -43,7 +43,9 @@ public final class AnalysisScreen extends Activity {
         parent.addView(view,new LinearLayout.LayoutParams(-1,height));
         return view;
     }
+    private android.graphics.Typeface dashboardFont;
     private <T extends TextView> T cell(LinearLayout row,T view,String text,int size,int color,float weight){
+        if(dashboardFont!=null)view.setTypeface(dashboardFont);
         view.setText(text);view.setTextColor(color);view.setTextSize(TypedValue.COMPLEX_UNIT_PX,size);
         view.setGravity(Gravity.CENTER_VERTICAL|Gravity.CENTER_HORIZONTAL);
         view.setSingleLine(true);
@@ -69,6 +71,7 @@ public final class AnalysisScreen extends Activity {
         LanguageSettings.init(this);
         prefs=getSharedPreferences(AnalysisService.PREFS,0);
         if(!VehicleProduct.analysis(Build.PRODUCT)){finish();return;}
+        dashboardFont=io.reikop.revia.vehicle.DashboardFonts.load(this);
         ScrollView scroll=new ScrollView(this);
         scroll.setBackgroundColor(0xff091321);
         LinearLayout root=new LinearLayout(this);

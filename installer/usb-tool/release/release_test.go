@@ -1,3 +1,4 @@
+// REVIA © 2026 reikop. See LICENSE.
 package release
 
 import (
@@ -9,8 +10,58 @@ import (
 	"net/http/httptest"
 	"os"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
+
+func TestFirstInstallAfterAppOnlyRelease(t *testing.T) {
+	const image = "revia-lg-345588-upgrade.lgk"
+	data := []byte("one selected image")
+	hash := sha256.Sum256(data)
+	want := hex.EncodeToString(hash[:])
+	var downloads atomic.Int32
+	var srv *httptest.Server
+	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/repos/" + Repo + "/releases":
+			fmt.Fprintf(w, `[{"tag_name":"dev","draft":true,"assets":[{"name":%q,"browser_download_url":"draft"}]},
+			{"tag_name":"pre","prerelease":true,"assets":[{"name":%q,"browser_download_url":"preview"}]},
+			{"tag_name":"v2.0.0","assets":[{"name":%q,"browser_download_url":"%s/image"},{"name":"SHA256SUMS.txt","browser_download_url":"%s/sums"}]}]`, image, image, image, srv.URL, srv.URL)
+		case "/sums":
+			fmt.Fprintf(w, "%s  %s\n", want, image)
+		case "/image":
+			downloads.Add(1)
+			w.Write(data)
+		default:
+			t.Errorf("unexpected download: %s", r.URL.Path)
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+	old := API
+	API = srv.URL
+	defer func() { API = old }()
+	ctx := context.Background()
+	latest := &Release{Tag: "v2.1.0", Assets: map[string]string{"revia-usb-update.zip": "apps"}}
+	rel, err := latest.WithImage(ctx, image)
+	if err != nil || rel.Tag != "v2.0.0" {
+		t.Fatal(rel, err)
+	}
+	if _, err = latest.WithImage(ctx, "other.lgk"); err == nil {
+		t.Fatal("missing image accepted")
+	}
+	dir := t.TempDir()
+	if _, err = rel.FetchChecked(ctx, image, dir, int64(len(data)), strings.Repeat("0", 64), nil); err == nil || downloads.Load() != 0 {
+		t.Fatal("ignored pinned hash")
+	}
+	file, err := rel.FetchChecked(ctx, image, dir, int64(len(data)), want, nil)
+	if err != nil || downloads.Load() != 1 {
+		t.Fatal("expected one image", err)
+	}
+	if b, err := os.ReadFile(file); err != nil || string(b) != string(data) {
+		t.Fatal("image mismatch")
+	}
+}
 
 // Server is a fake GitHub with one release (tag v<version>) carrying files and their SHA256SUMS.txt.
 func Server(t *testing.T, version string, files map[string][]byte, badSum string) *httptest.Server {

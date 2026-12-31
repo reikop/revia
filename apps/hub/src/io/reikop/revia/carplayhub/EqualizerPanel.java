@@ -24,6 +24,7 @@ final class EqualizerPanel {
     private final LinearLayout root;
     private final SharedPreferences prefs;
     private final VehicleEq vehicle;
+    private final Runnable factorySound;
     private final TextView[] presets=new TextView[VehicleEq.NAMES.length];
     private final TextView status;
     private final Faders graph;
@@ -34,11 +35,12 @@ final class EqualizerPanel {
         public void run(){refresh();root.postDelayed(this,250);}
     };
 
-    EqualizerPanel(Context context,LinearLayout root){
+    EqualizerPanel(Context context,LinearLayout root,Runnable factorySound){
         this.context=context;this.root=root;
+        this.factorySound=factorySound;
         prefs=context.getSharedPreferences("eq",Context.MODE_PRIVATE);
         draft=read("draft");
-        vehicle=new VehicleEq(new MicomTone(context));
+        vehicle=factorySound==null?new VehicleEq(new MicomTone(context)):null;
         graph=new Faders(context);
         status=label(context,"",16,MUT,true);
         status.setGravity(Gravity.CENTER);
@@ -47,7 +49,7 @@ final class EqualizerPanel {
     }
     void stop(){
         root.removeCallbacks(poll);
-        vehicle.show(false);
+        if(vehicle!=null)vehicle.show(false);
     }
     private int[] read(String key){return EqualizerProvider.read(prefs,key);}
     private void store(String key){EqualizerProvider.store(prefs,key,draft);}
@@ -68,11 +70,12 @@ final class EqualizerPanel {
     private void show(boolean common){
         if(!common)System.arraycopy(read("draft"),0,draft,0,draft.length);
         av=common;
-        vehicle.show(av);
+        if(vehicle!=null)vehicle.show(av);
         root.removeAllViews();
         LinearLayout tabs=row(46,0);
         add(tabs,word("안드로이드 출력","Android mix")+"   ·   10 BAND",!av,new Runnable(){public void run(){if(av)show(false);}});
-        add(tabs,word("차량 공통","Vehicle AV")+"   ·   3 BAND",av,new Runnable(){public void run(){if(!av)show(true);}});
+        if(factorySound!=null)add(tabs,word("순정 음향 설정","Factory sound"),false,factorySound);
+        else add(tabs,word("차량 공통","Vehicle AV")+"   ·   3 BAND",av,new Runnable(){public void run(){if(!av)show(true);}});
         root.addView(status,-1,34);
         root.addView(graph,new LinearLayout.LayoutParams(-1,145,1));
         LinearLayout sounds=row(45,7);
@@ -117,7 +120,7 @@ final class EqualizerPanel {
         view.setEnabled(enabled);view.setAlpha(enabled?1f:.45f);
     }
     private void refresh(){
-        VehicleEq.State state=vehicle.state();
+        VehicleEq.State state=av?vehicle.state():null;
         int color=MUT;
         String info;
         if(av){
@@ -170,7 +173,7 @@ final class EqualizerPanel {
         }
         private float y(int db){return 37+(10-db)*(getHeight()-74)/20f;}
         protected void onDraw(Canvas c){
-            VehicleEq.State state=vehicle.state();
+            VehicleEq.State state=av?vehicle.state():null;
             int count=av?3:10;
             boolean valid=!av||state.available();
             float step=getWidth()/(float)count,prev=0;

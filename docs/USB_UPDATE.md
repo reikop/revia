@@ -1,5 +1,13 @@
 # REVIA USB·OTA 업데이트
 
+> **국내 LG `koecn` 61개 모델(쏘렌토 UM 포함) 최소 펌웨어 설치**는 이 문서의 `revia-update/` 앱 업데이트가 아니라 [국내 LG 내비 최소 펌웨어 업데이트 안내](LG_FIRMWARE.md)를 따릅니다. 1.3.0 USB·OTA 묶음은 LG를 지원하지 않습니다.
+
+## 다음 공통 빌드의 LG 앱 업데이트
+
+LG용 지원이 포함된 계기판과 내 앱을 한 번 함께 설치하면 이후 LG용 서명 대상이 포함된 새 버전부터 갱신할 수 있습니다. 제품·기기명 `koecn`, API 17, `com.lge.ivi` 라이브러리와 `targets.bin`의 별도 서명 대상 `revia_koecn_api17`을 확인합니다. 기존 모비스용 서명만 있는 묶음은 거부합니다. USB 앱 업데이트는 PAN 없이 사용할 수 있습니다. OTA는 유효한 휴대폰 인터넷 연결이 필요합니다. [LG 기능별 안내](compatibility/koecn-features.md)
+
+## 1.3.0 설치 및 업데이트
+
 [처음 설치](../INSTALL.md) · [1.3.0 파일과 해시](https://github.com/reikop/revia/releases/tag/v1.3.0)
 
 | 현재 설치 상태 | 1.3.0으로 갱신하는 방법 |
@@ -34,6 +42,8 @@
 
 ## English
 
-Use the installer for LG koecn. Compatible D-Audio Plus units running both 1.2.0 apps can update by USB or OTA. Use USB or OTA on jsn_kr from 1.0.0 and the five other listed products with both 1.1.0 apps. If the previous apps had no update menu, install both apps once with a [1.3.0 installer](../INSTALL.md#english). Park and keep power on. Connect Bluetooth tethering and open Phone connection → App update. For USB, extract the entire revia-update folder to the drive root and open My Apps → USB update.
+For **all 61 Korean LG `koecn` models (including Sorento UM)** minimal firmware installation, use the dedicated [Korean LG minimal firmware update guide](LG_FIRMWARE.md), not the `revia-update/` app bundle below. The 1.3.0 USB/OTA bundle does not support LG. The next common build requires both updated apps, product and device koecn, API 17, the LG IVI library and a distinct signed LG scope in targets.bin. Older Mobis-only scopes do not qualify. USB needs no PAN. OTA needs phone internet.
 
-Future updates for additional units require an API 17 D-Audio Plus device with a valid product, automotive library and a signed scope in targets.bin tied to the exact manifest. Vehicle labels do not grant access. The standalone GPS trial is updated separately. In-car validation is pending.
+For version 1.3.0 use the installer on compatible LG units. Compatible D-Audio Plus units running both 1.2.0 apps can update by USB or OTA. Use USB or OTA on jsn_kr from 1.0.0 and the five other listed products with both 1.1.0 apps. If the previous apps had no update menu, install both apps once with a [1.3.0 installer](../INSTALL.md#english). Park and keep power on. Connect Bluetooth tethering and open Phone connection → App update. For USB, extract the entire revia-update folder to the drive root and open My Apps → USB update.
+
+Future updates for additional Mobis units require an API 17 D-Audio Plus device with a valid product, automotive library and a signed scope in targets.bin tied to the exact manifest. Vehicle labels do not grant access. The standalone GPS trial is updated separately. In-car validation is pending.

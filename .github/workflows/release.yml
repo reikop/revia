@@ -74,7 +74,7 @@ jobs:
             echo
             echo "[이 빌드의 소스 / Source for this build]($BASE/archive/$GITHUB_SHA.zip) · [빌드와 의존성 / Build and dependencies]($BASE/blob/$GITHUB_SHA/docs/BUILD.md)"
             echo
-            echo "[라이선스 / License]($BASE/blob/$GITHUB_SHA/LICENSE) · [외부 자료 / Third-party notices]($BASE/blob/$GITHUB_SHA/NOTICE.md)"
+            echo "[PolyForm Strict License 1.0.0]($BASE/blob/$GITHUB_SHA/LICENSE) · [Additional permission for private changes]($BASE/blob/$GITHUB_SHA/ADDITIONAL_PERMISSION.md) · [외부 자료 / Third-party notices]($BASE/blob/$GITHUB_SHA/NOTICE.md)"
           } >> "$NOTES"
           gh release create "$GITHUB_REF_NAME" --verify-tag "${FILES[@]}" --title "v$V" --notes-file "$NOTES" --latest
   reproduce:

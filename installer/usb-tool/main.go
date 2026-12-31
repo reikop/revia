@@ -1,4 +1,6 @@
-// Command revia-usb-tool prepares a USB stick for the REVIA's USB update (My Apps → USB 업데이트).
+// REVIA © 2026 reikop. See LICENSE.
+// Command revia-usb-tool prepares a USB stick for the REVIA's USB update (My Apps → USB 업데이트)
+// and, for Korean LG koecn models, the minimal firmware update SD card.
 //
 // Run without arguments it opens its own window (macOS WKWebView, Windows WebView2): it lists USB sticks, reads the update files on them and
 // compares their version with the latest GitHub release, checks the stick for the head unit (FAT32, MBR, room,
@@ -7,6 +9,8 @@
 //
 //	revia-usb-tool [--no-update] [--browser | --no-browser]
 //	revia-usb-tool list | check ID | write ID [--zip FILE] | format ID --size BYTES --yes | eject ID | version
+//	revia-usb-tool firmware ID --kind MODEL_OR_ID --yes [--image FILE]
+//	revia-usb-tool firmware list
 package main
 
 import (
@@ -23,6 +27,7 @@ import (
 	"time"
 
 	"github.com/reikop/revia/installer/usb-tool/drives"
+	"github.com/reikop/revia/installer/usb-tool/firmware"
 	"github.com/reikop/revia/installer/usb-tool/job"
 	"github.com/reikop/revia/installer/usb-tool/release"
 	"github.com/reikop/revia/installer/usb-tool/selfupdate"
@@ -46,8 +51,10 @@ func run(args []string) error {
 	browser := fs.Bool("browser", false, display.Text("자체 창 대신 기본 브라우저에서 열기", "Open in default browser"))
 	noBrowser := fs.Bool("no-browser", false, display.Text("창도 브라우저도 열지 않고 주소만 출력", "Print URL without opening a window"))
 	zipFile := fs.String("zip", "", display.Text("write: 받아 둔 revia-usb-update.zip을 사용", "write: use a local revia-usb-update.zip"))
-	yes := fs.Bool("yes", false, display.Text("format: 확인 없이 포맷", "format: skip confirmation"))
+	yes := fs.Bool("yes", false, display.Text("format/firmware: 확인 없이 진행", "format/firmware: skip confirmation"))
 	size := fs.Int64("size", 0, display.Text("format: list가 보여 준 그 디스크의 바이트 크기 (디스크 번호는 다시 꽂으면 다른 USB에 붙을 수 있음)", "format: exact byte size from list (disk numbers may be reused)"))
+	kind := fs.String("kind", "", display.Text("firmware: 모델명(예 CKAS.S5ALC.KR) 또는 이미지 ID", "firmware: model code (e.g. CKAS.S5ALC.KR) or image ID"))
+	image := fs.String("image", "", display.Text("firmware: 받아 둔 .lgk 이미지 사용 (없으면 릴리스에서 받음)", "firmware: use a local .lgk image (otherwise download from the release)"))
 	cmd := ""
 	if len(args) > 0 && args[0] != "" && args[0][0] != '-' {
 		cmd, args = args[0], args[1:]
@@ -111,6 +118,29 @@ func run(args []string) error {
 		}
 		_, err = job.Write(z, d.Mount, func(s string) { fmt.Println(s) }, nil)
 		return err
+	case "firmware":
+		if id == "list" {
+			for _, v := range firmware.Options() {
+				fmt.Printf("%s\t%s\t%s\n", v.Model, v.Label, v.Asset)
+			}
+			return nil
+		}
+		if !*yes || *kind == "" {
+			return fmt.Errorf("%s", display.Text("firmware는 --kind <모델명 또는 이미지 ID>와 --yes가 필요합니다. SD카드의 upgrade.lgk만 바꿉니다", "firmware needs --kind <model code or image ID> and --yes. Only upgrade.lgk on the SD card is replaced."))
+		}
+		v, err := firmware.Get(*kind)
+		if err != nil {
+			return err
+		}
+		fmt.Fprintln(os.Stderr, display.Text("설치 전 최신 순정 내비 펌웨어로 업데이트할 것을 권장합니다. 전체 이미지 설치로 펌웨어가 바뀔 수 있으니 차량 화면에서 설치할 버전을 확인하세요.", "We recommend updating to the latest factory navigation firmware first. This full image can change the firmware. Check the proposed version on the head unit."))
+		d, err := drives.Find(id)
+		if err != nil {
+			return err
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), time.Hour)
+		defer cancel()
+		task := firmware.CardJob{Latest: release.Latest, Find: drives.Find, Log: func(s string) { fmt.Println(s) }}
+		return task.Run(ctx, d, v, *image)
 	case "format":
 		if !*yes || *size <= 0 {
 			return fmt.Errorf("%s", display.Text("포맷은 USB의 모든 파일을 지웁니다. list로 디스크를 확인하고 그 크기를 --size로, 그리고 --yes를 붙이세요", "Formatting erases all USB files. Verify with list, then provide --size and --yes."))
@@ -164,7 +194,7 @@ func run(args []string) error {
 		return err
 	}
 	go func() { <-srv.Quit(); closeWindow() }()
-	if err := runWindow(url, display.Text("REVIA USB 업데이트", "REVIA USB Update"), func() bool { return !srv.Busy() }); err == errNoWindow {
+	if err := runWindow(url, display.Text("REVIA USB · SD 만들기", "REVIA USB · SD Creator"), func() bool { return !srv.Busy() }); err == errNoWindow {
 		return srv.Browse(url) // Windows without the WebView2 runtime
 	} else if err != nil {
 		return err

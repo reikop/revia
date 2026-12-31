@@ -11,7 +11,7 @@ import java.util.Map;
 public final class UiText {
     /** Korean startup needs only the small override table. English-only labels may still request en(). */
     private static final class English {
-        static final Map<String,String> EN=new HashMap<String,String>(2158);
+        static final Map<String,String> EN=new HashMap<String,String>(2183);
         static {
             EN.put("\n\nAP 켜짐·IP 할당은 상태와 실제 iPhone에서 따로 확인하세요.","\n\nCheck AP state and IP assignment separately in status and on the iPhone.");
             EN.put("\n\n바로가기 버튼이 꺼져 있습니다. ☆를 길게 눌러 순정 설정을 열면 ☆ 연결이 풀리는데, 그때 내 앱을 다시 열 방법이 없습니다. 바로가기 버튼도 켜 두세요.","\n\nThe shortcut button is off. Opening the stock settings with a long press of ☆ unlinks ☆, and then there is no way back to My Apps. Turn the shortcut button on too.");
@@ -113,11 +113,21 @@ public final class UiText {
             EN.put("L · 가속 페달","L · accelerator");
             EN.put("L · 스로틀","L · throttle");
             EN.put("LED 매트릭스","LED matrix");
+            EN.put("LG PAN 복원","Restore LG PAN");
+            EN.put("LG PAN 서비스","LG PAN service");
+            EN.put("LG PAN 켜기","Enable LG PAN");
+            EN.put("LG 블루투스 인터넷 공유","LG Bluetooth tethering");
             EN.put("LG 차량 신호","LG vehicle signals");
+            EN.put("LG 차량 신호와 GPS 계기판은 PAN 없이 사용할 수 있습니다.","LG vehicle signals and GPS work independently of PAN.");
             EN.put("N · 휴대폰 인터넷","REVIA · Phone internet");
             EN.put("NEMESIS 녹음 음원 6종","Six NEMESIS recording profiles");
             EN.put("OFF: 일반 USB 모드로 복귀하며 PC 연결이 끊길 수 있습니다.","OFF: returns to normal USB mode and can drop the PC connection.");
             EN.put("OFF는 PC 연결을 끊을 수 있습니다 · 시동을 껐다 켜면 저절로 꺼집니다","OFF can drop the PC connection · it switches off by itself when the engine restarts");
+            EN.put("PAN 기본 설정을 복원했습니다.","Restored the default PAN setting.");
+            EN.put("PAN 서비스 응답 없음 · 휴대폰 연결을 다시 확인하세요.","PAN service unresponsive. Check phone connectivity.");
+            EN.put("PAN 서비스 켜짐 · 휴대폰 연결을 확인하세요.","PAN service enabled. Check the phone connection.");
+            EN.put("PAN 설정을 확인할 수 없습니다.","Could not verify the PAN setting.");
+            EN.put("PAN을 기본 설정으로 돌립니다. 휴대폰 인터넷 연결이 끊길 수 있습니다. 페어링은 유지됩니다.","Restore the default PAN setting? Phone internet may disconnect. Pairing is preserved.");
             EN.put("QR에는 핵심 내용만 담았습니다.","QR contains a summary only.");
             EN.put("R · 부스트","R · boost");
             EN.put("RED ALERT · 급제동","RED ALERT · hard braking");
@@ -242,6 +252,7 @@ public final class UiText {
             EN.put("계기판 전원","Cluster power");
             EN.put("계기판 켜기","Enable dashboard");
             EN.put("계기판에 표시","On the dashboard");
+            EN.put("계기판에만 적용","Dashboard only");
             EN.put("계기판이 화면에서 사라질 때 자동 저장되고, 새로 설치하면 되돌릴지 한 번 묻습니다.","Saved whenever the dashboard leaves the screen; a fresh install asks once whether to restore it.");
             EN.put("고기삼거리","Gogi Jct");
             EN.put("고딕","sans");
@@ -301,6 +312,7 @@ public final class UiText {
             EN.put("기록실","Records");
             EN.put("기록실 크게 보기","Open records room");
             EN.put("기본","Default");
+            EN.put("기본 글꼴","Default font");
             EN.put("기본 배치로 복원","Reset layout");
             EN.put("기본 배치로 전환","Use classic layout");
             EN.put("기본값으로 되돌리기","Back to the default");
@@ -358,6 +370,7 @@ public final class UiText {
             EN.put("내 코스 기록 중 · %d m · 출발점으로 돌아오면 저장","Recording course · %d m · saved back at the start");
             EN.put("내기 순환","Recirculation");
             EN.put("내비","Navigation");
+            EN.put("내비 기본 글꼴은 유지됩니다","The factory font stays unchanged.");
             EN.put("내비 데이터 백업","Backing up the navigation's data");
             EN.put("내비 데이터를 백업하지 못했습니다","Navigation data backup failed");
             EN.put("내비 버전을 되돌리지 못했습니다. 데이터를 지키려고 멈췄습니다","Navigation rollback failed. Stopped to protect data.");
@@ -378,6 +391,7 @@ public final class UiText {
             EN.put("내비를 재부팅할까요? 화면·음악·PC 연결이 잠시 끊깁니다.","Reboot the head unit? The screen, music and PC connection stop for a while.");
             EN.put("내비에 맡기기","Leave to navigation");
             EN.put("내비에 설치됨","Installed");
+            EN.put("내비에서 PAN 설정 변경 권한을 허용하지 않았습니다.","The head unit did not grant PAN control.");
             EN.put("내비의 블루투스 상태와 기록을 모으고 있습니다. 1분 정도 걸릴 수 있습니다.","Collecting Bluetooth status and logs. This can take a minute.");
             EN.put("내비의 블루투스를 켜 주세요","Turn on car Bluetooth");
             EN.put("내비의 블루투스를 켠 뒤 설치하세요.","Turn on car Bluetooth before installing.");
@@ -814,12 +828,15 @@ public final class UiText {
             EN.put("순위 불러오는 중…","Loading rankings…");
             EN.put("순위 조회 실패 · 다시 시도합니다","Rankings unavailable · Retrying");
             EN.put("순정","Stock");
+            EN.put("순정 PAN 서비스가 꺼져 있습니다.","The factory PAN service is off.");
+            EN.put("순정 PAN 서비스를 사용할 수 없습니다.","The factory PAN service is unavailable.");
             EN.put("순정 · 앱에 포함된 글꼴 · 내비에 설치된 글꼴","Factory, in-app and installed fonts");
             EN.put("순정 글꼴 (Mobis · Roboto)","Factory fonts (Mobis · Roboto)");
             EN.put("순정 글꼴 파일이 없습니다: ","Factory font files are missing: ");
             EN.put("순정 내비 고치는 중 (1~2분)","Patching the factory navigation (1–2 min)");
             EN.put("순정 내비 데이터는 먼저 저장소의 revia 폴더에 백업합니다","The navigation's data is backed up to the revia folder on the storage first");
             EN.put("순정 내비 파일이 없습니다 (","Factory navigation file missing (");
+            EN.put("순정 내비 화면에서 길 안내를 확인하세요.","Use the factory navigation screen for directions.");
             EN.put("순정 내비가 바뀌었습니다 · 다시 설치하세요","The stock navigation changed · install again");
             EN.put("순정 내비가 업데이트되어 패치가 맞지 않습니다 · 다시 설치하면 새 순정 내비로 패치합니다","The stock navigation was updated and the patch no longer matches · install again to patch the new one");
             EN.put("순정 내비로 되돌릴까요? 패치만 지우고 내비 데이터는 그대로 둡니다.","Go back to the factory navigation? Only the patch is removed; the navigation's data stays.");
@@ -1264,6 +1281,7 @@ public final class UiText {
             EN.put("정차 중","Stopped");
             EN.put("정차 중 수집을 시작하세요","Start while parked");
             EN.put("정차 후 속도 단위나 내비 사양을 선택하세요.","Select a speed unit or profile while parked.");
+            EN.put("정차 후 순정 블루투스의 PAN 서비스만 켭니다. 휴대폰 연결과 인터넷은 따로 확인합니다.","Park first. This enables only the factory Bluetooth PAN service. Check phone connectivity and internet access separately.");
             EN.put("정차 후 출발하면 측정","starts when you pull away from a stop");
             EN.put("정차하면 트리가 켜집니다","Stop to light the tree");
             EN.put("제거","Remove");
@@ -1556,6 +1574,7 @@ public final class UiText {
             EN.put("현재 재생 소스에서 음악을 제어할 수 없습니다","Playback control is unavailable for this source");
             EN.put("현재 차량 표시 제한으로 REVIA를 열 수 없습니다.","REVIA is unavailable under the current vehicle display restriction.");
             EN.put("현재: ","Current: ");
+            EN.put("호환되는 순정 내비와 설치 도구가 필요합니다.","Compatible navigation files and installer required.");
             EN.put("홀수단","Odd gears");
             EN.put("화면","Screens");
             EN.put("화면 배치 · 테마 · 플로팅 창 · 게이지 · 기록을 내비 저장소의 파일 하나로 보관합니다.","Keeps screen layout, theme, floating window, gauges and records in one file on the head unit's storage.");
