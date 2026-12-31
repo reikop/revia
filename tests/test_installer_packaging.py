@@ -139,7 +139,7 @@ class PackagingTest(unittest.TestCase):
 
     def smoke(self, app, marker):
         """Opens the window and closes it again (VN_GUI_SMOKE): the window exists and shows the bundled versions."""
-        p = subprocess.Popen([str(app / "Contents/MacOS/applet")], env=dict(os.environ, VN_GUI_SMOKE=str(marker)),
+        p = subprocess.Popen([str(app / "Contents/MacOS/applet")], env=dict(os.environ, VN_GUI_SMOKE=str(marker), REVIA_LANG="ko"),
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             p.wait(timeout=40)
