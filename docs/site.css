@@ -42,10 +42,10 @@ main>section+section{border-top:1px solid var(--line);padding:62px 0 76px}
 .tile i{margin-right:12px;font-style:normal}
 .tile:hover img,.tile[aria-pressed=true] img{outline:2px solid var(--a);outline-offset:3px}
 .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
-#support{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(26px,4vw,64px)}
-#support h2{margin:13px 0 14px}
-#support p{margin-bottom:16px}
-#support a{display:inline-block;color:var(--a);margin:9px 24px 0 0}
+#vehicle-info{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(26px,4vw,64px)}
+#vehicle-info h2{margin:13px 0 14px}
+:is(#support,#vehicle-info) p{margin-bottom:16px}
+:is(#support,#vehicle-info) a{display:inline-block;color:var(--a);margin:9px 24px 0 0}
 footer{border-top:1px solid var(--line);padding:28px 0 45px;gap:20px;flex-wrap:wrap;font-size:14px}
 footer small{margin-right:auto}
 @media(max-width:900px){
@@ -60,7 +60,7 @@ footer small{margin-right:auto}
  .hero{padding:40px 0;gap:27px}.display{border-radius:15px}.control{gap:9px;padding-top:12px}.control strong{font-size:15px}
  #tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}.tile{font-size:14px}.tile i{margin-right:7px}
  main>section+section{padding:40px 0}.intro p{font-size:14px}.intro{gap:7px}
- .tools article{display:block}h3{margin:15px 0 6px}#support{grid-template-columns:1fr}footer{display:grid;gap:6px}
+ .tools article{display:block}h3{margin:15px 0 6px}footer{display:grid;gap:6px}
 }
 .vehicles{width:100%;margin:22px 0 30px;border-collapse:collapse;text-align:left;font-size:clamp(13px,1.6vw,16px)}
 .vehicles th,.vehicles td{padding:13px 7px;border-bottom:1px solid var(--line)}
@@ -78,7 +78,8 @@ footer small{margin-right:auto}
 .installLink.action{display:inline-flex;gap:14px;margin:22px 15px 0 0}
 .browse{display:inline-block;color:var(--a);margin-top:14px}
 #install h2{margin:10px 0 15px}
-#install p{max-width:820px;color:var(--muted)}
+.installOverview p,#engineering p{max-width:820px}
+.installOverview a[href="#support"]{font-weight:700}
 .installOverview{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,28vw,360px);column-gap:clamp(24px,4vw,56px);align-content:start}
 .installPreview{grid-column:2;grid-row:1/span 2;align-self:center}
 .installPreview .sdPreview{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;cursor:zoom-in}
@@ -123,7 +124,16 @@ footer small{margin-right:auto}
 #engineering summary{cursor:pointer;color:var(--a);font-weight:600}
 #engineering details p{margin:10px 0}
 @media(max-width:830px){.installSteps{grid-template-columns:1fr}.touchGuide,.sendSteps{padding-inline:10px}}
-#support>div{min-width:0}
+#vehicle-info>div{min-width:0}
+#support,#vehicles{margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
+.tableHeading{display:flex;align-items:baseline;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;margin-bottom:10px}
+#support .tableHeading :is(h2,h3,a){margin:0}
+#support .tableHeading a{font-size:14px;font-weight:600}
+.statusTable{overflow:auto;max-height:min(58vh,480px);border:1px solid #263a55;border-radius:10px;background:#081323;margin-bottom:14px}
+.statusTable strong{display:block;padding:10px 14px;color:var(--muted);font-size:14px}
+.statusTable .vehicles{margin:0}
+.statusTable th{position:sticky;top:0;background:#12253e}
+.statusTable :is(th,td){padding-inline:14px}
 .gen5{margin:20px 0 30px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:#071121}
 .gen5 p{margin-top:16px;font-size:15px}
 .gen5 label,.gen5 output{display:block;color:var(--muted);font-size:14px}
@@ -140,23 +150,24 @@ footer small{margin-right:auto}
 .exampleSwitch,#gen5-brands,.filterRow{display:flex;align-items:center;gap:5px}
 .exampleSwitch{margin-bottom:12px;flex-wrap:wrap}
 .filterRow{justify-content:space-between;flex-wrap:wrap;margin:6px 0 12px}
-#support button{font-size:14px;font-weight:600;padding:8px 13px;border:1px solid var(--line);border-radius:8px}
-#support button[aria-pressed=true]{color:#c9f2ff;background:#0c3551;border-color:#359cd7}
-#support button:hover,#support input:focus{border-color:var(--a)}
-#support :focus-visible{outline:2px solid var(--a);outline-offset:3px}
-#support .scopeNote{font-size:15px;border-left:3px solid var(--a);padding-left:15px;margin-bottom:32px}
+:is(#support,#vehicle-info) button{font-size:14px;font-weight:600;padding:8px 13px;border:1px solid var(--line);border-radius:8px}
+:is(#support,#vehicle-info) button[aria-pressed=true]{color:#c9f2ff;background:#0c3551;border-color:#359cd7}
+:is(#support,#vehicle-info) button:hover,#support input:focus{border-color:var(--a)}
+:is(#support,#vehicle-info) :focus-visible{outline:2px solid var(--a);outline-offset:3px}
+#support .scopeNote{font-size:15px;border-left:3px solid var(--a);padding-left:15px;margin:0}
 #gen5-list li:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,1.1fr) minmax(0,.85fr);gap:4px 12px;align-items:center}
 #gen5-list span{min-width:0}
 #gen5-list code,#gen5-list small{overflow-wrap:anywhere}
 @media(max-width:980px){
- #support{grid-template-columns:minmax(0,1fr)}
- #support{row-gap:0}
- #support .detection{margin-bottom:1.5rem}
+ #vehicle-info{grid-template-columns:minmax(0,1fr);row-gap:0}
+ #vehicle-info .detection{margin-bottom:1.5rem}
  .detection figure{max-width:580px}
 }
 @media(max-width:580px){
  .gen5{padding:14px}
- #support button{padding:8px 11px}
+ :is(#support,#vehicle-info) button{padding:8px 11px}
+ .statusTable :is(th,td){padding-inline:6px}
+ .installOverview .manuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  #gen5-list li:not([hidden]){grid-template-columns:1fr auto;font-size:14px}
  #gen5-list code{font-size:13px}
  #gen5-list small{grid-column:1/-1}
@@ -168,10 +179,7 @@ footer small{margin-right:auto}
 }
 
 /* Model and signal comparison */
-.vehicleLookup{grid-column:1/-1}
-#support .vehicleLookup>p{color:var(--muted)}
-#support .scopeNote{margin:0}
-#support .development h3:first-child{margin-top:0}
+#vehicle-info .development .manuals{margin:0}
 .gen5{padding:20px 22px 16px;background:#081323}
 .gen5 [hidden]{display:none!important}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -187,7 +195,8 @@ footer small{margin-right:auto}
 .status-key small{margin-left:auto;color:#b3c6dd;font-size:13px}
 #support .check,#support .model-cell{display:flex;gap:8px;align-items:center;cursor:pointer}
 .gen5 input[type=checkbox]{cursor:pointer;flex:none;width:17px;height:17px;accent-color:var(--a);margin:0}
-#gen5-count{margin-left:auto;font-variant-numeric:tabular-nums}
+.selectionActions{margin-left:auto;display:flex;align-items:center;gap:16px}
+#gen5-count{font-variant-numeric:tabular-nums}
 #support #show-selection{border-color:#49c8fc;color:#001627;background:var(--a);font-weight:700}
 #support #show-selection:disabled{background:#14243a;color:#9aafc6;cursor:default;border-color:#213952}
 #support #show-selection:not(:disabled):hover{background:#99e3ff}
@@ -252,25 +261,22 @@ footer small{margin-right:auto}
  #signal-table code{font-size:12px}
  #signal-table .model-title{font-size:13px}
  .status-key{gap:6px 14px}
- #support .scopeNote{margin-bottom:28px}
 }
 @media(max-width:560px){
  .gen5{margin:16px -6px;padding:12px}
- #support{padding-top:34px}
- #support .vehicleLookup p{font-size:14px}
- #support #gen5-brands button,#support .filterRow button{font-size:13px;padding:8px 10px}
- #support .filterRow{display:grid;grid-template-columns:1fr auto auto;gap:10px}
- #support #gen5-brands+.check{grid-column:2/4;justify-self:end}
- #support #show-selection{grid-column:3}
- #support #clear-selection{grid-column:2}
+ #support,#vehicles{padding-top:18px;margin-top:24px}
+ #support p{font-size:14px}
+ #support .filterRow{gap:8px;margin:10px 0}
+ #support .filterRow button{font-size:13px;padding:6px 8px;white-space:nowrap}
+ .selectionActions{flex-basis:100%;gap:10px}
  #support .check,.gen5 label,.gen5 output,.status-key,.matrix-help{font-size:13px}
  #gen5-count{margin:0 auto 0 0}
- #support #gen5-brands{margin-right:auto;gap:3px}
+ #support #gen5-brands{flex:none;margin-right:auto;gap:3px}
  #support #gen5-brands+.check{font-size:12px;gap:5px}
  .status-key small{grid-column:2/-1;margin-left:0;font-size:12px}
  #support #detail-filters{gap:8px 12px}
  #support #detail-filters #signal-search{width:100%}
- .status-key{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ .status-key{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px 0}
  #signal-table{--frozen:min(48vw,164px);font-size:13px}
  #signal-table.details{--frozen:clamp(86px,27vw,122px)}
  #signal-table.details thead th:not(:first-child){min-width:clamp(98px,29vw,141px);padding:9px 4px}

@@ -99,7 +99,7 @@ function show(index) {
 $('prev').onclick = () => show(current - 1);
 $('next').onclick = () => show(current + 1);
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, #support')) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, #support, #vehicle-info')) return;
   if (e.key === 'ArrowRight') show(current + 1);
   if (e.key === 'ArrowLeft') show(current - 1);
 });
