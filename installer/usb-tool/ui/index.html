@@ -42,7 +42,9 @@ input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);ba
 #fwdialog p{margin:8px 0}
 #fwselect{display:block;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;margin:6px 0}
 #fwselect option{padding:6px 10px}
-#fwkind{padding:10px;background:var(--bg);border-radius:8px;overflow-wrap:anywhere}
+#fwkind{margin:8px 0;padding:10px;background:var(--bg);border-radius:8px;overflow-wrap:anywhere}
+#fwkind .summary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px}
+#fwkind .amount{color:var(--accent);font-size:15px;font-variant-numeric:tabular-nums}
 #fwconfirm{display:flex;align-items:flex-start;gap:9px;cursor:pointer}
 #fwconfirm input{width:16px;height:16px;accent-color:var(--accent);flex:none}
 </style>
@@ -65,7 +67,7 @@ input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);ba
 <label for="fwsearch" class="small mute">⟦차종 또는 내비 모델명 검색|Search by vehicle or head unit model⟧</label>
 <input id="fwsearch" type="search" autocomplete="off" spellcheck="false" placeholder="⟦예: 쏘렌토, UMAS.S5ALC.KR|e.g. Sorento, UMAS.S5ALC.KR⟧">
 <select id="fwselect" size="5" aria-label="⟦전체 내비 모델명|Full head unit model⟧"></select>
-<p class="small" id="fwkind" aria-live="polite"></p>
+<div class="small" id="fwkind" aria-live="polite" aria-atomic="true"></div>
 <p class="warn small">⟦실차 검증 전입니다. 원래 지도 SD카드는 보관하세요. 선택한 카드의 upgrade.lgk는 교체됩니다.|Not yet verified in a vehicle. Keep the original map card separate. The selected card’s upgrade.lgk will be replaced.⟧</p>
 <label id="fwconfirm"><input type="checkbox" id="fwmatch">⟦전체 모델명이 일치하며 별도 SD카드를 선택했습니다.|I matched the full model and selected a separate SD card.⟧</label>
 <div class="row" style="margin-top:14px"><span class="spacer"></span><button id="fwcancel">⟦취소|Cancel⟧</button><button id="fwyes" class="primary" disabled>⟦선택한 이미지로 만들기|Create with selected image⟧</button></div>
@@ -83,7 +85,7 @@ const base = location.pathname.replace(/\/?$/, "/");
 let state = null, sel = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const gb = n => n >= 1<<30 ? (n/(1<<30)).toFixed(1)+" GB" : (n/(1<<20)).toFixed(1)+" MB";
+const gb = n => n >= 1e9 ? (n / 1e9).toFixed(2)+" GB" : (n / 1e6).toFixed(1)+" MB";
 async function post(path, body) {
   const r = await fetch(base + "api/" + path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body||{})});
   const j = await r.json().catch(() => ({}));
@@ -153,7 +155,7 @@ function renderDetail(d) {
     ${d.fs!=="FAT32" ? `<p class="warn small">⟦FAT32가 아니어서 쓸 수 없습니다. 먼저 [FAT32 포맷]을 하세요.|Writing requires FAT32. Select Format FAT32 first.⟧</p>` : ""}
     <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
     <b>⟦국내 LG 내비 · 최초 설치|Korean LG head units · First install⟧</b>
-    <p class="mute small">⟦차종과 내비 모델명을 고르면 도구 옆에서 일치하는 이미지를 찾습니다. 없으면 한 개만 받습니다. USB 리더에 별도 FAT32 SD카드를 넣어 주세요.|Select the full model. The tool checks for a matching local file beside the app or downloads just that image. Use a separate FAT32 SD card in a USB reader.⟧</p>
+    <p class="mute small">⟦모델을 고르면 파일 크기를 먼저 보여 줍니다. 만들기를 누른 뒤 해당 모델의 이미지 한 개만 받습니다. USB 리더에 별도 FAT32 SD카드를 넣어 주세요.|Select a model to preview the file size. Only that model’s image is downloaded after you choose Create. Use a separate FAT32 SD card in a USB reader.⟧</p>
     <div class="row">
       <button class="primary" id="bfw" ${busy || d.fs!=="FAT32" || !d.mount ? "disabled" : ""}>⟦최초 설치 SD 만들기|Create first-install SD⟧</button>
     </div>`;
@@ -207,10 +209,17 @@ function showFirmwareChoice() {
   let msg = "";
   if (!d || d.fs !== "FAT32") msg = "⟦카드가 바뀌었습니다. 닫고 다시 선택하세요.|The card changed. Close and select it again.⟧";
   else if (!select.options.length) msg = "⟦일치하는 모델이 없습니다. 전체 모델명을 확인하세요.|No matches. Check the full head unit model.⟧";
-  else if (!v) msg = "⟦목록에서 내비 모델명을 선택하세요.|Select the full head unit model in the list.⟧";
+  else if (!v) msg = "⟦모델을 선택하면 파일 크기가 표시됩니다. 검색하거나 선택할 때는 이미지를 받지 않습니다.|Select a model to see the file size. Browsing and selecting a model do not download images.⟧";
   else if (d.free > 0 && d.free < v.bytes + (16<<20)) msg = "⟦SD카드 공간이 부족합니다.|Not enough free space on this SD card.⟧";
-  $("fwkind").innerHTML = (v ? `<b>${esc(v.model)}</b> · ${esc(v.label)}<br><span class="mute">${esc(v.asset)} · ${gb(v.bytes)}</span>` : "")
-    + (msg ? `<div>${esc(msg)}</div>` : "");
+  const summary = v ? `<div class="summary">
+      <span><b>${esc(v.model)}</b> · ${esc(v.label)}</span>
+      <b class="amount">⟦이미지 1개 · 약 |1 image · ≈ ⟧${gb(v.bytes)}</b>
+    </div><div class="mute">${esc(v.asset)}</div>` : "";
+  const hint = msg || "⟦만들기를 누르면 이 파일만 받습니다. 도구와 같은 폴더에 파일이 있으면 검증 후 사용합니다.|On confirmation, the tool verifies a local copy or downloads just this file.⟧";
+  const preview = summary + `<div>${esc(hint)}</div>`;
+  const box = $("fwkind");
+  // Avoid repeating the live announcement on every status poll.
+  if (box.innerHTML !== preview) box.innerHTML = preview;
   $("fwmatch").disabled = !!msg;
   if (msg) $("fwmatch").checked = false;
   $("fwyes").disabled = !!msg || !$("fwmatch").checked || !!(state.job && state.job.running);

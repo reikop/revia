@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -204,100 +205,70 @@ func TestFirmwareAction(t *testing.T) {
 	defer func() { firmware.Supported = old }()
 	data := []byte("fake-sorento-um-image")
 	sum := sha256.Sum256(data)
-	firmware.Supported = []firmware.Variant{{
-		Kind: "standard", Label: "test", Asset: "revia-sorento-um-standard-upgrade.lgk",
-		Bytes: int64(len(data)), SHA256: hex.EncodeToString(sum[:]), Models: "UMAS.S5ALN.KR",
-	}}
-	asset := data
+	const selected, other = "selected.lgk", "other.lgk"
+	digest := hex.EncodeToString(sum[:])
+	firmware.Supported = []firmware.Variant{
+		{Kind: "other", Asset: other, Bytes: int64(len(data)), SHA256: digest, Models: "UMAS.S5ALC.KR"},
+		{Kind: "standard", Asset: selected, Bytes: int64(len(data)), SHA256: digest, Models: "UMAS.S5ALN.KR"},
+	}
+	var downloads atomic.Int32
 	var gh *httptest.Server
 	gh = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/latest":
-			fmt.Fprintf(w, `{"tag_name":"v1.16.0","assets":[{"name":"revia-sorento-um-standard-upgrade.lgk","browser_download_url":"%s/a"},{"name":"SHA256SUMS.txt","browser_download_url":"%s/s"}]}`, gh.URL, gh.URL)
-		case "/a":
-			w.Write(asset)
-		case "/s":
-			d := sha256.Sum256(asset)
-			fmt.Fprintf(w, "%s  revia-sorento-um-standard-upgrade.lgk\n", hex.EncodeToString(d[:]))
+		case "/repos/" + release.Repo + "/releases/latest":
+			fmt.Fprintf(w, `{"tag_name":"v1.16.0","assets":[
+				{"name":%q,"browser_download_url":"%s/other"},
+				{"name":%q,"browser_download_url":"%s/selected"},
+				{"name":"SHA256SUMS.txt","browser_download_url":"%s/sums"}]}`, other, gh.URL, selected, gh.URL, gh.URL)
+		case "/selected":
+			downloads.Add(1)
+			w.Write(data)
+		case "/sums":
+			fmt.Fprintf(w, "%s  %s\n%s  %s\n", digest, other, digest, selected)
+		default:
+			t.Errorf("unexpected request: %s", r.URL.Path)
+			http.NotFound(w, r)
 		}
 	}))
 	defer gh.Close()
-	mount := t.TempDir()
-	oldLatest := release.API
+	oldAPI := release.API
 	release.API = gh.URL
-	defer func() { release.API = oldLatest }()
-	fs := New(Options{
+	defer func() { release.API = oldAPI }()
+
+	f := &fixture{t: t, mount: t.TempDir(), host: "127.0.0.1:5555"}
+	f.s = New(Options{
 		Version: "test", Cache: t.TempDir(),
 		List: func() ([]drives.Drive, error) {
-			return []drives.Drive{{ID: "disk9", Mount: mount, FS: "FAT32", Scheme: "MBR", Partitions: 1, Size: 8 << 30, Free: 4 << 30}}, nil
+			return []drives.Drive{{ID: "disk9", Mount: f.mount, FS: "FAT32", Scheme: "MBR", Partitions: 1, Size: 8 << 30, Free: 4 << 30}}, nil
 		},
-		Latest: func(ctx context.Context) (*release.Release, error) {
-			req, _ := http.NewRequestWithContext(ctx, "GET", gh.URL+"/latest", nil)
-			resp, err := http.DefaultClient.Do(req)
-			if err != nil {
-				return nil, err
-			}
-			defer resp.Body.Close()
-			var b struct {
-				Tag    string `json:"tag_name"`
-				Assets []struct {
-					Name string `json:"name"`
-					URL  string `json:"browser_download_url"`
-				} `json:"assets"`
-			}
-			json.NewDecoder(resp.Body).Decode(&b)
-			r := &release.Release{Tag: b.Tag, Version: strings.TrimPrefix(b.Tag, "v"), Assets: map[string]string{}}
-			for _, a := range b.Assets {
-				r.Assets[a.Name] = a.URL
-			}
-			return r, nil
-		},
-		Eject: func(drives.Drive) error { return nil },
 	})
-	h := fs.Handler("127.0.0.1:5555")
-	do := func(path, body string) *httptest.ResponseRecorder {
-		r := httptest.NewRequest("POST", "http://127.0.0.1:5555"+path, strings.NewReader(body))
-		r.Host = "127.0.0.1:5555"
-		r.Header.Set("Content-Type", "application/json")
-		w := httptest.NewRecorder()
-		h.ServeHTTP(w, r)
-		return w
+	f.h = f.s.Handler(f.host)
+	f.s.refreshLatest()
+	// The model list must include sizes without fetching either image.
+	w := f.do("GET", f.api("state"), "", nil)
+	var state struct{ Firmware []firmware.Option }
+	if err := json.Unmarshal(w.Body.Bytes(), &state); err != nil || len(state.Firmware) != 2 {
+		t.Fatal(err, w.Body.String())
 	}
-	path := "/" + fs.token + "/api/firmware"
-	card := fmt.Sprintf(`{"id":"disk9","size":8589934592,"mount":%q,"model":"UMAS.S5ALN.KR","confirm":"`, mount)
-	if w := do(path, card+`WRONG"}`); w.Code != 200 {
+	for _, option := range state.Firmware {
+		if option.Bytes != int64(len(data)) {
+			t.Fatalf("incorrect preview size for %s", option.Model)
+		}
+	}
+	card := fmt.Sprintf(`{"id":"disk9","size":8589934592,"mount":%q,"model":"UMAS.S5ALN.KR","confirm":"`, f.mount)
+	if w := f.do("POST", f.api("firmware"), card+`WRONG"}`, nil); w.Code != 200 {
 		t.Fatal(w.Code)
 	}
-	for i := 0; i < 200; i++ {
-		fs.mu.Lock()
-		j := fs.job
-		done := j != nil && !j.Running
-		fs.mu.Unlock()
-		if done {
-			if j.Error == "" {
-				t.Fatal("wrong confirm accepted")
-			}
-			break
-		}
-		time.Sleep(10 * time.Millisecond)
+	if j := f.wait(); j.Error == "" || downloads.Load() != 0 {
+		t.Fatal("download before confirmation or invalid confirmation accepted")
 	}
-	if w := do(path, card+display.Text("쓰기", "WRITE")+`"}`); w.Code != 200 {
+	if w := f.do("POST", f.api("firmware"), card+display.Text("쓰기", "WRITE")+`"}`, nil); w.Code != 200 {
 		t.Fatal(w.Code)
 	}
-	for i := 0; i < 400; i++ {
-		fs.mu.Lock()
-		j := fs.job
-		done := j != nil && !j.Running
-		fs.mu.Unlock()
-		if done {
-			if j.Error != "" {
-				t.Fatal(j.Error, j.Log)
-			}
-			break
-		}
-		time.Sleep(10 * time.Millisecond)
+	if j := f.wait(); j.Error != "" || downloads.Load() != 1 {
+		t.Fatal("expected one selected image", downloads.Load(), j.Error, j.Log)
 	}
-	if b, _ := os.ReadFile(filepath.Join(mount, "upgrade.lgk")); string(b) != string(data) {
+	if b, _ := os.ReadFile(filepath.Join(f.mount, "upgrade.lgk")); string(b) != string(data) {
 		t.Fatalf("not written: %q", b)
 	}
 }

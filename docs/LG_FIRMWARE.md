@@ -81,6 +81,8 @@ reviasu pm list packages
 
 ## 준비물
 
+**생성기 ZIP에는 이미지가 들어 있지 않습니다.** 검색하거나 모델을 바꿀 때는 다운로드가 시작되지 않습니다. 모델을 고르면 파일 크기가 표시되고 최종 확인 후 한 개만 받습니다. 기존 시험 파일 기준 약 0.94~1.81 GB이며, 같은 파일이 있으면 검증 후 재사용합니다.
+
 - 정확한 내비 모델명 확인: **SETUP → 일반 → SW 정보/업데이트**
 - **FAT32** 별도 SD카드 (4GB 이상 권장, 원래 지도 SD카드와 다른 카드)
 - USB 카드 리더. 도구가 인터넷으로 선택한 모델의 이미지 한 개를 받으므로 이미지를 미리 받을 필요는 없습니다.
@@ -133,6 +135,8 @@ We recommend updating to the latest factory navigation firmware first. We have n
 Read the [LG feature overview](compatibility/koecn-features.md#english) before installation. The 16 images contain the dashboard and My Apps 1.3.0. The 1.4.0 app release excludes these images. LG 1.3.0 cannot upgrade by USB or OTA. Version 1.4.0 adds LG PAN settings, dashboard fonts and LG update support. The 1.3.0 images below do not include these changes.
 
 ### Image selection
+
+**The tool ZIP contains no images.** Browsing or changing models only previews the file size. After confirmation the tool downloads one image, about 0.94–1.81 GB for the existing test files, or verifies and reuses a local copy.
 
 Check the exact full model under **SETUP → General → SW Info/Update**, then match it to the table above. Never use an image whose model list does not match. The shared standard image (`revia-lg-345945-upgrade.lgk`, 8 models) includes Sorento UM non-UVO; the shared UVO image (`revia-lg-345588-upgrade.lgk`, 21 models) includes Sorento UM UVO. The other 14 images cover the remaining 32 models. Compare every download with [SHA256SUMS.txt](https://github.com/reikop/revia/releases/latest/download/SHA256SUMS.txt).
 
