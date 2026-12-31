@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- REVIA © 2026 reikop. See LICENSE. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -7,8 +8,8 @@
 <meta name="description" content="REVIA 1.4.0의 계기판 21개와 설치 조건을 살펴보세요. 국내 현대·기아 5세대 내비 모델명 110개를 검색하고 사양별 신호 지원 범위를 비교할 수 있습니다.">
 <meta name="theme-color" content="#030611">
 <link rel="icon" href="images/revia.png">
-<link rel="stylesheet" href="site.css?v=20261229b">
-<script defer src="site.js?v=20261229c"></script>
+<link rel="stylesheet" href="site.css?v=20261231a">
+<script defer src="site.js?v=20261231a"></script>
 <script defer src="compare.js?v=20261230g"></script>
 </head>
 <body>
@@ -45,12 +46,17 @@
     <a href="#install" data-en="Choose an installer ↓">설치기 선택하기 ↓</a>
     <a href="https://github.com/reikop/revia/blob/main/docs/SUPPORT.md#mobis" data-en="Supported models and conditions ↗">지원 조건과 모델 범위 ↗</a>
    </article>
-   <article class="routeCard">
+   <article class="routeCard" id="lg-sd">
     <h3 data-en="Korean LG koecn · 61 models (includes Sorento UM)">국내 LG koecn · 61개 모델 (쏘렌토 UM 포함)</h3>
-    <p data-en="The separate SD creator is in development. Select a model to preview its file size. Only one image downloads after confirmation, about 0.94–1.81 GB for the current test files.">별도 개발 중인 SD카드 생성기는 모델을 고르면 용량을 표시합니다. 최종 확인 후 이미지 한 개만 받습니다. 현재 시험 파일 기준 약 0.94~1.81 GB입니다.</p>
-    <p data-en="The 16 existing SD images contain 1.3.0. LG units cannot upgrade from 1.3.0 to 1.4.0 by USB or OTA. This app release contains no LG firmware.">기존 SD 이미지 16개에는 1.3.0이 들어 있습니다. LG에서는 USB·OTA로 1.3.0에서 1.4.0으로 업데이트할 수 없습니다. 이번 앱 묶음에는 LG 펌웨어가 없습니다.</p>
-    <a href="https://github.com/reikop/revia/blob/main/docs/compatibility/koecn-features.md" data-en="LG feature support by model ↗">LG 모델별 기능 지원 범위 ↗</a>
+    <p data-en="The SD card creator shows the download size for the selected head unit. After confirmation it downloads one image, about 0.94–1.81 GB depending on the model.">SD카드 생성기에서 내비 모델을 고르면 예상 다운로드 용량이 표시됩니다. 최종 확인 후 선택한 이미지 한 개만 받습니다. 모델에 따라 약 0.94~1.81 GB입니다.</p>
+    <a class="sdPreview" href="images/lg-sd-picker-ko.png">
+     <img loading="lazy" src="images/lg-sd-picker-ko.png" width="820" height="720" alt="LG SD카드 생성기에서 쏘렌토 UM UVO를 선택한 화면" data-alt-en="LG SD card creator with the Sorento UM UVO head unit selected">
+     <span data-en="Sorento UM UVO · 1.81 GB">쏘렌토 UM UVO · 1.81 GB</span>
+     <span data-en="View full size ↗">크게 보기 ↗</span>
+    </a>
+    <p data-en="The 16 LG test images in the 1.4.0 release contain the 1.3.0 apps. LG units cannot upgrade from 1.3.0 to 1.4.0 over USB or OTA.">1.4.0 릴리즈의 LG 시험 이미지 16개에 들어 있는 계기판과 내 앱은 1.3.0입니다. LG에서는 USB·OTA로 1.3.0에서 1.4.0으로 업데이트할 수 없습니다.</p>
     <p data-en="Both 1.4.0 apps are needed for future signed LG updates. Phone and PAN features require permission and service availability. In-car testing is pending.">두 앱 1.4.0을 설치한 뒤에는 LG 대상 서명이 있는 새 버전을 받을 수 있습니다. 휴대폰 연결과 PAN 설정에는 별도 권한과 서비스 응답이 필요합니다. 실차 검증 전입니다.</p>
+    <a href="https://github.com/reikop/revia/blob/main/docs/compatibility/koecn-features.md" data-en="LG feature support by model ↗">LG 모델별 기능 지원 범위 ↗</a>
     <a href="https://github.com/reikop/revia/blob/v1.4.0/docs/USB_UPDATE.md" data-en="Check your update options ↗">기존 버전별 업데이트 방법 ↗</a>
    </article>
    <article class="routeCard">

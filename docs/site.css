@@ -1,3 +1,4 @@
+/* REVIA © 2026 reikop. See LICENSE. */
 :root{color-scheme:dark;--bg:#030611;--line:#203046;--a:#46ccff;--muted:#acbcd0}
 *{box-sizing:border-box}
 body{margin:0;color:#f5f9ff;background:radial-gradient(ellipse 60% 610px at 75% 350px,#0b234b,transparent),var(--bg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -279,10 +280,16 @@ footer small{margin-right:auto}
 #routes h2{margin:10px 0 14px}
 #routes>p{max-width:860px;color:var(--muted)}
 .routeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin:28px 0 10px}
-.routeCard{border:1px solid #2b4562;background:#081323;border-radius:12px;padding:20px 22px}
+.routeCard{border:1px solid #2b4562;background:#081323;border-radius:12px;padding:20px 22px;align-content:center}
 .routeCard h3{margin:0 0 10px;font-size:clamp(18px,2vw,22px)}
 .routeCard p{font-size:15px;margin:0 0 10px}
 .routeCard a{display:inline-block;color:var(--a);font-weight:600;margin:4px 18px 0 0}
+#lg-sd{scroll-margin-top:18px}
+.routeCard .sdPreview{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 14px;margin:16px 0 20px;font-size:14px;cursor:zoom-in}
+.sdPreview img{aspect-ratio:820/720;outline:1px solid #355474}
+.sdPreview:is(:hover,:focus-visible) img{outline:2px solid var(--a)}
+.sdPreview span:first-of-type{color:var(--muted);font-weight:400}
+@media(min-width:761px){#lg-sd{grid-column:2;grid-row:1/span 3}}
 .routeSteps{margin:10px 0 12px;padding-left:1.3em;color:var(--muted);font-size:14px}
 .routeSteps li{padding:3px 0}
 @media(max-width:760px){.routeGrid{grid-template-columns:1fr}.routeCard{padding:16px}}

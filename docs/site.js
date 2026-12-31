@@ -1,3 +1,4 @@
+// REVIA © 2026 reikop. See LICENSE.
 'use strict';
 const pages = [
   ["01-overview", "전체 조망", "Overview"],
@@ -37,7 +38,12 @@ if (en) {
   document.querySelectorAll('#gen5-list span').forEach(el => el.dataset.ko = el.textContent);
   document.title = 'REVIA · Hyundai and Kia factory Gen5 navigation';
   document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset.en);
-  document.querySelectorAll('article img').forEach(el => el.src = el.src.replace('/ko/', '/en/').replace('-ko.png', '-en.png'));
+  document.querySelectorAll('article img').forEach(el => {
+    el.src = el.src.replace('/ko/', '/en/').replace('-ko.png', '-en.png');
+    if (el.dataset.altEn) el.alt = el.dataset.altEn;
+    const preview = el.closest('a.sdPreview');
+    if (preview) preview.href = el.src;
+  });
   document.querySelector('meta[name="description"]').content = 'Explore 21 REVIA dashboards, Retro Audio and vehicle data collection for Hyundai and Kia factory Gen5 navigation.';
   document.querySelectorAll('.phones img').forEach(img => img.src = img.src.replace('.png', '-en.png'));
   $('language').textContent = '한국어';
