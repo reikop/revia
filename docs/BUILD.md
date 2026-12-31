@@ -46,8 +46,8 @@ python3 webapp/build.py
 
 ## 배포 경계 · Release boundaries
 
-- [Ubuntu 워크플로](../.github/workflows/release.yml)는 REVIA 전용 `REVIA_OTA_KEY`가 설정된 경우에만 서명할 수 있습니다. 버전 태그는 정식 배포용이고 수동 실행은 시험 산출물만 만듭니다. 전체 설치판 v1.0.0, v1.1.0, v1.2.0, v1.3.0, v1.4.0, v1.4.1, v1.4.2, v1.4.3은 아래 macOS 빌드를 사용하며 태그 자동 배포에서 제외합니다.
-- The OTA workflow requires REVIA's own update signing key. It produces `revia-usb-update.zip`, `revia-release-notes.bin` and `SHA256SUMS.txt`. It never deploys the original project's website. Tag publication is separate from a source push.
+- [GitHub Actions 릴리즈 워크플로](../.github/workflows/release.yml)가 버전 태그에서 차량용 두 APK, 설치기 4종, 독립 GPS 시험 앱, 서명된 USB·OTA 묶음, 변경 내역과 체크섬을 GitHub 호스팅 macOS 러너에서 모두 빌드해 발행합니다. 서명 키는 저장소 밖 GitHub Actions secrets `REVIA_OTA_KEY`, `REVIA_ANDROID_KEYSTORE`, `REVIA_ANDROID_KEYSTORE_PASSWORD`로만 전달합니다. 수동 실행은 태그를 지정해 빌드 산출물만 받아 볼 수 있으며 릴리즈를 발행하지 않습니다. v1.0.0~v1.4.3은 로컬 macOS 빌드로 발행했고, v1.4.3 이후 태그 릴리즈부터 Actions에서 빌드·출처 증명합니다.
+- The Release workflow builds the complete release on GitHub-hosted macOS and Linux runners from a version tag: both car APKs, all four installers, the standalone GPS trial, the signed USB/OTA assets and checksums. Signing material comes only from repository secrets `REVIA_OTA_KEY`, `REVIA_ANDROID_KEYSTORE` and `REVIA_ANDROID_KEYSTORE_PASSWORD` outside the source tree. Manual runs build downloadable test artifacts without publishing. Releases through v1.4.3 were signed locally on macOS; tag releases after v1.4.3 use Actions builds with provenance attestations. It never deploys the original project's website.
 - A signed local build via `scripts/build_release.sh` creates `build/release/release.json`. `scripts/verify_release.py` and the legacy command-line installer read that local inventory. This project does not ship historical installation APKs in the current tree.
 
 ## 설치기 4종, OTA와 독립 GPS 시험판 전체 빌드
@@ -61,7 +61,7 @@ export KS_PASS_FILE="$HOME/.config/revia/phone-installer.pass"
 bash scripts/build_full_release.sh
 ```
 
-The last line prints the verified folder. The script compares both embedded APKs in all four installers with the signed USB bundle, verifies the phone and standalone GPS signatures and writes one checksum list for all seven downloads. The v1.0.0, v1.1.0, v1.2.0, v1.3.0, v1.4.0, v1.4.1, v1.4.2 and v1.4.3 full releases are signed locally on macOS and have no GitHub Actions build attestation. Publishing is separate.
+The last line prints the verified folder. The script compares both embedded APKs in all four installers with the signed USB bundle, verifies the phone and standalone GPS signatures and writes one checksum list for all seven downloads. This is the same script the Release workflow runs on a GitHub-hosted macOS runner. The v1.0.0, v1.1.0, v1.2.0, v1.3.0, v1.4.0, v1.4.1, v1.4.2 and v1.4.3 full releases were signed locally on macOS and have no GitHub Actions build attestation. Publishing on a tag is handled by Actions; a local run does not publish.
 
 ## 별도 LG 시험 자료 · Separate LG test assets
 

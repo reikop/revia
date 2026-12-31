@@ -17,7 +17,6 @@ on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
-      - '!v1.4.2'   # first local full release with refreshed LG images
 permissions:
   contents: write
 env:
@@ -34,11 +33,25 @@ jobs:
       - name: Check whether the release already has all LG assets
         id: release
         run: |
-          for attempt in $(seq 1 60); do
-            if gh release view "$RELEASE_TAG" --json assets >/dev/null 2>&1; then break; fi
+          core="REVIA-GPS-API17.apk revia-installer-android.apk revia-installer-linux.zip revia-installer-mac.zip revia-installer-windows.zip revia-release-notes.bin revia-usb-update.zip SHA256SUMS.txt"
+          names=""
+          ready=false
+          for attempt in $(seq 1 240); do
+            json="$(gh release view "$RELEASE_TAG" --json assets,isDraft 2>/dev/null || true)"
+            if [ -n "$json" ] && [ "$(printf '%s' "$json" | jq -r '.isDraft')" = false ]; then
+              names="$(printf '%s' "$json" | jq -r '.assets[].name')"
+              missing=false
+              for asset in $core; do
+                echo "$names" | grep -qx "$asset" || missing=true
+              done
+              if [ "$missing" = false ]; then ready=true; break; fi
+            fi
             sleep 10
           done
-          names="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' 2>/dev/null || true)"
+          if [ "$ready" != true ]; then
+            echo "Release $RELEASE_TAG did not publish its core assets in time" >&2
+            exit 1
+          fi
           complete=true
           for pid in 345588 345945 345946 345947 345948 345949 345950 345951 345952 345953 345954 346347 346348 346349 346350 346351; do
             echo "$names" | grep -qx "revia-lg-${pid}-upgrade.lgk" || complete=false

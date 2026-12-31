@@ -14,6 +14,8 @@ The dashboard includes the public AOSP platform test key and certificate for its
 
 Android phone installer signing certificate, SHA-256　`68c4c0228cc8498831e39fab669292f62de4107f9c6d4f8a4c04dbffb84c5e8f`
 
+Releases after v1.4.3 build the car apps, installers and update archives on GitHub Actions. Verify provenance with `gh attestation verify <file> -R reikop/revia`. Releases v1.0.0 through v1.4.3 were signed locally on macOS and have no build attestation.
+
 ## 3. What the apps do
 
 | App | Internet permission | Network |

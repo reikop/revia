@@ -14,6 +14,8 @@ REVIA 1.4.3은 설치기 4종, 독립 GPS 시험판, 서명 업데이트와 선�
 
 Android 휴대폰 설치기 서명 인증서 SHA-256　`68c4c0228cc8498831e39fab669292f62de4107f9c6d4f8a4c04dbffb84c5e8f`
 
+v1.4.3 이후 태그 릴리즈의 차량 앱·설치기·업데이트 묶음은 GitHub Actions에서 빌드합니다. `gh attestation verify <파일> -R reikop/revia`로 빌드 출처를 확인할 수 있습니다. v1.0.0~v1.4.3은 로컬 macOS 빌드로 출처 증명이 없습니다.
+
 ## 3. 앱이 하는 일
 
 | 앱 | 인터넷 권한 | 통신 |

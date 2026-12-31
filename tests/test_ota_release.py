@@ -67,17 +67,23 @@ class OtaReleaseTest(unittest.TestCase):
                                            "SHA256SUMS.txt": (reproduce.sha256(data) + "  revia-installer-linux.zip\n").encode()}),
                          hashes)
 
-    def test_only_linux_runners_and_ota_assets(self):
+    def test_github_actions_builds_the_complete_release(self):
         workflows = ROOT / ".github/workflows"
         for path in workflows.glob("*.yml"):
             for line in path.read_text().splitlines():
                 if line.strip().startswith("runs-on:"):
-                    # The OTA builds stay on Linux; the USB tool needs macOS for
-                    # its native window and universal binary.
+                    # Linux builds and tests stay on Ubuntu; the native Mac installer
+                    # and universal USB tool use GitHub-hosted macOS runners.
                     self.assertIn(line.strip(), ("runs-on: ubuntu-latest", "runs-on: macos-latest"), path)
         release = (workflows / "release.yml").read_text()
         build = (ROOT / "scripts/build_release.sh").read_text()
-        for forbidden in ["INSTALLER_KEYSTORE", "build_usb_tool.sh", "package_installer.py", "installer/android/build.sh"]:
+        self.assertIn("runs-on: macos-latest", release)
+        self.assertIn("bash scripts/build_full_release.sh", release)
+        for secret in ("secrets.REVIA_OTA_KEY", "secrets.REVIA_ANDROID_KEYSTORE", "secrets.REVIA_ANDROID_KEYSTORE_PASSWORD"):
+            self.assertIn(secret, release)
+        for asset in ("revia-usb-update.zip", "revia-release-notes.bin", "SHA256SUMS.txt", "REVIA-GPS-API17.apk",
+                      "revia-installer-android.apk", "revia-installer-linux.zip", "revia-installer-windows.zip", "revia-installer-mac.zip"):
+            self.assertIn(asset, release)
+        for forbidden in ["INSTALLER_KEYSTORE", "build_usb_tool.sh"]:
             self.assertNotIn(forbidden, release + build)
-        self.assertIn('FILES=("$A/revia-usb-update.zip" "$A/revia-release-notes.bin" "$A/SHA256SUMS.txt")', release)
         self.assertIn("io.reikop.revia.dashboard.BundleCheck", build)
