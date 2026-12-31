@@ -65,9 +65,9 @@ The last line prints the verified folder. The script compares both embedded APKs
 
 ## 별도 LG 시험 자료 · Separate LG test assets
 
-기존 LG 시험 이미지 16개는 1.3.0 기반입니다. 1.4.0 앱 배포와 체크섬에는 LG 펌웨어 및 SD 제작 도구가 포함되지 않습니다. 제조사 자료의 재배포 조건과 실차 동작은 별도 확인이 필요합니다.
+기존 LG 시험 이미지 16개는 1.3.0 기반이며 SD 제작 도구 2종과 함께 1.4.0 릴리즈와 SHA256SUMS.txt에 포함됩니다. 제조사 자료의 재배포 조건과 실차 동작은 별도 확인이 필요합니다.
 
-The 16 existing LG test images contain 1.3.0. Neither these images nor the SD tools are part of the 1.4.0 app release or its checksums. Redistribution terms and in-car operation require separate review.
+The 16 existing LG test images contain 1.3.0 and, together with both SD tool ZIPs, are part of the 1.4.0 release and its SHA256SUMS.txt. Redistribution terms and in-car operation require separate review.
 
 ```sh
 OUT=build/usb-tool-lg bash scripts/build_usb_tool.sh

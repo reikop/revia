@@ -1,6 +1,6 @@
 # REVIA USB·OTA 업데이트
 
-> **LG 1.3.0에서는 USB·OTA로 1.4.0을 설치할 수 없습니다.** 별도 SD 이미지 16개에는 1.3.0이 들어 있습니다. 이 문서는 두 앱을 갱신하는 방법을 다룹니다. 1.4.0 앱 묶음에는 LG 펌웨어가 없습니다.
+> **LG 1.3.0에서는 USB·OTA로 1.4.0을 설치할 수 없습니다.** 별도 SD 이미지 16개에는 1.3.0이 들어 있습니다. 이 문서는 두 앱을 갱신하는 방법을 다룹니다. LG 최소 펌웨어 시험 이미지 16개와 SD 제작 도구는 같은 1.4.0 릴리즈에 별도 파일로 포함됩니다.
 
 ## LG 1.4.0 설치 이후의 앱 업데이트
 
@@ -42,7 +42,7 @@ LG용 지원이 포함된 계기판과 내 앱을 한 번 함께 설치하면 �
 
 ## English
 
-**LG 1.3.0 cannot upgrade to 1.4.0 over USB or OTA.** The 16 separate SD images contain 1.3.0. The app release contains no LG firmware. After installing both 1.4.0 apps, future updates require the koecn product and device, API 17, the LG IVI library and a distinct signed LG scope in targets.bin. USB works without PAN. OTA requires phone internet. [LG requirements](compatibility/koecn-features.md#english)
+**LG 1.3.0 cannot upgrade to 1.4.0 over USB or OTA.** The 16 separate SD images contain 1.3.0. The 16 LG minimal firmware test images and SD tools are separate files in the same 1.4.0 release. After installing both 1.4.0 apps, future updates require the koecn product and device, API 17, the LG IVI library and a distinct signed LG scope in targets.bin. USB works without PAN. OTA requires phone internet. [LG requirements](compatibility/koecn-features.md#english)
 
 On compatible Mobis units, both apps must be at least 1.0.0 on jsn_kr, 1.1.0 on the five additional products or 1.2.0 on other D-Audio Plus units. If the apps differ in version or lack an update menu, install both together with a [1.4.0 installer](../INSTALL.md#english). Park and keep power on. Connect Bluetooth tethering and open Phone connection → App update. For USB, extract the entire revia-update folder to the drive root and open My Apps → USB update.
 

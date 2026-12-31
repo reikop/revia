@@ -2,7 +2,7 @@
 
 [문서 안내](README.md) · [지원 차량과 설치 경로](SUPPORT.md) · [설치 안내](../INSTALL.md) · [English](#english)
 
-> **1.4.0 앱 배포에는 이 시험 이미지와 SD 제작 도구가 없습니다.** The 1.4.0 app release excludes these test images and SD tools.
+> **1.4.0 릴리즈에는 이 시험 이미지 16개와 SD 제작 도구가 포함됩니다. 이미지 안의 두 앱은 1.3.0입니다.** The 1.4.0 release includes these 16 test images and SD tools; the embedded apps are 1.3.0.
 >
 > **국내 LG 내비 `koecn` 61개 모델 전체(쏘렌토 UM 포함)에 적용합니다.**  
 > 16개 배포본을 두 코드 세대(10개 패키지·39개 모델, 6개 패키지·22개 경제형 모델)로 전수 조사했고, 모델별 최소 `upgrade.lgk` 16개를 생성·검증했습니다.  
@@ -14,7 +14,7 @@
 
 설치 전 최신 순정 내비 펌웨어로 업데이트할 것을 권장합니다. 최신 버전이 필수라는 근거는 확인되지 않았습니다. 도구는 펌웨어 버전이나 빌드 번호로 설치를 제한하지 않습니다. 최초 설치용 SD카드에는 전체 펌웨어 이미지가 들어 있어 기존 버전이 바뀔 수 있습니다. 차량에서 업데이트를 승인하기 전에 화면에 표시된 현재 버전과 설치할 버전을 확인하세요.
 
-**설치 전 [LG 기능별 지원 범위](compatibility/koecn-features.md)를 확인하세요.** 아래 16개 이미지에는 계기판과 내 앱 1.3.0이 들어 있습니다. LG PAN 설정·계기판 글꼴·LG 대상 USB 및 OTA 앱 업데이트는 1.4.0 앱의 기능입니다. 1.4.0 배포 파일에는 아래 이미지가 없으며 LG 1.3.0에서는 USB·OTA로 1.4.0을 설치할 수 없습니다. 아래 1.3.0 이미지에는 포함되지 않았습니다.
+**설치 전 [LG 기능별 지원 범위](compatibility/koecn-features.md)를 확인하세요.** 아래 16개 이미지에는 계기판과 내 앱 1.3.0이 들어 있습니다. LG PAN 설정·계기판 글꼴·LG 대상 USB 및 OTA 앱 업데이트는 1.4.0 앱의 기능입니다. 아래 16개 이미지는 1.4.0 릴리즈에 함께 올라가 있지만 이미지 안의 두 앱은 1.3.0이므로 LG 1.3.0에서는 USB·OTA로 1.4.0을 설치할 수 없습니다.
 
 ## 모델별 이미지
 
@@ -63,7 +63,7 @@
 - 모든 이미지는 원본과 같은 크기이며 파티션을 늘리지 않습니다. 두 REVIA 앱, `/system/etc/install-recovery.sh`, setuid root 도우미 `/system/bin/reviasu`와 호환용 `/system/bin/amossu -> reviasu` 심볼릭 링크가 추가됩니다.
 - `revia-lg-345945-upgrade.lgk`에는 일반형 8개 모델(쏘렌토 UM 일반형 포함), `revia-lg-345588-upgrade.lgk`에는 UVO 21개 모델(쏘렌토 UM UVO 포함)이 포함됩니다.
 - 나머지 14개 이미지는 나머지 32개 모델을 덮습니다. 모델명이 다르면 다른 이미지를 쓰지 마세요.
-- 위 표는 1.3.0 기반 시험 자료의 기록입니다. 1.4.0 앱 배포용 SHA256SUMS.txt에는 이 파일들이 없습니다.
+- 위 표는 1.3.0 기반 시험 자료의 기록입니다. 16개 파일과 SD 제작 도구는 1.4.0 릴리즈와 SHA256SUMS.txt에 포함됩니다.
 
 ## reviasu 루트 도우미
 
@@ -132,7 +132,7 @@ This route preinstalls the two REVIA apps in a minimal `upgrade.lgk` for product
 
 We recommend updating to the latest factory navigation firmware first. We have not established that the latest version is required. The tool does not restrict installation by firmware version or build number. The first-install SD card contains a full firmware image that may change the installed version. Review the current and proposed versions shown by the head unit before confirming.
 
-Read the [LG feature overview](compatibility/koecn-features.md#english) before installation. The 16 images contain the dashboard and My Apps 1.3.0. The 1.4.0 app release excludes these images. LG 1.3.0 cannot upgrade by USB or OTA. Version 1.4.0 adds LG PAN settings, dashboard fonts and LG update support. The 1.3.0 images below do not include these changes.
+Read the [LG feature overview](compatibility/koecn-features.md#english) before installation. The 16 images contain the dashboard and My Apps 1.3.0. They are included in the 1.4.0 release. LG 1.3.0 cannot upgrade by USB or OTA. Version 1.4.0 adds LG PAN settings, dashboard fonts and LG update support. The 1.3.0 images below do not include these changes.
 
 ### Image selection
 

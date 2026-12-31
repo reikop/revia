@@ -17,7 +17,7 @@ REVIA는 순정 내비 화면에 주행 정보와 음악을 표시합니다. 계
 
 ### 내비에 처음 설치하시나요?
 
-[차량별 설치 조건](docs/SUPPORT.md)에서 내비 모델명을 먼저 확인하세요. USB 디버깅을 지원하는 모비스 기기는 [설치 안내](INSTALL.md)를 따르세요. **국내 LG 61개 모델**은 순정 서비스와 권한을 따로 확인해야 합니다. **기존 LG SD 이미지 16개에는 1.3.0이 들어 있고 이번 앱 배포에 포함되지 않습니다.** LG에서 1.3.0을 사용 중이면 USB·OTA로 1.4.0을 설치할 수 없습니다. [LG 기능별 조건](docs/compatibility/koecn-features.md)
+[차량별 설치 조건](docs/SUPPORT.md)에서 내비 모델명을 먼저 확인하세요. USB 디버깅을 지원하는 모비스 기기는 [설치 안내](INSTALL.md)를 따르세요. **국내 LG 61개 모델**은 순정 서비스와 권한을 따로 확인해야 합니다. **기존 LG SD 이미지 16개와 SD 제작 도구는 1.4.0 릴리즈에 시험 자료로 함께 포함되어 있고, 이미지 안의 두 앱은 1.3.0입니다.** LG에서 1.3.0을 사용 중이면 USB·OTA로 1.4.0을 설치할 수 없습니다. [LG 기능별 조건](docs/compatibility/koecn-features.md)
 
 [차종별 엔지니어링 모드](docs/ENGINEERING.md) · [벨로스터 N 터치 위치와 SEND 순서](https://reikop.github.io/revia/#engineering) · [연결 확인과 문제 해결](INSTALL.md#connect)
 

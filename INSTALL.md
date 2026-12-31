@@ -8,7 +8,7 @@
 
 **GPS만 시험하려면** 일반 앱 설치·실행이 허용된 Android API 17 이상 기기에서 [REVIA-GPS-API17.apk](https://github.com/reikop/revia/releases/download/v1.4.0/REVIA-GPS-API17.apk)를 설치하세요. 내비용 독립 앱으로 위치 권한만 요청합니다. 휴대폰용 설치기와 구분하세요. [시험 범위와 제한](docs/GPS.md)
 
-**국내 LG 내비**는 [기능별 조건](docs/compatibility/koecn-features.md)을 먼저 확인하세요. 아래 모비스용 메뉴 순서는 적용되지 않습니다. 기존 LG SD 이미지에 들어 있는 1.3.0에서는 USB·OTA로 1.4.0을 설치할 수 없습니다. 1.4.0 배포 파일에는 LG 펌웨어가 없습니다. 고급형 P5와 5세대 와이드는 지원하지 않습니다.
+**국내 LG 내비**는 [기능별 조건](docs/compatibility/koecn-features.md)을 먼저 확인하세요. 아래 모비스용 메뉴 순서는 적용되지 않습니다. 기존 LG SD 이미지에 들어 있는 1.3.0에서는 USB·OTA로 1.4.0을 설치할 수 없습니다. 16개 LG 최소 펌웨어 시험 이미지와 SD 제작 도구는 같은 1.4.0 릴리즈에 별도 파일로 포함됩니다. [LG 최소 펌웨어 안내](docs/LG_FIRMWARE.md) 고급형 P5와 5세대 와이드는 지원하지 않습니다.
 
 ## 1. 설치기 하나만 받으세요
 
@@ -106,7 +106,7 @@ Download one [v1.4.0 installer](https://github.com/reikop/revia/releases/tag/v1.
 
 [Search the Korean Gen5 catalogue](https://reikop.github.io/revia/?lang=en#support). A match does not establish compatibility. Version 1.4.0 provides identification under **Settings → Info** and a GPS dashboard in **Vehicle data**. The separate [GPS 0.1.4 trial APK](https://github.com/reikop/revia/releases/download/v1.4.0/REVIA-GPS-API17.apk) is for API 17+ units that allow app installation and launch. It requests location access only. [Trial limits](docs/GPS.md#english). Installation and live data on Korean LG units remain unverified.
 
-Check [LG feature requirements](docs/compatibility/koecn-features.md#english) before using an LG unit. The Mobis menu instructions below do not apply. LG 1.3.0 cannot upgrade to 1.4.0 over USB or OTA. This release contains no LG firmware. Premium P5 and Gen5W are unsupported.
+Check [LG feature requirements](docs/compatibility/koecn-features.md#english) before using an LG unit. The Mobis menu instructions below do not apply. LG 1.3.0 cannot upgrade to 1.4.0 over USB or OTA. The 16 LG minimal firmware test images and SD tools are separate files in the same 1.4.0 release. [LG firmware guide](docs/LG_FIRMWARE.md#english) Premium P5 and Gen5W are unsupported.
 
 ### First installation on a compatible Mobis head unit
 

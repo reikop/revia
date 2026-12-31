@@ -4,7 +4,7 @@
 
 **차량 이름만으로 설치 방법을 고르지 마세요.** 정차 후 순정 내비의 **설정 → 일반 → SW 정보/업데이트**에서 전체 내비 모델명을 확인하세요. 내비게이션 펌웨어는 최신 버전을 권장하며, 펌웨어 버전·빌드 번호로 기능을 막지 않습니다. 설치 전에 Android API 17과 순정 차량 서비스 응답을 확인합니다.
 
-국내 5세대 내비 110개 모델을 세 묶음으로 구분합니다. 모델명 판별과 설치, 실차 수신은 별개입니다. **1.4.0은 두 앱을 배포하는 버전이며 LG 펌웨어와 SD 제작 도구는 포함하지 않습니다.**
+국내 5세대 내비 110개 모델을 세 묶음으로 구분합니다. 모델명 판별과 설치, 실차 수신은 별개입니다. **1.4.0 릴리즈는 두 앱과 함께 LG 최소 펌웨어 시험 이미지 16개·SD 제작 도구를 포함합니다.**
 
 | 묶음 | 모델 수 | 현재 확인 범위 | 설치 방법 |
 | --- | ---: | --- | --- |
@@ -27,11 +27,11 @@
 
 **[LG 기능별 지원 범위](compatibility/koecn-features.md) · [61개 모델별 표](compatibility/koecn-features.csv)**
 
-기존 16개 이미지에는 1.3.0 두 앱이 들어 있습니다. 1.4.0 앱 묶음에는 이 이미지가 없습니다. LG 1.3.0에서 USB·OTA로 1.4.0을 설치할 수 없습니다. 1.4.0은 LG PAN 서비스 설정과 LG 대상 USB·OTA 앱 업데이트를 추가합니다. PAN에는 시스템 권한과 실제 서비스 응답이 필요합니다. LG 차량 신호와 GPS 계기판은 PAN 없이 사용할 수 있습니다.
+기존 16개 이미지에는 1.3.0 두 앱이 들어 있으며 1.4.0 릴리즈에 함께 포함됩니다. LG 1.3.0에서 USB·OTA로 1.4.0을 설치할 수 없습니다. 1.4.0은 LG PAN 서비스 설정과 LG 대상 USB·OTA 앱 업데이트를 추가합니다. PAN에는 시스템 권한과 실제 서비스 응답이 필요합니다. LG 차량 신호와 GPS 계기판은 PAN 없이 사용할 수 있습니다.
 
 - 대상: 국내 LG 내비 `koecn` 61개 모델 전체(쏘렌토 UM 4개 모델 포함). 정확한 모델명은 **SETUP → 일반 → SW 정보/업데이트**에서 확인합니다.
 - **전수 조사 완료:** 61개 모델의 16개 배포본을 두 코드 세대(10개 패키지·39개 모델, 6개 패키지·22개 경제형 모델)로 확인했습니다. 두 세대 모두 정상 메뉴로 ADB를 켜는 경로가 없고, 같은 SD카드 루트 `upgrade.lgk` 최소 업데이트·리팩 구조·첫 부팅 실행 훅을 적용할 수 있습니다.
-- **기존 시험 이미지**에는 시스템 관리자 권한으로 명령을 실행할 수 있는 도구가 포함되어 있습니다. 해당 이미지의 실차 동작과 배포 조건은 확인 전입니다. 1.4.0 앱 묶음에 이 도구는 없습니다.
+- **기존 시험 이미지**에는 시스템 관리자 권한으로 명령을 실행할 수 있는 도구가 포함되어 있습니다. 해당 이미지의 실차 동작과 배포 조건은 확인 전입니다. 이 도구는 1.4.0 릴리즈에 포함된 LG 시험 이미지에 들어 있습니다.
 - **1.4.0 설치기**는 USB 디버깅 연결과 호환되는 LG 서비스가 필요합니다. 양산 내비의 일반 메뉴에서는 이 연결을 켜는 방법이 확인되지 않았습니다. [앱 설치 조건](../INSTALL.md)과 [업데이트 범위](USB_UPDATE.md)를 확인하세요.
 - 자세한 절차·모델명 대조표·이미지별 SHA-256: [국내 LG 내비 최소 펌웨어 업데이트](LG_FIRMWARE.md)
 - **적용 금지:** 호환 모비스, 올 뉴 쏘렌토(S4AM), 쏘렌토 MQ4, 고급형 P5에는 적용하지 않습니다. 다른 모델용 이미지를 복사하지 마세요.
@@ -59,7 +59,7 @@
 
 **Do not choose an installation route from the vehicle name alone.** Park, then check the full head-unit model under **Settings → General → SW Info/Update**. Keep the navigation firmware up to date; firmware versions and build numbers are not used as feature gates. Installation checks Android API 17 and the factory vehicle services.
 
-The 110 Korean Gen5 models fall into three groups. Check model identification, installation and live reception separately. **This 1.4.0 app release excludes LG firmware and SD tools.**
+The 110 Korean Gen5 models fall into three groups. Check model identification, installation and live reception separately. **The 1.4.0 release includes both apps along with the 16 LG minimal firmware test images and SD tools.**
 
 | Group | Models | Current scope | Installation route |
 | --- | ---: | --- | --- |
@@ -77,11 +77,11 @@ A [Santa Fe TM owner reported an update to 1.3](https://github.com/reikop/revia/
 
 ### B. Korean LG `koecn`
 
-See the [LG feature overview](compatibility/koecn-features.md#english). LG vehicle readings and GPS work independently of PAN. The 16 images contain 1.3.0. These images are separate from the 1.4.0 release. LG 1.3.0 cannot upgrade by USB or OTA. Version 1.4.0 adds permission-dependent LG PAN control and signed LG USB/OTA app update support.
+See the [LG feature overview](compatibility/koecn-features.md#english). LG vehicle readings and GPS work independently of PAN. The 16 images contain 1.3.0 and are included in the 1.4.0 release. LG 1.3.0 cannot upgrade by USB or OTA. Version 1.4.0 adds permission-dependent LG PAN control and signed LG USB/OTA app update support.
 
 All 61 Korean LG `koecn` models, including the four Sorento UM models, are covered. All 16 packages were surveyed across two code generations (10 packages/39 models and 6 packages/22 Economy models). Neither generation exposes a normal-menu ADB path, and all support the same root `upgrade.lgk` SD layout, minimal repack structure and first-boot launcher hook.
 
-The separate test images include a helper that can run commands with system administrator privileges. In-car operation and redistribution terms remain unverified. The helper is excluded from the 1.4.0 app release. The [1.4.0 installer](../INSTALL.md#english) needs a USB debugging connection and supported LG services. Enabling this connection through normal menus remains unconfirmed on retail units.
+The separate test images include a helper that can run commands with system administrator privileges. In-car operation and redistribution terms remain unverified. The helper is included in the LG test images in the 1.4.0 release. The [1.4.0 installer](../INSTALL.md#english) needs a USB debugging connection and supported LG services. Enabling this connection through normal menus remains unconfirmed on retail units.
 
 See the [Korean LG minimal firmware update guide](LG_FIRMWARE.md) for the model-to-image table, all SHA-256 values and details. Do not use LG images on Mobis units, All New Sorento (S4AM), Sorento MQ4 or Premium P5. Model `carType`/option handling, update acceptance, same-version reinstall, quickboot and live operation remain **unverified in a vehicle**.
 

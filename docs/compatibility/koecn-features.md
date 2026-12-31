@@ -51,7 +51,7 @@ CSV의 **연동 항목 수**는 현재 소스의 신호 목록에서 중복 경�
 
 ## English
 
-The [model table](koecn-features.csv) covers 39 Standard and 22 Economy units. All 16 existing images contain dashboard and My Apps 1.3.0. The changes below require the 1.4.0 apps. The app release contains no LG firmware. Installation, PAN connectivity, readings and output remain unverified in a vehicle.
+The [model table](koecn-features.csv) covers 39 Standard and 22 Economy units. All 16 existing images contain dashboard and My Apps 1.3.0. The changes below require the 1.4.0 apps. The 16 LG test images and SD tools are included in the 1.4.0 release. Installation, PAN connectivity, readings and output remain unverified in a vehicle.
 
 - **Phone → Enable LG PAN** is offered when Android grants permission and the factory service is in its default disabled state. Restore LG PAN reverses REVIA’s own change. The Bluetooth APK and pairings stay untouched. Both connection modes use fresh LG ignition data. A working profile and assigned PAN address are still required for live web data.
 - **App updates** require the new clients and a signed bundle explicitly covering LG. USB works independently of PAN. OTA also requires a working phone internet route. Version 1.3.0 cannot bootstrap this change through USB or OTA.
