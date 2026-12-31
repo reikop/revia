@@ -79,13 +79,28 @@ footer small{margin-right:auto}
 .browse{display:inline-block;color:var(--a);margin-top:14px}
 #install h2{margin:10px 0 15px}
 #install p{max-width:820px;color:var(--muted)}
+.installOverview{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,28vw,360px);column-gap:clamp(24px,4vw,56px);align-content:start}
+.installPreview{grid-column:2;grid-row:1/span 2;align-self:center}
+.installPreview .sdPreview{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;cursor:zoom-in}
+.installPreview img{grid-column:1/-1;margin-bottom:9px}
+.installPreview b{grid-column:2;grid-row:2/span 2;color:var(--a);font-size:14px}
+.installPreview small{grid-column:1}
 .downloads{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
-.downloads a{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:700;border:1px solid #355474;background:#0b1a30;padding:18px 20px;border-radius:10px}
+.downloads a{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:700;border:1px solid #355474;background:#0b1a30;padding:16px 14px;border-radius:10px}
 .downloads small,.manuals a{color:var(--a)}
 .downloads a:hover,.downloads a:focus-visible{border-color:var(--a)}
 .manuals{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
-@media(max-width:860px){.downloads{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.downloads{gap:8px}.downloads a{align-items:start;flex-direction:column;padding:12px}}
+@media(max-width:1240px){.downloads{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+ .installOverview{grid-template-columns:1fr}
+ .installPreview{grid-area:auto;margin-bottom:22px}
+ .installPreview .sdPreview{grid-template-columns:min(40%,180px) 1fr;align-content:center;column-gap:16px}
+ .installPreview img{grid-column:1;grid-row:1/4;margin:0}
+ .installPreview strong{align-self:end}
+ .installPreview small{grid-column:2}
+ .installPreview b{grid-area:3/2;align-self:start}
+}
+@media(max-width:480px){.downloads{gap:8px;margin:16px 0}.downloads a{align-items:start;flex-direction:column;gap:0;padding:10px 12px}.installOverview .manuals{gap:6px 14px;font-size:14px}}
 
 #engineering{margin:36px 0 24px;padding-top:24px;scroll-margin-top:10px;border-top:1px solid var(--line)}
 #engineering h3{font-size:clamp(22px,3vw,32px);margin:0 0 12px}
