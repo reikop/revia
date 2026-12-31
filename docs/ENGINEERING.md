@@ -77,9 +77,9 @@ An external report confirms entry on one CKCS unit. It does not publish the firs
 
 두 차종 모두 인증창 진입 동작은 미확인입니다. 하단 버튼 수만으로 진입 방법을 판단할 수 없습니다.
 
-2026-12-31 · K9의 국내 P5 배포본 전체(152개 파일)를 검산했습니다. `.lgk` 항목은 없고 `AppUpgrade`, `mango-rootfs.tar`, `mango-rwdata.tar`, `HU/firmware/update.tar.gz` 등으로 구성됩니다. 152개 중 148개가 Teruten `TER` 꼬리로 덮여 있고, 꼬리는 5세대W TE2와 같은 메타데이터 계열이지만 본문 AES 키는 차량 키 파일(CredMan)에서 공급되어 배포본만으로는 해제하지 못했습니다. 패키지 구성은 LGE Mango 계열과 일치하나 내부 설정 앱과 메뉴 구성은 아직 확인하지 못했습니다. 기존 `.lgk` SD 업데이트 절차를 P5에 적용하지 않습니다. 넥쏘는 같은 배포 목록만 대조했습니다.
+2026-12-31 · K9의 국내 P5 배포본 전체(152개 파일)를 검산했습니다. `.lgk` 항목은 없고 `AppUpgrade`, `mango-rootfs.tar`, `mango-rwdata.tar`, `HU/firmware/update.tar.gz` 등으로 구성됩니다. 152개 중 148개가 Teruten `TER` 꼬리로 덮여 있고, 꼬리는 5세대W TE2와 같은 메타데이터 계열이지만 본문 AES 키는 차량 키 파일(CredMan)에서 공급되고(16 B 키를 RSA로 감싼 `0x4000` B 키 파일), P5 공개키는 배포 지역이 달라도 같지만 본문 키는 지역별로 따로 있어 배포본만으로는 해제하지 못했습니다. 패키지 구성은 LGE Mango 계열과 일치하나 내부 설정 앱과 메뉴 구성은 아직 확인하지 못했습니다. 기존 `.lgk` SD 업데이트 절차를 P5에 적용하지 않습니다. 넥쏘는 같은 배포 목록만 대조했습니다.
 
-For Korean Premium Gen5, open **Home → Settings → General**, then **Software Information** on the K9 or **SW Info/Update** on the NEXO. The manuals establish the visible settings screens only. The K9 P5 package was verified as 152 files; 148 carry a Teruten `TER` trailer of the same metadata family as Gen5W TE2, but the body AES key is supplied from the vehicle key file (CredMan) and is absent from the public package. The package layout matches LGE Mango, while the internal settings apps and menus remain unverified. Do not apply the `.lgk` SD update procedure to P5.
+For Korean Premium Gen5, open **Home → Settings → General**, then **Software Information** on the K9 or **SW Info/Update** on the NEXO. The manuals establish the visible settings screens only. The K9 P5 package was verified as 152 files; 148 carry a Teruten `TER` trailer of the same metadata family as Gen5W TE2, but the body AES key is supplied from the vehicle key file (CredMan; a `0x4000`-byte file wrapping a 16-byte key with RSA), and is absent from the public package. The P5 public key is shared across regions, while the body key differs by region. The package layout matches LGE Mango, while the internal settings apps and menus remain unverified. Do not apply the `.lgk` SD update procedure to P5.
 
 ### STDGEN5
 

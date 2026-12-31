@@ -74,6 +74,19 @@ jobs:
         with:
           name: unsigned-apks
           path: build/ci-*/*-UNSIGNED.apk
+  reviasu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM cross rebuild tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang lld
+      - name: Build the static ARMv7 LG root helper
+        run: |
+          bash scripts/build_reviasu.sh build/reviasu/reviasu
+          test -x build/reviasu/reviasu
+          readelf -h build/reviasu/reviasu | grep -q 'Machine:.*ARM'
+          ! readelf -l build/reviasu/reviasu | grep -q 'Requesting program interpreter'
+          ! readelf -d build/reviasu/reviasu | grep -q NEEDED
   usb-tool:
     runs-on: ubuntu-latest
     steps:
